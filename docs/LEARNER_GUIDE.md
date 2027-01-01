@@ -20,6 +20,22 @@ A self-paced link opens the assigned topic with the teacher’s support language
 target language, and level already selected. You control **Next question**.
 Your progress is private to that browser tab and does not move anyone else.
 
+## Practising with a partner
+
+1. Open `/app/?pair=1` on one phone, tablet or laptop. You do not need a profile.
+2. Choose the language to practise, then tap **Change** to see all activities.
+   Filter by level, or tap **Surprise us**.
+3. Decide who is A and who is B. The cue above each question shows who asks.
+4. Answer in your own words. Open **Example answer** or **Translation** only when
+   you need it.
+5. Before you move on, the listener asks one more question. **Draw a follow-up**
+   suggests one.
+6. After five turns, tell your partner something you remember, then swap roles or
+   take the next activity.
+
+On a keyboard, the left and right arrows move between turns. Finished activities
+are marked on that device only.
+
 ## Joining a teacher
 
 Open the teacher’s invite link, enter your display name, and join. If links

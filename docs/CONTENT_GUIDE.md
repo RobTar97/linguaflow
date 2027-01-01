@@ -60,6 +60,74 @@ For each locale, verify:
 - Polish inflection and aspect are idiomatic;
 - vocabulary direction matches the displayed prompt language.
 
+## Pair activities
+
+A pair activity is a small shared task for two people on one screen. Each JSON
+file in `src/content` is one group: `everyday`, `play`, `feelings`, `travel`,
+`work` and `civic`. One activity looks like this:
+
+```json
+{
+  "id": "picnic-for-two",
+  "level": "A1",
+  "title": { "EN": "Picnic for two", "PL": "…", "JA": "…" },
+  "goal": { "EN": "Plan a picnic. Draw what you both want.", "PL": "…", "JA": "…" },
+  "turns": [
+    [
+      { "EN": "What fruit should we bring?", "PL": "…", "JA": "…" },
+      { "EN": "Let’s bring apples.", "PL": "…", "JA": "…" }
+    ]
+  ]
+}
+```
+
+- `id` appears in links and saved progress. Never change a published one.
+- `goal` tells the pair what they should have at the end: a plan, a drawing or a
+  decision.
+- `turns` holds exactly five `[question, example answer]` pairs. Speakers swap
+  after every turn.
+- `"fixedRoles": true` keeps A asking throughout, for a clerk and a passenger for
+  example. Every `travel` activity uses it.
+
+### Write one
+
+1. Start from something two people could really need to agree on.
+2. Make turn one easy to answer, and let each turn depend on the one before it.
+3. Write questions that work after an unexpected answer. The example is only one
+   possibility.
+4. Write each language for the ear. Translate the intention, not the word order.
+5. Keep questions unique across the whole collection.
+6. Run `npm run generate:japanese-readings`, then `npm run check`.
+
+Link straight to an activity with
+`/app/?pair=1&group=travel&deck=the-island-ferry&lang=JA`. `ui=PL` or `ui=JA`
+sets the interface language for a first visit.
+
+### Follow-up cards
+
+`src/content/followUps.json` has 18 cards the listener can draw. `kind` is
+`check` (make sure you understood), `deepen` (ask for more) or `connect` (bring in
+your own view). Each card belongs to a level band, so beginners get short repair
+questions and advanced speakers get probing ones. A card must fit any answer. The
+kinds follow the interaction strategies in the
+[CEFR Companion Volume](https://rm.coe.int/cefr-companion-volume/16809ea0d4).
+
+### Japanese readings
+
+Furigana and romaji are generated from a dictionary, which misreads some words in
+context. For example, 二人 is ふたり, but the dictionary reads each character
+separately. Put corrections in
+[`scripts/japanese-reading-corrections.ts`](../scripts/japanese-reading-corrections.ts)
+and regenerate. Do not edit `public/data/japanese-readings.json` by hand.
+
+### Review status
+
+The 48 pair activities and 18 follow-up cards were drafted with AI assistance.
+Automated tests check their structure, not whether a phrase sounds natural. Review
+by native Polish and Japanese speakers and level checks by teachers are still
+open. [Report a wording problem](https://github.com/RobTar97/linguaflow/issues/new?template=pair_activity.yml),
+even a small one.
+
 ## Adding artwork
 
 Topic artwork uses a 4 × 3 atlas. Set `atlas` to `1`, `2`, or `3` and `artIndex` from

@@ -14,6 +14,11 @@ reading or speaking.
 - Reduced motion removes spatial movement while preserving brief fades and
   color feedback.
 
+The public homepage is the exception to the timing rules above. Its picnic scene
+follows the scroll position, so the reader sets the speed. It uses CSS scroll
+timelines only, keeps text fully opaque while it is being read, and has a
+complete static version. See [the picnic scene](LANDING_PAGE.md#the-picnic-scene).
+
 Shared Framer Motion presets live in `src/motion/presets.ts`. CSS timing and
 easing tokens live at the top of `src/styles/app.css`.
 

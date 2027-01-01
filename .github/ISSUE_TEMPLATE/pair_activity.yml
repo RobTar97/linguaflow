@@ -1,0 +1,51 @@
+name: Pair activity or wording
+description: Suggest a two-person activity, or report a phrase that sounds wrong.
+title: "[Pair]: "
+labels: ["content"]
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: What is this about?
+      options:
+        - A phrase that sounds unnatural
+        - A Japanese reading that is wrong
+        - A level that seems too easy or too hard
+        - A new activity
+    validations:
+      required: true
+  - type: input
+    id: activity
+    attributes:
+      label: Activity
+      description: Paste the address from your browser, or give a working title for a new one.
+      placeholder: /app/?pair=1&group=everyday&deck=picnic-for-two&lang=PL
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Your suggestion
+      description: |
+        For wording, quote the phrase and write what you would say.
+        For a new activity, give the shared goal and five questions, each with an example answer. One language is enough to start.
+    validations:
+      required: true
+  - type: dropdown
+    id: speaker
+    attributes:
+      label: How well do you know this language?
+      options:
+        - Native speaker
+        - I teach it
+        - Fluent
+        - Still learning
+    validations:
+      required: true
+  - type: checkboxes
+    id: review
+    attributes:
+      label: Check
+      options:
+        - label: This is my own wording, not copied from a textbook or website.
+          required: true

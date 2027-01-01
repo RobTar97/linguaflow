@@ -1,5 +1,83 @@
 [
   {
+    "id": "coffee-and-one-cake",
+    "level": "A1",
+    "fixedRoles": true,
+    "title": {
+      "EN": "Coffee and one cake",
+      "PL": "Kawa i jedno ciastko",
+      "JA": "コーヒーとケーキを一つ"
+    },
+    "goal": {
+      "EN": "Order something in a café.",
+      "PL": "Złóż zamówienie w kawiarni.",
+      "JA": "カフェで注文しよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Hello! What can I get you?",
+          "PL": "Dzień dobry! Co podać?",
+          "JA": "いらっしゃいませ。ご注文は？"
+        },
+        {
+          "EN": "A coffee with milk, please.",
+          "PL": "Poproszę kawę z mlekiem.",
+          "JA": "ミルク入りのコーヒーをください。"
+        }
+      ],
+      [
+        {
+          "EN": "Small or large?",
+          "PL": "Małą czy dużą?",
+          "JA": "小さいサイズと大きいサイズ、どちらにしますか？"
+        },
+        {
+          "EN": "Small, please.",
+          "PL": "Małą, poproszę.",
+          "JA": "小さいほうをお願いします。"
+        }
+      ],
+      [
+        {
+          "EN": "Anything to eat?",
+          "PL": "Coś do jedzenia?",
+          "JA": "何か召し上がりますか？"
+        },
+        {
+          "EN": "Yes, one piece of apple cake.",
+          "PL": "Tak, kawałek szarlotki.",
+          "JA": "はい、りんごのケーキを一つ。"
+        }
+      ],
+      [
+        {
+          "EN": "For here or to take away?",
+          "PL": "Na miejscu czy na wynos?",
+          "JA": "店内でお召し上がりですか、お持ち帰りですか？"
+        },
+        {
+          "EN": "For here, please.",
+          "PL": "Na miejscu, proszę.",
+          "JA": "ここで食べます。"
+        }
+      ],
+      [
+        {
+          "EN": "Would you like to pay by card?",
+          "PL": "Płatność kartą?",
+          "JA": "お支払いはカードですか？"
+        },
+        {
+          "EN": "No, I have cash.",
+          "PL": "Nie, gotówką.",
+          "JA": "いいえ、現金でお願いします。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-island-ferry",
     "level": "A2",
     "fixedRoles": true,
     "title": {
@@ -76,6 +154,7 @@
     ]
   },
   {
+    "id": "a-loaf-for-lunch",
     "level": "A2",
     "fixedRoles": true,
     "title": {
@@ -152,6 +231,7 @@
     ]
   },
   {
+    "id": "bags-after-checkout",
     "level": "A2",
     "fixedRoles": true,
     "title": {
@@ -228,6 +308,84 @@
     ]
   },
   {
+    "id": "sore-feet-at-the-pharmacy",
+    "level": "A2",
+    "fixedRoles": true,
+    "title": {
+      "EN": "Sore feet at the pharmacy",
+      "PL": "Obtarta stopa w aptece",
+      "JA": "足が痛くて薬局へ"
+    },
+    "goal": {
+      "EN": "Explain a small problem and understand the questions.",
+      "PL": "Opisz drobny problem i zrozum pytania w aptece.",
+      "JA": "体の具合を簡単に伝えて、質問に答えよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Hello. What seems to be the problem?",
+          "PL": "Dzień dobry. Co dolega?",
+          "JA": "どうされましたか？"
+        },
+        {
+          "EN": "My new shoes hurt. I have a blister.",
+          "PL": "Nowe buty mnie obtarły. Mam pęcherz na stopie.",
+          "JA": "新しい靴で足が痛くて、水ぶくれができました。"
+        }
+      ],
+      [
+        {
+          "EN": "Where exactly does it hurt?",
+          "PL": "Gdzie dokładnie boli?",
+          "JA": "どの辺りが痛みますか？"
+        },
+        {
+          "EN": "Here, at the back of my foot.",
+          "PL": "Tutaj, z tyłu stopy.",
+          "JA": "ここです。かかとの後ろです。"
+        }
+      ],
+      [
+        {
+          "EN": "Will you be walking a lot today?",
+          "PL": "Czy dziś trzeba jeszcze dużo chodzić?",
+          "JA": "今日はまだたくさん歩きますか？"
+        },
+        {
+          "EN": "Yes, we’re going to the castle.",
+          "PL": "Tak, idziemy jeszcze na zamek.",
+          "JA": "はい、これからお城に行きます。"
+        }
+      ],
+      [
+        {
+          "EN": "Are you allergic to plasters?",
+          "PL": "Czy jest uczulenie na plastry?",
+          "JA": "ばんそうこうでかぶれることはありますか？"
+        },
+        {
+          "EN": "No, plasters are fine.",
+          "PL": "Nie, plastry mi nie szkodzą.",
+          "JA": "いいえ、大丈夫です。"
+        }
+      ],
+      [
+        {
+          "EN": "Would you like a small pack or a large one?",
+          "PL": "Małe opakowanie czy duże?",
+          "JA": "少ない枚数の箱と多い箱、どちらにしますか？"
+        },
+        {
+          "EN": "A small one, please. I’ll put one on now.",
+          "PL": "Małe, poproszę. Od razu sobie przykleję.",
+          "JA": "少ないほうをお願いします。今すぐ貼ります。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "a-leaking-bottle",
     "level": "B1",
     "fixedRoles": true,
     "title": {
@@ -304,6 +462,7 @@
     ]
   },
   {
+    "id": "a-room-above-the-kitchen",
     "level": "B1",
     "fixedRoles": true,
     "title": {
@@ -380,6 +539,7 @@
     ]
   },
   {
+    "id": "a-cancelled-walking-tour",
     "level": "B1",
     "fixedRoles": true,
     "title": {
@@ -451,6 +611,83 @@
           "EN": "Yes, just show them to the guide at the start.",
           "PL": "Tak, wystarczy je pokazać przewodnikowi na początku wycieczki.",
           "JA": "はい。出発前にガイドに見せてください。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "a-missed-connection",
+    "level": "B2",
+    "fixedRoles": true,
+    "title": {
+      "EN": "A missed connection",
+      "PL": "Przesiadka, która uciekła",
+      "JA": "乗り継ぎに間に合わなかった"
+    },
+    "goal": {
+      "EN": "Find another route and check what help you can get.",
+      "PL": "Znajdź inne połączenie i sprawdź, na jaką pomoc możesz liczyć.",
+      "JA": "別の行き方を見つけて、受けられる対応を確認しよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "My first train was late, so I’ve missed the connection. What are my options?",
+          "PL": "Pierwszy pociąg się spóźnił i uciekła mi przesiadka. Jakie mam możliwości?",
+          "JA": "最初の電車が遅れて、乗り継ぎに間に合いませんでした。ほかにどんな方法がありますか？"
+        },
+        {
+          "EN": "There’s a direct train at six, or a slower one in twenty minutes with one change.",
+          "PL": "O osiemnastej jest pociąg bezpośredni, a za dwadzieścia minut wolniejszy, z jedną przesiadką.",
+          "JA": "六時に直通があります。二十分後に出る、乗り換え一回の遅い電車もあります。"
+        }
+      ],
+      [
+        {
+          "EN": "Which of those is less likely to be delayed?",
+          "PL": "Który z nich rzadziej się spóźnia?",
+          "JA": "遅れにくいのはどちらですか？"
+        },
+        {
+          "EN": "The direct one. The slower route leaves you only six minutes to change.",
+          "PL": "Bezpośredni. W tym wolniejszym na przesiadkę jest tylko sześć minut.",
+          "JA": "直通です。遅いほうは乗り換え時間が六分しかありません。"
+        }
+      ],
+      [
+        {
+          "EN": "Will my ticket still be valid?",
+          "PL": "Czy mój bilet nadal będzie ważny?",
+          "JA": "今の切符はそのまま使えますか？"
+        },
+        {
+          "EN": "Yes, because the delay was ours. I’ll stamp it for you.",
+          "PL": "Tak, bo opóźnienie było po naszej stronie. Podstempluję go.",
+          "JA": "はい。こちらの遅れですので、そのまま使えます。判を押しますね。"
+        }
+      ],
+      [
+        {
+          "EN": "If I wait until six, is there any help with a meal?",
+          "PL": "Jeśli poczekam do osiemnastej, czy mogę liczyć na posiłek?",
+          "JA": "六時まで待つ場合、食事の補助はありますか？"
+        },
+        {
+          "EN": "We can give you a voucher, since the wait is over two hours.",
+          "PL": "Tak, damy bon na posiłek, bo czekanie potrwa ponad dwie godziny.",
+          "JA": "お待ちいただく時間が二時間を超えますので、食事券をお渡しします。"
+        }
+      ],
+      [
+        {
+          "EN": "Could you confirm the new arrival time in writing for my hotel?",
+          "PL": "Czy mogę dostać dla hotelu pisemne potwierdzenie nowej godziny przyjazdu?",
+          "JA": "ホテルに見せたいので、新しい到着時刻を書面でいただけますか？"
+        },
+        {
+          "EN": "Of course. I’ll print it for you now.",
+          "PL": "Oczywiście. Już drukuję.",
+          "JA": "もちろんです。今、印刷しますね。"
         }
       ]
     ]

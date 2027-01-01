@@ -5,10 +5,11 @@ import { fileURLToPath } from "node:url";
 
 const DIST_DIR = fileURLToPath(new URL("../dist/", import.meta.url));
 const limits = {
-  // Includes every lazy workspace, Japanese reading support, hardened import
+  // Includes every lazy workspace (the pair chooser and its follow-up cards
+  // added 4 KiB in 0.6), Japanese reading support, hardened import
   // validators, and the offline update client. The initial-load cap below stays
   // intentionally tighter because learners do not download every lazy route.
-  javascriptGzip: 204 * 1024,
+  javascriptGzip: 208 * 1024,
   initialJavascriptGzip: 90 * 1024,
   // Includes the interactive workspace stylesheet and the cacheable,
   // JavaScript-free public landing-page stylesheet.
@@ -55,7 +56,7 @@ const precacheFiles = new Set(
   }),
 );
 if (!precacheFiles.has(entryScript)) throw new Error("Offline cache paths must resolve to the built JS entry.");
-for (const collection of ["everyday", "travel", "play", "civic"]) {
+for (const collection of ["everyday", "travel", "play", "civic", "work", "feelings"]) {
   if (![...precacheFiles].some(path => path.startsWith(`assets/${collection}-`) && path.endsWith(".json"))) {
     throw new Error(`Missing offline activity collection: ${collection}`);
   }

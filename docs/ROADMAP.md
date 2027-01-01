@@ -21,7 +21,8 @@ function proposals.
 - localized public curriculum pages and automated SEO generation;
 - self-hostable Worker architecture with security and release checks;
 - content, teacher, learner, deployment, privacy, asset, and contribution docs;
-- optional accessible motion and sound cues.
+- optional accessible motion and sound cues;
+- shared-screen pair practice with 48 activities, follow-up cards and a recap;
 - versioned `.lfpack` archives, CLI/browser validation, public preview, and
   local IndexedDB installation;
 - transparent authorship, license, source, and factual review assertions;
@@ -89,6 +90,12 @@ and [ADR 0006](adr/0006-ai-authoring-is-optional-and-draft-first.md).
 - tested backup, update, migration, and rollback guidance;
 - instance identity and curriculum-version visibility.
 
+### Reviewed pair activities — Planned
+
+- native-speaker review of every Polish and Japanese activity and follow-up card;
+- level checks by practising teachers, with the reviewer recorded;
+- pair activities inside portable topic packs.
+
 ## Later: ecosystem capabilities
 
 ### Federated curriculum catalogs — Exploring
@@ -119,6 +126,8 @@ decision about whether it belongs in core or an optional adapter.
 
 ## Good contribution opportunities
 
+- read one pair activity aloud in a language you know well and report anything
+  that sounds unnatural;
 - review or improve one topic in a language you know well;
 - add tests around catalog validation or room lifecycle behavior;
 - improve keyboard, screen-reader, reduced-motion, or mobile behavior;

@@ -1,0 +1,212 @@
+[
+  {
+    "bands": [
+      "A1",
+      "A2"
+    ],
+    "kind": "check",
+    "text": {
+      "EN": "Sorry, can you say that again?",
+      "PL": "Możesz powtórzyć?",
+      "JA": "もう一回言ってくれる？"
+    }
+  },
+  {
+    "bands": [
+      "A1",
+      "A2"
+    ],
+    "kind": "check",
+    "text": {
+      "EN": "What does that word mean?",
+      "PL": "Co znaczy to słowo?",
+      "JA": "その言葉はどういう意味？"
+    }
+  },
+  {
+    "bands": [
+      "A1",
+      "A2"
+    ],
+    "kind": "deepen",
+    "text": {
+      "EN": "Why?",
+      "PL": "Dlaczego?",
+      "JA": "どうして？"
+    }
+  },
+  {
+    "bands": [
+      "A1",
+      "A2"
+    ],
+    "kind": "deepen",
+    "text": {
+      "EN": "Can you tell me more?",
+      "PL": "Powiesz coś więcej?",
+      "JA": "もう少し教えてくれる？"
+    }
+  },
+  {
+    "bands": [
+      "A1",
+      "A2"
+    ],
+    "kind": "deepen",
+    "text": {
+      "EN": "Can you show me or draw it?",
+      "PL": "Możesz mi to pokazać albo narysować?",
+      "JA": "やって見せるか、絵に描いてくれる？"
+    }
+  },
+  {
+    "bands": [
+      "A1",
+      "A2"
+    ],
+    "kind": "connect",
+    "text": {
+      "EN": "What do you think I would say?",
+      "PL": "Jak myślisz, co ja odpowiem?",
+      "JA": "わたしなら何と答えると思う？"
+    }
+  },
+  {
+    "bands": [
+      "B1"
+    ],
+    "kind": "check",
+    "text": {
+      "EN": "So are you saying that …?",
+      "PL": "Czyli chcesz powiedzieć, że…?",
+      "JA": "つまり、…ということ？"
+    }
+  },
+  {
+    "bands": [
+      "B1"
+    ],
+    "kind": "deepen",
+    "text": {
+      "EN": "What makes you say that?",
+      "PL": "Dlaczego tak uważasz?",
+      "JA": "どうしてそう思うの？"
+    }
+  },
+  {
+    "bands": [
+      "B1"
+    ],
+    "kind": "deepen",
+    "text": {
+      "EN": "Can you give me an example?",
+      "PL": "Możesz podać przykład?",
+      "JA": "例えばどんなこと？"
+    }
+  },
+  {
+    "bands": [
+      "B1"
+    ],
+    "kind": "deepen",
+    "text": {
+      "EN": "Which part matters most to you?",
+      "PL": "Co jest w tym dla ciebie najważniejsze?",
+      "JA": "その中で一番大事なのは何？"
+    }
+  },
+  {
+    "bands": [
+      "B1"
+    ],
+    "kind": "connect",
+    "text": {
+      "EN": "Did you always think that?",
+      "PL": "Czy zawsze tak było?",
+      "JA": "前からそう思っていた？"
+    }
+  },
+  {
+    "bands": [
+      "B1"
+    ],
+    "kind": "connect",
+    "text": {
+      "EN": "What would a friend of yours say?",
+      "PL": "Co powiedziałby na to ktoś z twoich znajomych?",
+      "JA": "友だちなら何と言うと思う？"
+    }
+  },
+  {
+    "bands": [
+      "B2",
+      "C1"
+    ],
+    "kind": "check",
+    "text": {
+      "EN": "Have I understood you correctly that …?",
+      "PL": "Czy dobrze rozumiem, że…?",
+      "JA": "…という理解で合っている？"
+    }
+  },
+  {
+    "bands": [
+      "B2",
+      "C1"
+    ],
+    "kind": "check",
+    "text": {
+      "EN": "What exactly do you mean by that word here?",
+      "PL": "Co dokładnie rozumiesz tu przez to słowo?",
+      "JA": "その言葉は、ここではどういう意味で使っている？"
+    }
+  },
+  {
+    "bands": [
+      "B2",
+      "C1"
+    ],
+    "kind": "deepen",
+    "text": {
+      "EN": "What would change your mind?",
+      "PL": "Co mogłoby zmienić twoje zdanie?",
+      "JA": "どんなことがあれば考えが変わる？"
+    }
+  },
+  {
+    "bands": [
+      "B2",
+      "C1"
+    ],
+    "kind": "deepen",
+    "text": {
+      "EN": "Who might see this differently, and why?",
+      "PL": "Kto mógłby widzieć to inaczej i dlaczego?",
+      "JA": "違う見方をする人がいるとしたら、それは誰で、なぜ？"
+    }
+  },
+  {
+    "bands": [
+      "B2",
+      "C1"
+    ],
+    "kind": "connect",
+    "text": {
+      "EN": "How does that fit with what we said earlier?",
+      "PL": "Jak to się ma do tego, o czym była mowa wcześniej?",
+      "JA": "さっきの話とはどうつながる？"
+    }
+  },
+  {
+    "bands": [
+      "B2",
+      "C1"
+    ],
+    "kind": "connect",
+    "text": {
+      "EN": "Where else does the same problem appear?",
+      "PL": "Gdzie jeszcze pojawia się ten sam problem?",
+      "JA": "同じ問題は、ほかにどこで起きている？"
+    }
+  }
+]

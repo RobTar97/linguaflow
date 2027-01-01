@@ -3,9 +3,13 @@ import everyday from "./everyday.json";
 import play from "./play.json";
 import travel from "./travel.json";
 import civic from "./civic.json";
+import work from "./work.json";
+import feelings from "./feelings.json";
 import type { LocalizedText } from "../domain/types";
 
 export interface PairDeck {
+  /** Stable. Used in links and saved progress, so never rename a published id. */
+  id: string;
   title: LocalizedText;
   goal: LocalizedText;
   level: string;
@@ -13,5 +17,5 @@ export interface PairDeck {
   turns: LocalizedText[][];
 }
 
-export const collections = { everyday, play, travel, civic };
+export const collections = { everyday, play, feelings, travel, work, civic };
 export const pairs: PairDeck[] = Object.values(collections).flat();

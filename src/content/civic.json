@@ -1,5 +1,82 @@
 [
   {
+    "id": "a-bench-for-the-park",
+    "level": "A2",
+    "title": {
+      "EN": "A bench for the park",
+      "PL": "Ławka do parku",
+      "JA": "公園のベンチ"
+    },
+    "goal": {
+      "EN": "Choose the best place for one new bench.",
+      "PL": "Wybierzcie najlepsze miejsce na jedną nową ławkę.",
+      "JA": "新しいベンチを一つ置く場所を決めよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Who will use the bench?",
+          "PL": "Kto będzie siadać na tej ławce?",
+          "JA": "ベンチは誰が使うかな？"
+        },
+        {
+          "EN": "Older people, and parents with small children.",
+          "PL": "Starsze osoby i rodzice z małymi dziećmi.",
+          "JA": "お年寄りや、小さい子どもを連れた人。"
+        }
+      ],
+      [
+        {
+          "EN": "Should it be in the sun or in the shade?",
+          "PL": "Ma stać w słońcu czy w cieniu?",
+          "JA": "日なたと日かげ、どっちがいい？"
+        },
+        {
+          "EN": "In the shade. It’s very hot in July.",
+          "PL": "W cieniu. W lipcu jest bardzo gorąco.",
+          "JA": "日かげ。七月はとても暑いから。"
+        }
+      ],
+      [
+        {
+          "EN": "Is there room for a wheelchair next to it?",
+          "PL": "Czy obok zmieści się wózek inwalidzki?",
+          "JA": "となりに車いすの場所はある？"
+        },
+        {
+          "EN": "Yes, near the path by the old tree.",
+          "PL": "Tak, przy ścieżce obok starego drzewa.",
+          "JA": "うん、古い木のそばの道の横ならあるよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What could be a problem there?",
+          "PL": "Co może tam przeszkadzać?",
+          "JA": "そこで困ることは？"
+        },
+        {
+          "EN": "Birds! We’ll need to clean it often.",
+          "PL": "Ptaki! Trzeba będzie ją często myć.",
+          "JA": "鳥！よくそうじをしないとね。"
+        }
+      ],
+      [
+        {
+          "EN": "How can we ask other people what they think?",
+          "PL": "Jak zapytamy innych o zdanie?",
+          "JA": "町の人の意見はどうやって聞く？"
+        },
+        {
+          "EN": "Let’s put a photo and a pen on the gate.",
+          "PL": "Powieśmy na bramie zdjęcie i długopis.",
+          "JA": "入り口に写真とペンを置こう。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "one-room-two-clubs",
     "level": "B1",
     "title": {
       "EN": "One room, two clubs",
@@ -75,6 +152,7 @@
     ]
   },
   {
+    "id": "the-last-box-of-apples",
     "level": "B1",
     "title": {
       "EN": "The last box of apples",
@@ -150,6 +228,83 @@
     ]
   },
   {
+    "id": "quiet-hours-at-the-library",
+    "level": "B1",
+    "title": {
+      "EN": "Quiet hours at the library",
+      "PL": "Godziny ciszy w bibliotece",
+      "JA": "図書館の静かな時間"
+    },
+    "goal": {
+      "EN": "Find a timetable that works for students and families.",
+      "PL": "Ułóżcie godziny, które pasują i uczniom, i rodzinom.",
+      "JA": "学生にも家族連れにも合う時間割を考えよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Why have people complained about the library?",
+          "PL": "Na co skarżą się czytelnicy?",
+          "JA": "図書館にどんな苦情が来ているの？"
+        },
+        {
+          "EN": "Students can’t concentrate during story time.",
+          "PL": "Uczniowie nie mogą się skupić, gdy dzieciom czyta się bajki.",
+          "JA": "読み聞かせの時間に、学生が集中できないんだって。"
+        }
+      ],
+      [
+        {
+          "EN": "When do families usually come?",
+          "PL": "Kiedy zwykle przychodzą rodziny?",
+          "JA": "家族連れはいつ来ることが多い？"
+        },
+        {
+          "EN": "Mostly after school, between three and five.",
+          "PL": "Głównie po lekcjach, między piętnastą a siedemnastą.",
+          "JA": "学校が終わった後の三時から五時が多いよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Could the students use another room at that time?",
+          "PL": "Czy uczniowie mogliby wtedy korzystać z innej sali?",
+          "JA": "その間、学生は別の部屋を使えるかな？"
+        },
+        {
+          "EN": "Yes, the meeting room is free until six.",
+          "PL": "Tak, sala zebrań jest wolna do osiemnastej.",
+          "JA": "うん、会議室が六時まで空いているよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What would we need to change in there?",
+          "PL": "Co trzeba by tam zmienić?",
+          "JA": "その部屋で変えたほうがいい所は？"
+        },
+        {
+          "EN": "It needs better lamps and more sockets.",
+          "PL": "Przydałyby się lepsze lampy i więcej gniazdek.",
+          "JA": "明るい照明と、もっと多くのコンセントが必要だね。"
+        }
+      ],
+      [
+        {
+          "EN": "How will we know if the new hours work?",
+          "PL": "Po czym poznamy, że nowe godziny się sprawdzają?",
+          "JA": "新しい時間割がうまくいっているか、どう確かめる？"
+        },
+        {
+          "EN": "We’ll ask both groups again after a month.",
+          "PL": "Za miesiąc zapytamy obie grupy jeszcze raz.",
+          "JA": "一か月後に、両方のグループにもう一度聞こう。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "a-bus-stop-for-market-day",
     "level": "B2",
     "title": {
       "EN": "A bus stop for market day",
@@ -225,6 +380,7 @@
     ]
   },
   {
+    "id": "a-place-at-the-repair-table",
     "level": "B2",
     "title": {
       "EN": "A place at the repair table",
@@ -300,6 +456,83 @@
     ]
   },
   {
+    "id": "trees-or-parking-spaces",
+    "level": "B2",
+    "title": {
+      "EN": "Trees or parking spaces?",
+      "PL": "Drzewa czy miejsca parkingowe?",
+      "JA": "街路樹か、駐車スペースか"
+    },
+    "goal": {
+      "EN": "Weigh a street plan from three points of view.",
+      "PL": "Rozważcie plan ulicy z trzech punktów widzenia.",
+      "JA": "道路の計画を三つの立場から検討しよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "The plan replaces six parking spaces with trees. Who gains most?",
+          "PL": "Plan zamienia sześć miejsc parkingowych na drzewa. Kto najbardziej zyska?",
+          "JA": "駐車スペース六台分を街路樹にする計画。一番得をするのは誰？"
+        },
+        {
+          "EN": "People who walk to the school, and anyone living on the sunny side.",
+          "PL": "Ci, którzy chodzą pieszo do szkoły, i mieszkańcy nasłonecznionej strony ulicy.",
+          "JA": "歩いて学校に通う人と、日差しの強い側に住む人たちだね。"
+        }
+      ],
+      [
+        {
+          "EN": "What would you say to the shopkeeper who fears losing customers?",
+          "PL": "Co powiesz właścicielce sklepu, która boi się utraty klientów?",
+          "JA": "お客が減ると心配する店の人に、何と言う？"
+        },
+        {
+          "EN": "I’d take the worry seriously and count how many customers actually park there.",
+          "PL": "Potraktuję tę obawę poważnie i sprawdzę, ilu klientów naprawdę tam parkuje.",
+          "JA": "心配をしっかり受け止めて、実際に何人がそこに停めるか数えてみるよ。"
+        }
+      ],
+      [
+        {
+          "EN": "And if the figures support the shopkeeper?",
+          "PL": "A jeśli liczby przyznają jej rację?",
+          "JA": "もし数字が店の人の言うとおりだったら？"
+        },
+        {
+          "EN": "Then we could keep two short-stay spaces outside the shop.",
+          "PL": "Wtedy zostawimy przed sklepem dwa miejsca na krótki postój.",
+          "JA": "店の前に、短時間用の場所を二台分残せばいい。"
+        }
+      ],
+      [
+        {
+          "EN": "Who hasn’t been asked yet?",
+          "PL": "Kogo jeszcze nikt nie zapytał?",
+          "JA": "まだ意見を聞いていない人は？"
+        },
+        {
+          "EN": "Disabled drivers. For them, distance isn’t a matter of convenience.",
+          "PL": "Kierowców z niepełnosprawnością. Dla nich odległość to nie kwestia wygody.",
+          "JA": "障害のあるドライバーだよ。その人たちにとって、距離は便利さだけの問題じゃない。"
+        }
+      ],
+      [
+        {
+          "EN": "Could we try it before digging up the road?",
+          "PL": "Czy da się to wypróbować, zanim rozkopiemy ulicę?",
+          "JA": "道路を掘り返す前に、試してみることはできる？"
+        },
+        {
+          "EN": "Yes. Put trees in large pots for one summer and measure what changes.",
+          "PL": "Tak. Ustawmy na jedno lato drzewa w dużych donicach i zmierzmy, co się zmieni.",
+          "JA": "できるよ。ひと夏、大きな鉢に植えた木を置いて、変化を測ろう。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "whose-voice-is-on-the-recording",
     "level": "C1",
     "title": {
       "EN": "Whose voice is on the recording?",
@@ -375,6 +608,7 @@
     ]
   },
   {
+    "id": "a-grant-decided-by-applause",
     "level": "C1",
     "title": {
       "EN": "A grant decided by applause?",

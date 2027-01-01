@@ -1,0 +1,335 @@
+/*
+ * Public homepage. Comments and whitespace are removed at build time.
+ *
+ * The opening scene is scroll-driven CSS: no JavaScript, no scroll listener.
+ * Everything outside the "Scroll story" block is the complete static page, which
+ * is what people see with reduced motion or without scroll timeline support.
+ */
+:root {
+  --ink: #0b1830;
+  --paper: #f3f6fb;
+  --blue: #2855f5;
+  --blue-deep: #1b3fca;
+  --mint: #9fe8cb;
+  --tomato: #d93a1e;
+  --muted: #4d5b73;
+  --rule: #cdd7e8;
+  --edge: clamp(16px, calc((100vw - 1320px) / 2), 6vw);
+}
+body { overflow-x: clip; background: var(--paper); color: var(--ink); }
+.home { padding: 0; }
+.home section { scroll-margin-top: 24px; }
+.home h1, .home h2 { margin: 0; letter-spacing: -.04em; text-wrap: balance; }
+.home h2 { font-size: clamp(2.1rem, 4.4vw, 3.9rem); font-weight: 850; line-height: 1.04; }
+.home p { text-wrap: pretty; }
+.home .button { margin: 0; padding-inline: 24px; background: var(--blue); box-shadow: 0 8px 24px #2855f53d; }
+.home .button:hover { background: var(--blue-deep); }
+
+/* Header: sits on the sky instead of pushing the scene down. */
+.home-header { position: absolute; z-index: 10; inset: 0 var(--edge) auto; width: auto; margin: 0; padding-block: 16px; }
+.home-header nav a { color: var(--ink); }
+.home-header nav a:hover { background: #ffffff8c; }
+.home-header .nav-cta { margin-inline-start: 8px; padding-inline: 18px; background: var(--ink); color: #fff; }
+.home-header .nav-cta:hover { background: var(--blue-deep); color: #fff; }
+
+/* Story: static layout first. */
+.story { position: relative; width: 100vw; margin-inline: calc(50% - 50vw); }
+.story-mark { position: absolute; top: 96svh; }
+.scene {
+  --world: max(100vw, calc(100svh * 16 / 9));
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100svh;
+  overflow: clip;
+  background: linear-gradient(#a8ceff, #dcebff 62%, #eef5ff);
+}
+.dusk, .glow { position: absolute; inset: 0; opacity: 0; }
+/* Blue to orange directly turns grey halfway, so the sky goes through pink. */
+.dusk { background: linear-gradient(#b7b5ff, #f3cdf0 46%, #ffe3e6); }
+.dusk + .dusk { background: linear-gradient(#ffb488, #ffd9a8 46%, #fff0d6); }
+.glow { background: linear-gradient(#ff9a5200 30%, #ff8a3d42); }
+.sun {
+  position: absolute;
+  top: -40vh;
+  left: 40%;
+  width: clamp(110px, 15vw, 210px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff3c4;
+  box-shadow: 0 0 90px 36px #fff3c4a6;
+}
+.layer {
+  position: absolute;
+  bottom: 0;
+  left: calc(50vw - var(--world) / 2);
+  width: var(--world);
+  aspect-ratio: 16 / 9;
+  transform-origin: 66% 64%;
+}
+.layer > picture > img { display: block; width: 100%; height: 100%; }
+/* Same crop as CAST in scripts/render-picnic.py. */
+.cast { position: absolute; left: 46%; top: 32%; width: 40%; height: 57%; overflow: hidden; }
+.cast img { display: block; width: 200%; height: 1500%; max-width: none; }
+.say {
+  position: absolute;
+  bottom: 50%;
+  width: max-content;
+  padding: .5em .9em;
+  border-radius: 1.25em 1.25em 1.25em .25em;
+  background: var(--blue);
+  color: #fff;
+  font-size: clamp(.95rem, 1.5vw, 1.35rem);
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+.say-a { left: 50.5%; transform-origin: 20% 100%; }
+.say-b { right: 18%; border-radius: 1.25em 1.25em .25em; background: var(--mint); color: var(--ink); transform-origin: 80% 100%; }
+.say:not(.say-ask) { visibility: hidden; }
+.hero-copy { position: relative; min-height: 100svh; padding: max(92px, 12.5svh) var(--edge) 0; }
+.hero-copy h1 { max-width: 11ch; font-size: clamp(2.9rem, 6.1vw, 5.6rem); font-weight: 850; line-height: 1; }
+.hero-copy p { max-width: 41ch; margin: 22px 0 0; color: #26344e; font-size: clamp(1.02rem, 1.25vw, 1.5rem); }
+.home-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.button-quiet {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  padding: 11px 20px;
+  border-radius: 14px;
+  background: #ffffffc7;
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: none;
+}
+.button-quiet:hover { background: #fff; color: var(--blue-deep); }
+.beats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 36px;
+  margin: 0;
+  padding: 72px max(16px, calc((100vw - 1120px) / 2)) 40px;
+  list-style: none;
+}
+.beats h2 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); }
+.beats p { margin: 12px 0 0; color: var(--muted); }
+.beats .button { margin-top: 20px; }
+.scroll-cue { display: none; }
+
+/* Page body. */
+.proof { display: flex; flex-wrap: wrap; gap: 14px 40px; justify-content: space-between; margin: 0; padding: 30px 0; border-bottom: 1px solid var(--rule); }
+.proof div { display: flex; flex-direction: row-reverse; gap: 9px; align-items: baseline; justify-content: flex-end; }
+.proof dt { color: var(--muted); font-size: .92rem; font-weight: 650; }
+.proof dd { margin: 0; font-size: 1.7rem; font-weight: 850; letter-spacing: -.04em; line-height: 1; }
+.picks { padding: 104px 0; }
+.picks > p, .launch > p { max-width: 60ch; margin: 16px 0 0; color: var(--muted); }
+.picks ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 40px 0 0; padding: 0; list-style: none; }
+.picks a { display: flex; height: 100%; flex-direction: column; padding: 14px 24px 24px; border-radius: 24px; background: var(--tint); color: var(--ink); text-decoration: none; }
+.picks img { display: block; width: min(100%, 230px); height: auto; margin-inline: auto; transition: rotate .3s cubic-bezier(.16, 1, .3, 1), scale .3s cubic-bezier(.16, 1, .3, 1); }
+.picks strong { font-size: 1.45rem; letter-spacing: -.035em; line-height: 1.15; }
+.picks a span { margin-top: 8px; color: #33415a; }
+.picks small { margin-top: auto; padding-top: 16px; font-size: .88rem; font-weight: 750; }
+.picks a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; }
+.launch { padding-bottom: 104px; }
+.launch video { display: block; width: 100%; height: auto; margin-top: 28px; border-radius: 20px; background: var(--ink); }
+.roles { padding-bottom: 104px; }
+.roles ul { margin: 36px 0 0; padding: 0; border-top: 2px solid var(--ink); list-style: none; }
+.roles a { display: grid; grid-template-columns: minmax(170px, .5fr) 1fr auto; gap: 28px; align-items: center; padding: 30px 4px; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; transition: translate .2s cubic-bezier(.16, 1, .3, 1); }
+.roles strong { font-size: clamp(1.8rem, 3.2vw, 2.8rem); letter-spacing: -.05em; line-height: 1; }
+.roles span { max-width: 58ch; color: var(--muted); }
+.roles b { font-size: 1.5rem; font-weight: 500; }
+.roles a:hover { color: var(--blue-deep); }
+.class { width: 100vw; margin-inline: calc(50% - 50vw); padding: 104px max(16px, calc((100vw - 1120px) / 2)); background: var(--ink); color: #fff; }
+.class-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(40px, 7vw, 96px); align-items: center; }
+.class p { max-width: 54ch; margin: 22px 0 0; color: #c3cee0; }
+.class .button { margin-top: 28px; }
+.class .note { color: #9dacc4; font-size: .92rem; }
+.card-sheet { padding: clamp(28px, 4.5vw, 54px); border-radius: 24px; background: var(--paper); color: var(--ink); rotate: 1.5deg; }
+.card-sheet div { display: flex; justify-content: space-between; color: var(--muted); font-size: .9rem; font-weight: 750; }
+.class .card-sheet p { color: var(--muted); }
+.class .card-sheet .asked { margin: 44px 0 36px; color: var(--ink); font-size: clamp(1.7rem, 3.2vw, 2.7rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.12; }
+.library { padding: 104px 0 96px; }
+.library-intro { display: grid; grid-template-columns: 1fr minmax(280px, .7fr); gap: 20px 64px; align-items: end; }
+.library-intro p, .library > p { margin: 0; color: var(--muted); }
+.languages { gap: 8px 26px; margin: 30px 0; }
+.languages a { padding-inline: 0; color: var(--blue-deep); font-size: 1rem; text-decoration: underline; }
+.languages a:hover { background: none; }
+.topics { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 48px; margin: 0 0 28px; padding: 0; border-top: 2px solid var(--ink); list-style: none; }
+.topics a { display: flex; min-height: 68px; gap: 16px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
+.topics a:hover strong { color: var(--blue-deep); }
+.topics span { color: var(--muted); font-weight: 700; }
+.open { display: grid; grid-template-columns: 1fr minmax(280px, .5fr); gap: 32px 64px; align-items: end; margin-bottom: 72px; padding: 64px 0; border-block: 1px solid var(--ink); }
+.open p { max-width: 62ch; margin: 18px 0 0; color: var(--muted); }
+.open-links a { display: flex; min-height: 52px; align-items: center; border-top: 1px solid var(--rule); color: var(--ink); font-weight: 750; text-decoration: none; }
+.open-links a:hover { color: var(--blue-deep); text-decoration: underline; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .roles a:hover { translate: 6px; }
+  .picks a:hover img { rotate: -4deg; scale: 1.05; }
+}
+@media (max-width: 900px) {
+  .picks ul { grid-template-columns: repeat(2, 1fr); }
+  .class-grid, .library-intro, .open { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .home-header { flex-direction: row; align-items: center; }
+  .site-header.home-header nav { width: auto; padding: 0; }
+  .home-header nav a:not(.nav-cta) { display: none; }
+  .picks, .class, .library { padding-block: 72px; }
+  .launch, .roles { padding-bottom: 72px; }
+  .picks ul, .topics { grid-template-columns: 1fr; }
+  .picks a { display: grid; grid-template-columns: 104px 1fr; column-gap: 16px; align-content: center; padding: 16px; }
+  .picks img { grid-row: 1 / 4; align-self: center; }
+  .picks small { padding-top: 8px; }
+  .roles a { grid-template-columns: 1fr auto; gap: 8px 16px; padding-block: 24px; }
+  .roles span { grid-row: 2; grid-column: 1 / -1; }
+  .proof { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+}
+
+/* Upright screens: a wide world stands on the bottom edge, under open sky. */
+@media (max-aspect-ratio: 1 / 1) {
+  .scene { --world: max(200vw, 76svh); }
+  .layer { left: calc(50vw - var(--world) * .592); }
+  .hero-copy { padding-top: max(84px, 11svh); }
+  .hero-copy h1 { font-size: clamp(2.7rem, 13vw, 6rem); }
+  .hero-copy p { margin-top: 16px; }
+  .say { bottom: 49%; }
+  .say-b { right: 18.5%; }
+  .say-more { left: 47%; }
+}
+@media (max-width: 360px) {
+  .home-header { gap: 8px; }
+  .home-header .nav-cta { margin: 0; padding-inline: 14px; }
+  .hero-copy p { font-size: .98rem; line-height: 1.45; }
+  .home-actions { gap: 8px; margin-top: 16px; }
+  .home .button, .button-quiet { padding-inline: 14px; font-size: .92rem; }
+  .say { font-size: .82rem; }
+  .say-more { left: 44%; }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 1 / 1) {
+  .hero-copy { padding-top: 76px; }
+  .hero-copy h1 { font-size: 2.5rem; }
+  .hero-copy p { max-width: 36ch; margin-top: 10px; font-size: .95rem; line-height: 1.45; }
+  .home-actions { margin-top: 12px; }
+  .hero-copy p, .home .beats p { padding: 6px 10px; margin-left: -10px; border-radius: 12px; background: #f1f7ffd9; }
+}
+
+/* Scroll story. Progress 0 to 1 is the time the stage stays pinned. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: contain) {
+    .story { height: 520svh; view-timeline: --story block; }
+    .story-mark { top: 75svh; }
+    .stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+    .beats { display: block; padding: 0; }
+    .hero-copy, .beats li {
+      position: absolute;
+      inset: 0 auto auto 0;
+      min-height: 0;
+      padding: max(92px, 12.5svh) 0 0 var(--edge);
+    }
+    .beats li { width: 46vw; pointer-events: none; }
+    .beats h2 { max-width: 10ch; font-size: clamp(2.7rem, 5.2vw, 4.9rem); line-height: 1; }
+    .beats li:last-child h2 { max-width: 13ch; }
+    .beats p { max-width: 34ch; margin-top: 20px; color: #26344e; font-size: clamp(1.05rem, 1.35vw, 1.6rem); }
+    .beats .button { pointer-events: auto; }
+    .home .scroll-cue {
+      display: block;
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      margin: 0;
+      padding: 9px 18px;
+      border-radius: 99px;
+      background: #0b1830d9;
+      color: #fff;
+      font-size: .92rem;
+      font-weight: 700;
+      white-space: nowrap;
+      translate: -50%;
+    }
+
+    /* Firefox needs a non-zero duration. The timeline replaces it. */
+    .dusk, .glow, .sun, .layer, .cast img, .say, .hero-copy, .beats li, .scroll-cue, .beats .button {
+      animation: 1ms linear both;
+      animation-timeline: --story;
+      animation-range: contain var(--in, 0%) contain var(--out, 100%);
+    }
+    .layer { animation-name: dolly; will-change: transform; }
+    .l-clouds { --to: scale(1.07) translate(-3%, 1%); }
+    .l-far { --to: scale(1.07); }
+    .l-mid { --to: scale(1.13); }
+    .l-near { --to: scale(1.24); }
+    .l-front { --to: translateY(16%) scale(1.75); }
+    @keyframes dolly { to { transform: var(--to); } }
+
+    /* 30 frames in two columns of 15. */
+    .cast img {
+      animation-name: frame-row, frame-column;
+      animation-timing-function: steps(15, jump-none), steps(2, jump-none);
+      animation-iteration-count: 2, 1;
+    }
+    @keyframes frame-row { from { translate: 0; } to { translate: 0 -93.3333%; } }
+    @keyframes frame-column { from { transform: none; } to { transform: translateX(-50%); } }
+
+    .dusk, .glow { --in: 50%; --out: 76%; animation-name: show; }
+    .dusk + .dusk, .glow { --in: 70%; --out: 96%; }
+    .sun { --in: 46%; animation-name: sunset; }
+    @keyframes show { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes sunset { to { translate: 0 78vh; } }
+
+    .hero-copy { --in: 5%; --out: 12%; animation-name: leave; }
+    .scroll-cue { --out: 5%; animation-name: leave; }
+    .beats li { animation-name: visit; }
+    .beats li:nth-child(1) { --in: 12%; --out: 40%; }
+    .beats li:nth-child(2) { --in: 41%; --out: 75%; }
+    .beats li:nth-child(3) { --in: 76%; --out: 91%; }
+    .beats li:nth-child(4) { --in: 91%; --out: 95%; animation-name: arrive; }
+    .beats .button { --in: 91%; --out: 92%; animation-name: enable; }
+    @keyframes leave { to { opacity: 0; translate: 0 -28px; visibility: hidden; } }
+    @keyframes arrive { from { opacity: 0; translate: 0 32px; } to { opacity: 1; translate: 0; } }
+    @keyframes enable { from { visibility: hidden; } to { visibility: visible; } }
+    @keyframes visit {
+      from { opacity: 0; translate: 0 32px; }
+      16%, 86% { opacity: 1; translate: 0; }
+      to { opacity: 0; translate: 0 -28px; }
+    }
+    .scroll-cue { animation-name: fade; }
+    @keyframes fade { to { opacity: 0; } }
+
+    .say:not(.say-ask) { visibility: visible; }
+    .say { animation-name: speak; }
+    .say-ask { --in: 15%; --out: 43%; }
+    .say-answer { --in: 64%; --out: 79%; }
+    .say-more { --in: 79%; --out: 92%; animation-name: reply; }
+    .say-pick { --in: 88%; --out: 92%; animation-name: reply; }
+    @keyframes speak {
+      from { opacity: 0; scale: .6; }
+      12%, 90% { opacity: 1; scale: 1; }
+      to { opacity: 0; scale: .9; }
+    }
+    @keyframes reply { from { opacity: 0; scale: .6; } 30%, to { opacity: 1; scale: 1; } }
+
+    /* Smaller depth cues further down. */
+    .picks img, .card-sheet { animation: 1ms linear both; animation-timeline: view(); animation-range: cover 0% cover 60%; }
+    .picks img { animation-name: lift; }
+    .card-sheet { animation-name: settle; }
+    @keyframes lift { from { translate: 0 22px; } }
+    @keyframes settle { from { translate: 0 48px; rotate: 5deg; } }
+
+    @media (max-aspect-ratio: 1 / 1) {
+      .hero-copy, .beats li { width: 100%; padding: max(84px, 11svh) var(--edge) 0; }
+      .beats h2 { font-size: clamp(2.5rem, 11.5vw, 5.4rem); }
+      .beats p { margin-top: 14px; }
+      .l-near { --to: scale(1.11); }
+    }
+    @media (max-height: 520px) and (min-aspect-ratio: 1 / 1) {
+      .hero-copy, .beats li { padding-top: 76px; }
+      .beats h2 { font-size: 2.3rem; }
+      .beats p { max-width: 32ch; margin-top: 12px; font-size: .98rem; line-height: 1.45; }
+      .home .scroll-cue { display: none; }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .picks img, .roles a { transition: none; }
+}

@@ -1,7 +1,14 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { topicCatalog, topicCategories } from "./topicCatalog";
 import type { LanguageCode, Level } from "../domain/types";
-import japaneseReadings from "../../public/data/japanese-readings.json";
+import readings from "../../public/data/japanese-readings.json";
+
+// The generated file has too many keys for TypeScript to track one by one.
+const japaneseReadings = readings as unknown as Record<
+  string,
+  { segments: Array<{ text: string; reading?: string }>; romaji: string }
+>;
 
 const pairs: Array<[LanguageCode, LanguageCode]> = [
   ["EN", "PL"],
@@ -11,6 +18,13 @@ const pairs: Array<[LanguageCode, LanguageCode]> = [
 const levels: Level[] = ["A1", "A2", "B1", "B2", "C1"];
 
 describe("topicCatalog", () => {
+  it("lets the atlas choose the picture, not the cell color", () => {
+    // An image on .art-N outranks [data-atlas] and shows the wrong topic artwork.
+    const css = readFileSync("src/styles/app.css", "utf8");
+    expect(css).toMatch(/\.topic-art\[data-atlas="3"\]/);
+    expect(css).not.toMatch(/\.topic-art\.art-\d+[^}]*background-image/);
+  });
+
   it("contains a healthy starter library", () => {
     expect(topicCatalog.all()).toHaveLength(48);
   });
@@ -47,7 +61,7 @@ describe("topicCatalog", () => {
     }
 
     for (const text of texts) {
-      const entry = japaneseReadings[text as keyof typeof japaneseReadings];
+      const entry = japaneseReadings[text];
       expect(entry, `Missing generated Japanese reading for: ${text}`).toBeDefined();
       expect(entry.segments.map((segment) => segment.text).join("")).toBe(text);
       expect(entry.romaji.trim()).not.toBe("");

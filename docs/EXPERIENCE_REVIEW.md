@@ -9,7 +9,7 @@ were checked against the running project before changes were selected.
 
 | Observation | Change | How to verify |
 | --- | --- | --- |
-| The primary action fell below the fold at 1440×900 and 844×390. | One desktop selector row, compact landscape layout, shorter prompt panel. | Open the picnic and check the bottom of Next turn without scrolling. |
+| The primary action fell below the fold at 1440×900 and 844×390. | Activity and language on one row, compact landscape layout, shorter prompt panel. | Open the picnic and check the bottom of Next turn without scrolling. |
 | A beginner practising Japanese had to navigate Japanese controls. | Separate interface and target languages; prioritize the saved support language. | Open `/app/?pair=1&lang=JA&ui=EN` in a fresh browser. Check both the prompt and model answer translation. |
 | The example story encouraged listening but practice did not. | A follow-up cue and an explicit completion state with replay and another activity. | Complete five turns, swap roles, and choose another activity. |
 | Expanding help could announce the entire turn again. | Only the speaker cue and current prompt are in the polite region. | Check the accessibility tree; confirm speech behaviour with an actual screen reader before release. |

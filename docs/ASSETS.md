@@ -14,6 +14,24 @@ concept artwork as product evidence.
 | Install icons | `public/icon-*.png`, `public/apple-touch-icon.png` | Export from `public/favicon.svg`; do not redraw the brand mark with a generative model. |
 | Social preview | `public/og-image-v2.jpg` | 1280 × 640 and safe for a centered social crop. Update metadata and documentation together. |
 
+## Picnic scene and activity props
+
+Everything in `public/images/picnic/` is rendered from original geometry in
+[`scripts/render-picnic.py`](../scripts/render-picnic.py) with Blender 5.2 and
+Cycles (rendered 2027-01-01). The script uses no downloaded models, textures,
+fonts or generated images, so the results are covered by the repository's MIT
+License.
+
+| Files | Use |
+|---|---|
+| `clouds`, `far`, `mid`, `near`, `front` | Homepage depth layers, 2240 × 1260 |
+| `cast` | 30 frames of the two characters in two columns |
+| `*-small` | The same files for screens up to 640 pixels wide |
+| `prop-{group}` | Homepage cards and the pair-practice chooser, 420 × 420 |
+
+[Rebuild instructions](LANDING_PAGE.md#rebuild-the-images) are in the landing-page
+guide. These images are decorative and use empty alternative text.
+
 ## Current generated training illustration
 
 `public/images/linguaflow-guided-session-720.webp` and

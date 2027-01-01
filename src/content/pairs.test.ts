@@ -1,12 +1,25 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import followUps from "./followUps.json";
 import { collections, pairs } from "./pairs";
 
 const readings = JSON.parse(readFileSync("public/data/japanese-readings.json", "utf8"));
 
 describe("shared-screen conversations", () => {
-  it("has four complete categories with five exchanges per activity", () => {
-    expect(Object.keys(collections)).toHaveLength(4);
+  it("gives every activity a stable, unique id for links and progress", () => {
+    const ids = pairs.map((deck) => deck.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) expect(id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+  });
+  it("covers A1 to C1 and has readings for every follow-up card", () => {
+    expect(new Set(pairs.map((deck) => deck.level))).toEqual(new Set(["A1", "A2", "B1", "B2", "C1"]));
+    for (const { text } of followUps) {
+      for (const value of Object.values(text)) expect(value.trim()).not.toBe("");
+      expect(readings[text.JA].segments.map((s: { text: string }) => s.text).join("")).toBe(text.JA);
+    }
+  });
+  it("has six complete categories with five exchanges per activity", () => {
+    expect(Object.keys(collections)).toHaveLength(6);
     for (const decks of Object.values(collections)) {
       expect(decks.length).toBeGreaterThanOrEqual(6);
       for (const deck of decks) {
@@ -16,6 +29,14 @@ describe("shared-screen conversations", () => {
       }
     }
     expect(collections.travel.every(d => d.fixedRoles)).toBe(true);
+  });
+  it("keeps the reviewed readings that a dictionary gets wrong", () => {
+    const segments = Object.values(readings as Record<string, { segments: { text: string; reading?: string }[] }>)
+      .flatMap((entry) => entry.segments);
+    for (const [word, reading] of [["二人", "ふたり"], ["二日", "ふつか"], ["何色", "なにいろ"], ["七時", "しちじ"]]) {
+      const found = new Set(segments.filter((segment) => segment.text === word).map((segment) => segment.reading));
+      expect(found, word).toEqual(new Set([reading]));
+    }
   });
   for (const locale of ["EN", "PL", "JA"] as const) {
     it(`provides distinct questions, goals and model answers in ${locale}`, () => {
@@ -36,7 +57,7 @@ describe("shared-screen conversations", () => {
           }
         }
       }
-      expect(questions.size).toBeGreaterThanOrEqual(120);
+      expect(questions.size).toBeGreaterThanOrEqual(240);
     });
   }
 });

@@ -6,6 +6,16 @@ All notable project changes are documented here.
 
 ### Added
 
+- A scroll-driven picnic scene on the homepage, rendered in Blender from original
+  geometry and animated with CSS only. It has a complete static version for
+  reduced motion and older browsers, and scripts to rebuild it.
+- 24 more pair activities in English, Polish and Japanese, for a total of 48 in six
+  groups with 240 questions. Feelings & friends and Work & study are new.
+- Follow-up cards that suggest one more question for the listener, in pair
+  practice and in self-paced sessions.
+- An activity chooser with level filter, random pick and finished marks, links to
+  a single activity, a recap after the last turn, and arrow-key navigation.
+- A pair-activity guide and an issue form for wording, readings and levels.
 - Versioned `.lfpack` curriculum archives with bounded ZIP parsing, manifest
   and semantic validation, CLI build/validate commands, and IndexedDB install.
 - A public account-free contributor preview for learner, teacher, provenance,
@@ -15,8 +25,17 @@ All notable project changes are documented here.
 - A scoped offline application shell, installed-pack access, connectivity and
   update notices, and bounded imported-topic snapshots for online live rooms.
 
+### Fixed
+
+- Twelve topics showed the artwork of another topic in the app.
+- Corrected furigana for counters, dates, times and context-dependent words in
+  existing and new Japanese text, and added word spacing to romaji.
+
 ### Changed
 
+- The homepage markup and stylesheet moved to `scripts/landing/`.
+- The total lazy JavaScript budget is now 208 KiB gzip for the activity chooser and
+  follow-up cards. The initial JavaScript and CSS budgets are unchanged.
 - Rebuilt the public homepage as a faster editorial speaking experience with a
   single multilingual motion signature, clearer role paths, fewer dashboard
   patterns, stronger accessibility, and responsive layouts.

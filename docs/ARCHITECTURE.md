@@ -80,11 +80,18 @@ User-facing flows:
 
 - `setup`: role and learning-goal onboarding;
 - `explore`: learner browsing, details, saves, and independent sessions;
+- `pairs`: two people sharing one screen, independent of profiles and rooms;
 - `teacher`: topic selection and room creation;
 - `rooms`: join, shared-question, and guided teacher/student room experiences.
 
 Features may consume domain types, catalog APIs, workspace commands, shared UI,
 copy, and motion. They should not import content arrays directly.
+
+`pairs` loads one JSON group at a time through `decks.ts`, because the full set is
+only needed at build time. Choosing the next activity, a random one or a follow-up
+card is pure logic in `domain/pairSession.ts`. It takes its random source as an
+argument, so it can be tested. The IDs of finished activities are the only thing it
+stores.
 
 ## State model
 

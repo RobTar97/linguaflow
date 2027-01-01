@@ -1,0 +1,100 @@
+/*
+ * Topic pages, topic lists, teachers, about, privacy and the error page.
+ * base.css has the parts they share with the homepage. Every page opens on a
+ * full-width band in one flat color, so pictures have no frame around them.
+ */
+.band { overflow-x: clip; padding: 112px 0 76px; background: var(--tint, var(--brand-soft)); }
+.band-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px clamp(32px, 6vw, 88px); align-items: center; }
+.band h1 { max-width: 16ch; font-size: clamp(2.4rem, 5.4vw, 4.6rem); font-weight: 700; line-height: 1.02; overflow-wrap: break-word; }
+.band h1:lang(ja) { max-width: none; }
+.lede { max-width: 56ch; margin: 18px 0 0; color: var(--ink); font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
+.band .button { margin-top: 26px; }
+.back { display: inline-flex; min-height: 44px; align-items: center; margin-bottom: 8px; color: var(--ink); font-size: var(--text-sm); font-weight: 500; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 18px 0 0; padding: 0; font-weight: 600; list-style: none; }
+.facts li + li::before { content: "·"; margin-right: 10px; }
+.feature-visual { display: block; width: 100%; height: auto; }
+.topic-visual { width: min(100%, 440px); margin: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The main question is a speech bubble that hangs out of the band. */
+.ask { position: relative; z-index: 1; width: fit-content; max-width: min(100%, 860px); margin: -44px 0 0; padding: clamp(20px, 2.6vw, 34px) clamp(22px, 3.4vw, 46px); border-radius: 30px 30px 30px 6px; background: var(--brand); color: #fff; }
+.ask p { margin: 0; font-size: clamp(1.4rem, 2.7vw, 2.3rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.18; text-wrap: balance; }
+.content h2 { font-size: clamp(1.6rem, 2.6vw, 2.25rem); }
+.content section, .content aside { margin-top: 80px; }
+.content .ask { margin-top: -44px; }
+.topic-body { display: grid; grid-template-columns: 1.7fr 1fr; gap: 0 clamp(32px, 6vw, 88px); align-items: start; }
+.questions { margin: 24px 0 0; padding: 0; border-bottom: 1px solid var(--border-strong); list-style: none; }
+.questions li { padding: 18px 0; border-top: 1px solid var(--border-strong); font-size: clamp(1.125rem, 1.7vw, 1.375rem); font-weight: 500; line-height: 1.35; }
+.content .use { padding: 28px; border-radius: 16px; background: var(--surface-muted); }
+.use h2 { font-size: var(--text-lg); line-height: 1.25; }
+.use ol { margin: 14px 0 0; padding-left: 1.2em; color: var(--ink-2); }
+.use li + li { margin-top: 10px; }
+.vocab { width: 100%; margin-top: 20px; border-collapse: collapse; overflow-wrap: anywhere; }
+.vocab th, .vocab td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--border); text-align: left; }
+.vocab th { color: var(--ink-2); font-size: var(--text-sm); font-weight: 500; }
+.vocab td:first-child { font-size: 1.125rem; }
+.vocab td:last-child { color: var(--ink-2); font-size: var(--text-sm); }
+.content .wall { margin-top: 28px; }
+
+/* Mint closes the page. */
+.content .again { display: grid; grid-template-columns: auto 1fr auto; gap: 16px 36px; align-items: center; margin-bottom: 96px; padding: 28px 40px; border-radius: 16px; background: var(--mint); }
+.again img { display: block; width: 148px; height: auto; margin: -56px 0 -8px; }
+.again p { margin: 0; font-size: clamp(1.25rem, 2.2vw, 1.75rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.2; text-wrap: balance; }
+.again .button { background: var(--ink); }
+.again .button:hover { background: var(--brand-dark); }
+
+/* Topic lists. */
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; margin: -12px -24px; }
+.trio img { display: block; width: 128%; height: auto; margin-inline: -14%; }
+.trio img:nth-child(2) { translate: 0 22%; }
+.trio img:nth-child(3) { translate: 0 -12%; }
+.levels { display: none; }
+@supports selector(:has(a)) {
+  .levels { display: flex; flex-wrap: wrap; gap: 8px; margin: 40px 0 32px; padding: 0; border: 0; }
+}
+.levels legend { float: left; margin-right: 12px; padding: 0; font-weight: 600; line-height: 44px; }
+.levels input { position: absolute; opacity: 0; }
+.levels label { display: inline-flex; min-width: 52px; min-height: 44px; align-items: center; justify-content: center; padding: 0 16px; border-radius: 99px; background: var(--brand-soft); color: var(--ink); font-weight: 600; cursor: pointer; }
+.levels label:hover { background: var(--brand-line); }
+.levels input:checked + label { background: var(--brand); color: #fff; }
+.levels input:focus-visible + label { outline: 3px solid var(--brand); outline-offset: 3px; }
+.levels:has(#l-A1:checked) ~ .wall li:not([data-level=A1]), .levels:has(#l-A2:checked) ~ .wall li:not([data-level=A2]),
+.levels:has(#l-B1:checked) ~ .wall li:not([data-level=B1]), .levels:has(#l-B2:checked) ~ .wall li:not([data-level=B2]),
+.levels:has(#l-C1:checked) ~ .wall li:not([data-level=C1]) { display: none; }
+.hub .wall { margin-bottom: 96px; }
+
+/* Reading pages: the heading stays beside its text. */
+.content .split { display: grid; grid-template-columns: 1fr 1.7fr; gap: 12px clamp(32px, 6vw, 88px); margin-top: 0; padding: 44px 0; border-bottom: 1px solid var(--border); }
+.split p { max-width: 68ch; margin: 0; color: var(--ink-2); font-size: var(--text-md); line-height: 1.65; }
+.split h2 { font-size: clamp(1.4rem, 2vw, 1.75rem); line-height: 1.15; }
+.reading { padding: 20px 0 80px; }
+.reading .split:last-of-type { border: 0; }
+.lost { display: grid; min-height: 82svh; align-items: center; }
+.lost img { width: min(100%, 340px); }
+
+/* Pictures settle while the band leaves. The still page is complete without it. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: contain) {
+    .topic-visual, .trio { animation: away 1ms linear both; animation-timeline: scroll(); animation-range: 0 90vh; }
+    @keyframes away { to { translate: 0 64px; rotate: -5deg; } }
+    .again img { animation: hop 1ms linear both; animation-timeline: view(); animation-range: entry 40% cover 46%; }
+    @keyframes hop { from { translate: 0 46px; } 62% { translate: 0 -24px; } to { translate: 0; } }
+  }
+}
+@media (max-width: 760px) {
+  .band { padding: 84px 0 68px; }
+  .band-grid, .topic-body { grid-template-columns: 1fr; }
+  .topic-visual { width: min(72%, 300px); }
+  .band .trio { margin: 0; }
+  .levels legend { float: none; width: 100%; line-height: 1.4; }
+  .levels { gap: 6px; }
+  .levels label { min-width: 46px; padding: 0 12px; }
+  .content section, .content aside { margin-top: 56px; }
+  .ask { border-radius: 24px 24px 24px 6px; }
+  .vocab th:last-child, .vocab td:last-child { padding-right: 0; }
+  .content .split { grid-template-columns: 1fr; padding: 32px 0; }
+  .content .again { grid-template-columns: 84px 1fr; gap: 16px 20px; margin-bottom: 64px; padding: 24px 20px; }
+  .again img { width: 84px; margin: -20px 0 0; }
+  .again .button { grid-column: 1 / -1; }
+  .lost img { width: 200px; }
+}

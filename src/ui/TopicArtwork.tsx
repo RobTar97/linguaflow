@@ -1,23 +1,9 @@
 import type { CSSProperties } from "react";
 import type { Category, Locale, Topic } from "../domain/types";
-
-const tints: Record<Category, number> = {
-  "Daily Life": 1,
-  "Work & Career": 5,
-  "Travel & Culture": 4,
-  "People & Relationships": 3,
-  Technology: 5,
-  "Health & Wellness": 6,
-  Education: 2,
-  Environment: 6,
-  "Food & Cooking": 1,
-  "Arts & Media": 3,
-  "Science & Nature": 4,
-  "Society & Ideas": 2,
-};
+import { categoryTint, tints } from "./categoryTint";
 
 function tint(category: Category) {
-  return { "--tint": `var(--tint-${tints[category] ?? 5})` } as CSSProperties;
+  return { "--tint": categoryTint(category) } as CSSProperties;
 }
 
 export function TopicArtwork({ topic, locale, large = false }: { topic: Topic; locale: Locale; large?: boolean }) {

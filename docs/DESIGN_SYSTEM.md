@@ -60,7 +60,7 @@ text resets both and breaks lines between phrases where the browser supports it.
 | Neutrals | `--ink`, `--ink-2`, `--ink-3`, `--canvas`, `--surface`, `--surface-muted`, `--border`, `--border-strong` | Text, backgrounds, edges |
 
 Pictures sit on the flat tints `--tint-1` to `--tint-6`. Each topic category has a
-fixed tint, set in `src/ui/TopicArtwork.tsx`.
+fixed tint, set in `src/ui/categoryTint.ts` for the app and the public pages.
 
 The neutrals carry a trace of cobalt, so greys and blues read as one family. The
 Blender scene and topic illustrations may use any color; the interface around
@@ -93,8 +93,19 @@ makes text hard to read fails the checks.
 .follow-up { color: #0b6b4f; font-size: 12px; }
 ```
 
+## Public pages
+
+Every page opens on a full-width band in one flat color, and the main picture stands
+on it without a frame, border or shadow. After the band:
+
+- Headings speak for themselves. No small label above them and no section numbers.
+- Cobalt bubbles are for something you say out loud, such as a topic's main question.
+- Cards and tiles have 16px corners and either a color or a border, not both.
+- Use the shared `.wall` tiles for topics, so a topic looks the same everywhere.
+- Body text stays under 70 characters per line.
+
 ## Before you open a pull request
 
 - Look at the change in English, Polish and Japanese, at 320px and 1440px wide.
 - Polish labels run longest. Let them wrap; don't cut them off.
-- Run `npm run check`. CSS has a 16 KiB budget and fonts 64 KiB, both gzipped.
+- Run `npm run check`. The budgets, gzipped, are 13 KiB for the app's CSS, 7 KiB for a public page's and 64 KiB for fonts.

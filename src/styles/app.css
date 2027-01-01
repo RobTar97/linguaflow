@@ -1703,7 +1703,9 @@ summary:focus-visible {
 }
 
 .setup-card { display:grid; gap:22px; width:min(560px,100%); margin:0 auto; }
-.setup-card h1 { margin:8px 0 0; font-size:clamp(28px,6vw,40px); line-height:1.12; letter-spacing:-0.02em; text-wrap:balance; }
+.setup-title { display:grid; grid-template-columns:1fr clamp(76px,20vw,112px); gap:12px; align-items:center; }
+.setup-title img { display:block; width:100%; height:auto; }
+.setup-card h1 { margin:0; font-size:clamp(28px,6vw,40px); line-height:1.12; letter-spacing:-0.02em; text-wrap:balance; }
 .setup-card .primary-button { width:100%; min-height:54px; margin-top:4px; justify-content:center; gap:10px; font-size:var(--text-md); }
 .setup-card p { margin:0; color:var(--ink-2); font-size:var(--text-sm); line-height:1.6; text-align:center; }
 .text-button { min-height:44px; padding:0 4px; border:0; background:none; color:var(--brand-dark); font-size:inherit; font-weight:600; text-decoration:underline; text-underline-offset:4px; }
@@ -2062,16 +2064,7 @@ summary:focus-visible {
   box-shadow: var(--shadow-panel);
 }
 
-.join-room-icon {
-  display: grid;
-  width: 58px;
-  height: 58px;
-  margin-bottom: 18px;
-  place-items: center;
-  border-radius: 18px;
-  color: var(--brand);
-  background: var(--brand-soft);
-}
+.join-room-mint { display:block; width:112px; height:auto; margin:-72px auto 12px; }
 
 .join-room-card h1 {
   margin: 0;

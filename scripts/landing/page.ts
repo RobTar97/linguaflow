@@ -81,7 +81,7 @@ function pickTiles() {
     const decks = collections[group];
     const levels = [...new Set(decks.map((deck) => deck.level))].sort();
     const range = [...new Set([levels[0], levels.at(-1)])].join("–");
-    return `<li><a href="/app/?pair=1&amp;group=${group}" style="--tint:var(--tint-${groupTints[group]})">${sprite(`turn-${group}`, 12, 7)}<strong>${groupNames.EN[group].replace("&", "&amp;")}</strong><span>${text}</span><small>${decks.length} activities, ${range}</small></a></li>`;
+    return `<li><a href="/app/?pair=1&amp;group=${group}" style="--tint:var(--tint-${groupTints[group]})">${sprite(`turn-${group}`, 12, 7)}<strong>${groupNames.EN[group].replaceAll("&", "&amp;")}</strong><span>${text}</span><small>${decks.length} activities, ${range}</small></a></li>`;
   }).join("");
 }
 

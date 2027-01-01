@@ -9,9 +9,10 @@ const limits = {
   // The cap below is the one learners feel on a first visit.
   javascriptGzip: 200 * 1024,
   initialJavascriptGzip: 90 * 1024,
-  // Includes the interactive workspace stylesheet and the cacheable,
-  // JavaScript-free public landing-page stylesheet.
-  cssGzip: 16 * 1024,
+  // Nobody loads the app's stylesheet and a public page's together, so each has
+  // its own limit. The public limit applies to the larger of landing.css and pages.css.
+  appCssGzip: 13 * 1024,
+  publicCssGzip: 7 * 1024,
   documentAssetsGzip: 200 * 1024,
   largestHtmlGzip: 8 * 1024,
   totalHtml: 2.5 * 1024 * 1024,
@@ -70,7 +71,8 @@ if ([...precacheFiles].some((file) => file.endsWith(".html") && file !== "app/in
 const totals = {
   javascriptGzip: 0,
   initialJavascriptGzip: 0,
-  cssGzip: 0,
+  appCssGzip: 0,
+  publicCssGzip: 0,
   documentAssetsGzip: 0,
   largestHtmlGzip: 0,
   totalHtml: 0,
@@ -125,8 +127,12 @@ for (const file of files) {
     }
   }
   if (extension === ".css") {
-    totals.cssGzip += gzipSize;
-    totals.documentAssetsGzip += gzipSize;
+    if (["landing.css", "pages.css"].includes(relativePath)) {
+      totals.publicCssGzip = Math.max(totals.publicCssGzip, gzipSize);
+    } else {
+      totals.appCssGzip += gzipSize;
+      totals.documentAssetsGzip += gzipSize;
+    }
   }
 }
 
@@ -139,7 +145,8 @@ console.log(
   [
     `JavaScript gzip: ${kib(totals.javascriptGzip)} / ${kib(limits.javascriptGzip)}`,
     `Initial JavaScript gzip: ${kib(totals.initialJavascriptGzip)} / ${kib(limits.initialJavascriptGzip)}`,
-    `CSS gzip: ${kib(totals.cssGzip)} / ${kib(limits.cssGzip)}`,
+    `App CSS gzip: ${kib(totals.appCssGzip)} / ${kib(limits.appCssGzip)}`,
+    `Largest public page CSS gzip: ${kib(totals.publicCssGzip)} / ${kib(limits.publicCssGzip)}`,
     `App shell + CSS + JS gzip: ${kib(totals.documentAssetsGzip)} / ${kib(limits.documentAssetsGzip)}`,
     `Largest HTML gzip: ${kib(totals.largestHtmlGzip)} / ${kib(limits.largestHtmlGzip)}`,
     `Total generated HTML: ${kib(totals.totalHtml)} / ${kib(limits.totalHtml)}`,

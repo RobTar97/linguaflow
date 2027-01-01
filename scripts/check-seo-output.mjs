@@ -168,7 +168,7 @@ for (const file of topicPages) {
     html,
     /<img class="feature-visual topic-visual" src="([^"]+)"/i,
   );
-  if (!/^\/images\/topics\/art-[1234]-(?:[0-9]|1[01])\.jpg$/.test(imagePath)) {
+  if (!/^\/images\/topics\/art-[1234]-(?:[0-9]|1[01])\.webp$/.test(imagePath)) {
     failures.push(`${name}: missing a valid topic illustration path.`);
   } else {
     topicImagePaths.add(imagePath);

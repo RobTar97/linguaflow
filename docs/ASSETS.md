@@ -32,6 +32,12 @@ License.
 [Rebuild instructions](LANDING_PAGE.md#rebuild-the-images) are in the landing-page
 guide. These images are decorative and use empty alternative text.
 
+`public/images/sections/` comes from the same set of characters and objects, rendered
+with EEVEE by [`scripts/render-sections.py`](../scripts/render-sections.py)
+(2027-01-01) under the same license. `stuck`, `class-*` and `turn-*` are sprite sheets in
+two columns. `mint-cheer` and `mint-puzzled` are single frames for the app, page endings
+and the error page.
+
 ## Topic and category pictures
 
 Every picture belongs to the world of the homepage scene: small toy objects, and

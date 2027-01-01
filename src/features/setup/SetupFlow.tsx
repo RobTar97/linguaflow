@@ -82,7 +82,10 @@ export default function SetupFlow() {
         </label>
       </header>
       <section className="setup-card">
-        <h1>{copy.setupTitle}</h1>
+        <div className="setup-title">
+          <h1>{copy.setupTitle}</h1>
+          <img src="/images/sections/mint-cheer.webp" width="360" height="365" alt="" />
+        </div>
         <Choice
           label={copy.targetLanguage}
           options={languages.map((code) => [code, localeNames[code]])}

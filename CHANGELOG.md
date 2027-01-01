@@ -4,6 +4,41 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+## 0.7.0 — 2027-01-01
+
+The homepage keeps telling its story below the picnic, and every public page now looks
+like part of it.
+
+### Added
+
+- Two more scroll-driven scenes on the homepage. "Stuck?" opens as Mint's next speech
+  bubble and shows the practice card step by step, and a class scene shows one question
+  on a board and three phones that change together.
+- Activity objects on the homepage turn in 3D as you scroll past them.
+- A level filter on the topic lists. It works without JavaScript.
+- A shared footer with every way to practise, and links to the same topic in the other
+  two languages.
+- `scripts/render-sections.py` and `scripts/pack-sections.py` rebuild the new characters
+  and objects.
+
+### Changed
+
+- Topic pages, topic lists, the teacher guide, About, Privacy and the error page follow
+  the homepage: flat color bands, the topic's picture without a frame, and the main
+  question in a speech bubble. Topic lists show all 48 pictures.
+- The homepage shows a picture for each of the twelve categories and ends where it
+  started, at the picnic.
+- Headers and footers of Polish and Japanese pages are translated, and so are the parts
+  of speech in their vocabulary tables.
+- Setup and the room form greet people with Mint.
+- The CSS budget has separate limits for the app and for public pages, which are never
+  loaded together.
+
+### Removed
+
+- The row of statistics and the separate list of roles on the homepage. The scenes they
+  described link to the same places.
+
 ## 0.6.0 — 2027-01-01
 
 Pair practice doubles in size, the homepage tells its story as you scroll, and getting

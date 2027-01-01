@@ -34,6 +34,7 @@ export default defineConfig(({ mode }) => {
             "fonts/*.woff2",
             "images/topics/*.webp",
             "images/picnic/prop-*.webp",
+            "images/sections/mint-cheer.webp",
             "data/*.json",
             "audio/*.{mp3,ogg,opus,wav,m4a}",
             "{favicon.svg,icon-192.png,icon-512.png,apple-touch-icon.png}",

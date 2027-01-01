@@ -1,32 +1,18 @@
 /*
- * Public homepage. Comments and whitespace are removed at build time.
+ * Public homepage. base.css has the parts it shares with the other pages.
+ * Comments and whitespace are removed at build time.
  *
- * The opening scene is scroll-driven CSS: no JavaScript, no scroll listener.
+ * Every movement is scroll-driven CSS: no JavaScript, no scroll listener.
  * Everything outside the "Scroll story" block is the complete static page, which
  * is what people see with reduced motion or without scroll timeline support.
  */
-:root {
-  --edge: clamp(16px, calc((100vw - 1320px) / 2), 6vw);
-}
-body { overflow-x: clip; background: var(--canvas); color: var(--ink); }
-.home { padding: 0; }
+:root { --edge: clamp(16px, calc((100vw - 1320px) / 2), 6vw); }
 .home section { scroll-margin-top: 24px; }
-.home h1, .home h2 { margin: 0; letter-spacing: -.02em; word-spacing: .06em; text-wrap: balance; }
-.home h2 { font-size: clamp(2.1rem, 4.4vw, 3.9rem); font-weight: 700; line-height: 1.04; }
-.home p { text-wrap: pretty; }
-.home .button { margin: 0; padding-inline: 24px; background: var(--brand); box-shadow: 0 8px 24px rgb(41 76 220 / .24); }
-.home .button:hover { background: var(--brand-dark); }
-
-/* Header: sits on the sky instead of pushing the scene down. */
-.home-header { position: absolute; z-index: 10; inset: 0 var(--edge) auto; width: auto; margin: 0; padding-block: 16px; }
-.home-header nav a { color: var(--ink); }
-.home-header nav a:hover { background: #ffffff8c; }
-.home-header .nav-cta { margin-inline-start: 8px; padding-inline: 18px; background: var(--ink); color: #fff; }
-.home-header .nav-cta:hover { background: var(--brand-dark); color: #fff; }
+.home h2 { font-size: clamp(2.1rem, 4.4vw, 3.9rem); line-height: 1.04; }
+.home-header { inset-inline: var(--edge); width: auto; margin: 0; }
 
 /* Story: static layout first. */
 .story { position: relative; width: 100vw; margin-inline: calc(50% - 50vw); }
-.story-mark { position: absolute; top: 96svh; }
 .scene {
   --world: max(100vw, calc(100svh * 16 / 9));
   position: absolute;
@@ -82,18 +68,6 @@ body { overflow-x: clip; background: var(--canvas); color: var(--ink); }
 .hero-copy h1 { max-width: 11ch; font-size: clamp(2.9rem, 6.1vw, 5.6rem); font-weight: 700; line-height: 1; }
 .hero-copy p { max-width: 41ch; margin: 22px 0 0; color: var(--ink); font-size: clamp(1.02rem, 1.25vw, 1.5rem); }
 .home-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-.button-quiet {
-  display: inline-flex;
-  min-height: 48px;
-  align-items: center;
-  padding: 11px 20px;
-  border-radius: 14px;
-  background: #ffffffc7;
-  color: var(--ink);
-  font-weight: 700;
-  text-decoration: none;
-}
-.button-quiet:hover { background: #fff; color: var(--brand-dark); }
 .beats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
@@ -107,74 +81,132 @@ body { overflow-x: clip; background: var(--canvas); color: var(--ink); }
 .beats .button { margin-top: 20px; }
 .scroll-cue { display: none; }
 
-/* Page body. */
-.proof { display: flex; flex-wrap: wrap; gap: 14px 40px; justify-content: space-between; margin: 0; padding: 30px 0; border-bottom: 1px solid var(--border); }
-.proof div { display: flex; flex-direction: row-reverse; gap: 9px; align-items: baseline; justify-content: flex-end; }
-.proof dt { color: var(--ink-2); font-size: var(--text-sm); font-weight: 500; }
-.proof dd { flex: none; white-space: nowrap; margin: 0; font-size: 1.7rem; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
-.picks { padding: 104px 0; }
-.picks > p, .launch > p { max-width: 60ch; margin: 16px 0 0; color: var(--ink-2); }
-.picks ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 40px 0 0; padding: 0; list-style: none; }
-.picks a { display: flex; height: 100%; flex-direction: column; padding: 14px 24px 24px; border-radius: 24px; background: var(--tint); color: var(--ink); text-decoration: none; }
-.picks img { display: block; width: min(100%, 230px); height: auto; margin-inline: auto; transition: rotate .3s cubic-bezier(.16, 1, .3, 1), scale .3s cubic-bezier(.16, 1, .3, 1); }
-.picks strong { font-size: 1.45rem; letter-spacing: -.02em; line-height: 1.15; }
-.picks a span { margin-top: 8px; color: var(--ink-2); }
-.picks small { margin-top: auto; padding-top: 16px; font-size: var(--text-sm); font-weight: 600; }
-.picks a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; }
-.launch { padding-bottom: 104px; }
-.launch video { display: block; width: 100%; height: auto; margin-top: 28px; border-radius: 20px; background: var(--ink); }
-.roles { padding-bottom: 104px; }
-.roles ul { margin: 36px 0 0; padding: 0; border-top: 2px solid var(--ink); list-style: none; }
-.roles a { display: grid; grid-template-columns: minmax(170px, .5fr) 1fr auto; gap: 28px; align-items: center; padding: 30px 4px; border-bottom: 1px solid var(--border); color: var(--ink); text-decoration: none; transition: translate .2s cubic-bezier(.16, 1, .3, 1); }
-.roles strong { font-size: clamp(1.8rem, 3.2vw, 2.8rem); letter-spacing: -.02em; line-height: 1; }
-.roles span { max-width: 58ch; color: var(--ink-2); }
-.roles b { font-size: 1.5rem; font-weight: 500; }
-.roles a:hover { color: var(--brand-dark); }
-.class { width: 100vw; margin-inline: calc(50% - 50vw); padding: 104px max(16px, calc((100vw - 1120px) / 2)); background: var(--ink); color: #fff; }
-.class-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(40px, 7vw, 96px); align-items: center; }
-.class p { max-width: 54ch; margin: 22px 0 0; color: #c8d3ec; }
-.class .button { margin-top: 28px; }
+/* A heading with its paragraph beside it. */
+.lead { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px clamp(32px, 6vw, 88px); align-items: end; }
+.lead p { max-width: 58ch; margin: 0; color: var(--ink-2); font-size: var(--text-md); }
+.lead .button { margin-top: 20px; }
+
+/* Sprite sheets have two columns. --row and --column pick the still pose. */
+.sprite { display: block; overflow: hidden; }
+.sprite img { display: block; width: 200%; height: calc(100% * var(--rows)); max-width: none; translate: calc(-50% * var(--column)) calc(-100% * var(--row) / var(--rows)); }
+
+/* Stuck? The next bubble opens over the picnic and becomes the page. */
+.stuck { width: 100vw; margin-inline: calc(50% - 50vw); }
+.stuck-field { position: relative; padding: 104px var(--edge); background: var(--brand); color: #fff; }
+.home .stuck h2 { font-size: clamp(4.6rem, 11vw, 11rem); line-height: .95; }
+.rescues { max-width: 460px; margin: 48px 0 0; padding: 0; list-style: none; }
+.rescues li + li { margin-top: 32px; }
+.rescues h3 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: 1.04; }
+.rescues p { max-width: 36ch; margin: 12px 0 0; color: var(--brand-soft); font-size: var(--text-md); }
+.stuck .button { margin-top: 24px; background: var(--mint); color: var(--ink); }
+.stuck .button:hover { background: #fff; }
+.stuck :focus-visible, .class :focus-visible { outline-color: #fff; }
+.play { position: absolute; top: 104px; right: calc(var(--edge) + 20vw); width: min(430px, 34vw); }
+.play .sprite { position: absolute; bottom: -28px; left: calc(100% - 36px); width: min(290px, 20vw); }
+.play-card { padding: 20px; border-radius: 26px; background: #fff; color: var(--ink); text-align: center; box-shadow: 0 18px 50px rgb(6 16 70 / .34); }
+.play p { margin: 0; }
+.play-card > p { color: var(--ink-2); font-size: var(--text-sm); }
+.play-turn { margin-top: 14px; padding: 18px 14px; border-radius: 18px; background: var(--brand-subtle); }
+.play .cue { display: flex; gap: 10px; align-items: center; justify-content: center; color: var(--brand-dark); font-size: var(--text-sm); font-weight: 600; }
+.play strong { display: block; margin: 12px auto 10px; font-size: 1.75rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; text-wrap: balance; }
+.help > b { position: relative; display: block; padding: 11px; color: var(--brand-dark); line-height: 1.4; }
+.help > b i { position: absolute; top: 50%; left: 50%; width: 56px; height: 56px; margin: -28px; border: 4px solid var(--brand); border-radius: 50%; opacity: 0; }
+.help p { padding-bottom: 8px; line-height: 1.45; }
+.help-deeper > b { width: max-content; margin: 4px auto 0; padding: 9px 18px; border: 1px solid var(--mint-ink); border-radius: 99px; background: #fff; color: var(--mint-ink); }
+.help-deeper p { margin-top: 10px; padding: 12px; border-radius: 14px; background: var(--mint-soft); color: var(--mint-ink); font-size: var(--text-lg); font-weight: 700; line-height: 1.3; }
+.help-deeper small { display: block; font-size: var(--text-sm); font-weight: 600; }
+.fold { display: grid; grid-template-rows: 1fr; }
+.fold > div { overflow: hidden; }
+.help-translation .fold { grid-template-rows: 0fr; }
+
+/* Activities. The objects stand taller than their tiles. */
+.picks { padding: 128px 0 120px; }
+.picks ul { display: grid; grid-template-columns: repeat(12, 1fr); gap: 72px 20px; margin: 104px 0 0; padding: 0; list-style: none; }
+.picks li { grid-column: span 7; }
+.picks li:nth-child(4n + 2), .picks li:nth-child(4n + 3) { grid-column: span 5; }
+.picks a { position: relative; display: flex; height: 100%; min-height: 372px; flex-direction: column; justify-content: flex-end; padding: 32px; border-radius: 16px; background: var(--tint); color: var(--ink); text-decoration: none; }
+.picks .sprite { position: absolute; right: 24px; bottom: 186px; width: clamp(190px, 17vw, 236px); transition: scale .3s cubic-bezier(.16, 1, .3, 1); }
+.picks li:nth-child(4n + 1) .sprite, .picks li:nth-child(4n) .sprite { bottom: 48px; width: clamp(230px, 27vw, 350px); }
+.picks li:nth-child(2) .sprite { width: clamp(150px, 13vw, 184px); }
+.picks strong { font-size: clamp(1.5rem, 2.3vw, 2.1rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+.picks a > span:not(.sprite) { max-width: 27ch; margin-top: 8px; color: var(--ink-2); }
+.picks small { margin-top: 12px; font-size: var(--text-sm); font-weight: 600; }
+.picks a:hover strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .14em; }
+
+.launch { padding-bottom: 128px; }
+.launch video { display: block; width: 100%; height: auto; margin-top: 40px; border-radius: 16px; background: var(--ink); }
+
+/* Class. One question on four screens. */
+.class { width: 100vw; margin-inline: calc(50% - 50vw); background: var(--ink); color: #fff; }
+.class-stage { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(36px, 5vw, 80px); align-items: center; padding: 104px var(--edge); }
+.class-copy p { max-width: 46ch; margin: 22px 0 0; color: #c8d3ec; font-size: var(--text-md); }
 .class .note { color: #aab9db; font-size: var(--text-sm); }
-.card-sheet { padding: clamp(28px, 4.5vw, 54px); border-radius: 24px; background: var(--canvas); color: var(--ink); rotate: 1.5deg; }
-.card-sheet div { display: flex; justify-content: space-between; color: var(--ink-2); font-size: var(--text-sm); font-weight: 600; }
-.class .card-sheet p { color: var(--ink-2); }
-.class .card-sheet .asked { margin: 44px 0 36px; color: var(--ink); font-size: clamp(1.7rem, 3.2vw, 2.7rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.12; }
-.library { padding: 104px 0 96px; }
-.library-intro { display: grid; grid-template-columns: 1fr minmax(280px, .7fr); gap: 20px 64px; align-items: end; }
-.library-intro p, .library > p { margin: 0; color: var(--ink-2); }
-.languages { gap: 8px 26px; margin: 30px 0; }
-.languages a { padding-inline: 0; color: var(--brand-dark); font-size: 1rem; text-decoration: underline; }
-.languages a:hover { background: none; }
-.topics { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 48px; margin: 0 0 28px; padding: 0; border-top: 2px solid var(--ink); list-style: none; }
-.topics a { display: flex; min-height: 68px; gap: 16px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); color: var(--ink); text-decoration: none; }
-.topics a:hover strong { color: var(--brand-dark); }
-.topics span { color: var(--ink-2); font-weight: 600; }
-.open { display: grid; grid-template-columns: 1fr minmax(280px, .5fr); gap: 32px 64px; align-items: end; margin-bottom: 72px; padding: 64px 0; border-block: 1px solid var(--ink); }
-.open p { max-width: 62ch; margin: 18px 0 0; color: var(--ink-2); }
-.open-links a { display: flex; min-height: 52px; align-items: center; border-top: 1px solid var(--border); color: var(--ink); font-weight: 600; text-decoration: none; }
-.open-links a:hover { color: var(--brand-dark); text-decoration: underline; }
+.class .button-quiet { background: #ffffff1f; color: #fff; }
+.class .button-quiet:hover { background: #fff; color: var(--ink); }
+.board { padding: clamp(18px, 2.4vw, 34px); border-radius: 16px; background: var(--canvas); color: var(--ink); }
+.board > p { display: flex; gap: 16px; justify-content: space-between; margin: 0; color: var(--ink-2); font-size: var(--text-sm); font-weight: 600; }
+.swap { display: grid; margin: 0; padding: 0; list-style: none; }
+.swap li { grid-area: 1 / 1; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; text-wrap: balance; }
+.swap li + li { visibility: hidden; }
+.swap small { display: block; margin-bottom: 6px; color: var(--brand); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0; }
+.board .swap { min-height: clamp(104px, 20vh, 220px); margin-top: clamp(14px, 3vh, 34px); font-size: clamp(1.6rem, 4vw, 3.6rem); }
+.students { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.6vw, 24px); margin: -18px 0 0; padding: 0 clamp(0px, 2vw, 28px); list-style: none; }
+.students .sprite { width: 86%; margin: auto; }
+.phone { position: relative; margin-top: -22%; padding: 14px 14px 10px; border: 4px solid #33457c; border-radius: 18px; background: #fff; color: var(--ink); }
+.phone .swap { min-height: 6.4em; font-size: clamp(.8125rem, 1.3vw, 1.2rem); }
+.phone .swap li { line-height: 1.25; letter-spacing: -.01em; }
+.phone small { margin-bottom: 2px; font-size: var(--text-xs); }
+.phone > b { display: block; color: var(--ink-2); font-size: var(--text-xs); }
+
+.library { padding: 128px 0 104px; }
+.library .wall { grid-template-columns: repeat(4, 1fr); margin-top: 72px; }
+.languages { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 56px; }
+.languages a { display: flex; min-height: 44px; align-items: center; font-weight: 600; }
+.open { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px clamp(32px, 6vw, 88px); padding: 72px 0 96px; border-top: 1px solid var(--border-strong); }
+.open p { max-width: 62ch; margin: 0; color: var(--ink-2); font-size: var(--text-md); }
+.open .open-links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 18px; }
+.open-links a { display: flex; min-height: 44px; align-items: center; font-weight: 600; }
+
+/* The picnic once more, on the way home. */
+.closing { position: relative; width: 100vw; height: 100svh; min-height: 620px; margin-inline: calc(50% - 50vw); }
+.closing .scene { height: 100%; background: linear-gradient(var(--canvas), #ffe6d2 30%, #ffc79a 62%, #ffb488); }
+.closing .glow { opacity: 1; }
+.closing .cast img { translate: -50% -93.3333%; }
+.closing-copy { position: relative; padding: 10svh var(--edge) 0; }
+.home .closing h2 { font-size: clamp(3.6rem, 10vw, 9.5rem); line-height: .95; }
+.closing p { max-width: 40ch; margin: 20px 0 24px; font-size: var(--text-lg); line-height: 1.45; }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .roles a:hover { translate: 6px; }
-  .picks a:hover img { rotate: -4deg; scale: 1.05; }
+  .picks a:hover .sprite { scale: 1.05; }
 }
-@media (max-width: 900px) {
-  .picks ul { grid-template-columns: repeat(2, 1fr); }
-  .class-grid, .library-intro, .open { grid-template-columns: 1fr; }
+@media (max-width: 1000px) {
+  .lead, .open { grid-template-columns: 1fr; }
+  .picks li:nth-child(n) { grid-column: span 6; }
+  .picks li:nth-child(n) .sprite { bottom: 190px; width: clamp(150px, 21vw, 210px); }
+  .picks li:nth-child(2) .sprite { width: clamp(120px, 16vw, 160px); }
+  .class-stage { grid-template-columns: minmax(0, 1fr); }
+  .library .wall { grid-template-columns: repeat(3, 1fr); }
 }
-@media (max-width: 640px) {
-  .home-header { flex-direction: row; align-items: center; }
-  .site-header.home-header nav { width: auto; padding: 0; }
-  .home-header nav a:not(.nav-cta) { display: none; }
-  .picks, .class, .library { padding-block: 72px; }
-  .launch, .roles { padding-bottom: 72px; }
-  .picks ul, .topics { grid-template-columns: 1fr; }
-  .picks a { display: grid; grid-template-columns: 104px 1fr; column-gap: 16px; align-content: center; padding: 16px; }
-  .picks img { grid-row: 1 / 4; align-self: center; }
-  .picks small { padding-top: 8px; }
-  .roles a { grid-template-columns: 1fr auto; gap: 8px 16px; padding-block: 24px; }
-  .roles span { grid-row: 2; grid-column: 1 / -1; }
-  .proof { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 760px) {
+  .stuck-field { padding-block: 72px; }
+  .play { position: relative; inset: auto; width: min(100%, 400px); margin: 48px auto 0; }
+  .play .sprite { left: auto; right: -12px; bottom: -84px; width: 128px; }
+  .play-card { padding: 14px; border-radius: 22px; }
+  .play strong { font-size: 1.5rem; }
+  .picks { padding: 88px 0 72px; }
+  .picks ul { grid-template-columns: 1fr; gap: 36px; margin-top: 64px; }
+  .picks li:nth-child(n) { grid-column: auto; }
+  .picks a { min-height: 176px; justify-content: center; padding: 20px 41% 20px 20px; }
+  .picks li:nth-child(n) .sprite { right: 8px; bottom: 16px; width: 37%; max-width: 190px; }
+  .picks li:nth-child(2) .sprite { width: 32%; }
+  .launch { padding-bottom: 80px; }
+  .launch video { margin-top: 24px; }
+  .class-stage { gap: 32px; padding-block: 80px; }
+  .board .swap { min-height: 84px; }
+  .library { padding: 88px 0 64px; }
+  .library .wall { grid-template-columns: 1fr 1fr; margin-top: 44px; }
+  .languages { margin-top: 36px; }
+  .open { padding-block: 56px 64px; }
 }
 
 /* Upright screens: a wide world stands on the bottom edge, under open sky. */
@@ -189,11 +221,10 @@ body { overflow-x: clip; background: var(--canvas); color: var(--ink); }
   .say-more { left: 47%; }
 }
 @media (max-width: 360px) {
-  .home-header { gap: 8px; }
-  .home-header .nav-cta { margin: 0; padding-inline: 14px; }
   .hero-copy p { font-size: var(--text-sm); line-height: 1.45; }
   .home-actions { gap: 8px; margin-top: 16px; }
-  .home .button, .button-quiet { padding-inline: 14px; font-size: var(--text-sm); }
+  .home .button, .home .button-quiet { padding-inline: 14px; font-size: var(--text-sm); }
+  .phone { padding-inline: 8px; overflow-wrap: anywhere; }
   .say { font-size: .82rem; }
   .say-more { left: 44%; }
 }
@@ -205,12 +236,12 @@ body { overflow-x: clip; background: var(--canvas); color: var(--ink); }
   .hero-copy p, .home .beats p { padding: 6px 10px; margin-left: -10px; border-radius: 12px; background: #f1f7ffd9; }
 }
 
-/* Scroll story. Progress 0 to 1 is the time the stage stays pinned. */
+/* Scroll story. Progress 0 to 1 is the time a stage stays pinned. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) and (animation-range: contain) {
-    .story { height: 520svh; view-timeline: --story block; }
-    .story-mark { top: 75svh; }
-    .stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+    /* The last fifth of the story is the pause in which the next bubble opens. */
+    .story { --pace: .8077; height: 620svh; view-timeline: --story block; }
+    .stage, .stuck-stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
     .beats { display: block; padding: 0; }
     .hero-copy, .beats li {
       position: absolute;
@@ -219,10 +250,10 @@ body { overflow-x: clip; background: var(--canvas); color: var(--ink); }
       padding: max(92px, 12.5svh) 0 0 var(--edge);
     }
     .beats li { width: 46vw; pointer-events: none; }
-    .beats h2 { max-width: 10ch; font-size: clamp(2.7rem, 5.2vw, 4.9rem); line-height: 1; }
+    .beats h2, .rescues h3 { max-width: 10ch; font-size: clamp(2.7rem, 5.2vw, 4.9rem); line-height: 1; }
     .beats li:last-child h2 { max-width: 13ch; }
     .beats p { max-width: 34ch; margin-top: 20px; color: var(--ink); font-size: clamp(1.05rem, 1.35vw, 1.6rem); }
-    .beats .button { pointer-events: auto; }
+    .beats .button, .rescues .button { pointer-events: auto; }
     .home .scroll-cue {
       display: block;
       position: absolute;
@@ -240,12 +271,12 @@ body { overflow-x: clip; background: var(--canvas); color: var(--ink); }
     }
 
     /* Firefox needs a non-zero duration. The timeline replaces it. */
-    .dusk, .glow, .sun, .layer, .cast img, .say, .hero-copy, .beats li, .scroll-cue, .beats .button {
+    .dusk, .story .glow, .sun, .story .layer, .story .cast img, .say, .hero-copy, .beats li, .scroll-cue, .beats .button {
       animation: 1ms linear both;
       animation-timeline: --story;
-      animation-range: contain var(--in, 0%) contain var(--out, 100%);
+      animation-range: contain calc(var(--in, 0%) * var(--pace)) contain calc(var(--out, 100%) * var(--pace));
     }
-    .layer { animation-name: dolly; will-change: transform; }
+    .story .layer { animation-name: dolly; will-change: transform; }
     .l-clouds { --to: scale(1.07) translate(-3%, 1%); }
     .l-far { --to: scale(1.07); }
     .l-mid { --to: scale(1.13); }
@@ -254,7 +285,7 @@ body { overflow-x: clip; background: var(--canvas); color: var(--ink); }
     @keyframes dolly { to { transform: var(--to); } }
 
     /* 30 frames in two columns of 15. */
-    .cast img {
+    .story .cast img {
       animation-name: frame-row, frame-column;
       animation-timing-function: steps(15, jump-none), steps(2, jump-none);
       animation-iteration-count: 2, 1;
@@ -262,14 +293,14 @@ body { overflow-x: clip; background: var(--canvas); color: var(--ink); }
     @keyframes frame-row { from { translate: 0; } to { translate: 0 -93.3333%; } }
     @keyframes frame-column { from { transform: none; } to { transform: translateX(-50%); } }
 
-    .dusk, .glow { --in: 50%; --out: 76%; animation-name: show; }
-    .dusk + .dusk, .glow { --in: 70%; --out: 96%; }
+    .dusk, .story .glow { --in: 50%; --out: 76%; animation-name: show; }
+    .dusk + .dusk, .story .glow { --in: 70%; --out: 96%; }
     .sun { --in: 46%; animation-name: sunset; }
     @keyframes show { from { opacity: 0; } to { opacity: 1; } }
     @keyframes sunset { to { translate: 0 78vh; } }
 
     .hero-copy { --in: 5%; --out: 12%; animation-name: leave; }
-    .scroll-cue { --out: 5%; animation-name: leave; }
+    .scroll-cue { --out: 5%; animation-name: fade; }
     .beats li { animation-name: visit; }
     .beats li:nth-child(1) { --in: 12%; --out: 40%; }
     .beats li:nth-child(2) { --in: 41%; --out: 75%; }
@@ -279,13 +310,12 @@ body { overflow-x: clip; background: var(--canvas); color: var(--ink); }
     @keyframes leave { to { opacity: 0; translate: 0 -28px; visibility: hidden; } }
     @keyframes arrive { from { opacity: 0; translate: 0 32px; } to { opacity: 1; translate: 0; } }
     @keyframes enable { from { visibility: hidden; } to { visibility: visible; } }
+    @keyframes fade { to { opacity: 0; } }
     @keyframes visit {
       from { opacity: 0; translate: 0 32px; }
       16%, 86% { opacity: 1; translate: 0; }
       to { opacity: 0; translate: 0 -28px; }
     }
-    .scroll-cue { animation-name: fade; }
-    @keyframes fade { to { opacity: 0; } }
 
     .say:not(.say-ask) { visibility: visible; }
     .say { animation-name: speak; }
@@ -300,28 +330,169 @@ body { overflow-x: clip; background: var(--canvas); color: var(--ink); }
     }
     @keyframes reply { from { opacity: 0; scale: .6; } 30%, to { opacity: 1; scale: 1; } }
 
-    /* Smaller depth cues further down. */
-    .picks img, .card-sheet { animation: 1ms linear both; animation-timeline: view(); animation-range: cover 0% cover 60%; }
-    .picks img { animation-name: lift; }
-    .card-sheet { animation-name: settle; }
-    @keyframes lift { from { translate: 0 22px; } }
-    @keyframes settle { from { translate: 0 48px; rotate: 5deg; } }
+    /*
+     * Stuck? The section overlaps the pinned picnic by 160svh. It arrives
+     * clipped to nothing, opens as Mint's next bubble and grows to full screen.
+     */
+    .stuck {
+      --bubble: inset(27% 12% 52% 64% round 34px);
+      --seed: inset(50% 20% 50% 80% round 34px);
+      --from-x: 26vw;
+      --from-y: -12.8svh;
+      --small: .3;
+      position: relative;
+      z-index: 2;
+      height: 400svh;
+      margin-top: -160svh;
+      view-timeline: --stuck block;
+      pointer-events: none;
+    }
+    .stuck-field { position: absolute; inset: 0; padding: 0; overflow: clip; pointer-events: auto; }
+    .stuck-field, .tail, .stuck h2, .rescues li, .rescues .button, .play, .play .sprite img, .play .fold, .help i {
+      animation: 1ms linear both;
+      animation-timeline: --stuck;
+      animation-range: contain var(--in, 0%) contain var(--out, 100%);
+    }
+    .stuck-field { --out: 22%; animation-name: bubble; }
+    @keyframes bubble {
+      from { clip-path: var(--seed); animation-timing-function: cubic-bezier(.3, 1.4, .6, 1); }
+      24%, 42% { clip-path: var(--bubble); animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
+      to { clip-path: inset(0 round 0); }
+    }
+    .tail { --in: 2%; --out: 6%; position: absolute; top: 46%; left: 79%; width: 46px; height: 58px; background: var(--brand); clip-path: polygon(0 0, 100% 0, 82% 100%); transform-origin: 60% 0; animation-name: grow; }
+    @keyframes grow { from { scale: 0; } to { scale: 1; } }
+    .home .stuck h2 { font-size: clamp(5.5rem, 17vw, 17rem); }
+    .stuck h2 { --out: 34%; position: absolute; top: 50%; left: 50%; animation-name: shout; }
+    @keyframes shout {
+      from { opacity: 0; scale: .1; translate: calc(-50% + var(--from-x)) calc(-50% + var(--from-y)); }
+      15%, 26% { opacity: 1; scale: var(--small); translate: calc(-50% + var(--from-x)) calc(-50% + var(--from-y)); animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
+      60%, 78% { opacity: 1; scale: 1; translate: -50% -50%; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+      to { opacity: 0; scale: .86; translate: -50% calc(-50% - 46svh); }
+    }
+    .rescues { max-width: none; margin: 0; }
+    .rescues li { position: absolute; inset: 0 auto 0 var(--edge); display: flex; width: 34vw; flex-direction: column; align-items: flex-start; justify-content: center; margin: 0; pointer-events: none; animation-name: visit; }
+    .rescues li:nth-child(1) { --in: 36%; --out: 57%; }
+    .rescues li:nth-child(2) { --in: 57%; --out: 78%; }
+    .rescues li:nth-child(3) { --in: 78%; --out: 84%; animation-name: arrive; }
+    .rescues .button { --in: 78%; --out: 79%; animation-name: enable; }
+    .rescues p { margin-top: 20px; font-size: clamp(1.05rem, 1.35vw, 1.6rem); }
+    .play { --in: 29%; --out: 41%; top: 50%; right: auto; left: 44vw; transform: translateY(-50%); animation-name: rise; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+    @keyframes rise { from { translate: 0 108svh; rotate: 7deg; } to { translate: 0; rotate: 0deg; } }
+    .play .sprite img {
+      --in: 26%;
+      --out: 96%;
+      animation-name: sheet-row, sheet-column;
+      animation-timing-function: steps(12, jump-none), steps(2, jump-none);
+      animation-iteration-count: 2, 1;
+    }
+    @keyframes sheet-row { from { translate: 0; } to { translate: 0 calc(-100% + 100% / var(--rows)); } }
+    @keyframes sheet-column { from { transform: none; } to { transform: translateX(-50%); } }
+    .play .fold { animation-name: open; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+    .help-example { --in: 43%; --out: 48%; }
+    .help-translation { --in: 63%; --out: 69%; }
+    .help-deeper { --in: 84%; --out: 90%; }
+    @keyframes open { from { grid-template-rows: 0fr; opacity: 0; } to { grid-template-rows: 1fr; opacity: 1; } }
+    .help i { animation-name: tap; }
+    @keyframes tap { from { opacity: 0; scale: .3; } 30% { opacity: .8; } to { opacity: 0; scale: 1.7; } }
+
+    /* The objects turn while their tile crosses the screen. */
+    .picks li { view-timeline: --tile block; }
+    .picks .sprite, .picks .sprite img { animation: 1ms linear both; animation-timeline: --tile; animation-range: cover 8% cover 92%; }
+    .picks .sprite { animation-name: float; }
+    .picks .sprite img {
+      animation-name: sheet-row, sheet-column;
+      animation-timing-function: steps(6, jump-none), steps(2, jump-none);
+      animation-iteration-count: 2, 1;
+    }
+    @keyframes float { from { translate: 0 34px; } to { translate: 0 -34px; } }
+
+    .launch video { animation: screen 1ms linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; transform-origin: 50% 100%; }
+    @keyframes screen { from { scale: .78; } to { scale: 1; } }
+
+    /* Class: three questions, and everyone moves together. */
+    .class { height: 320svh; view-timeline: --class block; }
+    .class-stage { position: sticky; top: 0; height: 100svh; padding-block: 0; align-content: center; overflow: clip; }
+    .swap li + li { visibility: visible; }
+    .swap li, .students .sprite img {
+      animation: 1ms linear both;
+      animation-timeline: --class;
+      animation-range: contain calc(var(--in, 0%) + var(--late, 0%)) contain calc(var(--out, 97%) + var(--late, 0%));
+    }
+    .swap li:nth-child(1) { --in: 25%; --out: 30%; animation-name: next-out; }
+    .swap li:nth-child(2) { --in: 30%; --out: 64%; animation-name: next; }
+    .swap li:nth-child(3) { --in: 64%; --out: 69%; animation-name: next-in; }
+    @keyframes next-out { to { opacity: 0; translate: -40px; } }
+    @keyframes next-in { from { opacity: 0; translate: 40px; } }
+    @keyframes next { from { opacity: 0; translate: 40px; } 16%, 88% { opacity: 1; translate: 0; } to { opacity: 0; translate: -40px; } }
+    .students .sprite img {
+      animation-name: sheet-row, sheet-column;
+      animation-timing-function: steps(4, jump-none), steps(2, jump-none);
+      animation-iteration-count: 2, 1;
+    }
+
+    /* Every other column of pictures moves against the scroll. */
+    .library .wall { view-timeline: --wall block; }
+    @media (min-width: 1001px) {
+      .library .wall li:nth-child(even) { animation: drift 1ms linear both; animation-timeline: --wall; }
+      @keyframes drift { from { translate: 0 90px; } to { translate: 0 -50px; } }
+    }
+
+    /* The picnic rises into view, closest plants last. */
+    .closing { view-timeline: --closing block; }
+    .closing .layer { animation: ground 1ms linear both; animation-timeline: --closing; animation-range: entry 10% entry 100%; }
+    .closing .l-far { --rise: 6%; }
+    .closing .l-mid { --rise: 14%; }
+    .closing .l-near { --rise: 26%; }
+    .closing .l-front { --rise: 52%; }
+    @keyframes ground { from { translate: 0 var(--rise); } }
 
     @media (max-aspect-ratio: 1 / 1) {
       .hero-copy, .beats li { width: 100%; padding: max(84px, 11svh) var(--edge) 0; }
-      .beats h2 { font-size: clamp(2.5rem, 11.5vw, 5.4rem); }
+      .beats h2, .rescues h3 { font-size: clamp(2.5rem, 11.5vw, 5.4rem); }
       .beats p { margin-top: 14px; }
       .l-near { --to: scale(1.11); }
+      .stuck { --bubble: inset(62% 3% 26% 45% round 28px); --seed: inset(74% 20% 26% 80% round 28px); --from-x: 21vw; --from-y: 17.6svh; --small: .42; }
+      .home .stuck h2 { font-size: 25vw; }
+      .tail { top: 72%; left: 78%; width: 30px; height: 40px; }
+      .rescues li { inset: 6svh var(--edge) auto; width: auto; justify-content: flex-start; }
+      .rescues h3 { max-width: none; font-size: clamp(2rem, 9vw, 4.4rem); }
+      .rescues p { margin-top: 8px; line-height: 1.4; }
+      .rescues .button { margin-top: 14px; }
+      .play { position: absolute; top: max(32svh, 246px); left: 50%; width: min(86vw, 440px); margin: 0 0 0 max(-43vw, -220px); transform: none; }
+      .play .sprite { right: min(-18px, 30vw - 50vw + 60px); bottom: -104px; left: auto; width: min(34vw, 220px); }
+      /* One step open at a time, so the card always fits. */
+      .help-example .fold, .help-translation .fold { animation-name: peek; }
+      .help-example .fold { --out: 64%; }
+      .help-translation .fold { --out: 85%; }
+      @keyframes peek {
+        from { grid-template-rows: 0fr; opacity: 0; }
+        22%, 90% { grid-template-rows: 1fr; opacity: 1; }
+        to { grid-template-rows: 0fr; opacity: 0; }
+      }
+      .class-stage { gap: 24px; }
+      .class-copy p { margin-top: 14px; }
+      .class .note { display: none; }
+    }
+    @media (max-height: 740px) and (max-aspect-ratio: 1 / 1) {
+      .home .class h2 { font-size: 1.75rem; }
+      .class-copy p { font-size: var(--text-sm); line-height: 1.45; }
+      .class .home-actions { margin-top: 14px; }
+      .class-stage { gap: 14px; }
+      .phone .swap { min-height: 5.6em; }
+      .play p { line-height: 1.35; }
+      .help > b { padding-block: 7px; }
+    }
+    @media (max-height: 760px) and (min-aspect-ratio: 1 / 1) {
+      .play { transform: translateY(-50%) scale(.84); transform-origin: 0 50%; }
     }
     @media (max-height: 520px) and (min-aspect-ratio: 1 / 1) {
       .hero-copy, .beats li { padding-top: 76px; }
-      .beats h2 { font-size: 2.3rem; }
-      .beats p { max-width: 32ch; margin-top: 12px; font-size: var(--text-sm); line-height: 1.45; }
+      .beats h2, .rescues h3 { font-size: 2.3rem; }
+      .beats p, .rescues p { max-width: 32ch; margin-top: 12px; font-size: var(--text-sm); line-height: 1.45; }
       .home .scroll-cue { display: none; }
+      .play { transform: translateY(-50%) scale(.56); }
+      .class { height: auto; }
+      .class-stage { position: static; height: auto; padding-block: 48px; }
     }
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .picks img, .roles a { transition: none; }
 }

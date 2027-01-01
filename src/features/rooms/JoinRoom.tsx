@@ -1,4 +1,4 @@
-import { ArrowRight, Hash, LoaderCircle, Users } from "lucide-react";
+import { ArrowRight, Hash, LoaderCircle } from "lucide-react";
 import { useState } from "react";
 import { workspaceCopy } from "../../i18n/workspaceCopy";
 import { readShareIntent } from "../../platform/shareLinks";
@@ -46,9 +46,7 @@ export default function JoinRoom() {
       <WorkspaceHeader />
       <main className="join-room-page">
         <section className="join-room-card">
-          <span className="join-room-icon">
-            <Users size={28} />
-          </span>
+          <img className="join-room-mint" src="/images/sections/mint-cheer.webp" width="360" height="365" alt="" />
           <h1>{copy.joinTitle}</h1>
           <p>{copy.joinIntro}</p>
           <form onSubmit={submit}>

@@ -31,6 +31,14 @@ to regenerate the transparent WebP (Blender 5.2, Cycles). No Blender install is
 needed for the app build. Native view timelines drive the layers. Browsers
 without timeline support display a complete static illustration.
 
+The sticky conversation scene introduces the example, then reveals a question
+that builds on it. The same exchange plays in a user-initiated, self-hosted
+film at `/#film`. The MP4 is 1920×1080 at 30 fps with 48 kHz stereo audio.
+Its poster and English WebVTT track live under `public/images` and `public/media`.
+Keep playback optional, with native controls, no autoplay and no preload.
+Check seeking and captions on mobile. Do not add the film to the app precache.
+See [the soundtrack terms](../THIRD_PARTY_NOTICES.md) before adapting the film.
+
 ## Shared-screen teaching notes
 
 In pairs, choose A and B. Model the first exchange, close the example, then
@@ -62,8 +70,8 @@ dialogues are original, not excerpts or translations of those resources.
 - Keep pair practice one click away.
 - State account, recording, transcript, grading, advertising, and room-expiry
   boundaries accurately; do not imply speech recognition or AI tutoring.
-- Preserve the 48-topic and 288-question facts only while the catalog supports
-  them.
+- Derive the question total from both collections, counting each prompt once,
+  not once per translation. There are 300 core and 120 pair questions.
 - Use local artwork; avoid external fonts, trackers, and homepage JavaScript.
 - Keep the generated homepage above the SEO audit's substantive-copy threshold
   and within the repository's HTML and image budgets.

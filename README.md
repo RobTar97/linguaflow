@@ -32,6 +32,8 @@ translation support that does not take over the conversation.
 LinguaFlow turns an interface language, support language, target language, and
 CEFR level into a focused speaking workspace:
 
+- **Partners** open `/app/?pair=1` on a shared screen without setup. Try the
+  [26-second demo](public/media/linguaflow.mp4) or [read the captions](public/media/linguaflow.en.vtt).
 - **Learners** browse, search, save, and practise topics independently.
 - **Teachers** send self-paced practice links or choose a shared-question or
   eight-step guided live room.
@@ -44,15 +46,18 @@ noindexed so search engines discover the durable curriculum pages instead of
 session state.
 
 There is no AI answer generation, advertising, tracking SDK, external font
-request, or paid API dependency. The curriculum is human-authored and reviewable
-as TypeScript.
+request, or paid API dependency at runtime. The core curriculum is reviewable
+as TypeScript. The new AI-assisted pair activities are editable JSON, with
+suggested difficulty levels rather than a formal assessment.
 
 ## What is included
 
 | | Current public library |
 |---|---:|
 | Conversation topics | **48** |
-| Main + follow-up questions | **288** |
+| Core prompts, including follow-ups | **300** |
+| Shared-screen pair activities | **24 in 4 groups** |
+| Additional pair questions with model answers | **120** |
 | Translated vocabulary entries | **723** |
 | Visual categories | **12** |
 | Language pairs | **3** |
@@ -100,9 +105,9 @@ choice before saving it.
 
 | Pair | Topics | Guided questions | Typical uses |
 |---|---:|---:|---|
-| English ↔ Polish | 16 | 96 | independent practice, tutoring, mixed-language groups |
-| English ↔ Japanese | 16 | 96 | conversation classes, exchange sessions, self-study |
-| Polish ↔ Japanese | 16 | 96 | direct practice without routing every explanation through English |
+| English ↔ Polish | 16 | 100 | independent practice, tutoring, mixed-language groups |
+| English ↔ Japanese | 16 | 100 | conversation classes, exchange sessions, self-study |
+| Polish ↔ Japanese | 16 | 100 | direct practice without routing every explanation through English |
 
 Topics span daily life, work and careers, travel and culture, relationships,
 technology, health, education, environment, food, arts, science, and society.
@@ -281,6 +286,7 @@ conversation recording. These boundaries are intentional and tracked in the
 
 ## License and maintenance
 
-Released under the [MIT License](LICENSE). Maintained by
+Code is released under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md)
+for the separate soundtrack terms that apply to the launch film. Maintained by
 [@RobTar97](https://github.com/RobTar97); ownership rules are recorded in
 [`.github/CODEOWNERS`](.github/CODEOWNERS).

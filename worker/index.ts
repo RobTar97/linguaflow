@@ -175,9 +175,38 @@ function addHeaders(response: Response, headersToAdd: HeadersInit) {
   });
 }
 
+// Static asset bindings can return a full 200 response for a video seek.
+// Only adapt this small, uncompressed movie. Pass native 206 responses through.
+async function serveFilm(request: Request, response: Response) {
+  if (response.status !== 200 || response.headers.has("Content-Encoding")) return response;
+  const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("Range") ?? "");
+  const validator = request.headers.get("If-Range");
+  if (request.method !== "GET" || !range || (!range[1] && !range[2]) ||
+      (validator && validator !== response.headers.get("ETag"))) {
+    return addHeaders(response, { "Accept-Ranges": "bytes" });
+  }
+  // The binding need not expose Content-Length. The build test enforces 5 MiB.
+  const film = await response.arrayBuffer();
+  const size = film.byteLength;
+  const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+  const end = range[1] && range[2] ? Math.min(Number(range[2]), size-1) : size-1;
+  const headers = new Headers(response.headers);
+  headers.set("Accept-Ranges", "bytes");
+  if (start > end || start >= size) {
+    headers.set("Content-Range", `bytes */${size}`);
+    headers.delete("Content-Length");
+    return new Response(null, { status: 416, headers });
+  }
+  headers.set("Content-Range", `bytes ${start}-${end}/${size}`);
+  headers.set("Content-Length", String(end - start + 1));
+  const body = new Uint8Array(film, start, end - start + 1);
+  return new Response(body, {status: 206, headers});
+}
+
 async function fetchAsset(request: Request, env: Env, url: URL) {
   try {
     const response = await env.ASSETS.fetch(request);
+    if (url.pathname === "/media/linguaflow.mp4") return await serveFilm(request, response);
     if (url.pathname !== "/app" && !url.pathname.startsWith("/app/")) {
       return response;
     }

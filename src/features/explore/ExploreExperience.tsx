@@ -44,6 +44,7 @@ import { SoundToggle } from "../../ui/SoundToggle";
 import { JapaneseReadingControls } from "../../ui/JapaneseReadingControls";
 import { JapaneseText } from "../../ui/JapaneseText";
 import { PairLink } from "../../ui/TurnCue";
+import { Brand } from "../../ui/Brand";
 import { useLearningWorkspace } from "../../workspace/context";
 import { useTopicLibrary } from "../../packs/libraryContext";
 
@@ -60,6 +61,12 @@ function pairForLanguages(first: Locale, second: Locale) {
       return languages.includes(first) && languages.includes(second);
     }) ?? "EN-PL"
   );
+}
+
+function topicUnit(n: number, locale: Locale) {
+  if (locale === "JA") return "件";
+  if (locale === "EN") return n === 1 ? "topic" : "topics";
+  return n === 1 ? "temat" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "tematy" : "tematów";
 }
 
 function ExploreExperience() {
@@ -266,7 +273,7 @@ function ExploreExperience() {
 
           <div className="results-meta" aria-live="polite">
             <span>
-              <strong>{visibleTopics.length}</strong> {copy.topics}
+              <strong>{visibleTopics.length}</strong> {topicUnit(visibleTopics.length, locale)}{level !== "all" && ` · ${level}`}
             </span>
             <span className="topic-path">
               {category === "all" ? copy.allCategories : categoryCopy[category][locale]}
@@ -398,13 +405,7 @@ function Header({
       className={`global-header ${showJapaneseReadings ? "has-japanese-readings" : ""}`}
     >
       <a className="logo" href="/" aria-label="LinguaFlow home">
-        <span className="logo-mark" aria-hidden="true">
-          <MessageCircle size={22} fill="currentColor" />
-          <span />
-        </span>
-        <span className="logo-text">
-          Lingua<span>Flow</span>
-        </span>
+        <Brand />
       </a>
 
       <nav className="main-nav" aria-label="Main navigation">
@@ -535,7 +536,7 @@ function CategoryExplorer({
               <span>
                 <strong>{categoryCopy[item][locale]}</strong>
                 <small>
-                  {counts.get(item) ?? 0} {uiCopy[locale].topics}
+                  {counts.get(item) ?? 0} {topicUnit(counts.get(item) ?? 0, locale)}
                 </small>
               </span>
             </button>

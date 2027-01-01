@@ -10,6 +10,7 @@ import { Brand } from "../../ui/Brand";
 import { TurnCue } from "../../ui/TurnCue";
 import { JapaneseText } from "../../ui/JapaneseText";
 import { JapaneseReadingControls } from "../../ui/JapaneseReadingControls";
+import { useLearningWorkspace } from "../../workspace/context";
 
 type Group = keyof typeof collections;
 const groups = { everyday, play, travel, civic } satisfies Record<Group, string>;
@@ -25,25 +26,33 @@ const labels = {
 };
 
 export default function PairStudio() {
+  const {profile} = useLearningWorkspace();
+  const requested = new URLSearchParams(location.search).get("ui") ?? navigator.language.slice(0,2).toUpperCase();
+  const locale: Locale = profile?.goal.interfaceLocale ?? (requested === "PL" || requested === "JA" ? requested : "EN");
   const initial = new URLSearchParams(location.search).get("lang");
   const [lang, setLang] = useState<Locale>(initial === "PL" || initial === "JA" ? initial : "EN");
   const entry = new URLSearchParams(location.search).get("group");
   const [group, setGroup] = useState<Group>(entry && Object.hasOwn(groups, entry) ? entry as Group : "everyday");
-  const ui = labels[lang];
+  const ui = labels[locale];
   const languages = Object.keys(localeNames) as Locale[];
-  return <main className="duet" lang={lang.toLowerCase()}>
+  return <main className="duet" lang={locale.toLowerCase()}>
     <header className="setup-header"><a href="/"><Brand /></a>
-      {lang === "JA" && <JapaneseReadingControls locale={lang} />}
+      {lang === "JA" && <JapaneseReadingControls locale={locale} />}
       <a href="/app/">{ui[9]}</a>
     </header>
     <h1>{ui[0]}</h1>
     <div className="duet-options">
-      <label>{ui[1]}<select value={lang} onChange={e => setLang(e.target.value as Locale)}>
+      <label>{ui[1]}<select value={lang} onChange={e => {
+        setLang(e.target.value as Locale);
+        const url = new URL(location.href);
+        url.searchParams.set("lang", e.target.value);
+        history.replaceState(history.state, "", url);
+      }}>
         {languages.map(l => <option key={l} value={l}>{localeNames[l]}</option>)}
       </select></label>
-      <label>{{EN:"Category", PL:"Kategoria", JA:"カテゴリー"}[lang]}
+      <label>{{EN:"Category", PL:"Kategoria", JA:"カテゴリー"}[locale]}
         <span className="deck-select">
-        <span aria-hidden="true">{groupNames[lang][group]}</span>
+        <span aria-hidden="true">{groupNames[locale][group]}</span>
         <select value={group} onChange={e => {
           const next = e.target.value as Group;
           setGroup(next);
@@ -52,23 +61,26 @@ export default function PairStudio() {
           history.replaceState(history.state, "", url);
         }}>
           {(Object.keys(groups) as Group[]).map(g =>
-            <option key={g} value={g}>{groupNames[lang][g]}</option>)}
+            <option key={g} value={g}>{groupNames[locale][g]}</option>)}
         </select>
         </span>
       </label>
     </div>
-    <Collection key={group} group={group} lang={lang} />
+    <Collection key={group} group={group} lang={lang} locale={locale} support={profile?.goal.nativeLanguage ?? locale} />
   </main>;
 }
 
-function Collection({group, lang}: {group: Group; lang: Locale}) {
+function Collection({group, lang, locale, support}: {group: Group; lang: Locale; locale: Locale; support: Locale}) {
   const [pairs, setPairs] = useState<PairDeck[]>([]);
   const [failed, setFailed] = useState(false);
   const [index, setIndex] = useState(0);
   const [step, setStep] = useState(0);
   const [swap, setSwap] = useState(false);
-  const ui = labels[lang];
-  const languages = Object.keys(localeNames) as Locale[];
+  const ui = labels[locale];
+  const translations = [...new Set<Locale>([support, locale, "EN", "PL", "JA"])].filter(l => l !== lang);
+  function choose(next: number) {
+    setIndex(next); setStep(0); setSwap(false);
+  }
   useEffect(() => {
     const controller = new AbortController();
     fetch(groups[group], {signal: controller.signal})
@@ -84,7 +96,7 @@ function Collection({group, lang}: {group: Group; lang: Locale}) {
     return () => controller.abort();
   }, [group]);
   if (failed) return <button className="secondary-button" onClick={() => location.reload()}>
-    {{EN:"Couldn’t load activities. Retry", PL:"Nie udało się wczytać zadań. Spróbuj ponownie", JA:"読み込みに失敗しました。再試行"}[lang]}
+    {{EN:"Couldn’t load activities. Retry", PL:"Nie udało się wczytać zadań. Spróbuj ponownie", JA:"読み込みに失敗しました。再試行"}[locale]}
   </button>;
   if (!pairs.length) return <progress aria-label={ui[2]} />;
   const deck = pairs[index];
@@ -94,30 +106,33 @@ function Collection({group, lang}: {group: Group; lang: Locale}) {
   return <>
     <div className="duet-options">
       <label>{ui[2]}<span className="deck-select">
-        <span aria-hidden="true">{deck.level} · {deck.title[lang]}</span>
-        <select value={index} onChange={e => {
-        setIndex(Number(e.target.value)); setStep(0); setSwap(false);
-      }}>
-        {pairs.map((item, i) => <option key={i} value={i}>{item.level} · {item.title[lang]}</option>)}
+        <span aria-hidden="true">{deck.level} · {deck.title[locale]}</span>
+        <select value={index} onChange={e => choose(Number(e.target.value))}>
+        {pairs.map((item, i) => <option key={i} value={i}>{item.level} · {item.title[locale]}</option>)}
       </select></span></label>
     </div>
     <section className="duet-card">
-      <strong>{deck.goal[lang]}</strong>
+      <strong>{deck.goal[locale]}</strong>
       <progress value={Math.min(step + 1, total)} max={total} aria-label={ui[0]} />
-      <div aria-live="polite" aria-atomic="true">
-        <div className="duet-turn" key={index + ":" + step + lang}>
-          {!done && <TurnCue key={step} turn={(deck.fixedRoles ? 0 : step) + Number(swap)} locale={lang} />}
-          <h2>{done ? ui[8] : <JapaneseText text={question[lang]} language={lang} />}</h2>
-          {!done && <>
-            <details><summary>{ui[3]}</summary><JapaneseText text={example[lang]} language={lang} /></details>
-            <details><summary>{ui[10]}</summary>{languages.filter(l => l !== lang).map(l =>
-              <p key={l} lang={l.toLowerCase()}>{question[l]}</p>)}</details>
-          </>}
+      <div className="duet-turn">
+        <div aria-live="polite" aria-atomic="true">
+          <div key={index + ":" + step + lang} className="duet-question">
+            {!done && <TurnCue turn={(deck.fixedRoles ? 0 : step) + Number(swap)} locale={locale} />}
+            <h2 lang={(done ? locale : lang).toLowerCase()}>{done ? ui[8] : <JapaneseText text={question[lang]} language={lang} />}</h2>
+          </div>
         </div>
+        {done ? <button className="secondary-button" onClick={() => choose((index+1)%pairs.length)}>
+          {{EN:"Try another activity",PL:"Kolejne zadanie",JA:"別のテーマで練習"}[locale]}
+        </button> : <div key={index + ":" + step + lang}>
+          <small>{{EN:"Listen, then ask about one detail.", PL:"Posłuchaj i dopytaj o jeden szczegół.", JA:"答えを聞いて、もう一つ質問しよう。"}[locale]}</small>
+          <details><summary>{ui[3]}</summary><span lang={lang.toLowerCase()}><JapaneseText text={example[lang]} language={lang} /></span></details>
+          <details><summary>{ui[10]}</summary>{translations.map(l =>
+            <p key={l} lang={l.toLowerCase()}>{question[l]}<br/>{example[l]}</p>)}</details>
+        </div>}
       </div>
       <footer>
         <button className="secondary-button" disabled={!step} onClick={() => setStep(step - 1)}>{ui[4]}</button>
-        <span>{Math.min(step + 1, total)} / {total}</span>
+        <span>{done ? {EN:"Done",PL:"Gotowe",JA:"完了"}[locale] : `${step+1} / ${total}`}</span>
         <button className="primary-button" onClick={() => {
           if (done) { setStep(0); setSwap(!swap); } else setStep(step + 1);
         }}>{done ? ui[7] : step === total - 1 ? ui[6] : ui[5]}</button>

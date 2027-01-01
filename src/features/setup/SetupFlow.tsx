@@ -61,7 +61,7 @@ export default function SetupFlow() {
       (shareIntent?.kind === "join" ? "student" : entryRole ?? "learner"),
   );
   const [interfaceLocale, setInterfaceLocale] = useState<Locale>(
-    profile?.goal.interfaceLocale ?? workspaceDefaults.goal.interfaceLocale,
+    profile?.goal.interfaceLocale ?? languages.find(l => l.toLowerCase() === navigator.language.slice(0,2)) ?? workspaceDefaults.goal.interfaceLocale,
   );
   const [nativeLanguage, setNativeLanguage] = useState<LanguageCode>(
     profile?.goal.nativeLanguage ??

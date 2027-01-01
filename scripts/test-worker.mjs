@@ -48,6 +48,25 @@ try {
   await access(path.join(root, "dist", "index.html"));
   await waitForWorker();
 
+  const filmUrl = origin + "/media/linguaflow.mp4";
+  const film = await fetch(filmUrl);
+  assert.equal(film.status, 200);
+  const bytes = Buffer.from(await film.arrayBuffer());
+  assert.ok(bytes.length > 1024 && bytes.length <= 5 * 1024 * 1024);
+  for (const [range, start, end] of [
+    ["bytes=0-1", 0, 1],
+    ["bytes=300-599", 300, 599],
+    ["bytes=-250", bytes.length - 250, bytes.length - 1],
+    [`bytes=${bytes.length-100}-`, bytes.length - 100, bytes.length - 1],
+  ]) {
+    const chunk = await fetch(filmUrl, { headers: { Range: range } });
+    assert.equal(chunk.status, 206);
+    assert.equal(chunk.headers.get("content-range"), `bytes ${start}-${end}/${bytes.length}`);
+    assert.deepEqual(Buffer.from(await chunk.arrayBuffer()), bytes.subarray(start, end + 1));
+  }
+  const pastEnd = await fetch(filmUrl, { headers: { Range: `bytes=${bytes.length}-` } });
+  assert.equal(pastEnd.status, 416);
+
   await expectStatus("/api", 404);
   const apiRoot = await request("/api");
   assert.match(apiRoot.response.headers.get("x-robots-tag") ?? "", /noindex/i);

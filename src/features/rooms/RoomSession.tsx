@@ -314,8 +314,9 @@ export default function RoomSession({ mode }: { mode: "teacher" | "student" }) {
                 <MessageCircle size={18} />
                 {phaseLabel}
               </span>
-              {displayedQuestion && questionIndex !== null && !guided &&
+              {displayedQuestion && questionIndex !== null && (!guided || (guided.status === "active" && guided.step.kind === "practice")) &&
                 <TurnCue turn={questionIndex} locale={profile!.goal.interfaceLocale} />}
+              <div aria-live="polite" aria-atomic="true">
                 <motion.p
                   key={`${questionIndex}-${guided?.status ?? "shared"}`}
                   variants={questionVariants(Boolean(reduceMotion))}
@@ -331,6 +332,7 @@ export default function RoomSession({ mode }: { mode: "teacher" | "student" }) {
                     copy.trainingLobby
                   )}
                 </motion.p>
+              </div>
               {guided ? (
                 <p className="training-state-hint">
                   {guided.status === "lobby"

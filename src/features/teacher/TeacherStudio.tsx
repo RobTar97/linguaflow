@@ -33,6 +33,11 @@ export default function TeacherStudio() {
   } = useLearningWorkspace();
   const goal = profile!.goal;
   const copy = workspaceCopy[goal.interfaceLocale];
+  const notes = {
+    EN: ["Teacher facilitation notes", "Learning objectives", "Preparation", "Warm-up", "Make it easier", "Make it harder", "Print lesson notes", "learners", "Unreviewed", "Reviews"],
+    PL: ["Notatki dla nauczyciela", "Cele zajęć", "Przygotowanie", "Rozgrzewka", "Łatwiejszy wariant", "Trudniejszy wariant", "Drukuj notatki", "os.", "Bez recenzji", "Recenzje"],
+    JA: ["授業の進め方", "学習目標", "準備", "ウォームアップ", "やさしくするには", "難しくするには", "授業メモを印刷", "人", "未確認", "レビュー数"],
+  }[goal.interfaceLocale];
   const recommended = useMemo(() => catalog.recommend(goal), [catalog, goal]);
   const [selectedTopicId, setSelectedTopicId] = useState(
     recommended[0]?.id ?? catalog.all()[0].id,
@@ -108,21 +113,6 @@ export default function TeacherStudio() {
             </button>
           ) : null}
         </header>
-
-        <ol className="journey-steps">
-          <li className="active">
-            <span>1</span>
-            <strong>{copy.chooseTopic}</strong>
-          </li>
-          <li>
-            <span>2</span>
-            <strong>{copy.roomDetails}</strong>
-          </li>
-          <li>
-            <span>3</span>
-            <strong>{copy.shareRoom}</strong>
-          </li>
-        </ol>
 
         <div className="teacher-layout">
           <section className="teacher-topic-picker">
@@ -283,17 +273,17 @@ export default function TeacherStudio() {
                 </span>
               </div>
               {topic.facilitation ? <details className="facilitation-notes">
-                <summary>Teacher facilitation notes</summary>
+                <summary>{notes[0]}</summary>
                 <div className="lesson-sheet">
                   <h3>{topic.title[goal.interfaceLocale]}</h3>
-                  <p><strong>{topic.facilitation.durationMinutes.min}–{topic.facilitation.durationMinutes.max} min · {topic.facilitation.groupSize.min}–{topic.facilitation.groupSize.max} learners</strong></p>
-                  <h4>Learning objectives</h4><ul>{topic.facilitation.objectives[goal.interfaceLocale].map((item) => <li key={item}>{item}</li>)}</ul>
-                  <h4>Preparation</h4><p>{topic.facilitation.preparation[goal.interfaceLocale]}</p>
-                  <h4>Warm-up</h4><p>{topic.facilitation.warmUp[goal.interfaceLocale]}</p>
-                  <h4>Make it easier</h4><p>{topic.facilitation.easier[goal.interfaceLocale]}</p>
-                  <h4>Make it harder</h4><p>{topic.facilitation.harder[goal.interfaceLocale]}</p>
-                  <p className="provenance-line">{topic.provenance?.authors.map((author) => author.displayName).join(", ")} · {topic.provenance?.license} · {topic.provenance?.reviews.length ? `${topic.provenance.reviews.length} review assertions` : "Unreviewed baseline"}</p>
-                  <button className="secondary-button no-print" type="button" onClick={() => window.print()}>Print lesson notes</button>
+                  <p><strong>{topic.facilitation.durationMinutes.min}–{topic.facilitation.durationMinutes.max} {goal.interfaceLocale === "JA" ? "分" : "min"} · {topic.facilitation.groupSize.min}–{topic.facilitation.groupSize.max} {notes[7]}</strong></p>
+                  <h4>{notes[1]}</h4><ul>{topic.facilitation.objectives[goal.interfaceLocale].map((item) => <li key={item}>{item}</li>)}</ul>
+                  <h4>{notes[2]}</h4><p>{topic.facilitation.preparation[goal.interfaceLocale]}</p>
+                  <h4>{notes[3]}</h4><p>{topic.facilitation.warmUp[goal.interfaceLocale]}</p>
+                  <h4>{notes[4]}</h4><p>{topic.facilitation.easier[goal.interfaceLocale]}</p>
+                  <h4>{notes[5]}</h4><p>{topic.facilitation.harder[goal.interfaceLocale]}</p>
+                  <p className="provenance-line">{topic.provenance?.authors.map((author) => author.displayName).join(", ")} · {topic.provenance?.license} · {topic.provenance?.reviews.length ? `${notes[9]}: ${topic.provenance.reviews.length}` : notes[8]}</p>
+                  <button className="secondary-button no-print" type="button" onClick={() => window.print()}>{notes[6]}</button>
                 </div>
               </details> : null}
               <div className="teaching-paths">

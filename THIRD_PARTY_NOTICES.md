@@ -1,5 +1,15 @@
 # Third-party notices
 
+## Landing-page film
+
+The finished film in `public/media/linguaflow.mp4` incorporates an edited
+excerpt of [Tech House Vibes by Alejandro Magaña (A. M.)](https://mixkit.co/free-stock-music/discover/tech-house-vibes/)
+under the [Mixkit Stock Music Free License](https://mixkit.co/license/#musicFree).
+The music is not licensed under this repository's MIT license. Do not extract
+or distribute the track separately. Replace the soundtrack for uses outside
+the license. The dialogue and two effects were generated with ElevenLabs for
+this video; no voice or audio service is contacted during playback.
+
 LinguaFlow includes an adapted version of Amicro's `fade-up` React motion
 primitive in `src/motion/AmicroFadeUp.tsx`.
 

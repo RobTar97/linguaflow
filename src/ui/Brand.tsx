@@ -1,12 +1,7 @@
-import { MessageCircle } from "lucide-react";
-
 export function Brand() {
   return (
     <span className="logo" aria-label="LinguaFlow">
-      <span className="logo-mark" aria-hidden="true">
-        <MessageCircle size={22} fill="currentColor" />
-        <span />
-      </span>
+      <img className="logo-mark" src="/favicon.svg" width="40" height="40" alt="" />
       <span className="logo-text">
         Lingua<span>Flow</span>
       </span>

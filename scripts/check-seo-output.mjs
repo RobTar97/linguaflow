@@ -119,6 +119,19 @@ if (!homepage.includes('href="#main-content"') || !homepage.includes('id="main-c
   failures.push("Homepage needs a working skip-to-content link.");
 }
 const homepageWords = textContent(homepageMain).split(/\s+/).filter(Boolean).length;
+const video = homepageMain.match(/<video\b[^>]*>/i)?.[0] ?? "";
+if (!video.includes('preload="none"') || !video.includes("controls") || /\bautoplay\b/i.test(video)) {
+  failures.push("The launch film needs native controls and user-initiated playback.");
+}
+for (const asset of ["images/launch-poster.webp", "media/linguaflow.mp4", "media/linguaflow.en.vtt"]) {
+  if (!homepageMain.includes(`"/${asset}"`) || !files.includes(join(DIST_DIR, asset))) {
+    failures.push(`Missing launch film resource: ${asset}.`);
+  }
+}
+const captions = await readFile(join(DIST_DIR, "media/linguaflow.en.vtt"), "utf8");
+if (!captions.startsWith("WEBVTT") || !captions.includes("-->") || !homepageMain.includes('kind="captions"')) {
+  failures.push("The launch film requires an English caption track.");
+}
 if (homepageWords < 500) {
   failures.push(`Homepage contains ${homepageWords} visible words; expected at least 500.`);
 }

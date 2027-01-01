@@ -43,7 +43,9 @@ function canonicalFrom(html) {
 }
 
 const homepage = await request("/");
-assert.match(homepage.body, /<h1>[^<]+<\/h1>/i, "Homepage needs one visible H1.");
+const headings = [...homepage.body.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+assert.equal(headings.length, 1, "Homepage needs exactly one H1.");
+assert.ok(headings[0][1].replace(/<[^>]*>/g, "").trim(), "Homepage H1 must contain text.");
 assert.ok(
   !homepage.body.includes('type="module"'),
   "Public homepage must remain a static document.",

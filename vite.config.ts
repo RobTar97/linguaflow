@@ -21,7 +21,19 @@ export default defineConfig(({ mode }) => {
         manifest: false,
         workbox: {
           cleanupOutdatedCaches: true,
-          globPatterns: ["**/*.{html,js,css,png,jpg,jpeg,webp,svg,woff2,json}"],
+          // sw.js lives under /app/, while Vite emits files at the site root.
+          modifyURLPrefix: { "": "/" },
+          // Only the learning workspace needs an offline install. Public topic
+          // pages and their social artwork otherwise add hundreds of requests
+          // to the first app visit without being reachable in this SW's scope.
+          globPatterns: [
+            "app/index.html",
+            "assets/**/*.{js,css,woff2,lfpack,json}",
+            "images/*atlas*.webp",
+            "data/*.json",
+            "audio/*.{mp3,ogg,opus,wav,m4a}",
+            "{favicon.svg,icon-192.png,icon-512.png,apple-touch-icon.png}",
+          ],
           navigateFallback: "/app/index.html",
           navigateFallbackAllowlist: [/^\/app(?:\/|$)/],
           runtimeCaching: [

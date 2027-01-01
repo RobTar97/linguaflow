@@ -28,6 +28,7 @@ export function WorkspaceHeader() {
           <button
             key={item.role}
             className={profile.role === item.role ? "active" : ""}
+            aria-current={profile.role === item.role ? "page" : undefined}
             type="button"
             onClick={() => switchRole(item.role)}
           >

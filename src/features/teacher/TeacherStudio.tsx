@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { categoryCopy, localeNames } from "../../content/topics";
+import { PairLink } from "../../ui/TurnCue";
 import type { LanguageCode, Level, RoomSessionMode } from "../../domain/types";
 import { workspaceCopy } from "../../i18n/workspaceCopy";
 import { buildPracticeUrl } from "../../platform/shareLinks";
@@ -92,12 +93,9 @@ export default function TeacherStudio() {
       <main className="teacher-studio">
         <header className="studio-heading">
           <div>
-            <p className="eyebrow">
-              <Presentation size={16} />
-              {copy.teacherStudio}
-            </p>
             <h1>{copy.teacherStudio}</h1>
             <p>{copy.teacherIntro}</p>
+            <PairLink locale={goal.interfaceLocale} target={goal.targetLanguage} />
           </div>
           {activeRoom && canControlActiveRoom ? (
             <button
@@ -144,6 +142,7 @@ export default function TeacherStudio() {
                   key={item.id}
                   type="button"
                   className={selectedTopicId === item.id ? "selected" : ""}
+                  aria-pressed={selectedTopicId === item.id}
                   onClick={() => setSelectedTopicId(item.id)}
                 >
                   <TopicArtwork topic={item} locale={goal.interfaceLocale} />

@@ -1,0 +1,458 @@
+[
+  {
+    "level": "A2",
+    "fixedRoles": true,
+    "title": {
+      "EN": "The island ferry",
+      "PL": "Prom na wyspę",
+      "JA": "島へ行くフェリー"
+    },
+    "goal": {
+      "EN": "Buy a return ticket and check the last ferry back.",
+      "PL": "Kup bilet w obie strony i sprawdź, kiedy odpływa ostatni prom powrotny.",
+      "JA": "往復券を買って、帰りの最終便の時間を確認しよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "When is the next ferry to the island?",
+          "PL": "Kiedy odpływa następny prom na wyspę?",
+          "JA": "島へ行く次のフェリーは何時ですか？"
+        },
+        {
+          "EN": "At ten past nine.",
+          "PL": "O dziewiątej dziesięć.",
+          "JA": "9時10分です。"
+        }
+      ],
+      [
+        {
+          "EN": "How long does it take?",
+          "PL": "Ile trwa rejs?",
+          "JA": "どのくらいかかりますか？"
+        },
+        {
+          "EN": "About twenty minutes.",
+          "PL": "Około dwudziestu minut.",
+          "JA": "20分くらいです。"
+        }
+      ],
+      [
+        {
+          "EN": "Can I buy a return ticket here?",
+          "PL": "Czy kupię tu bilet w obie strony?",
+          "JA": "ここで往復券を買えますか？"
+        },
+        {
+          "EN": "Yes, here you are.",
+          "PL": "Tak, proszę bardzo.",
+          "JA": "はい、どうぞ。"
+        }
+      ],
+      [
+        {
+          "EN": "Which pier do I need?",
+          "PL": "Z którego pomostu odpływa prom?",
+          "JA": "乗り場は何番ですか？"
+        },
+        {
+          "EN": "Pier two, next to the café.",
+          "PL": "Z drugiego, obok kawiarni.",
+          "JA": "カフェの隣の2番乗り場です。"
+        }
+      ],
+      [
+        {
+          "EN": "What time is the last ferry back?",
+          "PL": "O której odpływa ostatni prom powrotny?",
+          "JA": "帰りの最終便は何時ですか？"
+        },
+        {
+          "EN": "It leaves the island at six this evening.",
+          "PL": "Odpływa z wyspy o osiemnastej.",
+          "JA": "島を出るのは夕方6時です。"
+        }
+      ]
+    ]
+  },
+  {
+    "level": "A2",
+    "fixedRoles": true,
+    "title": {
+      "EN": "A loaf for lunch",
+      "PL": "Chleb na lunch",
+      "JA": "お昼のパンを買いに"
+    },
+    "goal": {
+      "EN": "Choose a loaf and ask the baker to slice it.",
+      "PL": "Wybierz chleb i poproś o pokrojenie go.",
+      "JA": "パンを選んで、切ってもらおう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What kind of bread is this?",
+          "PL": "Co to za chleb?",
+          "JA": "これは何のパンですか？"
+        },
+        {
+          "EN": "It’s rye bread.",
+          "PL": "To chleb żytni.",
+          "JA": "ライ麦パンです。"
+        }
+      ],
+      [
+        {
+          "EN": "Do you have a smaller loaf?",
+          "PL": "Czy jest mniejszy bochenek?",
+          "JA": "もう少し小さいのはありますか？"
+        },
+        {
+          "EN": "Yes, this one here.",
+          "PL": "Tak, ten tutaj.",
+          "JA": "はい、こちらです。"
+        }
+      ],
+      [
+        {
+          "EN": "How much is the small one?",
+          "PL": "Ile kosztuje ten mały?",
+          "JA": "小さいのはいくらですか？"
+        },
+        {
+          "EN": "Three euros.",
+          "PL": "Trzy euro.",
+          "JA": "3ユーロです。"
+        }
+      ],
+      [
+        {
+          "EN": "Could you slice it for me?",
+          "PL": "Czy można go pokroić?",
+          "JA": "切ってもらえますか？"
+        },
+        {
+          "EN": "Of course. We can do thick or thin slices.",
+          "PL": "Oczywiście. Możemy pokroić na grube albo cienkie kromki.",
+          "JA": "はい。厚切りと薄切りができます。"
+        }
+      ],
+      [
+        {
+          "EN": "Could I have thin slices, please?",
+          "PL": "Czy mogę prosić o cienkie kromki?",
+          "JA": "薄切りでお願いできますか？"
+        },
+        {
+          "EN": "Sure. I’ll put them in a paper bag.",
+          "PL": "Jasne. Zapakuję je w papierową torbę.",
+          "JA": "はい。紙袋にお入れしますね。"
+        }
+      ]
+    ]
+  },
+  {
+    "level": "A2",
+    "fixedRoles": true,
+    "title": {
+      "EN": "Bags after checkout",
+      "PL": "Bagaż po wymeldowaniu",
+      "JA": "チェックアウト後の荷物"
+    },
+    "goal": {
+      "EN": "Leave two bags at the hotel and find out how to collect them.",
+      "PL": "Zostaw dwie torby w hotelu i dowiedz się, jak je odebrać.",
+      "JA": "ホテルにバッグを二つ預けて、受け取り方を聞こう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Can we leave our bags here after checkout?",
+          "PL": "Czy po wymeldowaniu możemy tu zostawić torby?",
+          "JA": "チェックアウトの後も荷物を預けられますか？"
+        },
+        {
+          "EN": "Yes, we have a room for luggage.",
+          "PL": "Tak, mamy przechowalnię bagażu.",
+          "JA": "はい。荷物を預かる部屋があります。"
+        }
+      ],
+      [
+        {
+          "EN": "Is there a charge for two bags?",
+          "PL": "Czy za dwie torby trzeba zapłacić?",
+          "JA": "バッグが二つだと料金がかかりますか？"
+        },
+        {
+          "EN": "No, it’s free for guests.",
+          "PL": "Nie, dla gości hotelowych to bezpłatne.",
+          "JA": "いいえ。ご宿泊の方は無料です。"
+        }
+      ],
+      [
+        {
+          "EN": "Can we pick them up at four?",
+          "PL": "Czy możemy je odebrać o szesnastej?",
+          "JA": "午後4時に取りに来てもいいですか？"
+        },
+        {
+          "EN": "Yes, any time before eight tonight.",
+          "PL": "Tak, byle przed dwudziestą.",
+          "JA": "はい。夜8時までならいつでも大丈夫です。"
+        }
+      ],
+      [
+        {
+          "EN": "Where should we go when we come back?",
+          "PL": "Dokąd mamy się zgłosić po powrocie?",
+          "JA": "戻ってきたら、どこに行けばいいですか？"
+        },
+        {
+          "EN": "Come back to this desk.",
+          "PL": "Proszę wrócić tutaj, do recepcji.",
+          "JA": "こちらのフロントにお越しください。"
+        }
+      ],
+      [
+        {
+          "EN": "What do we need to show you?",
+          "PL": "Co mamy pokazać?",
+          "JA": "何を見せればいいですか？"
+        },
+        {
+          "EN": "Just this ticket. It’s for both bags.",
+          "PL": "Tylko ten kwitek. Jest na obie torby.",
+          "JA": "この引換券だけです。1枚で二つとも受け取れます。"
+        }
+      ]
+    ]
+  },
+  {
+    "level": "B1",
+    "fixedRoles": true,
+    "title": {
+      "EN": "A leaking bottle",
+      "PL": "Nieszczelna butelka",
+      "JA": "水が漏れるボトル"
+    },
+    "goal": {
+      "EN": "Explain the fault and choose a replacement that fits your bag.",
+      "PL": "Opisz usterkę i wybierz na wymianę butelkę, która zmieści się w torbie.",
+      "JA": "不具合を説明して、バッグに入るボトルに交換してもらおう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What’s wrong with the bottle?",
+          "PL": "Co się dzieje z butelką?",
+          "JA": "ボトルのどこに問題がありますか？"
+        },
+        {
+          "EN": "Water leaks out when I lay it on its side.",
+          "PL": "Kiedy kładę ją na boku, wycieka z niej woda.",
+          "JA": "横にすると水が漏れるんです。"
+        }
+      ],
+      [
+        {
+          "EN": "Does it leak even when the lid is on tight?",
+          "PL": "Czy przecieka nawet po mocnym dokręceniu nakrętki?",
+          "JA": "ふたをしっかり閉めても漏れますか？"
+        },
+        {
+          "EN": "Yes, my notebook got wet this morning.",
+          "PL": "Tak, dziś rano zamókł mi zeszyt.",
+          "JA": "はい。今朝、ノートがぬれてしまいました。"
+        }
+      ],
+      [
+        {
+          "EN": "Do you have the receipt?",
+          "PL": "Czy jest paragon?",
+          "JA": "レシートはお持ちですか？"
+        },
+        {
+          "EN": "Yes, here it is. I’d like to exchange the bottle.",
+          "PL": "Tak, proszę. Chcę wymienić butelkę.",
+          "JA": "はい、これです。ボトルを交換したいんですが。"
+        }
+      ],
+      [
+        {
+          "EN": "We’re out of that model. Would this wider one work?",
+          "PL": "Tego modelu już nie mamy. Może taka szersza butelka?",
+          "JA": "同じ型は品切れです。こちらの太めのタイプはいかがですか？"
+        },
+        {
+          "EN": "I’m afraid it won’t fit in the side pocket of my bag.",
+          "PL": "Obawiam się, że nie zmieści się w bocznej kieszeni torby.",
+          "JA": "バッグの横のポケットに入らなさそうです。"
+        }
+      ],
+      [
+        {
+          "EN": "Would you like to try this narrow one in the pocket?",
+          "PL": "Może sprawdzimy, czy ta wąska się zmieści?",
+          "JA": "こちらの細いタイプをポケットに入れてみますか？"
+        },
+        {
+          "EN": "Yes, thanks. It fits perfectly. I’ll take it.",
+          "PL": "Tak, dziękuję. Pasuje idealnie. Wezmę tę.",
+          "JA": "はい、ありがとうございます。ぴったりです。これにします。"
+        }
+      ]
+    ]
+  },
+  {
+    "level": "B1",
+    "fixedRoles": true,
+    "title": {
+      "EN": "A room above the kitchen",
+      "PL": "Pokój nad kuchnią",
+      "JA": "厨房の真上の部屋"
+    },
+    "goal": {
+      "EN": "Describe a noise problem and arrange a move to a quieter room.",
+      "PL": "Wyjaśnij, skąd dochodzi hałas, i ustal szczegóły zmiany pokoju na cichszy.",
+      "JA": "騒音について説明し、静かな部屋にいつ移れるか相談しよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "How can I help?",
+          "PL": "W czym mogę pomóc?",
+          "JA": "どうなさいましたか？"
+        },
+        {
+          "EN": "Our room is right above the kitchen, and the noise keeps waking us up.",
+          "PL": "Nasz pokój jest tuż nad kuchnią i ciągle budzi nas hałas.",
+          "JA": "部屋が厨房の真上で、音で何度も目が覚めるんです。"
+        }
+      ],
+      [
+        {
+          "EN": "When does the noise start?",
+          "PL": "Od której słychać hałas?",
+          "JA": "何時ごろから音がしますか？"
+        },
+        {
+          "EN": "Around five, when they start getting breakfast ready.",
+          "PL": "Około piątej, kiedy zaczynają przygotowywać śniadanie.",
+          "JA": "朝食の準備が始まる朝5時ごろです。"
+        }
+      ],
+      [
+        {
+          "EN": "Would you like a room facing the garden instead?",
+          "PL": "Może w zamian pokój z oknami na ogród?",
+          "JA": "庭に面したお部屋に変更しましょうか？"
+        },
+        {
+          "EN": "Yes, as long as it doesn’t cost extra.",
+          "PL": "Tak, jeśli nie trzeba dopłacać.",
+          "JA": "はい。追加料金がかからないならお願いします。"
+        }
+      ],
+      [
+        {
+          "EN": "It’s the same price. Can you move at noon?",
+          "PL": "Cena jest taka sama. Czy mogą się państwo przenieść w południe?",
+          "JA": "料金は同じです。お昼の12時に移れますか？"
+        },
+        {
+          "EN": "We’ll be out until three. Could we move then?",
+          "PL": "Wrócimy dopiero o piętnastej. Czy możemy się wtedy przenieść?",
+          "JA": "午後3時まで出かけるので、戻ってからでもいいですか？"
+        }
+      ],
+      [
+        {
+          "EN": "That’s fine. Can you stop by reception for the new key?",
+          "PL": "Oczywiście. Czy mogą państwo podejść do recepcji po nowy klucz?",
+          "JA": "大丈夫です。新しい鍵をフロントまで取りに来ていただけますか？"
+        },
+        {
+          "EN": "Yes, we’ll come straight here when we get back.",
+          "PL": "Tak, po powrocie przyjdziemy prosto tutaj.",
+          "JA": "はい。戻ったらすぐにこちらに寄ります。"
+        }
+      ]
+    ]
+  },
+  {
+    "level": "B1",
+    "fixedRoles": true,
+    "title": {
+      "EN": "A cancelled walking tour",
+      "PL": "Odwołany spacer z przewodnikiem",
+      "JA": "中止になった街歩きツアー"
+    },
+    "goal": {
+      "EN": "Find an alternative tour that ends before your bus leaves.",
+      "PL": "Znajdź inną wycieczkę, która skończy się przed odjazdem autobusu.",
+      "JA": "バスの出発に間に合う別のツアーを探そう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Why was this morning’s walking tour cancelled?",
+          "PL": "Dlaczego odwołano poranny spacer z przewodnikiem?",
+          "JA": "今朝の街歩きツアーはどうして中止になったんですか？"
+        },
+        {
+          "EN": "The river flooded the path we usually take.",
+          "PL": "Rzeka zalała ścieżkę, którą zwykle chodzimy.",
+          "JA": "川の水があふれて、いつもの道が水につかってしまったんです。"
+        }
+      ],
+      [
+        {
+          "EN": "Is there another tour we could join today?",
+          "PL": "Czy możemy się dziś wybrać na inną wycieczkę?",
+          "JA": "今日参加できる別のツアーはありますか？"
+        },
+        {
+          "EN": "There’s a tour of the old town at one.",
+          "PL": "O trzynastej zaczyna się zwiedzanie starówki.",
+          "JA": "午後1時から旧市街を巡るツアーがあります。"
+        }
+      ],
+      [
+        {
+          "EN": "Our bus leaves at three. When does the tour finish?",
+          "PL": "Nasz autobus odjeżdża o piętnastej. Kiedy kończy się wycieczka?",
+          "JA": "午後3時のバスに乗るんですが、ツアーは何時に終わりますか？"
+        },
+        {
+          "EN": "At half past two, by the clock tower.",
+          "PL": "O czternastej trzydzieści przy wieży zegarowej.",
+          "JA": "2時半に時計台の前で解散です。"
+        }
+      ],
+      [
+        {
+          "EN": "How far is it from the tower to the bus stop on foot?",
+          "PL": "Ile się idzie od wieży do przystanku autobusowego?",
+          "JA": "時計台からバス停まで歩いてどのくらいですか？"
+        },
+        {
+          "EN": "It’s a ten-minute walk if you go through the market.",
+          "PL": "Przez targ idzie się dziesięć minut.",
+          "JA": "市場を通れば10分です。"
+        }
+      ],
+      [
+        {
+          "EN": "That gives us enough time. Can we use our original tickets?",
+          "PL": "W takim razie zdążymy. Czy możemy skorzystać z biletów na poranny spacer?",
+          "JA": "それなら間に合いますね。朝のツアーのチケットはそのまま使えますか？"
+        },
+        {
+          "EN": "Yes, just show them to the guide at the start.",
+          "PL": "Tak, wystarczy je pokazać przewodnikowi na początku wycieczki.",
+          "JA": "はい。出発前にガイドに見せてください。"
+        }
+      ]
+    ]
+  }
+]

@@ -2,6 +2,10 @@ import type { Locale } from "../domain/types";
 
 export const workspaceCopy = {
   EN: {
+    saveWord: "Save word",
+    privateNote: "Private topic note",
+    notePlaceholder: "Keep an idea, useful phrase, or question…",
+    notePrivacy: "Stored on this device. Included when you export your learner data.",
     practice: "Practice",
     teach: "Teach",
     join: "Join room",
@@ -112,6 +116,10 @@ export const workspaceCopy = {
     openSourceBeta: "Open-source release",
   },
   PL: {
+    saveWord: "Zapisz słowo",
+    privateNote: "Prywatna notatka",
+    notePlaceholder: "Zapisz pomysł, przydatny zwrot lub pytanie…",
+    notePrivacy: "Zapisane na tym urządzeniu. Uwzględniane przy eksporcie danych ucznia.",
     practice: "Ćwicz",
     teach: "Prowadź",
     join: "Dołącz do pokoju",
@@ -222,6 +230,10 @@ export const workspaceCopy = {
     openSourceBeta: "Wydanie open source",
   },
   JA: {
+    saveWord: "単語を保存",
+    privateNote: "自分用のメモ",
+    notePlaceholder: "アイデア、便利な表現、質問を残しましょう…",
+    notePrivacy: "この端末に保存されます。学習データのエクスポートに含まれます。",
     practice: "練習する",
     teach: "教える",
     join: "ルームに参加",

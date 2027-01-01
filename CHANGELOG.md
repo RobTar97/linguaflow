@@ -4,47 +4,31 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+## 0.6.0 — 2027-01-01
+
+Pair practice doubles in size, the homepage tells its story as you scroll, and getting
+started takes one screen. This release also replaces every picture, adds a launch film
+and clears all known dependency vulnerabilities.
+
 ### Added
 
-- A new launch film in the style of the homepage: animated in 3D, with the app's real
-  card, voices in all three languages and captions. Its full source is in
-  `scripts/film/`.
+- 24 more pair activities in English, Polish and Japanese, for a total of 48 in six
+  groups with 240 questions. Feelings & friends and Work & study are new.
+- An activity chooser with level filter, random pick and finished marks, links to
+  a single activity, a recap after the last turn, and arrow-key navigation.
+- Follow-up cards that suggest one more question for the listener, in pair
+  practice and in self-paced sessions.
 - A scroll-driven picnic scene on the homepage, rendered in Blender from original
   geometry and animated with CSS only. It has a complete static version for
   reduced motion and older browsers, and scripts to rebuild it.
-- 24 more pair activities in English, Polish and Japanese, for a total of 48 in six
-  groups with 240 questions. Feelings & friends and Work & study are new.
-- Follow-up cards that suggest one more question for the listener, in pair
-  practice and in self-paced sessions.
-- An activity chooser with level filter, random pick and finished marks, links to
-  a single activity, a recap after the last turn, and arrow-key navigation.
-- A design system guide and shared tokens for fonts, type sizes and colors, with
-  tests for contrast and stray colors.
-- A pair-activity guide and an issue form for wording, readings and levels.
-- Versioned `.lfpack` curriculum archives with bounded ZIP parsing, manifest
-  and semantic validation, CLI build/validate commands, and IndexedDB install.
-- A public account-free contributor preview for learner, teacher, provenance,
-  review, and print views.
-- Baseline facilitation guides for all 48 core topics, learner-owned JSON
-  import/export, private notes, vocabulary bookmarks, and printable lessons.
-- A scoped offline application shell, installed-pack access, connectivity and
-  update notices, and bounded imported-topic snapshots for online live rooms.
-
-### Fixed
-
-- Search engines and link previews get the real address of the live site instead of a
-  placeholder.
-- Opening a practice link works for people who last used LinguaFlow as a teacher or a
-  student, and its languages and level are kept after a refresh.
-- Room options were covered by a floating button in the teacher studio.
-- The learner header overlapped its search box on medium-sized screens.
-- All known vulnerabilities in development dependencies (`npm audit` reports none).
-- Twelve topics showed the artwork of another topic in the app.
-- Japanese vocabulary was padded twice in practice sessions and live rooms.
-- Polish and Japanese labels were cut off on small phones in the category list and
-  live-room steps, and live rooms were wider than a 320px screen in Polish.
-- Corrected furigana for counters, dates, times and context-dependent words in
-  existing and new Japanese text, and added word spacing to romaji.
+- A 26-second launch film in the same style, with the app's real card, voices in all
+  three languages and captions. Its full source is in `scripts/film/`.
+- Facilitation guides for all 48 topics, private notes, vocabulary bookmarks,
+  printable lessons, and import and export of a learner's own data as JSON.
+- Portable `.lfpack` topic packs: commands to build and validate them, installation in
+  the browser, and a public preview for contributors that needs no account.
+- The app works offline after the first visit, with notices for lost connections and
+  updates. Topics from installed packs also work in live rooms.
 
 ### Changed
 
@@ -55,57 +39,43 @@ All notable project changes are documented here.
   level, instead of only the one or two at that exact level.
 - Teachers create a room right after picking a topic. Name, languages, level and format
   moved into Room options.
-- A shorter README, and no more obsolete screenshots, plans or dated review reports.
 - Every topic and category has a new picture in the toy style of the homepage
-  scene, and no two topics share one. The teachers page and link preview match.
-  Pictures keep their proportions instead of being stretched to fit the card.
-- The app, homepage and topic pages now share one typeface, Rubik, served from
-  this site, and one palette built around the logo's cobalt. Small text grew from
-  as little as 8px to at least 13px, and labels are no longer uppercase.
-- README screenshots show the current design.
-- The homepage markup and stylesheet moved to `scripts/landing/`.
+  scene, and no two topics share one. Pictures keep their proportions.
+- The app, homepage and topic pages share one typeface, Rubik, served from this site,
+  and one palette built around the logo's cobalt. Small text is at least 13px.
 - Faster on phones: pair practice, setup and joining a room no longer wait for the topic
-  library, and the animation library is a third smaller. The total JavaScript budget is
-  200 KiB gzip, down from 208.
-- Rebuilt the public homepage as a faster editorial speaking experience with a
-  single multilingual motion signature, clearer role paths, fewer dashboard
-  patterns, stronger accessibility, and responsive layouts.
-- Landing-page role choices carry into setup.
-- The JavaScript-free landing visual system is emitted as a cacheable static
-  stylesheet; the total CSS budget is 16 KiB gzip while the combined document
-  asset budget remains 200 KiB gzip.
-- Polished public-page typography and navigation, learner category browsing,
-  mobile search, touch targets, focus indicators, and mobile teacher setup.
-- Replaced practice, filter, and mobile topic overlays with native dialogs for
-  Escape dismissal, background isolation, and focus restoration. Added localized
-  note labels and exposed selected navigation, role, level, and bookmark states.
-- Reduced the offline installation from 232 files / 4.85 MB to 44 files / 1.77 MB
-  by excluding public curriculum pages and their separate illustrations. Added
-  an offline-download budget and included modulepreloads in initial JS checks.
-- Updated vulnerable development dependencies and the Vitest runner; the full
-  dependency audit reports no known vulnerabilities as of 2026-10-03.
-- Updated release smoke checks for semantic headings and working skip links.
+  library, and the animation library is a third smaller. All JavaScript together is
+  limited to 200 KiB gzip, and the first load to 90 KiB.
+- The offline download shrank from 4.85 MB to about 2.3 MB.
+- Practice, filters and topics on phones open in native dialogs that close with Escape
+  and return focus.
 
-- Hardened topic-pack archive, metadata, learner-data import, installed-version,
-  and imported-room-snapshot validation; added local pack removal and clearer
-  contributor-preview accessibility and failure states.
-- The total lazy JavaScript budget is 204 KiB gzip to include portable archive,
-  hardened data import, and offline modules; the stricter 90 KiB initial budget
-  is unchanged and the current entry is below 70 KiB.
+### Fixed
+
+- Search engines and link previews get the real address of the live site instead of a
+  placeholder.
+- Opening a practice link works for people who last used LinguaFlow as a teacher or a
+  student, and its languages and level are kept after a refresh.
+- Room options were covered by a floating button in the teacher studio.
+- The learner header overlapped its search box on medium-sized screens.
+- Twelve topics showed the artwork of another topic in the app.
+- Polish and Japanese labels were cut off on small phones in the category list and
+  live-room steps, and live rooms were wider than a 320px screen in Polish.
+- Corrected furigana for counters, dates, times and context-dependent words in
+  existing and new Japanese text, and added word spacing to romaji.
+
+### Security
+
+- All known vulnerabilities in dependencies are resolved. `npm audit` reports none.
+- Stricter validation of topic packs, learner-data imports and topic copies sent to
+  live rooms.
 
 ### Documentation
 
-- Added a landing-page experience contract covering hierarchy, visual and
-  motion rules, onboarding continuity, performance limits, and release QA.
-- Added a task-oriented documentation index, an open-platform capability and
-  extension guide, and a north-star community product vision.
-- Reframed the roadmap around versioned topic packs, contributor preview,
-  transparent review metadata, teaching portability, learner-owned data, and
-  self-hosting diagnostics.
-- Aligned product, architecture, governance, support, and contribution guides
-  around explicit proposal states and compatibility rules.
-- Added a provider-neutral, draft-first BYOK AI authoring proposal and ADR with
-  explicit credential, privacy, validation, provenance, and human-review gates.
+- A shorter README with current screenshots, a documentation index, and guides for
+  design, pair activities, topic packs and extending the platform.
+- An issue form for wording, readings and levels.
+- A draft proposal for AI-assisted authoring with your own key. Nothing of it is built.
 
 ## 0.5.0 — 2026-08-04
 

@@ -8,9 +8,9 @@ whether the room follows a structured sequence.
 
 ## Send self-paced practice
 
-1. Complete setup as **Teacher**.
-2. Choose the support language, target language, and CEFR level.
-3. Select a topic and review its target-language questions.
+1. On the first screen, choose **I’m teaching**.
+2. Select a topic. Open **Room options** to change the languages or level.
+3. Review its questions in the practice language.
 4. Choose **Copy practice link**.
 5. Send the link through your normal classroom channel.
 
@@ -44,14 +44,12 @@ build a lesson on it.
 
 ## Prepare a live room
 
-1. Complete setup as **Teacher**.
-2. Confirm the support language, target language, and CEFR level in the header.
-3. Choose a recommended topic.
-4. Set a clear room name.
-5. Confirm which topic language is the target. The other becomes support.
-6. Choose **Guided training** or **Shared question**.
-7. Create the room and share **Copy invite link**. The short code remains
-   available as a fallback.
+1. Choose a topic. Topics at your class's level come first.
+2. Press **Create teaching room**. It starts as guided training, named after the topic.
+3. Share **Copy invite link**. Students who open it only type their name. The short
+   code works as a fallback.
+
+Open **Room options** before step 2 to change the name, languages, level or format.
 
 The topic preview updates to the selected target language so the primary prompt
 is visible before the room starts.

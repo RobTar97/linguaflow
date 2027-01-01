@@ -42,7 +42,7 @@ export default function TeacherStudio() {
   const [selectedTopicId, setSelectedTopicId] = useState(
     recommended[0]?.id ?? catalog.all()[0].id,
   );
-  const [roomName, setRoomName] = useState("Conversation practice");
+  const [roomName, setRoomName] = useState("");
   const [targetLanguage, setTargetLanguage] = useState<LanguageCode>(
     goal.targetLanguage,
   );
@@ -157,113 +157,23 @@ export default function TeacherStudio() {
               </div>
             </div>
             <div className="room-form">
-              <label>
-                <span>{copy.roomName}</span>
-                <input
-                  value={roomName}
-                  onChange={(event) => setRoomName(event.target.value)}
-                />
-              </label>
-              <div className="room-form-grid">
-                <label>
-                  <span>{copy.targetLanguage}</span>
-                  <select
-                    value={targetLanguage}
-                    onChange={(event) => {
-                      const next = event.target.value as LanguageCode;
-                      setTargetLanguage(next);
-                      setSupportLanguage(
-                        topic.languages.find((language) => language !== next)!,
-                      );
-                    }}
-                  >
-                    {topic.languages.map((language) => (
-                      <option key={language} value={language}>
-                        {localeNames[language]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  <span>{copy.nativeLanguage}</span>
-                  <select
-                    value={supportLanguage}
-                    onChange={(event) =>
-                      setSupportLanguage(event.target.value as LanguageCode)
-                    }
-                  >
-                    {topic.languages
-                      .filter((language) => language !== targetLanguage)
-                      .map((language) => (
-                        <option key={language} value={language}>
-                          {localeNames[language]}
-                        </option>
-                      ))}
-                  </select>
-                </label>
-                <label>
-                  <span>{copy.level}</span>
-                  <select
-                    value={level}
-                    onChange={(event) => setLevel(event.target.value as Level)}
-                  >
-                    {["A1", "A2", "B1", "B2", "C1"].map((item) => (
-                      <option key={item} value={item}>
-                        {item}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-              <fieldset className="session-mode-picker">
-                <legend>{copy.sessionMode}</legend>
-                <div className="session-mode-options">
-                  <label
-                    className={
-                      sessionMode === "guided-training" ? "selected" : ""
-                    }
-                  >
-                    <input
-                      type="radio"
-                      name="session-mode"
-                      value="guided-training"
-                      checked={sessionMode === "guided-training"}
-                      onChange={() => setSessionMode("guided-training")}
-                    />
-                    <span className="session-mode-icon">
-                      <Presentation size={17} />
-                    </span>
-                    <span>
-                      <strong>{copy.guidedTraining}</strong>
-                      <small>{copy.guidedTrainingHint}</small>
-                    </span>
-                  </label>
-                  <label
-                    className={
-                      sessionMode === "shared-question" ? "selected" : ""
-                    }
-                  >
-                    <input
-                      type="radio"
-                      name="session-mode"
-                      value="shared-question"
-                      checked={sessionMode === "shared-question"}
-                      onChange={() => setSessionMode("shared-question")}
-                    />
-                    <span className="session-mode-icon is-neutral">
-                      <MessageCircle size={17} />
-                    </span>
-                    <span>
-                      <strong>{copy.sharedQuestion}</strong>
-                      <small>{copy.sharedQuestionHint}</small>
-                    </span>
-                  </label>
-                </div>
-              </fieldset>
+              <button
+                className="primary-button"
+                type="button"
+                onClick={handleCreateRoom}
+                disabled={creating}
+              >
+                {creating ? (
+                  <LoaderCircle className="spin-icon" size={18} />
+                ) : null}
+                {creating ? copy.creatingRoom : copy.createRoom}
+                {!creating ? <ArrowRight size={18} /> : null}
+              </button>
+              {roomError ? <p className="form-error" role="alert">{roomError}</p> : null}
               <div className="room-facts">
                 <span>
                   <Languages size={15} />
-                  {supportLanguage} → {targetLanguage}
+                  {supportLanguage} → {targetLanguage} · {level}
                 </span>
                 <span>
                   <Clock3 size={15} /> 15–25 min
@@ -272,6 +182,114 @@ export default function TeacherStudio() {
                   <Users size={15} /> 2–12
                 </span>
               </div>
+              <details className="room-options">
+                <summary>{copy.roomOptions}</summary>
+                <label>
+                  <span>{copy.roomName}</span>
+                  <input
+                    value={roomName}
+                    maxLength={60}
+                    placeholder={topic.title[goal.interfaceLocale]}
+                    onChange={(event) => setRoomName(event.target.value)}
+                  />
+                </label>
+                <div className="room-form-grid">
+                  <label>
+                    <span>{copy.roomTarget}</span>
+                    <select
+                      value={targetLanguage}
+                      onChange={(event) => {
+                        const next = event.target.value as LanguageCode;
+                        setTargetLanguage(next);
+                        setSupportLanguage(
+                          topic.languages.find((language) => language !== next)!,
+                        );
+                      }}
+                    >
+                      {topic.languages.map((language) => (
+                        <option key={language} value={language}>
+                          {localeNames[language]}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    <span>{copy.roomSupport}</span>
+                    <select
+                      value={supportLanguage}
+                      onChange={(event) =>
+                        setSupportLanguage(event.target.value as LanguageCode)
+                      }
+                    >
+                      {topic.languages
+                        .filter((language) => language !== targetLanguage)
+                        .map((language) => (
+                          <option key={language} value={language}>
+                            {localeNames[language]}
+                          </option>
+                        ))}
+                    </select>
+                  </label>
+                  <label>
+                    <span>{copy.roomLevel}</span>
+                    <select
+                      value={level}
+                      onChange={(event) => setLevel(event.target.value as Level)}
+                    >
+                      {["A1", "A2", "B1", "B2", "C1"].map((item) => (
+                        <option key={item} value={item}>
+                          {item}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+                <fieldset className="session-mode-picker">
+                  <legend>{copy.sessionMode}</legend>
+                  <div className="session-mode-options">
+                    <label
+                      className={
+                        sessionMode === "guided-training" ? "selected" : ""
+                      }
+                    >
+                      <input
+                        type="radio"
+                        name="session-mode"
+                        value="guided-training"
+                        checked={sessionMode === "guided-training"}
+                        onChange={() => setSessionMode("guided-training")}
+                      />
+                      <span className="session-mode-icon">
+                        <Presentation size={17} />
+                      </span>
+                      <span>
+                        <strong>{copy.guidedTraining}</strong>
+                        <small>{copy.guidedTrainingHint}</small>
+                      </span>
+                    </label>
+                    <label
+                      className={
+                        sessionMode === "shared-question" ? "selected" : ""
+                      }
+                    >
+                      <input
+                        type="radio"
+                        name="session-mode"
+                        value="shared-question"
+                        checked={sessionMode === "shared-question"}
+                        onChange={() => setSessionMode("shared-question")}
+                      />
+                      <span className="session-mode-icon is-neutral">
+                        <MessageCircle size={17} />
+                      </span>
+                      <span>
+                        <strong>{copy.sharedQuestion}</strong>
+                        <small>{copy.sharedQuestionHint}</small>
+                      </span>
+                    </label>
+                  </div>
+                </fieldset>
+              </details>
               {topic.facilitation ? <details className="facilitation-notes">
                 <summary>{notes[0]}</summary>
                 <div className="lesson-sheet">
@@ -286,39 +304,18 @@ export default function TeacherStudio() {
                   <button className="secondary-button no-print" type="button" onClick={() => window.print()}>{notes[6]}</button>
                 </div>
               </details> : null}
-              <div className="teaching-paths">
-                <div>
-                  <strong>{copy.selfPaced}</strong>
-                  <span>{copy.selfPacedHint}</span>
-                  <button
-                    className="secondary-button"
-                    type="button"
-                    onClick={() => void copyPracticeLink()}
-                  >
-                    {practiceCopied ? <Check size={17} /> : <Link2 size={17} />}
-                    {practiceCopied
-                      ? copy.practiceLinkCopied
-                      : copy.copyPracticeLink}
-                  </button>
-                </div>
-                <div>
-                  <strong>{copy.liveTogether}</strong>
-                  <span>{copy.liveTogetherHint}</span>
-                </div>
+              <div className="self-paced">
+                <strong>{copy.selfPaced}</strong>
+                <span>{copy.selfPacedHint}</span>
+                <button
+                  className="secondary-button"
+                  type="button"
+                  onClick={() => void copyPracticeLink()}
+                >
+                  {practiceCopied ? <Check size={17} /> : <Link2 size={17} />}
+                  {practiceCopied ? copy.practiceLinkCopied : copy.copyPracticeLink}
+                </button>
               </div>
-              <button
-                className="primary-button"
-                type="button"
-                onClick={handleCreateRoom}
-                disabled={creating}
-              >
-                {creating ? (
-                  <LoaderCircle className="spin-icon" size={18} />
-                ) : null}
-                {creating ? copy.creatingRoom : copy.createRoom}
-                {!creating ? <ArrowRight size={18} /> : null}
-              </button>
-              {roomError ? <p className="form-error" role="alert">{roomError}</p> : null}
             </div>
           </aside>
         </div>

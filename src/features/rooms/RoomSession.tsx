@@ -13,7 +13,8 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
+import * as m from "framer-motion/m";
 import { TurnCue } from "../../ui/TurnCue";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { categoryCopy } from "../../content/topics";
@@ -27,6 +28,7 @@ import {
 import { createConversationSession } from "../../domain/conversationSession";
 import { workspaceCopy, type WorkspaceCopy } from "../../i18n/workspaceCopy";
 import { motionEaseInOut, questionVariants } from "../../motion/presets";
+import { MotionFeatures } from "../../motion/MotionFeatures";
 import { buildJoinUrl } from "../../platform/shareLinks";
 import { roomService, type RoomConnectionStatus } from "../../platform/roomService";
 import { soundEffects } from "../../platform/soundEffects";
@@ -35,7 +37,11 @@ import { JapaneseText } from "../../ui/JapaneseText";
 import { useLearningWorkspace } from "../../workspace/context";
 import { useTopicLibrary } from "../../packs/libraryContext";
 
-export default function RoomSession({ mode }: { mode: "teacher" | "student" }) {
+export default function RoomPage(props: { mode: "teacher" | "student" }) {
+  return <MotionFeatures><RoomSession {...props} /></MotionFeatures>;
+}
+
+function RoomSession({ mode }: { mode: "teacher" | "student" }) {
   const { catalog } = useTopicLibrary();
   const {
     profile,
@@ -108,7 +114,7 @@ export default function RoomSession({ mode }: { mode: "teacher" | "student" }) {
   if (!topic && !snapshot) {
     return (
       <div className="workspace-page">
-        <WorkspaceHeader />
+        <WorkspaceHeader focused={mode === "student"} />
         <main className="empty-state" role="alert">
           <h1>Topic pack required</h1>
           <p>This room uses a topic pack that is not installed on this device.</p>
@@ -214,7 +220,7 @@ export default function RoomSession({ mode }: { mode: "teacher" | "student" }) {
 
   return (
     <div className="workspace-page">
-      <WorkspaceHeader />
+      <WorkspaceHeader focused={mode === "student"} />
       <main className="room-session-page">
         <header className="room-session-header">
           <div>
@@ -239,7 +245,7 @@ export default function RoomSession({ mode }: { mode: "teacher" | "student" }) {
               <span className="session-mode-badge">{sessionLabel}</span>
             </p>
           </div>
-          <div className="room-code-card">
+          {mode === "teacher" && <div className="room-code-card">
             <span>{copy.roomCode}</span>
             <strong>{activeRoom.code}</strong>
             <div>
@@ -252,7 +258,7 @@ export default function RoomSession({ mode }: { mode: "teacher" | "student" }) {
                 {copied === "code" ? copy.copied : copy.copyCode}
               </button>
             </div>
-          </div>
+          </div>}
         </header>
 
         <div className="room-session-layout">
@@ -298,7 +304,7 @@ export default function RoomSession({ mode }: { mode: "teacher" | "student" }) {
                   : copy.currentQuestion
               }
             >
-              <motion.span
+              <m.span
                 style={{ transformOrigin: "left center" }}
                 animate={{
                   transform: `scaleX(${guided?.progress ?? sharedView.progress})`,
@@ -317,7 +323,7 @@ export default function RoomSession({ mode }: { mode: "teacher" | "student" }) {
               {displayedQuestion && questionIndex !== null && (!guided || (guided.status === "active" && guided.step.kind === "practice")) &&
                 <TurnCue turn={questionIndex} locale={profile!.goal.interfaceLocale} />}
               <div aria-live="polite" aria-atomic="true">
-                <motion.p
+                <m.p
                   key={`${questionIndex}-${guided?.status ?? "shared"}`}
                   variants={questionVariants(Boolean(reduceMotion))}
                   initial="hidden"
@@ -331,7 +337,7 @@ export default function RoomSession({ mode }: { mode: "teacher" | "student" }) {
                   ) : (
                     copy.trainingLobby
                   )}
-                </motion.p>
+                </m.p>
               </div>
               {guided ? (
                 <p className="training-state-hint">

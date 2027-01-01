@@ -1,13 +1,14 @@
 # Learner guide
 
-![Language setup separates interface, support, and target languages](../artifacts/linguaflow-language-setup-v2.png)
+![One setup screen with language, translations, level and way to practise](../artifacts/linguaflow-language-setup-v2.png)
 
 ## Independent practice
 
-1. Choose **Practice independently** during setup.
-2. Select the language used for help and the language you want to speak.
-3. Choose your current CEFR level.
-4. Browse recommended topics or change the filters.
+1. On the first screen, choose the language you want to speak, the language for
+   translations and your level. LinguaFlow suggests the first two from your browser.
+2. Keep **On my own** selected and press **Start**.
+3. Browse the topics. Those at your level come first, followed by the nearest levels.
+4. Narrow the list by category, level or language pair if you need to.
 5. Open a card to preview its prompt, follow-ups, and vocabulary.
 6. Save useful topics or start a guided conversation.
 
@@ -69,7 +70,7 @@ classroom nickname rather than sensitive personal information.
 
 ## Choosing your languages
 
-- Pick the language you understand best as **support language**.
+- Pick the language you understand best under **Show translations in**.
 - Pick the language you want to produce as **target language**.
 - Pick whichever interface language makes navigation easiest.
 

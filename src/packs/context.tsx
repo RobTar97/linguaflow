@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { createTopicCatalog } from "../catalog/createTopicCatalog";
 import { topicsFromInstalledPack } from "./normalize";
-import { inspectTopicPackArchive } from "./intake";
 import { topicPackRepository } from "./repository";
 import type { InstalledPackRecord } from "./types";
 import { TopicLibraryContext, type TopicLibraryValue } from "./libraryContext";
@@ -25,7 +24,8 @@ export function TopicLibraryProvider({ children }: { children: ReactNode }) {
       import("./bundled"),
     ]).then(async ([records, core, bundled]) => {
       const approved = await Promise.all(bundled.bundledPackUrls.map(async (url) => {
-        const response = await fetch(url);
+        // The archive reader only loads when there is an archive to read.
+        const [response, { inspectTopicPackArchive }] = await Promise.all([fetch(url), import("./intake")]);
         const result = response.ok
           ? inspectTopicPackArchive(new Uint8Array(await response.arrayBuffer()))
           : null;
@@ -65,6 +65,5 @@ export function TopicLibraryProvider({ children }: { children: ReactNode }) {
     async remove(key) { await topicPackRepository.remove(key); await refresh(); },
   }), [activeBundledPacks, catalog, packs, ready, refresh]);
 
-  if (!ready) return <main className="route-loading" role="status"><span aria-hidden="true" />LinguaFlow</main>;
   return <TopicLibraryContext.Provider value={value}>{children}</TopicLibraryContext.Provider>;
 }

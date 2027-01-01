@@ -17,8 +17,8 @@ import { secureRandomInt } from "../platform/secureRandom";
 import { readShareIntent } from "../platform/shareLinks";
 import { useTopicLibrary } from "../packs/libraryContext";
 import { LearningWorkspaceContext } from "./context";
+import { profileFromLink, startingGoal } from "./firstVisit";
 import {
-  workspaceDefaults,
   type LearningWorkspaceValue,
   type ExtendedWorkspaceRoute,
   type WorkspaceRoute,
@@ -39,7 +39,8 @@ function createRoomCode() {
 }
 
 function initialProfile() {
-  return browserStorage.get<WorkspaceProfile | null>(PROFILE_KEY, null);
+  return browserStorage.get<WorkspaceProfile | null>(PROFILE_KEY, null) ??
+    profileFromLink(window.location.search, navigator.language);
 }
 
 function initialActiveRoom() {
@@ -50,7 +51,7 @@ function initialRoute(
   profile: WorkspaceProfile | null,
   activeRoom: LearningRoom | null = null,
 ): WorkspaceRoute {
-  if (!profile?.setupComplete) return "setup";
+  if (!profile || (!profile.setupComplete && profile.role !== "student")) return "setup";
   if (readShareIntent()?.kind === "join" && !activeRoom) return "join";
   if (profile.role === "teacher") {
     return activeRoom && roomService.canControl(activeRoom.code)
@@ -113,14 +114,15 @@ export function LearningWorkspaceProvider({ children }: { children: ReactNode })
             ({
               name: "",
               role,
-              goal: workspaceDefaults.goal,
-              setupComplete: true,
+              goal: startingGoal(navigator.language),
+              setupComplete: false,
             } satisfies WorkspaceProfile);
           const next = { ...base, role };
           browserStorage.set(PROFILE_KEY, next);
           return next;
         });
-        setRoute(role === "teacher" ? "teacher" : role === "student" ? "join" : "explore");
+        // Students who came in through a room haven't chosen their own languages yet.
+        setRoute(role === "student" ? "join" : !profile?.setupComplete ? "setup" : role === "teacher" ? "teacher" : "explore");
       },
       navigate: setRoute,
       toggleSaved(topicId) {

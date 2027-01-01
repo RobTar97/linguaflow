@@ -13,7 +13,8 @@ import {
   SlidersHorizontal,
   X,
 } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, useReducedMotion } from "framer-motion";
+import * as m from "framer-motion/m";
 import {
   startTransition,
   useMemo,
@@ -36,6 +37,7 @@ import {
   motionEaseInOut,
   questionVariants,
 } from "../../motion/presets";
+import { MotionFeatures } from "../../motion/MotionFeatures";
 import { readShareIntent } from "../../platform/shareLinks";
 import { soundEffects } from "../../platform/soundEffects";
 import { Modal } from "../../ui/Modal";
@@ -62,6 +64,10 @@ function pairForLanguages(first: Locale, second: Locale) {
       return languages.includes(first) && languages.includes(second);
     }) ?? "EN-PL"
   );
+}
+
+function levelGap(a: Level, b: Level) {
+  return Math.abs(levels.indexOf(a) - levels.indexOf(b));
 }
 
 function topicUnit(n: number, locale: Locale) {
@@ -104,13 +110,11 @@ function ExploreExperience() {
   const activeSupportLanguage =
     practiceIntent?.supportLanguage ?? goal.nativeLanguage;
   const [selectedId, setSelectedId] = useState(
-    practiceIntent?.topicId ?? topics[0].id,
+    practiceIntent?.topicId ?? "",
   );
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Category | "all">("all");
-  const [level, setLevel] = useState<Level | "all">(
-    practiceIntent?.level ?? goal.level,
-  );
+  const [level, setLevel] = useState<Level | "all">("all");
   const [pair, setPair] = useState<(typeof pairs)[number] | "all">(
     pairForLanguages(activeSupportLanguage, activeTargetLanguage),
   );
@@ -144,8 +148,9 @@ function ExploreExperience() {
       targetLanguage: second as Locale | undefined,
       savedIds: new Set(savedIds),
       savedOnly: view === "saved",
-    });
-  }, [catalog, category, level, pair, query, savedIds, view]);
+    // Topics at the learner's level come first, then the nearest levels.
+    }).sort((a, b) => levelGap(a.level, goal.level) - levelGap(b.level, goal.level));
+  }, [catalog, category, goal.level, level, pair, query, savedIds, view]);
 
   const selected =
     visibleTopics.find((topic) => topic.id === selectedId) ??
@@ -160,7 +165,7 @@ function ExploreExperience() {
 
   function clearFilters() {
     setCategory("all");
-    setLevel(goal.level);
+    setLevel("all");
     setPair(pairForLanguages(goal.nativeLanguage, goal.targetLanguage));
     setQuery("");
   }
@@ -283,7 +288,7 @@ function ExploreExperience() {
 
           <AnimatePresence mode="sync" initial={false}>
             {visibleTopics.length ? (
-              <motion.div
+              <m.div
                 key="topic-results"
                 className="topic-grid"
                 variants={contentListVariants}
@@ -312,7 +317,7 @@ function ExploreExperience() {
                     />
                   ))}
                 </AnimatePresence>
-              </motion.div>
+              </m.div>
             ) : (
               <EmptyState
                 key="empty-results"
@@ -663,7 +668,7 @@ function TopicCard({
 }) {
   const reduceMotion = useReducedMotion();
   return (
-    <motion.article
+    <m.article
       variants={contentItemVariants(Boolean(reduceMotion), motionIndex)}
       initial="hidden"
       animate="visible"
@@ -706,7 +711,7 @@ function TopicCard({
       >
         <Bookmark size={18} fill={saved ? "currentColor" : "none"} />
       </button>
-    </motion.article>
+    </m.article>
   );
 }
 
@@ -748,7 +753,7 @@ function TopicDetail({
 
   return (
     <AnimatePresence mode="sync">
-      <motion.div
+      <m.div
         key={topic.id}
         className="detail-panel"
         initial={{
@@ -891,7 +896,7 @@ function TopicDetail({
             {saved ? copy.savedLabel : copy.save}
           </button>
         </div>
-      </motion.div>
+      </m.div>
     </AnimatePresence>
   );
 }
@@ -907,7 +912,7 @@ function EmptyState({
 }) {
   const reduceMotion = useReducedMotion();
   return (
-    <motion.div
+    <m.div
       className="empty-state"
       initial={{ opacity: 0, transform: reduceMotion ? "none" : "scale(0.99)" }}
       animate={{
@@ -925,7 +930,7 @@ function EmptyState({
       <button className="secondary-button" type="button" onClick={onAction}>
         {saved ? copy.browseAction : copy.clear}
       </button>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -936,7 +941,7 @@ function MobileFilters({
   const reduceMotion = useReducedMotion();
   return (
     <Modal className="sheet-backdrop" label={props.copy.filters} onClose={onClose}>
-      <motion.div
+      <m.div
         className="filter-sheet"
         initial={{ transform: reduceMotion ? "none" : "translateY(100%)" }}
         animate={{ transform: "none" }}
@@ -955,7 +960,7 @@ function MobileFilters({
           <Check size={18} />
           {props.copy.filters}
         </button>
-      </motion.div>
+      </m.div>
     </Modal>
   );
 }
@@ -982,7 +987,7 @@ function ConversationMode({
 
   return (
     <Modal className="session-backdrop" label={topic.title[locale]} onClose={onClose}>
-      <motion.section
+      <m.section
         className="session-panel"
         initial={{
           opacity: 0,
@@ -1024,7 +1029,7 @@ function ConversationMode({
             </strong>
           </div>
           <div className="progress-track">
-            <motion.span
+            <m.span
               style={{ transformOrigin: "left center" }}
               animate={{
                 transform: `scaleX(${sessionView.progress})`,
@@ -1046,7 +1051,7 @@ function ConversationMode({
           <span>
             {copy.question} {sessionView.index + 1}
           </span>
-            <motion.p
+            <m.p
               key={questionIndex}
               variants={questionVariants(Boolean(reduceMotion))}
               initial="hidden"
@@ -1054,7 +1059,7 @@ function ConversationMode({
               exit="exit"
             >
               <JapaneseText text={sessionView.question.target} language={questionLocale} />
-            </motion.p>
+            </m.p>
           {sessionView.question.support ? (
             <details className="session-support" key={`support-${questionIndex}`}>
               <summary>{workspaceCopy[locale].supportTranslation}</summary>
@@ -1104,9 +1109,11 @@ function ConversationMode({
             {sessionView.isLast ? <Check size={18} /> : <ArrowRight size={18} />}
           </button>
         </div>
-      </motion.section>
+      </m.section>
     </Modal>
   );
 }
 
-export default ExploreExperience;
+export default function ExplorePage() {
+  return <MotionFeatures><ExploreExperience /></MotionFeatures>;
+}

@@ -5,11 +5,9 @@ import { fileURLToPath } from "node:url";
 
 const DIST_DIR = fileURLToPath(new URL("../dist/", import.meta.url));
 const limits = {
-  // Includes every lazy workspace (the pair chooser and its follow-up cards
-  // added 4 KiB in 0.6), Japanese reading support, hardened import
-  // validators, and the offline update client. The initial-load cap below stays
-  // intentionally tighter because learners do not download every lazy route.
-  javascriptGzip: 208 * 1024,
+  // Every script the app can load, including screens most people never open.
+  // The cap below is the one learners feel on a first visit.
+  javascriptGzip: 200 * 1024,
   initialJavascriptGzip: 90 * 1024,
   // Includes the interactive workspace stylesheet and the cacheable,
   // JavaScript-free public landing-page stylesheet.

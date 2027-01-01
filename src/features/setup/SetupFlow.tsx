@@ -1,321 +1,121 @@
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  GraduationCap,
-  Presentation,
-  Users,
-} from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useState } from "react";
-import { useEffect } from "react";
+import { ArrowRight } from "lucide-react";
+import { useEffect, useState } from "react";
 import { localeNames } from "../../content/topics";
-import type {
-  LanguageCode,
-  Level,
-  Locale,
-  WorkspaceRole,
-} from "../../domain/types";
-import { workspaceCopy } from "../../i18n/workspaceCopy";
-import { motionEase } from "../../motion/presets";
-import { AmicroFadeUp } from "../../motion/AmicroFadeUp";
-import { readEntryRole, readShareIntent } from "../../platform/shareLinks";
+import type { LanguageCode, Level, Locale } from "../../domain/types";
+import { levelNames, workspaceCopy } from "../../i18n/workspaceCopy";
+import { readEntryRole } from "../../platform/shareLinks";
 import { soundEffects } from "../../platform/soundEffects";
-import { useLearningWorkspace } from "../../workspace/context";
-import { workspaceDefaults } from "../../workspace/contracts";
 import { Brand } from "../../ui/Brand";
+import { useLearningWorkspace } from "../../workspace/context";
+import { startingGoal } from "../../workspace/firstVisit";
 
 const languages = Object.keys(localeNames) as LanguageCode[];
 const cefrLevels: Level[] = ["A1", "A2", "B1", "B2", "C1"];
 
-const roleOptions = [
-  {
-    role: "learner" as const,
-    icon: GraduationCap,
-    title: "learner" as const,
-    body: "learnerBody" as const,
-  },
-  {
-    role: "teacher" as const,
-    icon: Presentation,
-    title: "teacher" as const,
-    body: "teacherBody" as const,
-  },
-  {
-    role: "student" as const,
-    icon: Users,
-    title: "student" as const,
-    body: "studentBody" as const,
-  },
-];
+interface ChoiceProps<T extends string> {
+  label: string;
+  options: readonly (readonly [T, string])[];
+  value: T;
+  onChange: (value: T) => void;
+}
 
+function Choice<T extends string>({ label, options, value, onChange }: ChoiceProps<T>) {
+  return (
+    <fieldset className="choice">
+      <legend>{label}</legend>
+      <div>
+        {options.map(([key, name]) => (
+          <button key={key} type="button" aria-pressed={value === key} onClick={() => onChange(key)}>
+            {name}
+          </button>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+/** One screen, already filled in with a sensible guess. */
 export default function SetupFlow() {
-  const { profile, completeSetup } = useLearningWorkspace();
-  const shareIntent = readShareIntent();
-  const practiceIntent = shareIntent?.kind === "practice" ? shareIntent : null;
-  const entryRole = readEntryRole();
-  const [step, setStep] = useState(0);
-  const [name, setName] = useState(profile?.name ?? "");
-  const [role, setRole] = useState<WorkspaceRole>(
-    profile?.role ??
-      (shareIntent?.kind === "join" ? "student" : entryRole ?? "learner"),
+  const { profile, completeSetup, switchRole } = useLearningWorkspace();
+  const [goal, setGoal] = useState(() => profile?.goal ?? startingGoal(navigator.language));
+  const [way, setWay] = useState<"alone" | "pair" | "teach">(
+    (profile?.role ?? readEntryRole()) === "teacher" ? "teach" : "alone",
   );
-  const [interfaceLocale, setInterfaceLocale] = useState<Locale>(
-    profile?.goal.interfaceLocale ?? languages.find(l => l.toLowerCase() === navigator.language.slice(0,2)) ?? workspaceDefaults.goal.interfaceLocale,
-  );
-  const [nativeLanguage, setNativeLanguage] = useState<LanguageCode>(
-    profile?.goal.nativeLanguage ??
-      practiceIntent?.supportLanguage ??
-      workspaceDefaults.goal.nativeLanguage,
-  );
-  const [targetLanguage, setTargetLanguage] = useState<LanguageCode>(
-    profile?.goal.targetLanguage ??
-      practiceIntent?.targetLanguage ??
-      workspaceDefaults.goal.targetLanguage,
-  );
-  const [level, setLevel] = useState<Level>(
-    profile?.goal.level ??
-      practiceIntent?.level ??
-      workspaceDefaults.goal.level,
-  );
-  const reduceMotion = useReducedMotion();
-  const copy = workspaceCopy[interfaceLocale];
-  const stepLabels = [copy.profileStep, copy.languagesStep, copy.readyStep];
+  const copy = workspaceCopy[goal.interfaceLocale];
 
   useEffect(() => {
-    document.documentElement.lang = interfaceLocale.toLowerCase();
-  }, [interfaceLocale]);
+    document.documentElement.lang = goal.interfaceLocale.toLowerCase();
+  }, [goal.interfaceLocale]);
 
-  function setNative(next: LanguageCode) {
-    setNativeLanguage(next);
-    if (next === targetLanguage) {
-      setTargetLanguage(
-        languages.find((language) => language !== next) ?? "EN",
-      );
-    }
-  }
-
-  function setTarget(next: LanguageCode) {
-    setTargetLanguage(next);
-    if (next === nativeLanguage) {
-      setNativeLanguage(
-        languages.find((language) => language !== next) ?? "PL",
-      );
-    }
+  function setTarget(targetLanguage: LanguageCode) {
+    setGoal({
+      ...goal,
+      targetLanguage,
+      // Swapping keeps both answers useful when someone picks the language they read.
+      nativeLanguage: goal.nativeLanguage === targetLanguage ? goal.targetLanguage : goal.nativeLanguage,
+    });
   }
 
   function finish() {
     soundEffects.play("action-success");
     completeSetup({
-      name: name.trim() || (role === "teacher" ? "Teacher" : "Learner"),
-      role,
+      name: profile?.name ?? "",
+      role: way === "teach" ? "teacher" : "learner",
       setupComplete: true,
-      goal: {
-        interfaceLocale,
-        nativeLanguage,
-        targetLanguage,
-        level,
-      },
+      goal,
     });
+    if (way === "pair") location.assign(`/app/?pair=1&lang=${goal.targetLanguage}`);
   }
 
   return (
     <main className="setup-shell">
       <header className="setup-header">
-        <Brand />
-        <span>{copy.openSourceBeta}</span>
+        <a href="/"><Brand /></a>
+        <label className="compact-locale-select">
+          <span className="sr-only">{copy.interfaceLanguage}</span>
+          <select
+            value={goal.interfaceLocale}
+            onChange={(event) => setGoal({ ...goal, interfaceLocale: event.target.value as Locale })}
+          >
+            {languages.map((code) => <option key={code} value={code}>{localeNames[code]}</option>)}
+          </select>
+        </label>
       </header>
-      <AmicroFadeUp className="setup-card-motion">
-        <section className="setup-card">
-          <ol className="setup-progress" aria-label={`Step ${step + 1} of 3`}>
-            {stepLabels.map((label, item) => (
-              <li
-                key={label}
-                className={step >= item ? "active" : ""}
-                aria-current={step === item ? "step" : undefined}
-              >
-                <span>{item + 1}</span>
-                <small>{label}</small>
-              </li>
-            ))}
-          </ol>
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={step}
-              className="setup-step"
-              initial={{
-                opacity: 0,
-                transform: reduceMotion ? "none" : "translateY(10px)",
-              }}
-              animate={{ opacity: 1, transform: "none" }}
-              exit={{
-                opacity: 0,
-                transform: reduceMotion ? "none" : "translateY(-8px)",
-              }}
-              transition={{ duration: 0.16, ease: motionEase }}
-            >
-              {step === 0 ? (
-                <>
-                  <h1>{copy.welcome}</h1>
-                  <p className="setup-lead">{copy.welcomeBody}</p>
-                  <label className="setup-field">
-                    <span>{copy.yourName}</span>
-                    <input
-                      autoComplete="given-name"
-                      maxLength={60}
-                      value={name}
-                      onChange={(event) => setName(event.target.value)}
-                      placeholder={role === "teacher" ? "Kasia" : "Alex"}
-                    />
-                  </label>
-                  <p className="setup-privacy-note">{copy.privacyNote}</p>
-                  <fieldset className="role-options">
-                    <legend>{copy.chooseRole}</legend>
-                    {roleOptions.map((option) => {
-                      const Icon = option.icon;
-                      return (
-                        <button
-                          key={option.role}
-                          type="button"
-                          className={role === option.role ? "selected" : ""}
-                          aria-pressed={role === option.role}
-                          onClick={() => setRole(option.role)}
-                        >
-                          <span className="role-icon">
-                            <Icon size={22} />
-                          </span>
-                          <span>
-                            <strong>{copy[option.title]}</strong>
-                            <small>{copy[option.body]}</small>
-                          </span>
-                          {role === option.role ? <Check size={19} /> : null}
-                        </button>
-                      );
-                    })}
-                  </fieldset>
-                </>
-              ) : null}
-
-              {step === 1 ? (
-                <>
-                  <h1>{copy.languageSetupTitle}</h1>
-                  <p className="setup-lead">{copy.languageSetupBody}</p>
-                  <div className="language-setup-grid">
-                    <label className="setup-field">
-                      <span>{copy.interfaceLanguage}</span>
-                      <select
-                        value={interfaceLocale}
-                        onChange={(event) =>
-                          setInterfaceLocale(event.target.value as Locale)
-                        }
-                      >
-                        {languages.map((language) => (
-                          <option key={language} value={language}>
-                            {localeNames[language]}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    <label className="setup-field">
-                      <span>{copy.nativeLanguage}</span>
-                      <small>{copy.nativeHint}</small>
-                      <select
-                        value={nativeLanguage}
-                        onChange={(event) =>
-                          setNative(event.target.value as LanguageCode)
-                        }
-                      >
-                        {languages.map((language) => (
-                          <option key={language} value={language}>
-                            {localeNames[language]}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    <label className="setup-field target-field">
-                      <span>{copy.targetLanguage}</span>
-                      <small>{copy.targetHint}</small>
-                      <select
-                        value={targetLanguage}
-                        onChange={(event) =>
-                          setTarget(event.target.value as LanguageCode)
-                        }
-                      >
-                        {languages.map((language) => (
-                          <option
-                            key={language}
-                            value={language}
-                            disabled={language === nativeLanguage}
-                          >
-                            {localeNames[language]}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  </div>
-                  <fieldset className="level-picker">
-                    <legend>{copy.level}</legend>
-                    {cefrLevels.map((item) => (
-                      <button
-                        key={item}
-                        type="button"
-                        className={level === item ? "selected" : ""}
-                        aria-pressed={level === item}
-                        onClick={() => setLevel(item)}
-                      >
-                        {item}
-                      </button>
-                    ))}
-                    <small>{copy.levelHint}</small>
-                  </fieldset>
-                </>
-              ) : null}
-
-              {step === 2 ? (
-                <div className="setup-confirmation">
-                  <span className="confirmation-mark">
-                    <Check size={30} />
-                  </span>
-                  <h1>{copy.confirmTitle}</h1>
-                  <p>{copy.confirmBody}</p>
-                  <div className="goal-confirmation">
-                    <span>{localeNames[nativeLanguage]}</span>
-                    <ArrowRight size={22} />
-                    <strong>{localeNames[targetLanguage]}</strong>
-                    <span className="level-tag">{level}</span>
-                  </div>
-                  <div className="confirmation-role">
-                    {copy[role === "learner" ? "learner" : role]}
-                  </div>
-                </div>
-              ) : null}
-            </motion.div>
-          </AnimatePresence>
-
-          <footer className="setup-actions">
-            {step > 0 ? (
-              <button
-                className="secondary-button"
-                type="button"
-                onClick={() => setStep(step - 1)}
-              >
-                <ArrowLeft size={18} />
-                {copy.back}
-              </button>
-            ) : (
-              <span />
-            )}
-            <button
-              className="primary-button"
-              type="button"
-              onClick={() => (step === 2 ? finish() : setStep(step + 1))}
-            >
-              {step === 2 ? copy.saveSetup : copy.continue}
-              {step === 2 ? <Check size={18} /> : <ArrowRight size={18} />}
-            </button>
-          </footer>
-        </section>
-      </AmicroFadeUp>
+      <section className="setup-card">
+        <h1>{copy.setupTitle}</h1>
+        <Choice
+          label={copy.targetLanguage}
+          options={languages.map((code) => [code, localeNames[code]])}
+          value={goal.targetLanguage}
+          onChange={setTarget}
+        />
+        <Choice
+          label={copy.nativeLanguage}
+          options={languages.filter((code) => code !== goal.targetLanguage).map((code) => [code, localeNames[code]])}
+          value={goal.nativeLanguage}
+          onChange={(nativeLanguage) => setGoal({ ...goal, nativeLanguage })}
+        />
+        <Choice
+          label={`${copy.level}: ${levelNames[goal.interfaceLocale][goal.level]}`}
+          options={cefrLevels.map((level) => [level, level])}
+          value={goal.level}
+          onChange={(level) => setGoal({ ...goal, level })}
+        />
+        <Choice
+          label={copy.chooseRole}
+          options={[["alone", copy.learner], ["pair", copy.pair], ["teach", copy.teacher]]}
+          value={way}
+          onChange={setWay}
+        />
+        <button className="primary-button" type="button" onClick={finish}>
+          {copy.start}
+          <ArrowRight size={18} />
+        </button>
+        <p>
+          {copy.privacyNote}{" "}
+          <button type="button" className="text-button" onClick={() => switchRole("student")}>{copy.haveCode}</button>
+        </p>
+      </section>
     </main>
   );
 }

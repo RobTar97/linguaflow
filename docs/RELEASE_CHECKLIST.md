@@ -44,7 +44,7 @@
 - [ ] `npm run smoke:deployment -- https://canonical-origin.example` passes
       after deployment.
 - [ ] Manifest, Apple touch icon, 192px icon, 512px icon, teacher illustration,
-      and all 36 topic illustration crops load with expected content types.
+      and all 48 topic illustrations load with expected content types.
 - [ ] Unknown routes return 404; `/api` and room links are noindexed.
 - [ ] Canonical, EN/PL/JA/x-default hreflang, and JSON-LD pass representative
       source and rendered-page checks.

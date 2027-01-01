@@ -10,9 +10,9 @@ concept artwork as product evidence.
 |---|---|---|
 | Product captures | `artifacts/` | Capture from the real application at the documented viewport. Do not retouch controls or invent states. |
 | Public illustrations | `public/images/` | No embedded text, flags as language shorthand, third-party marks, or unlicensed characters. Record how the image was produced. |
-| Topic crops | `public/images/topics/` | Derived from the approved 4 × 3 atlases. Keep the `atlas-{atlas}-{index}.jpg` mapping stable. |
+| Topic pictures | `public/images/topics/` | One picture per topic and category, in the shared toy style. See [Topic and category pictures](#topic-and-category-pictures). |
 | Install icons | `public/icon-*.png`, `public/apple-touch-icon.png` | Export from `public/favicon.svg`; do not redraw the brand mark with a generative model. |
-| Social preview | `public/og-image-v2.jpg` | 1280 × 640 and safe for a centered social crop. Update metadata and documentation together. |
+| Social preview | `public/og-image-v3.jpg` | The homepage scene at 1280 × 640, safe for a centered social crop. Update metadata and documentation together. |
 
 ## Picnic scene and activity props
 
@@ -32,38 +32,44 @@ License.
 [Rebuild instructions](LANDING_PAGE.md#rebuild-the-images) are in the landing-page
 guide. These images are decorative and use empty alternative text.
 
-## Current generated training illustration
+## Topic and category pictures
 
-`public/images/linguaflow-guided-session-720.webp` and
-`public/images/linguaflow-guided-session-1200.webp` were generated for LinguaFlow
-on 2026-08-04 with the built-in OpenAI image-generation workflow. The existing
-category atlas and social preview were used only as style references. It is an
-illustration, not a screenshot of the application.
+Every picture belongs to the world of the homepage scene: small toy objects, and
+the blue and mint speech bubbles instead of people. There are no human figures,
+so nothing suggests that one nationality speaks one language.
 
-Final prompt:
+The pictures were generated for LinguaFlow on 2027-01-01 with the built-in image
+tool of OpenAI's Codex CLI. The only reference images were our own Blender
+renders: the six activity props and the homepage scene. The exact wording is in
+the repository:
 
-> Create a polished 16:9 illustration of one language teacher guiding a
-> structured online conversation training session with three adult learners.
-> Show a shared progression from warm-up to discussion to reflection in the
-> established warm, hand-painted LinguaFlow style. Use cream, orange, cobalt,
-> lavender, and natural green. Include no text, letters, logos, flags,
-> watermarks, children, duplicated faces, extra limbs, or simulated product UI.
+| File | Contents |
+|---|---|
+| [`scripts/topic-art/style.txt`](../scripts/topic-art/style.txt) | The style shared by every picture |
+| [`scripts/topic-art/sheets.json`](../scripts/topic-art/sheets.json) | What each picture shows, six per sheet |
+| [`scripts/topic-art/pack.py`](../scripts/topic-art/pack.py) | Cuts the sheets and writes the files below |
 
-The responsive WebP exports are 1200 × 675 (approximately 71 KB) and 720 × 405
-(approximately 34 KB). The teacher-page alternative text is: “A language
-teacher guiding three adult learners through a structured online conversation
-session.”
+| Output | Size | Use |
+|---|---|---|
+| `art-{atlas}-{index}.webp` | 440 × 440, transparent | The app, on a tint that follows the category |
+| `art-{atlas}-{index}.jpg` | 960 × 504 | Public topic pages and link previews |
+| `category-{index}.webp` | 240 × 240, transparent | The category list |
 
-## Topic illustration derivatives
+`{atlas}` and `{index}` are the `atlas` and `artIndex` of the topic. A test checks
+that every topic has a picture of its own.
 
-The three 1448 × 1086 topic atlases contain twelve 362 × 362 cells each. The
-36 optimized crops in `public/images/topics/` expose those existing artworks to
-public topic pages as ordinary images and `ImageObject` schema. They are not 36
-new compositions. The interactive application continues to use the atlases to
-avoid many small requests.
+To add or replace a picture:
 
-Artwork must fill its cell to the edge. The white frames in the third atlas were
-cropped out in January 2027, and its crops were exported again from the result.
+1. Describe it in `sheets.json`. Use one clear idea and two to four large objects.
+2. Generate a 3 × 2 sheet at 1536 × 1024 with a transparent background. Send
+   `style.txt`, the six descriptions, and `public/images/picnic/` as references.
+3. Look at it at 48 pixels wide. Reject brand-like stripes, recognizable
+   products, letters, flags and extra limbs.
+4. Put the sheets in one folder and run `python scripts/topic-art/pack.py folder`.
+
+`public/images/linguaflow-class-720.webp` and `-1200.webp` on the teachers page
+were made the same way: Blue stands at a board with three circles and teaches a
+mint, a yellow and a red speech bubble.
 
 ## Product capture specification
 

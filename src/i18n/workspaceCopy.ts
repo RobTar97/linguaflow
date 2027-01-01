@@ -238,7 +238,7 @@ export const workspaceCopy = {
     teach: "教える",
     join: "ルームに参加",
     setup: "学習設定",
-    welcome: "LinguaFlowへようこそ",
+    welcome: "LinguaFlow へようこそ",
     welcomeBody:
       "学習目標を設定すると、レベルに合ったトピック、質問、サポート単語が表示されます。",
     profileStep: "使い方",

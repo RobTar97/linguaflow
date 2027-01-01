@@ -30,7 +30,6 @@ All notable project changes are documented here.
 ### Fixed
 
 - Twelve topics showed the artwork of another topic in the app.
-- Removed the white frames from twelve topic illustrations.
 - Japanese vocabulary was padded twice in practice sessions and live rooms.
 - Polish and Japanese labels were cut off on small phones in the category list and
   live-room steps, and live rooms were wider than a 320px screen in Polish.
@@ -39,6 +38,9 @@ All notable project changes are documented here.
 
 ### Changed
 
+- Every topic and category has a new picture in the toy style of the homepage
+  scene, and no two topics share one. The teachers page and link preview match.
+  Pictures keep their proportions instead of being stretched to fit the card.
 - The app, homepage and topic pages now share one typeface, Rubik, served from
   this site, and one palette built around the logo's cobalt. Small text grew from
   as little as 8px to at least 13px, and labels are no longer uppercase.

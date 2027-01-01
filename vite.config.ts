@@ -30,7 +30,7 @@ export default defineConfig(({ mode }) => {
             "app/index.html",
             "assets/**/*.{js,css,woff2,lfpack,json}",
             "fonts/*.woff2",
-            "images/*atlas*.webp",
+            "images/topics/*.webp",
             "images/picnic/prop-*.webp",
             "data/*.json",
             "audio/*.{mp3,ogg,opus,wav,m4a}",

@@ -165,7 +165,7 @@ for (const file of topicPages) {
     html,
     /<img class="feature-visual topic-visual" src="([^"]+)"/i,
   );
-  if (!/^\/images\/topics\/atlas-[123]-(?:[0-9]|1[01])\.jpg$/.test(imagePath)) {
+  if (!/^\/images\/topics\/art-[1234]-(?:[0-9]|1[01])\.jpg$/.test(imagePath)) {
     failures.push(`${name}: missing a valid topic illustration path.`);
   } else {
     topicImagePaths.add(imagePath);
@@ -175,9 +175,9 @@ for (const file of topicPages) {
   }
 }
 
-if (topicImagePaths.size !== 36) {
+if (topicImagePaths.size !== 48) {
   failures.push(
-    `Expected 36 original topic illustration assets, found ${topicImagePaths.size}.`,
+    `Expected 48 original topic illustration assets, found ${topicImagePaths.size}.`,
   );
 }
 

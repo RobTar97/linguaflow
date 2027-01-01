@@ -15,12 +15,12 @@ export const contentCounts = {
 const layers = ["clouds", "far", "mid", "near", "front"] as const;
 
 const picks: [Group, string, string, string][] = [
-  ["everyday", "Everyday plans", "#fee0d6", "Pack a picnic, invent a pet or settle a deadline."],
-  ["play", "Imagine &amp; play", "#f6e7c3", "Draw a secret hat or run a café on the moon."],
-  ["feelings", "Feelings &amp; friends", "#ffdfe2", "Say no kindly, or make an apology that helps."],
-  ["travel", "Travel &amp; services", "#d0edfe", "Catch the island ferry or report a leaking bottle."],
-  ["work", "Work &amp; study", "#e1e7fe", "Cancel a meeting or give feedback on a first draft."],
-  ["civic", "Community decisions", "#caf3e0", "Share one room between two clubs, or plan a bus stop."],
+  ["everyday", "Everyday plans", "var(--tint-1)", "Pack a picnic, invent a pet or settle a deadline."],
+  ["play", "Imagine &amp; play", "var(--tint-2)", "Draw a secret hat or run a café on the moon."],
+  ["feelings", "Feelings &amp; friends", "var(--tint-3)", "Say no kindly, or make an apology that helps."],
+  ["travel", "Travel &amp; services", "var(--tint-4)", "Catch the island ferry or report a leaking bottle."],
+  ["work", "Work &amp; study", "var(--tint-5)", "Cancel a meeting or give feedback on a first draft."],
+  ["civic", "Community decisions", "var(--tint-6)", "Share one room between two clubs, or plan a bus stop."],
 ];
 
 function picture(name: string, size: [number, number]) {

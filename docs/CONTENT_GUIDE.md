@@ -14,7 +14,7 @@ Each topic in `src/content` contains:
 - localized title, description, and main prompt;
 - at least five localized follow-up questions;
 - five or six localized vocabulary concepts;
-- an artwork atlas and cell index.
+- an `atlas` and `artIndex` that name its picture.
 
 The current editorial standard is five or six follow-ups and five vocabulary
 concepts in English, Polish, and Japanese. The public catalog contains 48
@@ -130,15 +130,11 @@ even a small one.
 
 ## Adding artwork
 
-Topic artwork uses a 4 × 3 atlas. Set `atlas` to `1`, `2`, or `3` and `artIndex` from
-`0` through `11`. Artwork should remain legible in both 16:9 cards and wider
-detail crops. Avoid embedded text, flags as language shorthand, logos, and
-stereotyped cultural imagery.
-
-The build exposes approved atlas cells as optimized 362 × 362 topic images for
-the public search pages. Do not edit those derived files independently. Update
-the atlas and regenerate all affected cells so the application card, public
-page, schema, and social metadata remain consistent. See
+Every topic has its own picture. Choose an unused `atlas` (`1` to `4`) and
+`artIndex` (`0` to `11`), and add `art-{atlas}-{index}.webp` and `.jpg` to
+`public/images/topics/`. Pictures use the toy style of the homepage and show
+objects or the speech-bubble characters, not people. Avoid text, flags as
+language shorthand, logos, and stereotyped cultural imagery. See
 [`ASSETS.md`](ASSETS.md) for naming, provenance, optimization, accessibility,
 and screenshot requirements.
 

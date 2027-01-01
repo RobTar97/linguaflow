@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { topicCatalog, topicCategories } from "./topicCatalog";
 import type { LanguageCode, Level } from "../domain/types";
@@ -18,11 +18,13 @@ const pairs: Array<[LanguageCode, LanguageCode]> = [
 const levels: Level[] = ["A1", "A2", "B1", "B2", "C1"];
 
 describe("topicCatalog", () => {
-  it("lets the atlas choose the picture, not the cell color", () => {
-    // An image on .art-N outranks [data-atlas] and shows the wrong topic artwork.
-    const css = readFileSync("src/styles/app.css", "utf8");
-    expect(css).toMatch(/\.topic-art\[data-atlas="3"\]/);
-    expect(css).not.toMatch(/\.topic-art\.art-\d+[^}]*background-image/);
+  it("gives every topic its own picture", () => {
+    const pictures = topicCatalog.all().map((topic) => `art-${topic.atlas ?? 1}-${topic.artIndex}`);
+    expect(new Set(pictures).size).toBe(pictures.length);
+    for (const picture of pictures) {
+      expect(existsSync(`public/images/topics/${picture}.webp`), picture).toBe(true);
+      expect(existsSync(`public/images/topics/${picture}.jpg`), picture).toBe(true);
+    }
   });
 
   it("contains a healthy starter library", () => {

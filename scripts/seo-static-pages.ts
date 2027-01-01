@@ -151,7 +151,7 @@ function staticStyles() {
     .site-header{position:relative;z-index:10}.brand{color:var(--ink);font-size:1.25rem;font-weight:700;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}.brand:before{content:"";display:inline-block;width:1.8em;height:1.8em;margin-right:6px;vertical-align:middle;background:url(/favicon.svg) center/contain no-repeat}.brand span{color:var(--brand)}
     nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}nav a{min-height:44px;padding:10px 12px;border-radius:999px;color:var(--ink-2);font-size:.9rem;font-weight:500;text-decoration:none}nav a:hover{color:var(--ink);background:var(--brand-soft)}main{padding:42px 0 64px}.eyebrow{color:var(--brand);font-size:var(--text-sm);font-weight:700;}
     h1{max-width:850px;margin:.2em 0;font-size:clamp(2rem,6vw,4.3rem);line-height:1.05;letter-spacing:-.02em}h2{margin-top:2.4rem;line-height:1.2}
-    .lede{max-width:760px;color:var(--ink-2);font-size:1.15rem}.feature-visual{display:block;width:100%;height:auto;margin:28px 0;border:1px solid var(--border);border-radius:24px;background:#fff;box-shadow:0 16px 42px rgb(14 26 61/.08)}.topic-visual{width:min(100%,544px)}.meta,.card,.prompt,.cta{border:1px solid var(--border);border-radius:18px;background:#fff;box-shadow:0 10px 32px rgb(14 26 61/.05)}
+    .lede{max-width:760px;color:var(--ink-2);font-size:1.15rem}.feature-visual{display:block;width:100%;height:auto;margin:28px 0;border:1px solid var(--border);border-radius:24px;background:#fff;box-shadow:0 16px 42px rgb(14 26 61/.08)}.topic-visual{width:min(100%,720px)}.meta,.card,.prompt,.cta{border:1px solid var(--border);border-radius:18px;background:#fff;box-shadow:0 10px 32px rgb(14 26 61/.05)}
     .meta{display:flex;gap:12px;flex-wrap:wrap;padding:14px 18px}.meta span{font-weight:600}.prompt{padding:22px;font-size:1.15rem}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px}.card{display:block;padding:18px;color:inherit;text-decoration:none}.card:hover{border-color:var(--brand)}
     .card strong{display:block;margin-bottom:6px}.card small{color:var(--ink-3)}.questions li,.steps li{margin:.65rem 0}.vocab{width:100%;table-layout:fixed;overflow-wrap:anywhere;border-collapse:collapse}.vocab th,.vocab td{padding:10px;border-bottom:1px solid var(--border);text-align:left}
@@ -180,8 +180,8 @@ function documentShell(options: {
     options;
   const canonical = `${baseUrl}${canonicalPath}`;
   const image = options.image ?? {
-    path: "/og-image-v2.jpg",
-    alt: "LinguaFlow multilingual conversation practice workspace",
+    path: "/og-image-v3.jpg",
+    alt: "Two speech-bubble characters share a picnic. One asks: What fruit should we bring?",
     width: 1280,
     height: 640,
   };
@@ -299,7 +299,7 @@ function practiceUrl(baseUrl: string, topic: Topic) {
 }
 
 function topicImagePath(topic: Topic) {
-  return `/images/topics/atlas-${topic.atlas ?? 1}-${topic.artIndex}.jpg`;
+  return `/images/topics/art-${topic.atlas ?? 1}-${topic.artIndex}.jpg`;
 }
 
 function topicPage(baseUrl: string, topic: Topic, locale: Locale) {
@@ -349,8 +349,8 @@ function topicPage(baseUrl: string, topic: Topic, locale: Locale) {
         "@id": `${canonical}#image`,
         contentUrl: imageUrl,
         caption: imageAlt,
-        width: 362,
-        height: 362,
+        width: 960,
+        height: 504,
       },
       {
         "@type": "BreadcrumbList",
@@ -405,7 +405,7 @@ function topicPage(baseUrl: string, topic: Topic, locale: Locale) {
       <p class="eyebrow">${escapeHtml(categoryCopy[topic.category][locale])}</p>
       <h1>${escapeHtml(topic.title[locale])}</h1>
       <p class="lede">${escapeHtml(topic.description[locale])}</p>
-      <img class="feature-visual topic-visual" src="${imagePath}" width="362" height="362" alt="${escapeHtml(imageAlt)}" loading="eager" fetchpriority="high" />
+      <img class="feature-visual topic-visual" src="${imagePath}" width="960" height="504" alt="${escapeHtml(imageAlt)}" loading="eager" fetchpriority="high" />
       <div class="meta">
         <span>${copy.level}: ${topic.level}</span>
         <span>${copy.languagePair}: ${escapeHtml(languagePair)}</span>
@@ -451,7 +451,7 @@ function topicPage(baseUrl: string, topic: Topic, locale: Locale) {
     alternates: alternateLinks(baseUrl, topic),
     body,
     schema,
-    image: { path: imagePath, alt: imageAlt, width: 362, height: 362 },
+    image: { path: imagePath, alt: imageAlt, width: 960, height: 504 },
     twitterCard: "summary",
   });
 }
@@ -742,7 +742,7 @@ export function seoStaticPages(baseUrlValue: string): Plugin {
           "Prepare English, Polish, and Japanese speaking lessons with free CEFR-level conversation questions, practice links, and synchronized classroom rooms.",
           "Conversation questions and live rooms for language teachers",
           `<p class="lede">LinguaFlow gives language teachers a searchable library of CEFR-level conversation material and two simple ways to share it: independent practice links and synchronized live rooms.</p>
-          <picture><source media="(max-width: 720px)" srcset="/images/linguaflow-guided-session-720.webp" /><img class="feature-visual" src="/images/linguaflow-guided-session-1200.webp" width="1200" height="675" alt="A language teacher guiding three adult learners through a structured online conversation session" loading="eager" fetchpriority="high" decoding="async" /></picture>
+          <picture><source media="(max-width: 720px)" srcset="/images/linguaflow-class-720.webp" /><img class="feature-visual" src="/images/linguaflow-class-1200.webp" width="1200" height="675" alt="A blue speech-bubble teacher shows three learners the steps of a lesson on a board" loading="eager" fetchpriority="high" decoding="async" /></picture>
           <h2>Prepare a speaking activity</h2><p>Choose one of 48 real-life topics or an installed portable topic pack, set the support and target languages, and select a level from A1 to C1. Each core topic includes a central question, at least five follow-up prompts, vocabulary, timing, objectives, warm-up guidance, and difficulty adaptations. Lesson notes have a print layout and installed content remains available during low connectivity.</p>
           <h2>Send self-paced conversation practice</h2><p>A practice link preserves the topic, language direction, and CEFR level without creating a shared learner record. Each student moves through the questions independently. This is useful for homework, tutoring preparation, language exchange, and groups working at different speeds.</p>
           <h2>Guide a synchronized classroom room</h2><p>Create a room, share its short code or invite link, and advance one question for everyone. Students join with a display name and do not need an account. Temporary connection loss falls back to periodic refresh, and rooms expire after eight hours. The teacher can end a room immediately.</p>
@@ -750,8 +750,8 @@ export function seoStaticPages(baseUrlValue: string): Plugin {
           <p><a class="button" href="${baseUrl}/app/">Open the teacher workspace</a></p>`,
           "WebPage",
           {
-            path: "/images/linguaflow-guided-session-1200.webp",
-            alt: "A language teacher guiding three adult learners through a structured online conversation session",
+            path: "/images/linguaflow-class-1200.webp",
+            alt: "A blue speech-bubble teacher shows three learners the steps of a lesson on a board",
             width: 1200,
             height: 675,
           },

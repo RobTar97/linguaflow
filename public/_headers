@@ -28,7 +28,7 @@
 /data/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
-/og-image-v2.jpg
+/og-image-v3.jpg
   Cache-Control: public, max-age=86400
 
 /icon-192.png

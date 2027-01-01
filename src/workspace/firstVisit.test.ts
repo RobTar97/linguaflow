@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { profileFromLink, startingGoal } from "./firstVisit";
+import { profileFromLink, startingGoal, startingProfile } from "./firstVisit";
 
 describe("first visit", () => {
   it("suggests languages from the browser", () => {
@@ -27,6 +27,19 @@ describe("first visit", () => {
       setupComplete: true,
       goal: { interfaceLocale: "EN", nativeLanguage: "PL", targetLanguage: "JA", level: "B2" },
     });
+  });
+
+  it("keeps what someone chose in setup when they open a link", () => {
+    const chosen = { name: "Kasia", role: "teacher" as const, setupComplete: true, goal: startingGoal("pl") };
+    expect(startingProfile(chosen, "?practice=space-exploration&target=JA&support=EN&level=B2", "en")).toBe(chosen);
+  });
+
+  it("lets a practice link replace an unfinished student profile but keeps the name", () => {
+    const student = { ...profileFromLink("?role=student", "en")!, name: "Ken" };
+    expect(startingProfile(student, "?practice=space-exploration&target=JA&support=PL&level=B2", "en")).toMatchObject({
+      name: "Ken", role: "learner", setupComplete: true, goal: { targetLanguage: "JA" },
+    });
+    expect(startingProfile(student, "", "en")).toBe(student);
   });
 
   it("asks everyone else", () => {

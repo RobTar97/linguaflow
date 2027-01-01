@@ -32,6 +32,10 @@ All notable project changes are documented here.
 
 ### Fixed
 
+- Search engines and link previews get the real address of the live site instead of a
+  placeholder.
+- Opening a practice link works for people who last used LinguaFlow as a teacher or a
+  student, and its languages and level are kept after a refresh.
 - Room options were covered by a floating button in the teacher studio.
 - The learner header overlapped its search box on medium-sized screens.
 - All known vulnerabilities in development dependencies (`npm audit` reports none).

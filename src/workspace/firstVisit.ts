@@ -16,6 +16,13 @@ export function startingGoal(browserLanguage: string) {
   };
 }
 
+/** What someone chose in setup always wins. Before that, the link they opened decides. */
+export function startingProfile(stored: WorkspaceProfile | null, search: string, browserLanguage: string) {
+  if (stored?.setupComplete) return stored;
+  const linked = profileFromLink(search, browserLanguage);
+  return linked ? { ...linked, name: stored?.name ?? "" } : stored;
+}
+
 /**
  * A profile for links that already say what the visitor wants, so they skip setup:
  * a room invitation, the student entry or a self-paced practice link.

@@ -6,8 +6,10 @@ import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, ".", "");
+  // Cloudflare builds publish, so they fall back to the real address, not the placeholder.
   const publicSiteUrl =
-    env.PUBLIC_SITE_URL || "https://linguaflow.example";
+    env.PUBLIC_SITE_URL ||
+    (env.WORKERS_CI ? packageJson.homepage : "https://linguaflow.example");
 
   return {
     plugins: [

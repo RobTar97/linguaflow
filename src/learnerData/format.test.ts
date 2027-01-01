@@ -32,6 +32,12 @@ describe("learner data import", () => {
     expect(parseLearnerData(input).errors).toContain("The profile or language goal is invalid.");
   });
 
+  it("accepts a learner who never typed a name", () => {
+    const input = structuredClone(valid);
+    input.profile!.name = "";
+    expect(parseLearnerData(input).errors).toEqual([]);
+  });
+
   it("rejects notes that exceed the local data contract", () => {
     const input = structuredClone(valid);
     input.library.topicNotes["remote-work"] = "x".repeat(2_001);

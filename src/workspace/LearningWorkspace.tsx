@@ -17,7 +17,7 @@ import { secureRandomInt } from "../platform/secureRandom";
 import { readShareIntent } from "../platform/shareLinks";
 import { useTopicLibrary } from "../packs/libraryContext";
 import { LearningWorkspaceContext } from "./context";
-import { profileFromLink, startingGoal } from "./firstVisit";
+import { startingGoal, startingProfile } from "./firstVisit";
 import {
   type LearningWorkspaceValue,
   type ExtendedWorkspaceRoute,
@@ -39,8 +39,11 @@ function createRoomCode() {
 }
 
 function initialProfile() {
-  return browserStorage.get<WorkspaceProfile | null>(PROFILE_KEY, null) ??
-    profileFromLink(window.location.search, navigator.language);
+  const stored = browserStorage.get<WorkspaceProfile | null>(PROFILE_KEY, null);
+  const profile = startingProfile(stored, window.location.search, navigator.language);
+  // The address loses its query once a practice session closes, so keep what the link said.
+  if (profile && profile !== stored) browserStorage.set(PROFILE_KEY, profile);
+  return profile;
 }
 
 function initialActiveRoom() {
@@ -52,7 +55,9 @@ function initialRoute(
   activeRoom: LearningRoom | null = null,
 ): WorkspaceRoute {
   if (!profile || (!profile.setupComplete && profile.role !== "student")) return "setup";
-  if (readShareIntent()?.kind === "join" && !activeRoom) return "join";
+  const intent = readShareIntent()?.kind;
+  if (intent === "join" && !activeRoom) return "join";
+  if (intent === "practice") return "explore";
   if (profile.role === "teacher") {
     return activeRoom && roomService.canControl(activeRoom.code)
       ? "teacher-room"

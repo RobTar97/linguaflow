@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { startTransition, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import type {
   LearningRoom,
   WorkspaceProfile,
@@ -14,13 +14,12 @@ import {
 import { browserStorage } from "../platform/storage";
 import { RoomServiceError, roomService } from "../platform/roomService";
 import { secureRandomInt } from "../platform/secureRandom";
-import { readShareIntent } from "../platform/shareLinks";
 import { useTopicLibrary } from "../packs/libraryContext";
+import { addressOf, startingRoute } from "./address";
 import { LearningWorkspaceContext } from "./context";
 import { startingGoal, startingProfile } from "./firstVisit";
 import {
   type LearningWorkspaceValue,
-  type ExtendedWorkspaceRoute,
   type WorkspaceRoute,
 } from "./contracts";
 
@@ -41,8 +40,8 @@ function createRoomCode() {
 function initialProfile() {
   const stored = browserStorage.get<WorkspaceProfile | null>(PROFILE_KEY, null);
   const profile = startingProfile(stored, window.location.search, navigator.language);
-  // The address loses its query once a practice session closes, so keep what the link said.
-  if (profile && profile !== stored) browserStorage.set(PROFILE_KEY, profile);
+  // The address changes as people move around, so keep what the first link said.
+  if (profile && profile !== stored && !stored?.setupComplete) browserStorage.set(PROFILE_KEY, profile);
   return profile;
 }
 
@@ -50,38 +49,36 @@ function initialActiveRoom() {
   return normalizeRoomSnapshot(browserStorage.get<unknown>(ACTIVE_ROOM_KEY, null));
 }
 
-function initialRoute(
-  profile: WorkspaceProfile | null,
-  activeRoom: LearningRoom | null = null,
-): WorkspaceRoute {
-  if (!profile || (!profile.setupComplete && profile.role !== "student")) return "setup";
-  const intent = readShareIntent()?.kind;
-  if (intent === "join" && !activeRoom) return "join";
-  if (intent === "practice") return "explore";
-  if (profile.role === "teacher") {
-    return activeRoom && roomService.canControl(activeRoom.code)
-      ? "teacher-room"
-      : "teacher";
-  }
-  if (profile.role === "student") return activeRoom ? "student-room" : "join";
-  return "explore";
+function routeFor(profile: WorkspaceProfile | null, room: LearningRoom | null) {
+  return startingRoute(profile, room, window.location.search, Boolean(room && roomService.canControl(room.code)));
 }
 
 export function LearningWorkspaceProvider({ children }: { children: ReactNode }) {
   const { catalog } = useTopicLibrary();
   const [profile, setProfile] = useState<WorkspaceProfile | null>(initialProfile);
-  const [route, setRoute] = useState<ExtendedWorkspaceRoute>(() =>
-    initialRoute(
-      initialProfile(),
-      initialActiveRoom(),
-    ),
-  );
+  const [route, setRoute] = useState<WorkspaceRoute>(() => routeFor(profile, initialActiveRoom()));
   const [learnerLibrary, setLearnerLibrary] = useState(() =>
     learnerLibraryRepository.load(),
   );
   const [activeRoom, setActiveRoom] = useState<LearningRoom | null>(() =>
     initialActiveRoom(),
   );
+
+  /** Moves to a screen and gives it a place in the browser history. */
+  const go = useCallback((next: WorkspaceRoute, replace = false) => {
+    const address = addressOf(next);
+    if (replace) window.history.replaceState(null, "", address);
+    else if (address !== window.location.pathname + window.location.search) window.history.pushState(null, "", address);
+    // Keeps the current screen until the next one has loaded.
+    startTransition(() => setRoute(next));
+    window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
+    const onBack = () => startTransition(() => setRoute(routeFor(profile, activeRoom)));
+    window.addEventListener("popstate", onBack);
+    return () => window.removeEventListener("popstate", onBack);
+  }, [activeRoom, profile]);
 
   useEffect(() => {
     document.documentElement.lang =
@@ -102,7 +99,7 @@ export function LearningWorkspaceProvider({ children }: { children: ReactNode })
       completeSetup(nextProfile) {
         setProfile(nextProfile);
         browserStorage.set(PROFILE_KEY, nextProfile);
-        setRoute(initialRoute(nextProfile));
+        go(nextProfile.role === "teacher" ? "teacher" : "talk", true);
       },
       updateGoal(goal) {
         setProfile((current) => {
@@ -126,10 +123,9 @@ export function LearningWorkspaceProvider({ children }: { children: ReactNode })
           browserStorage.set(PROFILE_KEY, next);
           return next;
         });
-        // Students who came in through a room haven't chosen their own languages yet.
-        setRoute(role === "student" ? "join" : !profile?.setupComplete ? "setup" : role === "teacher" ? "teacher" : "explore");
+        go(role === "student" ? "join" : role === "teacher" ? "teacher" : "talk");
       },
-      navigate: setRoute,
+      navigate: go,
       toggleSaved(topicId) {
         const next = learnerLibraryRepository.save(
           toggleSavedTopic(learnerLibrary, topicId),
@@ -189,7 +185,7 @@ export function LearningWorkspaceProvider({ children }: { children: ReactNode })
             const created = await roomService.create(room, crypto.randomUUID());
             browserStorage.set(ACTIVE_ROOM_KEY, created);
             setActiveRoom(created);
-            setRoute("teacher-room");
+            go("teacher-room");
             return created;
           } catch (error) {
             if (!(error instanceof RoomServiceError) || error.status !== 409) {
@@ -210,7 +206,7 @@ export function LearningWorkspaceProvider({ children }: { children: ReactNode })
           const joined = await roomService.join(normalized, participant);
           browserStorage.set(ACTIVE_ROOM_KEY, joined);
           setActiveRoom(joined);
-          setRoute("student-room");
+          go("student-room", true);
           return { room: joined };
         } catch (error) {
           return {
@@ -249,28 +245,22 @@ export function LearningWorkspaceProvider({ children }: { children: ReactNode })
       async leaveRoom(endForEveryone = false) {
         if (endForEveryone && activeRoom) {
           await roomService.end(activeRoom.code);
-        } else if (activeRoom && profile?.role === "student") {
+        } else if (activeRoom && !roomService.canControl(activeRoom.code)) {
           await roomService.leave(activeRoom.code);
         }
         setActiveRoom(null);
         browserStorage.remove(ACTIVE_ROOM_KEY);
-        setRoute(
-          profile?.role === "teacher"
-            ? "teacher"
-            : profile?.role === "student"
-              ? "join"
-              : "explore",
-        );
+        go(endForEveryone ? "teacher" : "join", true);
       },
       resetWorkspace() {
         browserStorage.remove(PROFILE_KEY);
         browserStorage.remove(ACTIVE_ROOM_KEY);
         setProfile(null);
         setActiveRoom(null);
-        setRoute("setup");
+        go("setup");
       },
     }),
-    [activeRoom, catalog, learnerLibrary, profile, route],
+    [activeRoom, catalog, go, learnerLibrary, profile, route],
   );
 
   return (

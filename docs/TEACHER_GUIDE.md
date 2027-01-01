@@ -8,7 +8,7 @@ whether the room follows a structured sequence.
 
 ## Send self-paced practice
 
-1. On the first screen, choose **I’m teaching**.
+1. Open **Class** and choose **Teach**.
 2. Select a topic. Open **Room options** to change the languages or level.
 3. Review its questions in the practice language.
 4. Choose **Copy practice link**.
@@ -22,6 +22,12 @@ learner’s session.
 Use this path for homework, asynchronous preparation, station work, or a
 learner who needs extra rehearsal time.
 
+## Warm up with an open question
+
+Project **Talk** and pick a kind of question, for example `/app/?talk=rather&lang=EN`. Give
+everyone ten seconds to think, have pairs answer, then ask two people what their partner
+said. **Help me start** puts three sentence openings on the screen for quieter learners.
+
 ## Run pair practice in class
 
 Pair practice needs no room or account. Project one activity for everyone, or let
@@ -31,7 +37,7 @@ each pair open it on a shared device.
    `/app/?pair=1&group=work&deck=first-day-at-work&lang=EN` opens the same activity
    for everyone.
 2. Model the first turn with one learner, then close the example.
-3. Ask the listener to draw one follow-up card in at least two turns.
+3. Ask the listener to tap **Ask more** in at least two turns.
 4. Have pairs swap roles and repeat with different answers.
 5. Finish with a report: each person tells the class one thing about their
    partner.

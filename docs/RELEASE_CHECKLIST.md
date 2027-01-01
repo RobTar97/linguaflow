@@ -7,8 +7,8 @@
 - [ ] `npx wrangler deploy --dry-run` succeeds.
 - [ ] Topic validation covers every supported pair and CEFR level.
 - [ ] `npm run audit:secrets` reports no credential patterns.
-- [ ] `npm run audit:seo` reports 151 unique canonical pages and 144 localized
-      topic resources.
+- [ ] `npm run audit:seo` reports 178 unique canonical pages, 144 localized
+      topic resources and 27 question pages.
 - [ ] `npm run check:deploy` accepts the final `PUBLIC_SITE_URL`.
 - [ ] `npm audit --audit-level=high` reports no known high-severity dependency
       vulnerabilities.
@@ -22,6 +22,7 @@
 
 - [ ] Fresh onboarding works in EN, PL, and JA.
 - [ ] Support and target languages cannot be identical.
+- [ ] The four tabs, the browser’s Back button and swiping work on a phone.
 - [ ] Topic search, filters, saves, and conversation mode work.
 - [ ] All category artwork loads and question text is discoverable by search.
 - [ ] A self-paced link preserves topic, support language, target language, and

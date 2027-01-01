@@ -21,18 +21,20 @@ Speaking practice often stalls before the first sentence. LinguaFlow gives you t
 question, an example answer and a translation for when you get stuck. There is no
 account, no advertising, no tracking and no AI at runtime.
 
-![Pair practice with a question, example, translation and follow-up card](artifacts/linguaflow-pair-practice.png)
+![Three phone screens: an open question with ways to begin an answer, a pair activity with a follow-up question, and the topic list](artifacts/linguaflow-app-phone.png)
 
 ## Use it
 
 | You are | Open | What happens |
 |---|---|---|
-| Two people with one screen | [`/app/?pair=1`](https://linguaflow.witcherblade3.workers.dev/app/?pair=1) | Pick one of 48 activities. A asks, B answers, then draw a follow-up. |
-| Practising alone | [`/app/`](https://linguaflow.witcherblade3.workers.dev/app/) | Choose a language and level on one screen, then start a topic. |
+| Anyone who wants to talk now | [`/app/?talk=1`](https://linguaflow.witcherblade3.workers.dev/app/?talk=1) | Pick the start of a question, such as “What if…?” or “Would you rather…?”, and answer it out loud. |
+| Two people with one screen | [`/app/?pair=1`](https://linguaflow.witcherblade3.workers.dev/app/?pair=1) | Pick one of 60 activities. A asks, B answers, then tap **Ask more**. |
+| Looking for a subject | [`/app/?tab=topics`](https://linguaflow.witcherblade3.workers.dev/app/?tab=topics) | Search 48 topics or filter them by level, then start a guided conversation. |
 | Teaching | [`/app/?role=teacher`](https://linguaflow.witcherblade3.workers.dev/app/?role=teacher) | Pick a topic, create a room and share the code, or send a self-paced link. |
 | Joining a class | The teacher's link or [`/app/?role=student`](https://linguaflow.witcherblade3.workers.dev/app/?role=student) | Type your name and the room code. |
 
-The [learner guide](docs/LEARNER_GUIDE.md) and [teacher guide](docs/TEACHER_GUIDE.md)
+Four kinds of help sit under every question: **Help me start**, **Example answer**,
+**Translation** and **Ask more**. The [learner guide](docs/LEARNER_GUIDE.md) and [teacher guide](docs/TEACHER_GUIDE.md)
 cover the details.
 
 ![Teacher view of a synchronized eight-step guided room](artifacts/linguaflow-guided-teacher-room-v2.png)
@@ -75,20 +77,21 @@ covers domains, automatic deploys and rollback.
 
 | | |
 |---|---:|
-| Conversation topics | **48** |
+| Open questions with answer starters and examples | **108 in 9 kinds** |
+| Conversation topics | **48 in 12 categories** |
 | Questions in those topics | **300** |
-| Pair activities | **48 in 6 groups** |
-| Questions with example answers in those activities | **240** |
+| Pair activities | **60 in 8 groups** |
+| Questions with example answers in those activities | **300** |
 | Follow-up cards for the listener | **18** |
 | Translated vocabulary entries | **723** |
 | Levels | **A1 to C1** |
 | Interface languages | **English, Polish, Japanese** |
 
-Topics come in three language pairs: English and Polish, English and Japanese, Polish
-and Japanese, with 16 topics each. The app works offline after the first visit, except
+Everything is available in all three languages, with translations in the other two. The
+app works offline after the first visit, except
 for live rooms.
 
-Pair activities were drafted with AI assistance. Their levels are suggestions, and they
+Open questions and pair activities were drafted with AI assistance. Their levels are suggestions, and they
 [still need review by native speakers](docs/CONTENT_GUIDE.md#review-status). That is the
 most useful way to help right now.
 
@@ -107,7 +110,7 @@ flowchart LR
 ```text
 src/content/      the questions, in three languages
 src/domain/       types and rules without any interface code
-src/features/     setup, topics, pairs, teacher and room screens
+src/features/     setup, talk, pairs, topics, teacher and room screens
 src/platform/     browser storage, sound and the room connection
 worker/           API, rooms and rate limiter
 scripts/landing/  the homepage

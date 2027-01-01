@@ -6,7 +6,7 @@ Run from the repository root (Blender 5.2, Cycles on the CPU):
     blender -b -t 0 -P scripts/render-picnic.py -- near --draft
 
 Jobs: clouds, far, mid, near, front, cast, props, all.
-Add --frames=13-18 to redo part of the cast.
+Add --frames=13-18 to redo part of the cast, or --groups=food,culture for some props.
 PNG output goes to .vite/picnic. `python scripts/pack-picnic.py` turns it into
 the WebP files under public/images/picnic.
 
@@ -631,8 +631,45 @@ def prop_feelings():
         ball((x, 0, z), s, [gold, mint, blue][int(s * 100) % 3])
 
 
+def prop_food():
+    cylinder((0, 0, .42), 1.12, 1.15, coral, bevel=.16)
+    cylinder((0, 0, 1.0), 1.18, .1, white, bevel=.05)
+    cylinder((0, 0, 1.03), 1.03, .1, gold, bevel=.02)
+    for side in (-1, 1):
+        tube([(side * (1.1 + .34 * sin(i * pi / 12)), .3 * cos(i * pi / 12), .72) for i in range(13)], .085, white)
+    for x, y, size, mat in [(-.5, -.35, .2, leaf2), (.1, -.6, .17, coral), (.5, -.2, .22, white), (-.1, .1, .18, leaf2), (-.55, .35, .16, coral)]:
+        ball((x, y, 1.07), (size, size, size * .6), mat)
+    tube([(.35, .25, 1.05), (.75, .3, 1.75), (1.1, .35, 2.4)], .075, blue, [1, 1, 1.5])
+    for x, lean in [(-.45, 0), (.05, 1.4)]:
+        tube([(x + .12 * sin(i * .8 + lean), 0, 1.45 + i * .15) for i in range(8)], .07, white, [.3, .8, 1, 1, 1, .8, .5, .1])
+    ball((-1.42, -.75, .1), (.3, .3, .26), coral)
+    ball((-1.42, -.75, .36), (.13, .13, .05), leaf2)
+
+
+def prop_culture():
+    wood = paint("Guitar", (1, .42, .03), .35)
+    for z, r in [(.35, 1.0), (1.35, .74)]:
+        cylinder((0, 0, z), r, .46, wood, pitch=90, bevel=.12)
+        cylinder((0, -.215 - .004 * (z > 1), z), r * .9, .06, cream, pitch=90, bevel=.02)
+    box((0, -.01, .9), (1.2, .44, .6), wood, .1)
+    box((0, -.211, .9), (1.05, .06, .6), cream, .02)
+    cylinder((0, -.25, 1.02), .33, .04, bark, pitch=90, bevel=.01)
+    box((0, -.27, .22), (.72, .1, .15), bark, .03)
+    box((0, -.2, 1.95), (.3, .16, 1.3), blue, .04)
+    box((0, -.2, 2.72), (.46, .16, .46), blue, .07)
+    for side in (-1, 1):
+        for dz in (-.12, .12):
+            ball((.3 * side, -.2, 2.72 + dz), .075, white, detail=20)
+    for x in (-.09, 0, .09):
+        tube([(x, -.335, .22), (x, -.31, 2.6)], .012, white)
+    for x, z, mat in [(-1.35, 1.95, coral), (1.3, 1.6, mint)]:
+        ball((x, 0, z), (.24, .15, .18), mat, roll=-20)
+        tube([(x + .2, 0, z + .04), (x + .2, 0, z + .78), (x + .48, 0, z + .6)], .05, mat)
+
+
 def props():
-    names = ["everyday", "play", "travel", "civic", "work", "feelings"]
+    names = ["everyday", "play", "travel", "civic", "work", "feelings", "food", "culture"]
+    only = next((a[9:].split(",") for a in ARGS if a.startswith("--groups=")), names)
     lens = camera.data.lens
     where, rot = camera.location.copy(), camera.rotation_euler.copy()
     size = scene.render.resolution_x, scene.render.resolution_y
@@ -640,7 +677,7 @@ def props():
     camera.location = (2.6, -11, 4.6)
     camera.rotation_euler = (Vector((0, 0, .95)) - camera.location).to_track_quat("-Z", "Y").to_euler()
     camera.data.lens = 88
-    for name in names:
+    for name in only:
         clear()
         globals()[f"prop_{name}"]()
         shoot(f"props/{name}")

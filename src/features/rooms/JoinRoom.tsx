@@ -3,7 +3,7 @@ import { useState } from "react";
 import { workspaceCopy } from "../../i18n/workspaceCopy";
 import { readShareIntent } from "../../platform/shareLinks";
 import { soundEffects } from "../../platform/soundEffects";
-import { WorkspaceHeader } from "../../ui/WorkspaceHeader";
+import { ClassSwitch } from "../../ui/ClassSwitch";
 import { useLearningWorkspace } from "../../workspace/context";
 
 export default function JoinRoom() {
@@ -43,7 +43,7 @@ export default function JoinRoom() {
 
   return (
     <div className="workspace-page">
-      <WorkspaceHeader />
+      <ClassSwitch side="student" />
       <main className="join-room-page">
         <section className="join-room-card">
           <img className="join-room-mint" src="/images/sections/mint-cheer.webp" width="360" height="365" alt="" />

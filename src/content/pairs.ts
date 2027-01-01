@@ -5,6 +5,8 @@ import travel from "./travel.json";
 import civic from "./civic.json";
 import work from "./work.json";
 import feelings from "./feelings.json";
+import food from "./food.json";
+import culture from "./culture.json";
 import type { LocalizedText } from "../domain/types";
 
 export interface PairDeck {
@@ -17,5 +19,6 @@ export interface PairDeck {
   turns: LocalizedText[][];
 }
 
-export const collections = { everyday, play, feelings, travel, work, civic };
+export const collections = { everyday, play, feelings, travel, food, culture, work, civic };
+export type Group = keyof typeof collections;
 export const pairs: PairDeck[] = Object.values(collections).flat();

@@ -26,11 +26,6 @@ const vocab = (
   })),
 });
 
-export const localeNames: Record<Locale, string> = {
-  EN: "English",
-  PL: "Polski",
-  JA: "日本語",
-};
 
 export const categoryCopy: Record<Category, LocalizedText> = {
   "Daily Life": text("Daily Life", "Codzienne życie", "日常生活"),
@@ -715,15 +710,13 @@ export const topics: Topic[] = authoredTopics.map((topic) => {
 
 export const uiCopy = {
   EN: {
+    all: "All",
     browse: "Browse topics",
     saved: "Saved",
-    heading: "Browse conversation topics",
-    subheading: "Pick a topic and start a meaningful conversation.",
+    heading: "Topics to talk about",
     search: "Search topics",
     allCategories: "All categories",
-    allPairs: "All language pairs",
     allLevels: "All levels",
-    filters: "Filters",
     clear: "Reset",
     topics: "topics",
     mainPrompt: "Main prompt",
@@ -735,7 +728,7 @@ export const uiCopy = {
     copy: "Copy question",
     copied: "Question copied",
     noResults: "No topics match these filters",
-    noResultsBody: "Try another level, category, or language pair.",
+    noResultsBody: "Try another word, level or category.",
     noSaved: "No saved topics yet",
     noSavedBody: "Save useful topics to find them quickly before a conversation.",
     browseAction: "Browse topics",
@@ -748,15 +741,13 @@ export const uiCopy = {
     close: "Close",
   },
   PL: {
+    all: "Wszystkie",
     browse: "Przeglądaj tematy",
     saved: "Zapisane",
     heading: "Tematy do rozmowy",
-    subheading: "Wybierz temat i rozpocznij wartościową rozmowę.",
     search: "Szukaj tematów",
     allCategories: "Wszystkie kategorie",
-    allPairs: "Wszystkie pary językowe",
     allLevels: "Wszystkie poziomy",
-    filters: "Filtry",
     clear: "Resetuj",
     topics: "tematów",
     mainPrompt: "Główne pytanie",
@@ -768,7 +759,7 @@ export const uiCopy = {
     copy: "Kopiuj pytanie",
     copied: "Skopiowano pytanie",
     noResults: "Brak tematów dla tych filtrów",
-    noResultsBody: "Spróbuj wybrać inny poziom, kategorię lub parę językową.",
+    noResultsBody: "Spróbuj innego słowa, poziomu lub kategorii.",
     noSaved: "Nie masz jeszcze zapisanych tematów",
     noSavedBody: "Zapisuj przydatne tematy, aby szybko znaleźć je przed rozmową.",
     browseAction: "Przeglądaj tematy",
@@ -781,15 +772,13 @@ export const uiCopy = {
     close: "Zamknij",
   },
   JA: {
+    all: "すべて",
     browse: "トピックを見る",
     saved: "保存済み",
     heading: "会話トピックを探す",
-    subheading: "トピックを選んで、意味のある会話を始めましょう。",
     search: "トピックを検索",
     allCategories: "すべてのカテゴリー",
-    allPairs: "すべての言語ペア",
     allLevels: "すべてのレベル",
-    filters: "フィルター",
     clear: "リセット",
     topics: "件",
     mainPrompt: "メインの質問",
@@ -801,7 +790,7 @@ export const uiCopy = {
     copy: "質問をコピー",
     copied: "質問をコピーしました",
     noResults: "条件に合うトピックがありません",
-    noResultsBody: "レベル、カテゴリー、言語ペアを変えてみてください。",
+    noResultsBody: "言葉やレベル、カテゴリーを変えてみてください。",
     noSaved: "保存したトピックはまだありません",
     noSavedBody: "会話の前にすぐ見つけられるよう、役立つトピックを保存しましょう。",
     browseAction: "トピックを見る",

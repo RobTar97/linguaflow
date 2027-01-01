@@ -39,7 +39,7 @@ LinguaFlow. Start with the path that matches what you want to accomplish.
 
 - [Architecture](ARCHITECTURE.md) — code boundaries, state, Worker design, and
   stable extension seams.
-- [Content guide](CONTENT_GUIDE.md) — topic shape, pair activities, follow-up
+- [Content guide](CONTENT_GUIDE.md) — topic shape, talk questions, pair activities, follow-up
   cards, Japanese readings, CEFR calibration, translation review, artwork, and
   validation.
 - [Topic packs](TOPIC_PACKS.md) — portable archive format, validation limits,

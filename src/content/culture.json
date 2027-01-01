@@ -1,0 +1,458 @@
+[
+  {
+    "id": "our-band",
+    "level": "A1",
+    "title": {
+      "EN": "Our band",
+      "PL": "Nasz zespół",
+      "JA": "私たちのバンド"
+    },
+    "goal": {
+      "EN": "Start a band. Choose a name and draw the poster.",
+      "PL": "Załóżcie zespół. Wybierzcie nazwę i narysujcie plakat.",
+      "JA": "バンドを作ろう。名前を決めて、ポスターを描こう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What do you play in our band?",
+          "PL": "Na czym grasz w naszym zespole?",
+          "JA": "バンドで何を担当する？"
+        },
+        {
+          "EN": "I play the drums.",
+          "PL": "Na perkusji.",
+          "JA": "ドラムをやるよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What’s our band called?",
+          "PL": "Jak się nazywa nasz zespół?",
+          "JA": "バンドの名前は何にする？"
+        },
+        {
+          "EN": "The Loud Cats.",
+          "PL": "Głośne Koty.",
+          "JA": "「うるさい猫たち」にしよう。"
+        }
+      ],
+      [
+        {
+          "EN": "What do we wear on stage?",
+          "PL": "W czym wyjdziemy na scenę?",
+          "JA": "ステージで何を着る？"
+        },
+        {
+          "EN": "Red hats.",
+          "PL": "W czerwonych kapeluszach.",
+          "JA": "赤いぼうしがいいな。"
+        }
+      ],
+      [
+        {
+          "EN": "Where’s our first concert?",
+          "PL": "Gdzie zagramy pierwszy koncert?",
+          "JA": "最初のコンサートはどこでやる？"
+        },
+        {
+          "EN": "In my garden.",
+          "PL": "W moim ogródku.",
+          "JA": "うちの庭でやろう。"
+        }
+      ],
+      [
+        {
+          "EN": "Who will come to our concert?",
+          "PL": "Kto przyjdzie na nasz koncert?",
+          "JA": "コンサートにはだれが来る？"
+        },
+        {
+          "EN": "My family and two dogs.",
+          "PL": "Moja rodzina i dwa psy.",
+          "JA": "うちの家族と犬が二匹。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "one-film-tonight",
+    "level": "A2",
+    "title": {
+      "EN": "One film tonight",
+      "PL": "Jeden film na wieczór",
+      "JA": "今夜の映画"
+    },
+    "goal": {
+      "EN": "You like different films. Find one that you both want to watch.",
+      "PL": "Lubicie różne filmy. Znajdźcie jeden, który obejrzycie razem.",
+      "JA": "好きな映画が違う二人。一緒に見たい映画を一つ決めよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What kind of film would you like tonight?",
+          "PL": "Na jaki film masz dziś ochotę?",
+          "JA": "今夜はどんな映画が見たい？"
+        },
+        {
+          "EN": "Something funny. I had a long day.",
+          "PL": "Na coś śmiesznego. To był długi dzień.",
+          "JA": "笑える映画がいいな。今日は疲れたから。"
+        }
+      ],
+      [
+        {
+          "EN": "What don’t you want to watch?",
+          "PL": "Czego nie chcesz oglądać?",
+          "JA": "見たくないのはどんな映画？"
+        },
+        {
+          "EN": "Nothing scary, please.",
+          "PL": "Tylko nie horror.",
+          "JA": "こわい映画はやめてほしいな。"
+        }
+      ],
+      [
+        {
+          "EN": "Is two and a half hours too long?",
+          "PL": "Dwie i pół godziny to za długo?",
+          "JA": "二時間半は長すぎる？"
+        },
+        {
+          "EN": "Yes, I’d fall asleep.",
+          "PL": "Tak, na pewno zasnę.",
+          "JA": "うん、寝ちゃうと思う。"
+        }
+      ],
+      [
+        {
+          "EN": "Should we watch it with subtitles?",
+          "PL": "Oglądamy z napisami?",
+          "JA": "字幕をつけて見る？"
+        },
+        {
+          "EN": "Yes, then we can learn some words.",
+          "PL": "Tak, nauczymy się kilku słów.",
+          "JA": "うん、言葉の勉強にもなるよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What should we eat with the film?",
+          "PL": "Co będziemy jeść w czasie filmu?",
+          "JA": "映画を見ながら何を食べる？"
+        },
+        {
+          "EN": "Salty popcorn and a lot of tea.",
+          "PL": "Słony popcorn, a do tego dużo herbaty.",
+          "JA": "塩味のポップコーンと、たっぷりのお茶。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "a-guest-at-our-festival",
+    "level": "A2",
+    "title": {
+      "EN": "A guest at our festival",
+      "PL": "Gość na naszym festynie",
+      "JA": "お祭りに来るお客さん"
+    },
+    "goal": {
+      "EN": "A friend from abroad visits a festival with you. Decide what to show first.",
+      "PL": "Na festyn przyjeżdża gość z zagranicy. Ustalcie, co pokazać najpierw.",
+      "JA": "外国の友だちをお祭りに案内する。何を見せるか決めよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Which festival should we choose?",
+          "PL": "Które święto wybierzemy?",
+          "JA": "どのお祭りにする？"
+        },
+        {
+          "EN": "The lantern night in August.",
+          "PL": "Sierpniową noc lampionów.",
+          "JA": "八月のちょうちん祭りにしよう。"
+        }
+      ],
+      [
+        {
+          "EN": "What should our guest taste first?",
+          "PL": "Czego nasz gość powinien spróbować najpierw?",
+          "JA": "最初に何を食べてもらう？"
+        },
+        {
+          "EN": "Grilled corn, because it’s easy to eat.",
+          "PL": "Grillowanej kukurydzy, bo łatwo się ją je.",
+          "JA": "焼きとうもろこし。食べやすいから。"
+        }
+      ],
+      [
+        {
+          "EN": "What might surprise a visitor?",
+          "PL": "Co może zaskoczyć kogoś z zagranicy?",
+          "JA": "外国の人は何に驚くと思う？"
+        },
+        {
+          "EN": "How loud the drums are.",
+          "PL": "To, jak głośne są bębny.",
+          "JA": "太鼓の音の大きさかな。"
+        }
+      ],
+      [
+        {
+          "EN": "What should we explain before we go?",
+          "PL": "Co trzeba wyjaśnić wcześniej?",
+          "JA": "行く前に何を説明しておく？"
+        },
+        {
+          "EN": "Where to take off your shoes.",
+          "PL": "Gdzie zdejmuje się buty.",
+          "JA": "くつをぬぐ場所を教えておこう。"
+        }
+      ],
+      [
+        {
+          "EN": "What’s a good souvenir?",
+          "PL": "Co będzie dobrą pamiątką?",
+          "JA": "おみやげは何がいい？"
+        },
+        {
+          "EN": "A paper fan with the date on it.",
+          "PL": "Papierowy wachlarz z datą.",
+          "JA": "日付の入ったうちわがいいね。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-book-swap",
+    "level": "B1",
+    "title": {
+      "EN": "The book swap",
+      "PL": "Wymiana książek",
+      "JA": "本の交換"
+    },
+    "goal": {
+      "EN": "Recommend a book, film or game. Your partner decides whether to try it.",
+      "PL": "Poleć książkę, film albo grę. Druga osoba zdecyduje, czy spróbuje.",
+      "JA": "本か映画かゲームをすすめよう。相手は試すかどうか決める。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What’s it about, without the ending?",
+          "PL": "O czym to jest, ale bez zakończenia?",
+          "JA": "結末は言わないで、どんな話？"
+        },
+        {
+          "EN": "A postman who starts answering lost letters.",
+          "PL": "O listonoszu, który odpowiada na zagubione listy.",
+          "JA": "届かなかった手紙に返事を書く、郵便屋さんの話だよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Who wouldn’t like it?",
+          "PL": "Komu to się nie spodoba?",
+          "JA": "どんな人には合わない？"
+        },
+        {
+          "EN": "Anyone who needs a lot of action.",
+          "PL": "Komuś, kto potrzebuje dużo akcji.",
+          "JA": "激しい展開が好きな人には合わないかも。"
+        }
+      ],
+      [
+        {
+          "EN": "Which scene do you still remember?",
+          "PL": "Którą scenę pamiętasz do dziś?",
+          "JA": "今でも覚えている場面は？"
+        },
+        {
+          "EN": "He reads a letter to his younger self.",
+          "PL": "Tę, w której czyta list do samego siebie sprzed lat.",
+          "JA": "若いころの自分への手紙を読むところ。"
+        }
+      ],
+      [
+        {
+          "EN": "Is it better to know nothing before starting?",
+          "PL": "Czy lepiej nic o tym wcześniej nie wiedzieć?",
+          "JA": "何も知らないで始めたほうがいい？"
+        },
+        {
+          "EN": "Yes. Don’t even read the back cover.",
+          "PL": "Tak. Nie czytaj nawet okładki.",
+          "JA": "うん。本の裏も読まないほうがいいよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What will you lend me next?",
+          "PL": "Co pożyczysz mi następnym razem?",
+          "JA": "次は何を貸してくれる？"
+        },
+        {
+          "EN": "A short one, if you bring this back.",
+          "PL": "Coś krótkiego, jeśli to oddasz.",
+          "JA": "これを返してくれたら、短い本を貸すよ。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-tiny-museum",
+    "level": "B1",
+    "title": {
+      "EN": "The tiny museum",
+      "PL": "Najmniejsze muzeum",
+      "JA": "とても小さな美術館"
+    },
+    "goal": {
+      "EN": "Choose three ordinary objects near you and present them as works of art.",
+      "PL": "Wybierzcie trzy zwykłe przedmioty i przedstawcie je jak dzieła sztuki.",
+      "JA": "近くにある普通の物を三つ選び、美術作品として紹介しよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What’s the title of your first piece?",
+          "PL": "Jaki tytuł ma twoje pierwsze dzieło?",
+          "JA": "最初の作品の題名は？"
+        },
+        {
+          "EN": "“Cup, Monday Morning.”",
+          "PL": "„Kubek, poniedziałek rano”.",
+          "JA": "「月曜の朝のカップ」だよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What does it say about its owner?",
+          "PL": "Co mówi o swoim właścicielu?",
+          "JA": "持ち主のどんなところがわかる？"
+        },
+        {
+          "EN": "They’re always tired and never throw anything away.",
+          "PL": "Że wiecznie chce mu się spać i niczego nie wyrzuca.",
+          "JA": "いつも眠くて、物を捨てられない人だってこと。"
+        }
+      ],
+      [
+        {
+          "EN": "Where should visitors stand to see it best?",
+          "PL": "Skąd najlepiej je oglądać?",
+          "JA": "どこから見るのが一番いい？"
+        },
+        {
+          "EN": "On one leg, next to the window.",
+          "PL": "Spod okna, stojąc na jednej nodze.",
+          "JA": "窓のそばで、片足で立って見るといいよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What would a critic complain about?",
+          "PL": "Do czego przyczepi się krytyk?",
+          "JA": "評論家は何に文句を言いそう？"
+        },
+        {
+          "EN": "That the coffee stain is too obvious.",
+          "PL": "Że plama po kawie jest zbyt oczywista.",
+          "JA": "コーヒーのしみが目立ちすぎる、って言いそう。"
+        }
+      ],
+      [
+        {
+          "EN": "Which piece would you save from a fire?",
+          "PL": "Które dzieło warto ratować z pożaru?",
+          "JA": "火事のとき、どの作品を持って逃げる？"
+        },
+        {
+          "EN": "The spoon. It’s the only honest one.",
+          "PL": "Łyżkę. Tylko ona jest szczera.",
+          "JA": "スプーンかな。一番正直な作品だから。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "who-owns-the-song",
+    "level": "C1",
+    "title": {
+      "EN": "Who owns the song?",
+      "PL": "Do kogo należy pieśń?",
+      "JA": "この歌はだれのもの？"
+    },
+    "goal": {
+      "EN": "An old village song is used in an advert. Agree on what would be fair.",
+      "PL": "Stara wiejska pieśń trafiła do reklamy. Ustalcie, co byłoby uczciwe.",
+      "JA": "村に伝わる歌が広告に使われた。何が公平か、二人で話し合おう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Who should have been asked first?",
+          "PL": "Kogo należało najpierw zapytać?",
+          "JA": "まず、だれに許可を求めるべきだった？"
+        },
+        {
+          "EN": "The people who still sing it, even if no law says so.",
+          "PL": "Ludzi, którzy nadal ją śpiewają, nawet jeśli prawo tego nie wymaga.",
+          "JA": "法律になくても、今も歌っている人たちだと思う。"
+        }
+      ],
+      [
+        {
+          "EN": "Can a tradition belong to anyone?",
+          "PL": "Czy tradycja może do kogoś należeć?",
+          "JA": "伝統はだれかのものになりうる？"
+        },
+        {
+          "EN": "Not to one person, but a community can feel robbed.",
+          "PL": "Nie do jednej osoby, ale społeczność może poczuć się okradziona.",
+          "JA": "一人のものではないけど、地域の人が奪われたと感じることはある。"
+        }
+      ],
+      [
+        {
+          "EN": "What would you say to the company’s lawyer?",
+          "PL": "Co powiesz prawnikowi firmy?",
+          "JA": "会社の弁護士には何と言う？"
+        },
+        {
+          "EN": "Legal and respectful aren’t the same thing.",
+          "PL": "Że „zgodne z prawem” to nie to samo co „uczciwe”.",
+          "JA": "合法であることと、敬意があることは別だと伝える。"
+        }
+      ],
+      [
+        {
+          "EN": "When does borrowing turn into taking?",
+          "PL": "Kiedy pożyczanie staje się zabieraniem?",
+          "JA": "借りることは、いつから奪うことになる？"
+        },
+        {
+          "EN": "When one side can’t say no.",
+          "PL": "Kiedy jedna ze stron nie może odmówić.",
+          "JA": "片方が断れなくなったときだと思う。"
+        }
+      ],
+      [
+        {
+          "EN": "What compromise could both sides accept?",
+          "PL": "Jaki kompromis mogłyby przyjąć obie strony?",
+          "JA": "両方が納得できる案は？"
+        },
+        {
+          "EN": "The advert names the village, and its music school gets a share.",
+          "PL": "Reklama wymienia nazwę wsi, a część zysku dostaje jej szkoła muzyczna.",
+          "JA": "広告に村の名前を入れて、利益の一部を村の音楽教室に渡すのはどう？"
+        }
+      ]
+    ]
+  }
+]

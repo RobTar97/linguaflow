@@ -39,27 +39,28 @@ Search visibility is never guaranteed by technical SEO alone.
 
 ## Generated public architecture
 
-The production build emits **151 canonical pages**:
+The production build emits **178 canonical pages**:
 
 - `/` — crawlable public product explanation and topic directory;
 - `/app/` — noindexed interactive learner and teacher workspace;
 - `/en/`, `/pl/`, `/ja/` — localized conversation-topic hubs;
 - 144 pages at `/{locale}/topics/{stable-topic-id}/`;
+- 27 pages at `/{locale}/questions/{kind}/`, one for each way to start a question;
 - `/teachers/`, `/about/`, and `/privacy/`;
 - a real noindexed `404.html`.
 
 Every topic page contains the localized title, description, category, CEFR
-label, supported language pair, central prompt, follow-up questions, vocabulary,
+label, central prompt, follow-up questions, vocabulary,
 usage guidance, related topics, and a practice link. Stable topic IDs avoid URL
 changes when translations improve.
 
 The build also emits:
 
-- `/sitemap.xml` with 151 canonical URLs and reciprocal EN/PL/JA/x-default
+- `/sitemap.xml` with 178 canonical URLs and reciprocal EN/PL/JA/x-default
   hreflang annotations;
 - `/robots.txt` with the canonical sitemap and API exclusion;
 - `/llms.txt` with product facts, public sections, source, license, and privacy;
-- absolute canonical, Open Graph, and Twitter metadata, including 36 optimized
+- absolute canonical, Open Graph, and Twitter metadata, including 48 optimized
   topic illustrations shared across localized variants;
 - `WebSite` and `WebApplication` schema on the homepage;
 - `WebPage`, `LearningResource`, and visible `BreadcrumbList` schema on topics.
@@ -81,6 +82,7 @@ Keywords describe the actual content and are not repeated unnaturally.
 | Japanese conversation questions / 日本語 会話 質問 | `/ja/` |
 | speaking activities for language teachers | `/teachers/` |
 | remote work conversation questions | `/en/topics/remote-work/` and alternates |
+| what if / would you rather / have you ever questions | `/en/questions/what-if/` and the other kinds, with alternates |
 | topic-specific questions by CEFR level | corresponding localized topic page |
 | LinguaFlow privacy, data, or account requirements | `/privacy/` |
 | LinguaFlow open source, license, or maintainer | `/about/` |
@@ -93,7 +95,7 @@ guidance; they must not be created as thin keyword permutations.
 
 `npm run audit:seo` validates the built artifact:
 
-- 151 indexable pages and 144 localized topic pages exist;
+- 178 indexable pages, 144 localized topic pages and 27 question pages exist;
 - canonical URLs are absolute, unique, and use `PUBLIC_SITE_URL`;
 - titles, descriptions, robots directives, one H1, and parseable JSON-LD exist;
 - topic pages carry full hreflang, learning-resource, and breadcrumb markup;
@@ -142,7 +144,7 @@ and [structured-data introduction](https://developers.google.com/search/docs/app
 
 Review monthly during the first quarter:
 
-- valid indexed pages versus the expected 151;
+- valid indexed pages versus the expected 178;
 - excluded/duplicate pages and soft 404s;
 - impressions and clicks by locale, topic, and query;
 - sitemap discovery and last-read status;

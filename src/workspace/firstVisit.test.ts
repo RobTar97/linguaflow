@@ -42,6 +42,16 @@ describe("first visit", () => {
     expect(startingProfile(student, "", "en")).toBe(student);
   });
 
+  it("opens shared questions at once, in the language of the link", () => {
+    expect(profileFromLink("?talk=what-if&lang=JA&ui=PL", "en")).toMatchObject({
+      role: "learner", setupComplete: false, goal: { interfaceLocale: "PL", nativeLanguage: "PL", targetLanguage: "JA" },
+    });
+    expect(profileFromLink("?pair=1", "en")?.goal).toMatchObject({ targetLanguage: "EN", nativeLanguage: "PL" });
+    const chosen = { name: "Kasia", role: "learner" as const, setupComplete: true, goal: startingGoal("ja") };
+    expect(startingProfile(chosen, "?pair=1&lang=JA", "ja")?.goal).toMatchObject({ targetLanguage: "JA", nativeLanguage: "EN" });
+    expect(startingProfile(chosen, "?pair=1&lang=EN", "ja")).toBe(chosen);
+  });
+
   it("asks everyone else", () => {
     expect(profileFromLink("", "en")).toBeNull();
     expect(profileFromLink("?role=teacher", "en")).toBeNull();

@@ -7,7 +7,7 @@ Run from the repository root (Blender 5.2):
     python scripts/pack-sections.py
 
 stuck   Mint goes from puzzled to delighted beside the practice card
-turns   the six activity objects, turning in place
+turns   the eight activity objects, turning in place
 class   three students who listen and answer
 
 The speakers, objects and light come from scripts/render-picnic.py. PNG output
@@ -91,7 +91,8 @@ def stuck():
 
 
 def turns():
-    for name in ("everyday", "play", "travel", "civic", "work", "feelings"):
+    groups = ["everyday", "play", "travel", "civic", "work", "feelings", "food", "culture"]
+    for name in next((a[9:].split(",") for a in ARGS if a.startswith("--groups=")), groups):
         stage.clear()
         before = set(bpy.data.objects)
         getattr(stage, f"prop_{name}")()

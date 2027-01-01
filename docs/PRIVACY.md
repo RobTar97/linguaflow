@@ -35,6 +35,7 @@ metadata as the hosting provider.
 - email addresses or account passwords;
 - audio, video, or conversation transcripts;
 - precise location, advertising identifiers, or analytics cookies;
+- what you listen to: questions are read aloud only by voices installed on the device;
 - third-party web fonts or browser-side AI/API requests;
 - payment information.
 

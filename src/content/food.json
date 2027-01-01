@@ -1,0 +1,459 @@
+[
+  {
+    "id": "soup-for-two",
+    "level": "A1",
+    "title": {
+      "EN": "Soup for two",
+      "PL": "Zupa dla dwojga",
+      "JA": "二人分のスープ"
+    },
+    "goal": {
+      "EN": "Choose five things for one pot of soup. Draw the pot.",
+      "PL": "Wybierzcie pięć składników do jednej zupy. Narysujcie garnek.",
+      "JA": "スープに入れる物を五つ決めて、なべの絵を描こう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What goes in the pot first?",
+          "PL": "Co najpierw wkładamy do garnka?",
+          "JA": "なべに最初に何を入れる？"
+        },
+        {
+          "EN": "Potatoes.",
+          "PL": "Ziemniaki.",
+          "JA": "じゃがいもにしよう。"
+        }
+      ],
+      [
+        {
+          "EN": "Do you like onions?",
+          "PL": "Lubisz cebulę?",
+          "JA": "たまねぎは好き？"
+        },
+        {
+          "EN": "Yes, but only a little.",
+          "PL": "Tak, ale tylko trochę.",
+          "JA": "好きだけど、少しだけね。"
+        }
+      ],
+      [
+        {
+          "EN": "Do we want it hot or mild?",
+          "PL": "Robimy ostrą czy łagodną?",
+          "JA": "辛い味とやさしい味、どっちにする？"
+        },
+        {
+          "EN": "Mild, please.",
+          "PL": "Łagodną, proszę.",
+          "JA": "やさしい味がいいな。"
+        }
+      ],
+      [
+        {
+          "EN": "What do we eat with the soup?",
+          "PL": "Co zjemy do zupy?",
+          "JA": "スープと一緒に何を食べる？"
+        },
+        {
+          "EN": "Some warm bread.",
+          "PL": "Ciepły chleb.",
+          "JA": "温かいパンがいいな。"
+        }
+      ],
+      [
+        {
+          "EN": "Who gets the last bowl?",
+          "PL": "Kto dostanie ostatnią miskę?",
+          "JA": "最後の一杯はだれが食べる？"
+        },
+        {
+          "EN": "You can have it.",
+          "PL": "Możesz ją zjeść.",
+          "JA": "どうぞ、食べていいよ。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-mystery-fruit",
+    "level": "A1",
+    "fixedRoles": true,
+    "title": {
+      "EN": "The mystery fruit",
+      "PL": "Tajemniczy owoc",
+      "JA": "なぞの果物"
+    },
+    "goal": {
+      "EN": "B thinks of a fruit. A asks and guesses.",
+      "PL": "Osoba B wymyśla owoc. Osoba A pyta i zgaduje.",
+      "JA": "Bは果物を一つ思いうかべる。Aは質問して当てよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What colour is the fruit?",
+          "PL": "Jakiego koloru jest ten owoc?",
+          "JA": "その果物は何色？"
+        },
+        {
+          "EN": "It’s yellow.",
+          "PL": "Jest żółty.",
+          "JA": "黄色だよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Is it big or small?",
+          "PL": "Jest duży czy mały?",
+          "JA": "大きい？それとも小さい？"
+        },
+        {
+          "EN": "It’s as long as my hand.",
+          "PL": "Jest długi jak moja dłoń.",
+          "JA": "手と同じくらいの長さだよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Do you eat the skin?",
+          "PL": "Je się go ze skórką?",
+          "JA": "皮も食べる？"
+        },
+        {
+          "EN": "No, I peel it.",
+          "PL": "Nie, trzeba go obrać.",
+          "JA": "ううん、皮はむくよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Does it grow near here?",
+          "PL": "Czy rośnie w naszej okolicy?",
+          "JA": "この近くでも育つ？"
+        },
+        {
+          "EN": "No, it likes hot places.",
+          "PL": "Nie, lubi gorący klimat.",
+          "JA": "ううん、暑い所で育つよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Is it a banana?",
+          "PL": "Czy to banan?",
+          "JA": "答えはバナナ？"
+        },
+        {
+          "EN": "Yes, you got it.",
+          "PL": "Tak, zgadza się.",
+          "JA": "そう、当たり。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "whats-in-the-fridge",
+    "level": "A2",
+    "title": {
+      "EN": "What’s in the fridge?",
+      "PL": "Co jest w lodówce?",
+      "JA": "冷蔵庫に何がある？"
+    },
+    "goal": {
+      "EN": "You have four things left. Make dinner without going to the shop.",
+      "PL": "Zostały wam cztery produkty. Zróbcie kolację bez wychodzenia do sklepu.",
+      "JA": "残っている食べ物は四つだけ。買い物に行かずに夕食を作ろう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What’s left in the fridge?",
+          "PL": "Co zostało w lodówce?",
+          "JA": "冷蔵庫に何が残ってる？"
+        },
+        {
+          "EN": "Eggs, rice, cheese and half a carrot.",
+          "PL": "Jajka, ryż, ser i pół marchewki.",
+          "JA": "卵とご飯とチーズ、それににんじんが半分。"
+        }
+      ],
+      [
+        {
+          "EN": "What can we make with eggs and rice?",
+          "PL": "Co da się zrobić z jajek i ryżu?",
+          "JA": "卵とご飯で何が作れる？"
+        },
+        {
+          "EN": "Fried rice is quick.",
+          "PL": "Smażony ryż robi się szybko.",
+          "JA": "チャーハンならすぐできるよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What should we do with the carrot?",
+          "PL": "Co zrobimy z marchewką?",
+          "JA": "にんじんはどうする？"
+        },
+        {
+          "EN": "Cut it very small and fry it first.",
+          "PL": "Pokroimy ją drobno i usmażymy najpierw.",
+          "JA": "小さく切って、先にいためよう。"
+        }
+      ],
+      [
+        {
+          "EN": "How can we make it taste better?",
+          "PL": "Jak poprawić smak?",
+          "JA": "どうすればもっとおいしくなる？"
+        },
+        {
+          "EN": "Put the cheese on top.",
+          "PL": "Posypmy to serem.",
+          "JA": "上にチーズをのせよう。"
+        }
+      ],
+      [
+        {
+          "EN": "Which of us does the dishes?",
+          "PL": "Kto pozmywa?",
+          "JA": "お皿はどっちが洗う？"
+        },
+        {
+          "EN": "You cook, I’ll wash.",
+          "PL": "Ty gotujesz, ja zmywam.",
+          "JA": "作ってくれたら、私が洗うよ。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "one-menu-three-guests",
+    "level": "A2",
+    "title": {
+      "EN": "One menu, three guests",
+      "PL": "Jedno menu, troje gości",
+      "JA": "お客さん三人のメニュー"
+    },
+    "goal": {
+      "EN": "One guest eats no meat, one can’t have nuts and one is six years old. Plan one meal.",
+      "PL": "Jedna osoba nie je mięsa, druga orzechów, a trzecia ma sześć lat. Ułóżcie jedno menu.",
+      "JA": "肉を食べない人、ナッツが食べられない人、六歳の子が来る。みんなが食べられる食事を決めよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What can everyone eat?",
+          "PL": "Co mogą zjeść wszyscy?",
+          "JA": "みんなが食べられる物は何？"
+        },
+        {
+          "EN": "Pasta with tomato sauce.",
+          "PL": "Makaron z sosem pomidorowym.",
+          "JA": "トマトソースのパスタかな。"
+        }
+      ],
+      [
+        {
+          "EN": "How do we check for nuts?",
+          "PL": "Jak sprawdzimy, czy nie ma orzechów?",
+          "JA": "ナッツが入っていないか、どうやって確かめる？"
+        },
+        {
+          "EN": "Let’s read every label.",
+          "PL": "Przeczytajmy wszystkie etykiety.",
+          "JA": "全部のラベルを読もう。"
+        }
+      ],
+      [
+        {
+          "EN": "What would a six-year-old leave on the plate?",
+          "PL": "Czego sześciolatek nie zje?",
+          "JA": "六歳の子が残しそうな物は？"
+        },
+        {
+          "EN": "Anything green.",
+          "PL": "Niczego, co zielone.",
+          "JA": "緑の野菜は全部残しそう。"
+        }
+      ],
+      [
+        {
+          "EN": "What can we serve first?",
+          "PL": "Co podamy na początek?",
+          "JA": "最初に何を出す？"
+        },
+        {
+          "EN": "Bread and olives, on a big plate.",
+          "PL": "Chleb i oliwki na dużym talerzu.",
+          "JA": "大きなお皿で、パンとオリーブを出そう。"
+        }
+      ],
+      [
+        {
+          "EN": "Which dessert is safe for everyone?",
+          "PL": "Jaki deser będzie dobry dla wszystkich?",
+          "JA": "みんなが安心して食べられるデザートは？"
+        },
+        {
+          "EN": "Fruit and ice cream without nuts.",
+          "PL": "Owoce i lody bez orzechów.",
+          "JA": "果物と、ナッツの入っていないアイスがいいね。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-unwritten-recipe",
+    "level": "B1",
+    "title": {
+      "EN": "The recipe nobody wrote down",
+      "PL": "Przepis, którego nikt nie zapisał",
+      "JA": "だれも書いていないレシピ"
+    },
+    "goal": {
+      "EN": "Explain a family dish so clearly that your partner could cook it.",
+      "PL": "Opowiedz o rodzinnym daniu tak jasno, żeby druga osoba mogła je ugotować.",
+      "JA": "家族の料理を、相手が作れるくらいわかりやすく説明しよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Which dish does your family always ask for?",
+          "PL": "O które danie zawsze prosi twoja rodzina?",
+          "JA": "家族がいつも食べたがる料理は何？"
+        },
+        {
+          "EN": "My aunt’s dumplings, every New Year.",
+          "PL": "Pierogi cioci, w każde święta.",
+          "JA": "おばさんのぎょうざ。お正月にはいつも作るんだ。"
+        }
+      ],
+      [
+        {
+          "EN": "Which step do people get wrong?",
+          "PL": "Który krok zwykle się nie udaje?",
+          "JA": "みんながよく失敗するのはどこ？"
+        },
+        {
+          "EN": "They roll the dough too thick.",
+          "PL": "Ciasto wychodzi za grube.",
+          "JA": "皮を厚くしすぎるところだね。"
+        }
+      ],
+      [
+        {
+          "EN": "How do you know when it’s ready?",
+          "PL": "Skąd wiesz, że jest gotowe?",
+          "JA": "できあがったって、どうしてわかるの？"
+        },
+        {
+          "EN": "They float, and then I wait one more minute.",
+          "PL": "Wypływają, a potem czekam jeszcze minutę.",
+          "JA": "浮いてきたら、もう少しだけ待つんだよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What can I use if I can’t find that ingredient here?",
+          "PL": "Czym zastąpić składnik, którego tu nie ma?",
+          "JA": "ここで買えない材料は、何で代わりになる？"
+        },
+        {
+          "EN": "White cabbage works almost as well.",
+          "PL": "Biała kapusta sprawdzi się prawie tak samo.",
+          "JA": "キャベツでもだいたい同じになるよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What’s the story behind this dish?",
+          "PL": "Jaka historia wiąże się z tym daniem?",
+          "JA": "この料理にはどんな思い出があるの？"
+        },
+        {
+          "EN": "My aunt learned it from a neighbour during a power cut.",
+          "PL": "Ciocia zna je od sąsiadki, z wieczoru, gdy nie było prądu.",
+          "JA": "停電の夜に、おばさんが近所の人から教わったんだって。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "save-the-corner-restaurant",
+    "level": "B2",
+    "title": {
+      "EN": "Save the corner restaurant",
+      "PL": "Uratujcie restaurację na rogu",
+      "JA": "角のレストランを守ろう"
+    },
+    "goal": {
+      "EN": "A small restaurant closes in a month. Agree on three changes that could save it.",
+      "PL": "Mała restauracja zamyka się za miesiąc. Uzgodnijcie trzy zmiany, które mogą ją uratować.",
+      "JA": "小さなレストランが一か月後に閉店する。店を守るために、変えることを三つ決めよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Why do you think people stopped coming?",
+          "PL": "Jak myślisz, dlaczego ludzie przestali przychodzić?",
+          "JA": "どうしてお客さんが来なくなったと思う？"
+        },
+        {
+          "EN": "The menu has forty dishes and none of them is special.",
+          "PL": "W menu jest czterdzieści dań, a żadne się nie wyróżnia.",
+          "JA": "料理が四十種類もあるのに、どれも特別じゃないからだと思う。"
+        }
+      ],
+      [
+        {
+          "EN": "What should they stop offering?",
+          "PL": "Z czego powinni zrezygnować?",
+          "JA": "何をやめたほうがいい？"
+        },
+        {
+          "EN": "Lunch on Mondays, because the offices are empty.",
+          "PL": "Z poniedziałkowych lunchów, bo biura są wtedy puste.",
+          "JA": "月曜日のランチ。会社に人がいないから。"
+        }
+      ],
+      [
+        {
+          "EN": "How could the neighbours get involved?",
+          "PL": "Jak mogliby włączyć się sąsiedzi?",
+          "JA": "近所の人にはどう参加してもらう？"
+        },
+        {
+          "EN": "They could vote for the dish of the month.",
+          "PL": "Mogliby głosować na danie miesiąca.",
+          "JA": "今月の料理を投票で決めてもらうのはどう？"
+        }
+      ],
+      [
+        {
+          "EN": "What’s worth the last of the money?",
+          "PL": "Na co warto wydać ostatnie pieniądze?",
+          "JA": "残りのお金を、何に使ってみる？"
+        },
+        {
+          "EN": "A bigger window, so people can see the cook.",
+          "PL": "Na większe okno, żeby było widać kucharza.",
+          "JA": "料理人が見えるように、窓を大きくしたいな。"
+        }
+      ],
+      [
+        {
+          "EN": "How will we know that the plan works?",
+          "PL": "Po czym poznamy, że plan działa?",
+          "JA": "計画がうまくいっているか、どうやって判断する？"
+        },
+        {
+          "EN": "The same faces come back within two weeks.",
+          "PL": "Po tym, że w ciągu dwóch tygodni wrócą te same osoby.",
+          "JA": "二週間以内に同じお客さんが戻ってきたら、成功だね。"
+        }
+      ]
+    ]
+  }
+]

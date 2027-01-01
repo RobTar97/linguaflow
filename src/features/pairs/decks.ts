@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
-import type { PairDeck, collections } from "../../content/pairs";
+import type { Group, PairDeck } from "../../content/pairs";
 import everyday from "../../content/everyday.json?url";
 import play from "../../content/play.json?url";
 import travel from "../../content/travel.json?url";
 import civic from "../../content/civic.json?url";
 import work from "../../content/work.json?url";
 import feelings from "../../content/feelings.json?url";
+import food from "../../content/food.json?url";
+import culture from "../../content/culture.json?url";
 
-export type Group = keyof typeof collections;
-export const groupUrls = { everyday, play, feelings, travel, work, civic } satisfies Record<Group, string>;
+export const groupUrls = { everyday, play, feelings, travel, food, culture, work, civic } satisfies Record<Group, string>;
 export const groupList = Object.keys(groupUrls) as Group[];
 
 const cache = new Map<Group, Promise<PairDeck[]>>();

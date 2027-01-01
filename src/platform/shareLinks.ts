@@ -31,6 +31,12 @@ function currentUrl() {
     : window.location.href;
 }
 
+/** Translations in the reader's own language, when a link doesn't say which. */
+function readerLanguage(target: LanguageCode): LanguageCode {
+  const own = typeof navigator === "undefined" ? "" : navigator.language.slice(0, 2).toUpperCase();
+  return ([own, "EN", "PL"] as LanguageCode[]).find((code) => LANGUAGES.has(code) && code !== target)!;
+}
+
 export function readShareIntent(search = currentSearch()): ShareIntent | null {
   const params = new URLSearchParams(search);
   const room = params.get("room")?.trim().toUpperCase() ?? "";
@@ -38,7 +44,7 @@ export function readShareIntent(search = currentSearch()): ShareIntent | null {
 
   const topicId = params.get("practice")?.trim() ?? "";
   const targetLanguage = params.get("target") as LanguageCode | null;
-  const supportLanguage = params.get("support") as LanguageCode | null;
+  const supportLanguage = (params.get("support") ?? (targetLanguage && readerLanguage(targetLanguage))) as LanguageCode | null;
   const level = params.get("level") as Level | null;
   if (
     topicId.length <= 121 &&

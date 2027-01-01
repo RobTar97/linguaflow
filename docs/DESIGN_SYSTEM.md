@@ -104,8 +104,20 @@ on it without a frame, border or shadow. After the band:
 - Use the shared `.wall` tiles for topics, so a topic looks the same everywhere.
 - Body text stays under 70 characters per line.
 
+## Navigation
+
+- The app has four places: Talk, Pairs, Topics and Class. They sit at the bottom on
+  phones and at the top on wider screens, with the same names and order.
+- Settings have one entry, the chip with the language and level. Don't add a second place
+  to change either.
+- Help with an answer uses `AnswerHelp`, so the same four buttons appear everywhere.
+- Each screen has one filled cobalt button: the next step.
+- Everything you can tap is at least 44px high. Hover effects go inside
+  `@media (hover: hover)`, because on a touch screen they stick after a tap.
+- A swipe always has a visible button that does the same.
+
 ## Before you open a pull request
 
-- Look at the change in English, Polish and Japanese, at 320px and 1440px wide.
+- Look at the change in English, Polish and Japanese, at 320px and 1440px wide, and once on a real phone.
 - Polish labels run longest. Let them wrap; don't cut them off.
 - Run `npm run check`. The budgets, gzipped, are 13 KiB for the app's CSS, 7 KiB for a public page's and 64 KiB for fonts.

@@ -6,11 +6,36 @@
 
 1. On the first screen, choose the language you want to speak, the language for
    translations and your level. LinguaFlow suggests the first two from your browser.
-2. Keep **On my own** selected and press **Start**.
-3. Browse the topics. Those at your level come first, followed by the nearest levels.
-4. Narrow the list by category, level or language pair if you need to.
-5. Open a card to preview its prompt, follow-ups, and vocabulary.
-6. Save useful topics or start a guided conversation.
+2. Press **Start**. The first question is already on the screen.
+
+The bar has four places. On a phone it is at the bottom of the screen.
+
+| Tab | Use it to |
+|---|---|
+| **Talk** | Answer open questions, alone or together |
+| **Pairs** | Do a small task with a partner |
+| **Topics** | Choose a subject and have a longer conversation |
+| **Class** | Join a teacher's room, or run one |
+
+The button with your language and level opens the settings: languages, level, sounds and
+Japanese readings.
+
+### Talk
+
+1. Pick the start of a question, such as **What if…?**, or tap **Surprise me**.
+2. Answer out loud. Swipe or tap **Next** for another question.
+3. Stuck? **Help me start** gives you the first words, **Example answer** shows one
+   possible answer and **Translation** shows the question in your language.
+4. Tap **Ask more** to keep the conversation going.
+
+For example, “What if cats could talk?” can start with “People would probably…”.
+
+If your device has a voice for the language, **Listen** reads the question aloud.
+
+### Topics
+
+Search for a word, or choose a level and a category. Open a card to see its questions
+and vocabulary, save it for later or start the conversation.
 
 During a guided conversation, answer aloud before moving on. Short pauses,
 restarts, and mistakes are part of useful speaking practice.
@@ -23,24 +48,24 @@ Your progress is private to that browser tab and does not move anyone else.
 
 ## Practising with a partner
 
-1. Open `/app/?pair=1` on one phone, tablet or laptop. You do not need a profile.
-2. Choose the language to practise, then tap **Change** to see all activities.
-   Filter by level, or tap **Surprise us**.
+1. Open **Pairs** on one phone, tablet or laptop, or go straight to `/app/?pair=1`.
+2. Tap the activity at the top to see all of them. Filter by level, or tap
+   **Surprise us**.
 3. Decide who is A and who is B. The cue above each question shows who asks.
 4. Answer in your own words. Open **Example answer** or **Translation** only when
    you need it.
-5. Before you move on, the listener asks one more question. **Draw a follow-up**
+5. Before you move on, the listener asks one more question. **Ask more**
    suggests one.
 6. After five turns, tell your partner something you remember, then swap roles or
    take the next activity.
 
-On a keyboard, the left and right arrows move between turns. Finished activities
+Swipe to move between turns, or use the left and right arrows on a keyboard. Finished activities
 are marked on that device only.
 
 ## Joining a teacher
 
 Open the teacher’s invite link, enter your display name, and join. If links
-cannot be opened, switch to **Join room** and type the short code instead. The
+cannot be opened, open **Class** and type the short code instead. The
 room displays the current target-language question and optional support
 translation. In a live room, only the teacher controls the shared question.
 
@@ -70,8 +95,6 @@ classroom nickname rather than sensitive personal information.
 
 ## Choosing your languages
 
-- Pick the language you understand best under **Show translations in**.
-- Pick the language you want to produce as **target language**.
-- Pick whichever interface language makes navigation easiest.
-
-These can be changed at any time from learning setup.
+Tap the button with your language and level. Choose the language you want to speak, the one
+you understand best for translations, and the language of the buttons. Changes apply at
+once.

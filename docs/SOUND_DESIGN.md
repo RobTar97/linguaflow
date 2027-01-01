@@ -5,7 +5,7 @@ able to understand and complete every flow with the application muted.
 
 ## Product rules
 
-- Sound effects are enabled initially and can be muted from every main header.
+- Sound effects are enabled initially and can be muted in settings, which open from every screen.
 - The preference persists in the current browser.
 - Playback starts only after a user interaction or a live-room question update
   in a session the student deliberately joined.

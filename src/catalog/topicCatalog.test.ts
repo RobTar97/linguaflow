@@ -2,13 +2,11 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { topicCatalog, topicCategories } from "./topicCatalog";
 import type { LanguageCode, Level } from "../domain/types";
+import { readingEntry, type StoredReading } from "../domain/japaneseReading";
 import readings from "../../public/data/japanese-readings.json";
 
 // The generated file has too many keys for TypeScript to track one by one.
-const japaneseReadings = readings as unknown as Record<
-  string,
-  { segments: Array<{ text: string; reading?: string }>; romaji: string }
->;
+const japaneseReadings = readings as unknown as Record<string, StoredReading>;
 
 const pairs: Array<[LanguageCode, LanguageCode]> = [
   ["EN", "PL"],
@@ -63,20 +61,31 @@ describe("topicCatalog", () => {
     }
 
     for (const text of texts) {
-      const entry = japaneseReadings[text];
-      expect(entry, `Missing generated Japanese reading for: ${text}`).toBeDefined();
+      expect(japaneseReadings[text], `Missing generated Japanese reading for: ${text}`).toBeDefined();
+      const entry = readingEntry(japaneseReadings[text]);
       expect(entry.segments.map((segment) => segment.text).join("")).toBe(text);
       expect(entry.romaji.trim()).not.toBe("");
     }
   });
 
-  it.each(pairs)("supports the %s ↔ %s learning pair", (first, second) => {
+  it.each(pairs)("offers every core topic to learners of %s ↔ %s", (first, second) => {
     expect(
       topicCatalog.browse({
         nativeLanguage: first,
         targetLanguage: second,
       }).length,
-    ).toBe(16);
+    ).toBe(48);
+  });
+
+  it("lists vocabulary in the same order in every language, so any two can be paired", () => {
+    for (const { id, vocabulary } of topicCatalog.all()) {
+      expect(vocabulary.PL.length, id).toBe(vocabulary.EN.length);
+      expect(vocabulary.JA.length, id).toBe(vocabulary.EN.length);
+      for (const [index, { word }] of vocabulary.EN.entries()) {
+        const known = [vocabulary.PL[index], vocabulary.JA[index], vocabulary.EN[index]].flatMap((item) => [item.word, item.translation]);
+        expect(known.filter((value) => value === word).length, `${id}: ${word}`).toBeGreaterThanOrEqual(2);
+      }
+    }
   });
 
   it("offers twelve useful categories with multiple topics each", () => {

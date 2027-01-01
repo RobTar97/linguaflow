@@ -128,6 +128,6 @@ for (const text of [...texts].sort((a, b) => a.localeCompare(b, "ja"))) {
   readings[text] = [romanize(tokens), ...parts];
 }
 
-const output = resolve("public/data/japanese-readings.json");
+const output = resolve("src/content/japaneseReadings.json");
 await writeFile(output, `${JSON.stringify(readings)}\n`, "utf8");
 console.log(`Japanese readings: ${Object.keys(readings).length} entries → ${output}`);

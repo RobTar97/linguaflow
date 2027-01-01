@@ -1,4 +1,6 @@
 import { readingEntry, type JapaneseReadingEntry, type StoredReading } from "../domain/japaneseReading";
+// The address carries a content hash, so a cached copy always matches this code.
+import readingsUrl from "../content/japaneseReadings.json?url";
 import { browserStorage } from "./storage";
 
 export interface JapaneseReadingPreferences {
@@ -34,9 +36,7 @@ function updatePreferences(next: JapaneseReadingPreferences) {
 
 async function loadEntry(text: string): Promise<JapaneseReadingEntry | undefined> {
   if (typeof window === "undefined") return undefined;
-  readingsPromise ??= fetch("/data/japanese-readings.json", {
-    cache: "force-cache",
-  }).then(async (response) => {
+  readingsPromise ??= fetch(readingsUrl).then(async (response) => {
     if (!response.ok) throw new Error("Japanese reading data is unavailable.");
     return (await response.json()) as Record<string, StoredReading>;
   });

@@ -5,7 +5,7 @@ import followUps from "./followUps.json";
 import { collections, pairs } from "./pairs";
 
 const readings = Object.fromEntries(
-  Object.entries(JSON.parse(readFileSync("public/data/japanese-readings.json", "utf8")) as Record<string, StoredReading>)
+  Object.entries(JSON.parse(readFileSync("src/content/japaneseReadings.json", "utf8")) as Record<string, StoredReading>)
     .map(([text, stored]) => [text, readingEntry(stored)]),
 );
 

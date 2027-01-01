@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { topicCatalog, topicCategories } from "./topicCatalog";
 import type { LanguageCode, Level } from "../domain/types";
 import { readingEntry, type StoredReading } from "../domain/japaneseReading";
-import readings from "../../public/data/japanese-readings.json";
+import readings from "../content/japaneseReadings.json";
 
 // The generated file has too many keys for TypeScript to track one by one.
 const japaneseReadings = readings as unknown as Record<string, StoredReading>;

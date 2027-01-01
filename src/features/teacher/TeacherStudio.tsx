@@ -55,6 +55,16 @@ export default function TeacherStudio() {
   const [sessionMode, setSessionMode] = useState<RoomSessionMode>(
     "guided-training",
   );
+  // Settings can change while this screen is open, and the room should follow them.
+  const [knownGoal, setKnownGoal] = useState(goal);
+  if (knownGoal !== goal) {
+    setKnownGoal(goal);
+    if (knownGoal.targetLanguage !== goal.targetLanguage || knownGoal.nativeLanguage !== goal.nativeLanguage) {
+      setTargetLanguage(goal.targetLanguage);
+      setSupportLanguage(goal.nativeLanguage);
+    }
+    if (knownGoal.level !== goal.level) setLevel(goal.level);
+  }
   const [creating, setCreating] = useState(false);
   const [roomError, setRoomError] = useState("");
   const [practiceCopied, setPracticeCopied] = useState(false);

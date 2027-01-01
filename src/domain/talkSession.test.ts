@@ -6,7 +6,7 @@ import { questionsForLevel, splitAtStem, type TalkStarter } from "./talkSession"
 
 const all = starters as TalkStarter[];
 const readings = Object.fromEntries(
-  Object.entries(JSON.parse(readFileSync("public/data/japanese-readings.json", "utf8")) as Record<string, StoredReading>)
+  Object.entries(JSON.parse(readFileSync("src/content/japaneseReadings.json", "utf8")) as Record<string, StoredReading>)
     .map(([text, stored]) => [text, readingEntry(stored)]),
 );
 const locales = ["EN", "PL", "JA"] as const;

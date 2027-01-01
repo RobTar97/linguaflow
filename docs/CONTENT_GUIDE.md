@@ -154,7 +154,7 @@ Furigana and romaji are generated from a dictionary, which misreads some words i
 context. For example, 二人 is ふたり, but the dictionary reads each character
 separately. Put corrections in
 [`scripts/japanese-reading-corrections.ts`](../scripts/japanese-reading-corrections.ts)
-and regenerate. Do not edit `public/data/japanese-readings.json` by hand.
+and regenerate. Do not edit `src/content/japaneseReadings.json` by hand.
 
 ### Review status
 

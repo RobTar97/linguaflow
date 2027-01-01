@@ -29,7 +29,9 @@ export default defineConfig(({ mode }) => {
           globPatterns: [
             "app/index.html",
             "assets/**/*.{js,css,woff2,lfpack,json}",
+            "fonts/*.woff2",
             "images/*atlas*.webp",
+            "images/picnic/prop-*.webp",
             "data/*.json",
             "audio/*.{mp3,ogg,opus,wav,m4a}",
             "{favicon.svg,icon-192.png,icon-512.png,apple-touch-icon.png}",

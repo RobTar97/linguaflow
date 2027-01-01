@@ -1,0 +1,461 @@
+[
+  {
+    "id": "my-desk",
+    "level": "A1",
+    "fixedRoles": true,
+    "title": {
+      "EN": "My desk",
+      "PL": "Moje biurko",
+      "JA": "わたしの机"
+    },
+    "goal": {
+      "EN": "Describe your desk. Your partner draws it.",
+      "PL": "Opisz swoje biurko. Druga osoba je rysuje.",
+      "JA": "自分の机を説明して、相手に描いてもらおう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What’s on your desk?",
+          "PL": "Co masz na biurku?",
+          "JA": "机の上に何がある？"
+        },
+        {
+          "EN": "A lamp and two books.",
+          "PL": "Lampkę i dwie książki.",
+          "JA": "ライトと本が二冊あるよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Where is the lamp?",
+          "PL": "Gdzie stoi lampka?",
+          "JA": "ライトはどこ？"
+        },
+        {
+          "EN": "It’s on the left.",
+          "PL": "Po lewej stronie.",
+          "JA": "左のほうだよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What colour is your chair?",
+          "PL": "Jakiego koloru masz krzesło?",
+          "JA": "いすは何色？"
+        },
+        {
+          "EN": "It’s green.",
+          "PL": "Zielone.",
+          "JA": "緑だよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Is there a window near the desk?",
+          "PL": "Czy obok biurka jest okno?",
+          "JA": "机の近くに窓はある？"
+        },
+        {
+          "EN": "Yes, I can see a garden.",
+          "PL": "Tak, widać z niego ogród.",
+          "JA": "うん、庭が見えるよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Is my drawing right?",
+          "PL": "Czy mój rysunek się zgadza?",
+          "JA": "この絵で合ってる？"
+        },
+        {
+          "EN": "Almost! The books are on the right.",
+          "PL": "Prawie! Książki leżą po prawej.",
+          "JA": "もう少し！本は右だよ。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "first-day-at-work",
+    "level": "A2",
+    "fixedRoles": true,
+    "title": {
+      "EN": "First day at work",
+      "PL": "Pierwszy dzień w pracy",
+      "JA": "初めての出勤日"
+    },
+    "goal": {
+      "EN": "Find out what you need to know on your first morning.",
+      "PL": "Dowiedz się, co trzeba wiedzieć pierwszego dnia rano.",
+      "JA": "出勤初日の朝に必要なことを聞こう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What time do we start?",
+          "PL": "O której zaczynamy?",
+          "JA": "何時に始まりますか？"
+        },
+        {
+          "EN": "At nine, but the door opens at half past eight.",
+          "PL": "O dziewiątej, ale drzwi są otwarte od wpół do dziewiątej.",
+          "JA": "九時です。でも、八時半から入れますよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Where can I put my coat?",
+          "PL": "Gdzie mogę powiesić płaszcz?",
+          "JA": "コートはどこに掛ければいいですか？"
+        },
+        {
+          "EN": "There are hooks next to the kitchen.",
+          "PL": "Wieszaki są obok kuchni.",
+          "JA": "キッチンの横に掛ける所があります。"
+        }
+      ],
+      [
+        {
+          "EN": "Who can help me with the computer?",
+          "PL": "Kto mi pomoże z komputerem?",
+          "JA": "パソコンのことは誰に聞けばいいですか？"
+        },
+        {
+          "EN": "Ask Maja. She sits by the window.",
+          "PL": "Maja. Siedzi przy oknie.",
+          "JA": "マヤさんに聞いてください。窓のそばの席です。"
+        }
+      ],
+      [
+        {
+          "EN": "When do people have lunch?",
+          "PL": "Kiedy jest przerwa na lunch?",
+          "JA": "お昼休みはいつですか？"
+        },
+        {
+          "EN": "Usually at twelve. Would you like to join us?",
+          "PL": "Zwykle o dwunastej. Zjesz z nami?",
+          "JA": "だいたい十二時です。一緒に食べませんか。"
+        }
+      ],
+      [
+        {
+          "EN": "Do I need to bring anything tomorrow?",
+          "PL": "Czy mam coś jutro przynieść?",
+          "JA": "明日、何か持ってくる物はありますか？"
+        },
+        {
+          "EN": "Just a notebook. We have pens here.",
+          "PL": "Tylko notes. Długopisy mamy na miejscu.",
+          "JA": "ノートだけで大丈夫です。ペンはここにあります。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "a-study-plan-for-a-busy-week",
+    "level": "B1",
+    "title": {
+      "EN": "A study plan for a busy week",
+      "PL": "Plan nauki na pracowity tydzień",
+      "JA": "忙しい週の勉強計画"
+    },
+    "goal": {
+      "EN": "Build a plan that still works when one day goes wrong.",
+      "PL": "Ułóżcie plan, który zadziała, nawet jeśli jeden dzień wypadnie z grafiku.",
+      "JA": "一日できなくても続けられる計画を二人で立てよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Which day is hardest for you to study?",
+          "PL": "W który dzień najtrudniej ci się uczyć?",
+          "JA": "一番勉強しにくいのは何曜日？"
+        },
+        {
+          "EN": "Wednesday, because I get home after eight.",
+          "PL": "W środę, bo wracam do domu po ósmej.",
+          "JA": "水曜日。帰るのが八時過ぎになるから。"
+        }
+      ],
+      [
+        {
+          "EN": "What could you do in ten minutes that day?",
+          "PL": "Co dasz radę zrobić tego dnia w dziesięć minut?",
+          "JA": "その日、十分だけなら何ができそう？"
+        },
+        {
+          "EN": "I could listen to a short story on the train.",
+          "PL": "Mogę w pociągu posłuchać krótkiego opowiadania.",
+          "JA": "電車で短い話を聞くくらいならできるよ。"
+        }
+      ],
+      [
+        {
+          "EN": "How will you remember to do it?",
+          "PL": "Jak o tym nie zapomnisz?",
+          "JA": "忘れないようにどうする？"
+        },
+        {
+          "EN": "I’ll put my headphones in my coat pocket at lunch.",
+          "PL": "W porze lunchu włożę słuchawki do kieszeni płaszcza.",
+          "JA": "お昼のうちにイヤホンをコートのポケットに入れておくよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What happens if you miss two days in a row?",
+          "PL": "A jeśli opuścisz dwa dni z rzędu?",
+          "JA": "二日続けて休んだらどうする？"
+        },
+        {
+          "EN": "I won’t try to catch up. I’ll start again with the next short task.",
+          "PL": "Nie będę nadrabiać. Zacznę od następnego krótkiego zadania.",
+          "JA": "遅れは取り戻そうとせず、次の短い課題から始めるよ。"
+        }
+      ],
+      [
+        {
+          "EN": "How can I help without nagging you?",
+          "PL": "Jak mogę ci pomóc, żeby nie marudzić?",
+          "JA": "うるさく言わずに手伝うには、どうしたらいい？"
+        },
+        {
+          "EN": "Ask me on Friday what the story was about.",
+          "PL": "Zapytaj mnie w piątek, o czym było opowiadanie.",
+          "JA": "金曜日に、どんな話だったか聞いて。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "do-we-need-this-meeting",
+    "level": "B1",
+    "title": {
+      "EN": "Do we need this meeting?",
+      "PL": "Czy to zebranie jest potrzebne?",
+      "JA": "その会議、必要？"
+    },
+    "goal": {
+      "EN": "Decide whether your team needs to meet.",
+      "PL": "Zdecydujcie, czy zespół musi się spotkać.",
+      "JA": "チームで集まる必要があるか決めよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What do we need to decide on Monday?",
+          "PL": "Co musimy ustalić w poniedziałek?",
+          "JA": "月曜日に何を決めないといけない？"
+        },
+        {
+          "EN": "Only the colour of the cover.",
+          "PL": "Tylko kolor okładki.",
+          "JA": "表紙の色だけだよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Does everyone need to be there for that?",
+          "PL": "Czy do tego potrzebni są wszyscy?",
+          "JA": "それ、全員そろう必要がある？"
+        },
+        {
+          "EN": "No. Two designers and the editor would be enough.",
+          "PL": "Nie. Wystarczy dwoje projektantów i redaktorka.",
+          "JA": "ううん。デザイナー二人と編集の人がいれば十分。"
+        }
+      ],
+      [
+        {
+          "EN": "How could the others share their opinion?",
+          "PL": "Jak pozostali mogą przekazać swoje zdanie?",
+          "JA": "ほかの人の意見はどうやって聞く？"
+        },
+        {
+          "EN": "We could send two pictures and ask for a short reply.",
+          "PL": "Wyślijmy dwa zdjęcia i poprośmy o krótką odpowiedź.",
+          "JA": "画像を二つ送って、一言返事をもらおう。"
+        }
+      ],
+      [
+        {
+          "EN": "What if nobody replies?",
+          "PL": "Co, jeśli nikt nie odpisze?",
+          "JA": "誰からも返事が来なかったら？"
+        },
+        {
+          "EN": "Then the three of us choose on Monday at ten.",
+          "PL": "Wtedy w poniedziałek o dziesiątej wybierzemy we troje.",
+          "JA": "そのときは月曜の十時に三人で決めよう。"
+        }
+      ],
+      [
+        {
+          "EN": "Who will tell the team what we chose?",
+          "PL": "Kto powie zespołowi, co wybraliśmy?",
+          "JA": "決まったことは誰がみんなに伝える？"
+        },
+        {
+          "EN": "I will, before lunch, with one line about why.",
+          "PL": "Ja, przed lunchem, i dodam jedno zdanie dlaczego.",
+          "JA": "私が昼までに、理由を一行添えて伝えるよ。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "feedback-on-a-first-draft",
+    "level": "B2",
+    "fixedRoles": true,
+    "title": {
+      "EN": "Feedback on a first draft",
+      "PL": "Uwagi do pierwszej wersji",
+      "JA": "初稿へのフィードバック"
+    },
+    "goal": {
+      "EN": "Give feedback the writer can use today.",
+      "PL": "Przekaż uwagi, które da się wykorzystać jeszcze dziś.",
+      "JA": "書いた人が今日から生かせる意見を伝えよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Which part held your attention?",
+          "PL": "Który fragment najbardziej cię wciągnął?",
+          "JA": "どこが一番引き込まれましたか？"
+        },
+        {
+          "EN": "The story about the broken lift. I could picture the queue.",
+          "PL": "Historia o zepsutej windzie. Od razu widać tę kolejkę.",
+          "JA": "故障したエレベーターの話です。行列の様子が目に浮かびました。"
+        }
+      ],
+      [
+        {
+          "EN": "Where did you lose the thread?",
+          "PL": "W którym miejscu gubi się wątek?",
+          "JA": "話が追いにくくなったのはどこですか？"
+        },
+        {
+          "EN": "On page two. You list five problems before you say which one matters.",
+          "PL": "Na drugiej stronie. Wymieniasz pięć problemów, zanim powiesz, który jest najważniejszy.",
+          "JA": "二ページ目です。一番大事な点を言う前に、問題が五つ並んでいます。"
+        }
+      ],
+      [
+        {
+          "EN": "If you could change only one thing, what would it be?",
+          "PL": "Gdyby można było zmienić tylko jedną rzecz, co by to było?",
+          "JA": "一つだけ直すとしたら、どこですか？"
+        },
+        {
+          "EN": "I’d move your recommendation to the opening paragraph.",
+          "PL": "Rekomendacja powinna się znaleźć już w pierwszym akapicie.",
+          "JA": "提案を最初の段落に持ってきます。"
+        }
+      ],
+      [
+        {
+          "EN": "Wouldn’t that give away the ending?",
+          "PL": "Czy to nie zdradzi zakończenia?",
+          "JA": "それだと結論が先に分かってしまいませんか？"
+        },
+        {
+          "EN": "It would, and busy readers would thank you for it.",
+          "PL": "Zdradzi, ale zapracowani czytelnicy będą ci wdzięczni.",
+          "JA": "分かります。でも、忙しい読み手にはそのほうが親切です。"
+        }
+      ],
+      [
+        {
+          "EN": "Can I send you a new version on Thursday?",
+          "PL": "Czy mogę ci przesłać nową wersję w czwartek?",
+          "JA": "木曜日に書き直したものを送ってもいいですか？"
+        },
+        {
+          "EN": "Please do. I’ll only comment on the structure this time.",
+          "PL": "Jasne. Tym razem skomentuję tylko układ tekstu.",
+          "JA": "ぜひ。次は構成についてだけコメントしますね。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "whose-idea-was-it",
+    "level": "C1",
+    "title": {
+      "EN": "Whose idea was it?",
+      "PL": "Czyj to był pomysł?",
+      "JA": "そのアイデアは誰のもの？"
+    },
+    "goal": {
+      "EN": "Untangle who should be credited, and how to say so publicly.",
+      "PL": "Ustalcie, komu należy się uznanie i jak powiedzieć o tym publicznie.",
+      "JA": "誰の功績とするべきか整理し、どう公表するか決めよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "The report names one author. What does that leave out?",
+          "PL": "W raporcie widnieje jedno nazwisko. Co przez to pomijamy?",
+          "JA": "報告書に載っている名前は一人だけ。何が抜け落ちている？"
+        },
+        {
+          "EN": "Two interns ran the interviews that the whole argument rests on.",
+          "PL": "Dwoje stażystów przeprowadziło wywiady, na których opiera się cały wywód.",
+          "JA": "主張の土台になった聞き取りは、インターン二人が行ったんだ。"
+        }
+      ],
+      [
+        {
+          "EN": "Is doing the groundwork the same as having the idea?",
+          "PL": "Czy przygotowanie podstaw to to samo co autorstwo pomysłu?",
+          "JA": "土台を作ることと、発想することは同じだと言える？"
+        },
+        {
+          "EN": "Not quite, but without their notes there’d have been no pattern to spot.",
+          "PL": "Nie do końca, ale bez ich notatek nie byłoby czego zauważyć.",
+          "JA": "同じとは言えないけど、二人の記録がなければ傾向には気づけなかったはずだよ。"
+        }
+      ],
+      [
+        {
+          "EN": "How might the named author hear this without feeling accused?",
+          "PL": "Jak powiedzieć o tym autorce, żeby nie odebrała tego jako zarzutu?",
+          "JA": "責められたと感じさせずに、著者本人へどう伝える？"
+        },
+        {
+          "EN": "I’d start from what readers need to know, not from what she failed to do.",
+          "PL": "Najlepiej wyjść od tego, co powinni wiedzieć czytelnicy, a nie od jej zaniedbania.",
+          "JA": "本人の落ち度ではなく、読者が知るべきことから話を始めるかな。"
+        }
+      ],
+      [
+        {
+          "EN": "Would a line in the acknowledgements be enough?",
+          "PL": "Czy wystarczy wzmianka w podziękowaniach?",
+          "JA": "謝辞に一行加えれば十分だろうか？"
+        },
+        {
+          "EN": "It would thank them while hiding what they did. A list of contributions is clearer.",
+          "PL": "To podziękowanie, które ukrywa ich rolę. Lista z opisem wkładu będzie czytelniejsza.",
+          "JA": "お礼にはなるけど、何をしたかは伝わらない。担当を一覧にするほうが明確だよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What should change before the next project starts?",
+          "PL": "Co powinno się zmienić przed następnym projektem?",
+          "JA": "次のプロジェクトまでに何を変えるべき？"
+        },
+        {
+          "EN": "Let’s agree on how we record contributions at the start, while nobody has anything to lose.",
+          "PL": "Ustalmy na początku, jak zapisujemy wkład każdej osoby, zanim ktokolwiek ma coś do stracenia.",
+          "JA": "誰も損得を考えずに済む最初の段階で、貢献の記録方法を決めておこう。"
+        }
+      ]
+    ]
+  }
+]

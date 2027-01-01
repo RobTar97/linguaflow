@@ -5,10 +5,11 @@ import { fileURLToPath } from "node:url";
 
 const DIST_DIR = fileURLToPath(new URL("../dist/", import.meta.url));
 const limits = {
-  // Includes every lazy workspace, Japanese reading support, hardened import
+  // Includes every lazy workspace (the pair chooser and its follow-up cards
+  // added 4 KiB in 0.6), Japanese reading support, hardened import
   // validators, and the offline update client. The initial-load cap below stays
   // intentionally tighter because learners do not download every lazy route.
-  javascriptGzip: 204 * 1024,
+  javascriptGzip: 208 * 1024,
   initialJavascriptGzip: 90 * 1024,
   // Includes the interactive workspace stylesheet and the cacheable,
   // JavaScript-free public landing-page stylesheet.
@@ -19,6 +20,8 @@ const limits = {
   largestImage: 600 * 1024,
   largestAudio: 16 * 1024,
   totalAudio: 32 * 1024,
+  // One variable family, split so that only pages with Polish load the second file.
+  totalFonts: 64 * 1024,
   offlinePrecache: 2.5 * 1024 * 1024,
 };
 
@@ -55,7 +58,7 @@ const precacheFiles = new Set(
   }),
 );
 if (!precacheFiles.has(entryScript)) throw new Error("Offline cache paths must resolve to the built JS entry.");
-for (const collection of ["everyday", "travel", "play", "civic"]) {
+for (const collection of ["everyday", "travel", "play", "civic", "work", "feelings"]) {
   if (![...precacheFiles].some(path => path.startsWith(`assets/${collection}-`) && path.endsWith(".json"))) {
     throw new Error(`Missing offline activity collection: ${collection}`);
   }
@@ -76,6 +79,7 @@ const totals = {
   largestImage: 0,
   largestAudio: 0,
   totalAudio: 0,
+  totalFonts: 0,
   offlinePrecache: 0,
 };
 let largestImageName = "";
@@ -99,6 +103,10 @@ for (const file of files) {
       totals.largestAudio = size;
       largestAudioName = relative(DIST_DIR, file);
     }
+    continue;
+  }
+  if (extension === ".woff2") {
+    totals.totalFonts += size;
     continue;
   }
   if (![".html", ".css", ".js"].includes(extension)) continue;
@@ -140,6 +148,7 @@ console.log(
     `Largest image: ${kib(totals.largestImage)} / ${kib(limits.largestImage)} (${largestImageName})`,
     `Largest audio: ${kib(totals.largestAudio)} / ${kib(limits.largestAudio)} (${largestAudioName})`,
     `Total audio: ${kib(totals.totalAudio)} / ${kib(limits.totalAudio)}`,
+    `Fonts: ${kib(totals.totalFonts)} / ${kib(limits.totalFonts)}`,
     `Offline precache: ${kib(totals.offlinePrecache)} / ${kib(limits.offlinePrecache)} (${precacheFiles.size} files)`,
   ].join("\n"),
 );

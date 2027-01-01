@@ -1,6 +1,6 @@
 <div align="center">
 
-![LinguaFlow — multilingual conversation practice](artifacts/linguaflow-github-banner.jpg)
+![Two speech-bubble characters share a picnic while the scene scrolls from day to sunset](artifacts/linguaflow-picnic-story.webp)
 
 # LinguaFlow
 
@@ -19,7 +19,7 @@ learners, teachers, and classrooms.
 [Documentation](docs/README.md) · [Open platform](docs/OPEN_PLATFORM.md) ·
 [Teaching](docs/TEACHER_GUIDE.md) · [Contributing](CONTRIBUTING.md) ·
 [Deploy](docs/DEPLOYMENT.md) · [Search readiness](docs/SEO.md) ·
-[Security](SECURITY.md) · [Assets](docs/ASSETS.md)
+[Security](SECURITY.md) · [Design system](docs/DESIGN_SYSTEM.md) · [Assets](docs/ASSETS.md)
 
 </div>
 
@@ -32,7 +32,8 @@ translation support that does not take over the conversation.
 LinguaFlow turns an interface language, support language, target language, and
 CEFR level into a focused speaking workspace:
 
-- **Partners** open `/app/?pair=1` on a shared screen without setup. Try the
+- **Partners** open `/app/?pair=1` on a shared screen without setup, pick one of
+  48 activities and take turns asking. Try the
   [26-second demo](public/media/linguaflow.mp4) or [read the captions](public/media/linguaflow.en.vtt).
 - **Learners** browse, search, save, and practise topics independently.
 - **Teachers** send self-paced practice links or choose a shared-question or
@@ -47,8 +48,9 @@ session state.
 
 There is no AI answer generation, advertising, tracking SDK, external font
 request, or paid API dependency at runtime. The core curriculum is reviewable
-as TypeScript. The new AI-assisted pair activities are editable JSON, with
-suggested difficulty levels rather than a formal assessment.
+as TypeScript. Pair activities are editable JSON. They were drafted with AI
+assistance, their levels are suggestions rather than a formal assessment, and
+they [still need review by native speakers](docs/CONTENT_GUIDE.md#review-status).
 
 ## What is included
 
@@ -56,8 +58,9 @@ suggested difficulty levels rather than a formal assessment.
 |---|---:|
 | Conversation topics | **48** |
 | Core prompts, including follow-ups | **300** |
-| Shared-screen pair activities | **24 in 4 groups** |
-| Additional pair questions with model answers | **120** |
+| Shared-screen pair activities | **48 in 6 groups** |
+| Additional pair questions with model answers | **240** |
+| Follow-up cards for the listener | **18** |
 | Translated vocabulary entries | **723** |
 | Visual categories | **12** |
 | Language pairs | **3** |
@@ -78,10 +81,13 @@ the same validated catalog.
 
 | Role | Flow |
 |---|---|
+| Two people, one screen | Pick an activity → A asks, B answers → draw a follow-up → swap roles or take the next one |
 | Learner | Choose a learning goal → browse or search → open a topic → follow the guided questions |
 | Teacher · self-paced | Choose a topic and language direction → copy its practice link → learners advance independently |
 | Teacher · live | Choose a topic and session format → create a room → share its invite → guide questions, pauses, reflection, and completion |
 | Student | Open the invite, add a display name, and follow the teacher’s synchronized phase and prompt |
+
+![Pair practice with a question, example, translation and follow-up card](artifacts/linguaflow-pair-practice.png)
 
 ![Teacher Studio with language direction, CEFR level, and guided or shared session format](artifacts/linguaflow-teacher-studio-guided-v2.png)
 
@@ -222,7 +228,7 @@ src/
   catalog/       search, filtering, recommendations, validation
   content/       authored EN/PL/JA curriculum
   domain/        stable product types
-  features/      setup, learner, teacher, and room experiences
+  features/      setup, learner, pair, teacher, and room experiences
   i18n/          workspace interface copy
   motion/        reusable accessible animation presets
   platform/      browser storage, sound, and room-service adapters
@@ -231,12 +237,14 @@ src/
   workspace/     profile, role, route, saved-topic, and room state
 worker/           same-origin API, room coordinator, rate limiter
 scripts/          release, security, SEO generation, and deployment checks
+  landing/       public homepage markup and stylesheet
 docs/             product, architecture, content, role, and deployment guides
 public/           metadata, headers, original artwork, audio, social assets
 ```
 
 Start with [the architecture guide](docs/ARCHITECTURE.md) for code changes or
-[the content guide](docs/CONTENT_GUIDE.md) to add a conversation topic. Audio
+[the content guide](docs/CONTENT_GUIDE.md) to add a conversation topic or a
+[pair activity](docs/CONTENT_GUIDE.md#pair-activities). Audio
 contributors should read the [sound-design guide](docs/SOUND_DESIGN.md). The
 [documentation index](docs/README.md) maps every guide by audience and task.
 
@@ -247,6 +255,8 @@ contributors should read the [sound-design guide](docs/SOUND_DESIGN.md). The
 | `npm run dev` | Start fast frontend development |
 | `npm run test` | Run catalog and behavior tests |
 | `npm run check:content` | Validate the complete topic library |
+| `npm run generate:japanese-readings` | Rebuild furigana and romaji after any Japanese edit |
+| `npm run pack:validate`, `npm run pack:build` | Validate or build a portable `.lfpack` topic pack |
 | `npm run audit:secrets` | Scan project text for common credential patterns |
 | `npm run audit:seo` | Validate generated pages, metadata, schema, sitemap, and crawl files |
 | `npm run audit:performance` | Enforce production bundle, HTML, image, and audio budgets |

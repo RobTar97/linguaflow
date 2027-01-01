@@ -1,0 +1,68 @@
+/*
+ * Color and type for the app, the homepage and every generated page.
+ * Use these roles instead of new hex values. See docs/DESIGN_SYSTEM.md.
+ */
+@font-face {
+  font-family: Rubik;
+  src: url("/fonts/rubik-latin.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+/* Polish letters. Browsers fetch this file only when a page uses them. */
+@font-face {
+  font-family: Rubik;
+  src: url("/fonts/rubik-latin-ext.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F;
+}
+/* Arial with Rubik's proportions, so text doesn't jump when the font arrives. */
+@font-face {
+  font-family: "Rubik Fallback";
+  src: local("Arial"), local("Helvetica Neue");
+  size-adjust: 103%;
+  ascent-override: 91%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --font: Rubik, "Rubik Fallback", "Hiragino Sans", "Noto Sans JP", "BIZ UDPGothic", Meiryo, sans-serif;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+
+  /* Neutrals share the hue of the brand cobalt. */
+  --ink: #0e1a3d;
+  --ink-2: #3f4f74;
+  --ink-3: #566589;
+  --canvas: #f4f7fe;
+  --surface: #ffffff;
+  --surface-muted: #eaf0fd;
+  --border: #d7e0f3;
+  --border-strong: #7789b1;
+
+  /* Cobalt: actions, selection, focus and speaker A. */
+  --brand: #294cdc;
+  --brand-dark: #1832a8;
+  --brand-line: #b3c5fb;
+  --brand-soft: #e1eafe;
+  --brand-subtle: #f0f4fe;
+
+  /* Mint: speaker B, follow-ups and success. */
+  --mint: #95e9c7;
+  --mint-soft: #d1f7e6;
+  --mint-ink: #005f45;
+
+  /* Coral for errors, mango for warnings. */
+  --danger: #d02f1a;
+  --danger-soft: #fee7e2;
+  --danger-ink: #9a2111;
+  --warn: #f0be67;
+  --warn-soft: #ffebc1;
+  --warn-ink: #6c4210;
+}

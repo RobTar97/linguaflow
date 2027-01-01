@@ -6,6 +6,18 @@ All notable project changes are documented here.
 
 ### Added
 
+- A scroll-driven picnic scene on the homepage, rendered in Blender from original
+  geometry and animated with CSS only. It has a complete static version for
+  reduced motion and older browsers, and scripts to rebuild it.
+- 24 more pair activities in English, Polish and Japanese, for a total of 48 in six
+  groups with 240 questions. Feelings & friends and Work & study are new.
+- Follow-up cards that suggest one more question for the listener, in pair
+  practice and in self-paced sessions.
+- An activity chooser with level filter, random pick and finished marks, links to
+  a single activity, a recap after the last turn, and arrow-key navigation.
+- A design system guide and shared tokens for fonts, type sizes and colors, with
+  tests for contrast and stray colors.
+- A pair-activity guide and an issue form for wording, readings and levels.
 - Versioned `.lfpack` curriculum archives with bounded ZIP parsing, manifest
   and semantic validation, CLI build/validate commands, and IndexedDB install.
 - A public account-free contributor preview for learner, teacher, provenance,
@@ -15,8 +27,25 @@ All notable project changes are documented here.
 - A scoped offline application shell, installed-pack access, connectivity and
   update notices, and bounded imported-topic snapshots for online live rooms.
 
+### Fixed
+
+- Twelve topics showed the artwork of another topic in the app.
+- Removed the white frames from twelve topic illustrations.
+- Japanese vocabulary was padded twice in practice sessions and live rooms.
+- Polish and Japanese labels were cut off on small phones in the category list and
+  live-room steps, and live rooms were wider than a 320px screen in Polish.
+- Corrected furigana for counters, dates, times and context-dependent words in
+  existing and new Japanese text, and added word spacing to romaji.
+
 ### Changed
 
+- The app, homepage and topic pages now share one typeface, Rubik, served from
+  this site, and one palette built around the logo's cobalt. Small text grew from
+  as little as 8px to at least 13px, and labels are no longer uppercase.
+- README screenshots show the current design.
+- The homepage markup and stylesheet moved to `scripts/landing/`.
+- The total lazy JavaScript budget is now 208 KiB gzip for the activity chooser and
+  follow-up cards. The initial JavaScript and CSS budgets are unchanged.
 - Rebuilt the public homepage as a faster editorial speaking experience with a
   single multilingual motion signature, clearer role paths, fewer dashboard
   patterns, stronger accessibility, and responsive layouts.
@@ -25,10 +54,22 @@ All notable project changes are documented here.
 - The JavaScript-free landing visual system is emitted as a cacheable static
   stylesheet; the total CSS budget is 16 KiB gzip while the combined document
   asset budget remains 200 KiB gzip.
+- Polished public-page typography and navigation, learner category browsing,
+  mobile search, touch targets, focus indicators, and mobile teacher setup.
+- Replaced practice, filter, and mobile topic overlays with native dialogs for
+  Escape dismissal, background isolation, and focus restoration. Added localized
+  note labels and exposed selected navigation, role, level, and bookmark states.
+- Reduced the offline installation from 232 files / 4.85 MB to 44 files / 1.77 MB
+  by excluding public curriculum pages and their separate illustrations. Added
+  an offline-download budget and included modulepreloads in initial JS checks.
+- Updated vulnerable development dependencies and the Vitest runner; the full
+  dependency audit reports no known vulnerabilities as of 2026-10-03.
+- Updated release smoke checks for semantic headings and working skip links.
+
 - Hardened topic-pack archive, metadata, learner-data import, installed-version,
   and imported-room-snapshot validation; added local pack removal and clearer
   contributor-preview accessibility and failure states.
-- The total lazy JavaScript budget is 202 KiB gzip to include portable archive,
+- The total lazy JavaScript budget is 204 KiB gzip to include portable archive,
   hardened data import, and offline modules; the stricter 90 KiB initial budget
   is unchanged and the current entry is below 70 KiB.
 

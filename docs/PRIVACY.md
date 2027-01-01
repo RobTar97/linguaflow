@@ -7,6 +7,7 @@ LinguaFlow is designed to collect very little data.
 - display name;
 - interface, support, and target languages;
 - CEFR level and saved topic IDs;
+- IDs of pair activities you finished (`linguaflow:pairs-done`);
 - the current room reference;
 - a teacher authorization token when that browser creates a room.
 

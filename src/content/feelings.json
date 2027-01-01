@@ -1,0 +1,461 @@
+[
+  {
+    "id": "todays-inside-weather",
+    "level": "A1",
+    "title": {
+      "EN": "Today’s inside weather",
+      "PL": "Jaka dziś u ciebie pogoda?",
+      "JA": "今日の気持ちを天気で言うと"
+    },
+    "goal": {
+      "EN": "Say how you feel with weather words. Draw it.",
+      "PL": "Opowiedz o nastroju słowami o pogodzie. Narysuj ją.",
+      "JA": "今の気持ちを天気で伝えて、絵に描こう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Are you sunny or cloudy today?",
+          "PL": "Masz dziś w sobie słońce czy chmury?",
+          "JA": "今日の気持ちは晴れ？それともくもり？"
+        },
+        {
+          "EN": "I’m a little cloudy.",
+          "PL": "Trochę chmur.",
+          "JA": "少しくもりかな。"
+        }
+      ],
+      [
+        {
+          "EN": "Why is it cloudy?",
+          "PL": "Skąd te chmury?",
+          "JA": "どうしてくもりなの？"
+        },
+        {
+          "EN": "I’m tired.",
+          "PL": "Chce mi się spać.",
+          "JA": "眠いから。"
+        }
+      ],
+      [
+        {
+          "EN": "What makes you sunny?",
+          "PL": "Co daje ci słońce?",
+          "JA": "どんなときに晴れになる？"
+        },
+        {
+          "EN": "Music and my dog.",
+          "PL": "Muzyka i mój pies.",
+          "JA": "音楽を聞くときと、犬といるとき。"
+        }
+      ],
+      [
+        {
+          "EN": "Do you like rain?",
+          "PL": "Lubisz deszcz?",
+          "JA": "雨は好き？"
+        },
+        {
+          "EN": "Yes, I like the sound.",
+          "PL": "Tak, lubię jego szum.",
+          "JA": "うん、雨の音が好き。"
+        }
+      ],
+      [
+        {
+          "EN": "What’s your weather for tomorrow?",
+          "PL": "Jaka pogoda będzie u ciebie jutro?",
+          "JA": "明日の気持ちの天気は？"
+        },
+        {
+          "EN": "Sunny! It’s Saturday.",
+          "PL": "Słońce! Jutro sobota.",
+          "JA": "晴れ！土曜日だから。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "how-we-became-friends",
+    "level": "A2",
+    "title": {
+      "EN": "How we became friends",
+      "PL": "Jak zaczęła się ta przyjaźń",
+      "JA": "友だちになったきっかけ"
+    },
+    "goal": {
+      "EN": "Learn three things about your partner’s friend.",
+      "PL": "Dowiedz się trzech rzeczy o kimś bliskim drugiej osobie.",
+      "JA": "相手の友だちについて、三つのことを聞こう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "How did you meet your friend?",
+          "PL": "Jak się poznaliście?",
+          "JA": "その友だちとはどこで知り合ったの？"
+        },
+        {
+          "EN": "We sat together on the school bus.",
+          "PL": "Siedzieliśmy obok siebie w szkolnym autobusie.",
+          "JA": "スクールバスで隣の席だったんだ。"
+        }
+      ],
+      [
+        {
+          "EN": "What do you do together?",
+          "PL": "Co robicie razem?",
+          "JA": "二人でよく何をする？"
+        },
+        {
+          "EN": "We cook and watch old films.",
+          "PL": "Gotujemy i oglądamy stare filmy.",
+          "JA": "料理をしたり、古い映画を見たりするよ。"
+        }
+      ],
+      [
+        {
+          "EN": "How are you different?",
+          "PL": "Czym się różnicie?",
+          "JA": "二人の違うところは？"
+        },
+        {
+          "EN": "I plan everything. My friend is always late.",
+          "PL": "Ja wszystko planuję, a druga strona zawsze się spóźnia.",
+          "JA": "わたしは何でも計画するけど、友だちはいつも遅れてくるんだ。"
+        }
+      ],
+      [
+        {
+          "EN": "What did your friend teach you?",
+          "PL": "Czego cię nauczyła ta przyjaźń?",
+          "JA": "その友だちから何を教わった？"
+        },
+        {
+          "EN": "How to laugh at my mistakes.",
+          "PL": "Śmiać się z własnych błędów.",
+          "JA": "自分の失敗を笑うこと。"
+        }
+      ],
+      [
+        {
+          "EN": "When will you see each other next?",
+          "PL": "Kiedy się znowu spotkacie?",
+          "JA": "次はいつ会うの？"
+        },
+        {
+          "EN": "Next week. We’re going to make dumplings.",
+          "PL": "W przyszłym tygodniu. Będziemy lepić pierogi.",
+          "JA": "来週。一緒にギョーザを作るんだ。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "you-look-worried",
+    "level": "A2",
+    "fixedRoles": true,
+    "title": {
+      "EN": "You look worried",
+      "PL": "Coś cię martwi?",
+      "JA": "何か心配ごと？"
+    },
+    "goal": {
+      "EN": "Listen first. Offer help only at the end.",
+      "PL": "Najpierw posłuchaj. Pomoc zaproponuj dopiero na końcu.",
+      "JA": "まず話を聞こう。手伝いの申し出は最後に。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "You look worried. What happened?",
+          "PL": "Masz zmartwioną minę. Co się stało?",
+          "JA": "心配そうだね。どうしたの？"
+        },
+        {
+          "EN": "I can’t find my house key.",
+          "PL": "Nie mogę znaleźć klucza do domu.",
+          "JA": "家の鍵が見つからないんだ。"
+        }
+      ],
+      [
+        {
+          "EN": "When did you last have it?",
+          "PL": "Gdzie i kiedy był ostatnio?",
+          "JA": "最後に見たのはいつ？"
+        },
+        {
+          "EN": "This morning, at the bakery.",
+          "PL": "Dziś rano, w piekarni.",
+          "JA": "今朝、パン屋にいたとき。"
+        }
+      ],
+      [
+        {
+          "EN": "How are you feeling now?",
+          "PL": "Jak się teraz czujesz?",
+          "JA": "今、どんな気持ち？"
+        },
+        {
+          "EN": "A bit scared. It’s getting dark.",
+          "PL": "Trochę się boję. Robi się ciemno.",
+          "JA": "少し不安。暗くなってきたし。"
+        }
+      ],
+      [
+        {
+          "EN": "Do you want to talk, or do you want help?",
+          "PL": "Chcesz się wygadać czy potrzebujesz pomocy?",
+          "JA": "話を聞くだけがいい？それとも手伝おうか？"
+        },
+        {
+          "EN": "Help, please. I don’t know where to start.",
+          "PL": "Pomóż mi, proszę. Nie wiem, od czego zacząć.",
+          "JA": "手伝ってほしい。どこから始めたらいいか分からなくて。"
+        }
+      ],
+      [
+        {
+          "EN": "Shall we call the bakery together?",
+          "PL": "Zadzwonimy razem do piekarni?",
+          "JA": "一緒にパン屋さんに電話してみる？"
+        },
+        {
+          "EN": "Yes. I feel better already.",
+          "PL": "Tak. Już mi lepiej.",
+          "JA": "うん。もう少し気が楽になったよ。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "saying-no-kindly",
+    "level": "B1",
+    "fixedRoles": true,
+    "title": {
+      "EN": "Saying no kindly",
+      "PL": "Jak miło odmówić",
+      "JA": "やさしく断る"
+    },
+    "goal": {
+      "EN": "Turn down an invitation and keep the friendship warm.",
+      "PL": "Odmów tak, żeby nikomu nie było przykro.",
+      "JA": "相手を大切にしながら、誘いを断ってみよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "We’re having a party on Saturday. Can you come?",
+          "PL": "W sobotę robimy imprezę. Wpadniesz?",
+          "JA": "土曜日にパーティーをするんだけど、来られる？"
+        },
+        {
+          "EN": "Thanks for asking me. I can’t this time. I need a quiet weekend.",
+          "PL": "Dzięki za zaproszenie. Tym razem nie dam rady. Potrzebuję spokojnego weekendu.",
+          "JA": "誘ってくれてありがとう。でも今回は、週末をゆっくり過ごしたいんだ。"
+        }
+      ],
+      [
+        {
+          "EN": "Not even for an hour?",
+          "PL": "Nawet na godzinkę?",
+          "JA": "一時間だけでもだめ？"
+        },
+        {
+          "EN": "Not this time. I’ve been out every evening this week.",
+          "PL": "Tym razem nie. W tym tygodniu co wieczór gdzieś wychodzę.",
+          "JA": "今回はやめておくね。今週は毎晩出かけていたから。"
+        }
+      ],
+      [
+        {
+          "EN": "Did I do something wrong?",
+          "PL": "Czy to przeze mnie?",
+          "JA": "わたし、何か悪いことした？"
+        },
+        {
+          "EN": "Not at all! I really enjoyed our walk last month.",
+          "PL": "Ależ skąd! Nasz spacer w zeszłym miesiącu był świetny.",
+          "JA": "全然！先月の散歩、本当に楽しかったよ。"
+        }
+      ],
+      [
+        {
+          "EN": "So what would suit you better?",
+          "PL": "To co by ci bardziej pasowało?",
+          "JA": "じゃあ、どんなことならいい？"
+        },
+        {
+          "EN": "Coffee, just the two of us, maybe on Tuesday.",
+          "PL": "Kawa, tylko we dwoje, może we wtorek.",
+          "JA": "二人だけでコーヒーはどう？火曜日とか。"
+        }
+      ],
+      [
+        {
+          "EN": "Tuesday’s good. Shall I pick the place?",
+          "PL": "Wtorek mi pasuje. Mam wybrać miejsce?",
+          "JA": "火曜日、いいね。お店はわたしが選ぼうか？"
+        },
+        {
+          "EN": "Please do. Somewhere without loud music!",
+          "PL": "Poproszę. Byle bez głośnej muzyki!",
+          "JA": "お願い。音楽がうるさくない所がいいな。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "an-apology-that-helps",
+    "level": "B2",
+    "fixedRoles": true,
+    "title": {
+      "EN": "An apology that helps",
+      "PL": "Przeprosiny, które coś zmieniają",
+      "JA": "気持ちが伝わる謝り方"
+    },
+    "goal": {
+      "EN": "Repair a broken promise without making excuses.",
+      "PL": "Naprawcie niedotrzymaną obietnicę bez szukania wymówek.",
+      "JA": "言い訳をせずに、守れなかった約束の埋め合わせをしよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "You said you’d be at my concert. What happened?",
+          "PL": "Miało cię nie zabraknąć na moim koncercie. Co się stało?",
+          "JA": "コンサートに来るって言っていたよね。何があったの？"
+        },
+        {
+          "EN": "I didn’t write it down, and I only realised that night. I’m sorry.",
+          "PL": "Wyleciało mi to z głowy i dotarło do mnie dopiero wieczorem. Przepraszam.",
+          "JA": "予定に書き忘れて、その夜にやっと気づいたんだ。本当にごめん。"
+        }
+      ],
+      [
+        {
+          "EN": "Do you understand why it upset me?",
+          "PL": "Rozumiesz, dlaczego było mi przykro?",
+          "JA": "どうして悲しかったか、分かる？"
+        },
+        {
+          "EN": "I think so. You’d saved me a seat, and everyone could see it was empty.",
+          "PL": "Chyba tak. Czekało na mnie miejsce i wszyscy widzieli, że jest puste.",
+          "JA": "たぶん。席を取っておいてくれたのに、空いたままなのがみんなに見えていたから。"
+        }
+      ],
+      [
+        {
+          "EN": "Partly. Did you notice you didn’t message me for two days?",
+          "PL": "Częściowo. Wiesz, że przez dwa dni nie było od ciebie ani słowa?",
+          "JA": "それもある。でも、二日間連絡がなかったことには気づいていた？"
+        },
+        {
+          "EN": "You’re right. I felt ashamed and went quiet, and that made it worse.",
+          "PL": "Masz rację. Było mi wstyd, a moje milczenie tylko pogorszyło sprawę.",
+          "JA": "そうだね。恥ずかしくて黙ってしまって、余計に傷つけたと思う。"
+        }
+      ],
+      [
+        {
+          "EN": "What would you do differently next time?",
+          "PL": "Co następnym razem zrobisz inaczej?",
+          "JA": "次からはどうする？"
+        },
+        {
+          "EN": "I’d tell you the same evening, even without a good explanation.",
+          "PL": "Odezwę się jeszcze tego samego wieczoru, nawet bez dobrego wytłumaczenia.",
+          "JA": "うまく説明できなくても、その日のうちに連絡する。"
+        }
+      ],
+      [
+        {
+          "EN": "Would you like to hear the recording together?",
+          "PL": "Chcesz razem posłuchać nagrania?",
+          "JA": "録音、一緒に聞く？"
+        },
+        {
+          "EN": "I’d love to. I’ll bring dinner, and this time it’s in my calendar.",
+          "PL": "Bardzo chętnie. Przyniosę kolację i tym razem mam to w kalendarzu.",
+          "JA": "ぜひ。夕食を持っていくよ。今度はちゃんと予定に入れたから。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "should-you-always-tell-a-friend-the-truth",
+    "level": "C1",
+    "title": {
+      "EN": "Should you always tell a friend the truth?",
+      "PL": "Czy bliskim zawsze mówi się prawdę?",
+      "JA": "友だちには、いつも本当のことを言うべき？"
+    },
+    "goal": {
+      "EN": "Test a principle against awkward cases, then refine it.",
+      "PL": "Sprawdźcie zasadę na trudnych przykładach i doprecyzujcie ją.",
+      "JA": "難しい例に当てはめながら、自分たちの考えを練り直そう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "A friend loves a business plan you think will fail. Do you say so?",
+          "PL": "Ktoś bliski zachwyca się planem na firmę, który twoim zdaniem nie wypali. Mówisz o tym?",
+          "JA": "友だちが夢中の事業計画、うまくいかないと思ったら本人に言う？"
+        },
+        {
+          "EN": "Yes, though I’d separate what I know from what I merely suspect.",
+          "PL": "Tak, ale oddzielę to, co wiem, od tego, co tylko podejrzewam.",
+          "JA": "言うよ。ただし、確かなことと、単なる推測は分けて話す。"
+        }
+      ],
+      [
+        {
+          "EN": "What if the money has already been spent?",
+          "PL": "A jeśli pieniądze zostały już wydane?",
+          "JA": "もうお金を使ってしまった後だったら？"
+        },
+        {
+          "EN": "Then a verdict on the past helps nobody. I’d talk about what can still be changed.",
+          "PL": "Wtedy ocenianie przeszłości nikomu nie pomoże. Porozmawiam o tym, co jeszcze da się zmienić.",
+          "JA": "過ぎたことを評価しても役に立たない。これから変えられることを話すよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Isn’t that just a polite way of avoiding the truth?",
+          "PL": "Czy to nie jest po prostu uprzejme unikanie prawdy?",
+          "JA": "それは、遠回しに真実を避けているだけでは？"
+        },
+        {
+          "EN": "It could be. The test is whether I’d give the same account if asked directly.",
+          "PL": "Może i tak. Sprawdzian jest prosty: czy na pytanie wprost odpowiem tak samo.",
+          "JA": "そうかもしれない。直接聞かれたときに同じ説明ができるかどうかが、分かれ目だと思う。"
+        }
+      ],
+      [
+        {
+          "EN": "Who decides whether someone is ready to hear it?",
+          "PL": "Kto ocenia, czy ktoś jest gotowy to usłyszeć?",
+          "JA": "相手に聞く準備ができているか、誰が決めるの？"
+        },
+        {
+          "EN": "They do. I can ask, “Do you want my opinion, or do you want company?”",
+          "PL": "Ta osoba. Mogę zapytać: „Chcesz poznać moje zdanie czy po prostu pobyć razem?”",
+          "JA": "本人だよ。「意見がほしい？それともそばにいてほしい？」と聞けばいい。"
+        }
+      ],
+      [
+        {
+          "EN": "So how would you restate the principle?",
+          "PL": "To jak teraz sformułujesz tę zasadę?",
+          "JA": "では、この考えを言い直すとしたら？"
+        },
+        {
+          "EN": "Never deceive a friend, but let them choose when to hear the hard part.",
+          "PL": "Nigdy nie oszukuj bliskich, ale pozwól im wybrać, kiedy usłyszą to, co trudne.",
+          "JA": "友だちをだましてはいけない。でも、つらい話をいつ聞くかは相手に選んでもらう。"
+        }
+      ]
+    ]
+  }
+]

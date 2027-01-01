@@ -70,6 +70,14 @@ non-secret generation disclosure described in
 [docs/AI_AUTHORING.md](docs/AI_AUTHORING.md). Never commit an API key, raw model
 request, hidden reasoning, learner data, or classroom data.
 
+### Pair activities
+
+Follow [the pair-activity guide](docs/CONTENT_GUIDE.md#pair-activities). Add one
+activity to one JSON group, run `npm run generate:japanese-readings` and then
+`npm run check`. If you speak only one of the three languages, open a
+[pair activity issue](https://github.com/RobTar97/linguaflow/issues/new?template=pair_activity.yml)
+with your draft and say which translations need help.
+
 ### Documentation
 
 Write for a first-time contributor. Prefer concrete examples, stable relative
@@ -116,6 +124,8 @@ text in the same pull request.
 - New sound works with the persistent mute control and is never the only feedback.
 - New copy is localized or explicitly documented as pending.
 - New topics pass catalog validation.
+- Styles use the tokens in [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md), not new
+  colors or fonts.
 - Screenshots are included for material visual changes.
 - New visual assets include provenance, dimensions, optimization, and alt/ARIA
   evidence.

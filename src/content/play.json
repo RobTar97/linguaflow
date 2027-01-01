@@ -1,5 +1,6 @@
 [
   {
+    "id": "a-hat-for-a-tree",
     "level": "A1",
     "fixedRoles": true,
     "title": {
@@ -76,6 +77,7 @@
     ]
   },
   {
+    "id": "the-robot-dance",
     "level": "A1",
     "title": {
       "EN": "The robot dance",
@@ -151,6 +153,7 @@
     ]
   },
   {
+    "id": "the-moon-cafe",
     "level": "A1",
     "fixedRoles": true,
     "title": {
@@ -227,6 +230,83 @@
     ]
   },
   {
+    "id": "a-sandwich-for-a-giant",
+    "level": "A1",
+    "title": {
+      "EN": "A sandwich for a giant",
+      "PL": "Kanapka dla olbrzyma",
+      "JA": "巨人のサンドイッチ"
+    },
+    "goal": {
+      "EN": "Build a very tall sandwich. Draw every layer.",
+      "PL": "Zróbcie bardzo wysoką kanapkę. Narysujcie każdą warstwę.",
+      "JA": "とても高いサンドイッチを作って、一段ずつ描こう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What goes on the bread first?",
+          "PL": "Co kładziemy najpierw na chleb?",
+          "JA": "パンの上に、まず何をのせる？"
+        },
+        {
+          "EN": "Ten big slices of cheese.",
+          "PL": "Dziesięć dużych plastrów sera.",
+          "JA": "大きいチーズを十枚。"
+        }
+      ],
+      [
+        {
+          "EN": "What goes on top of that?",
+          "PL": "Co kładziemy na wierzch?",
+          "JA": "その上には何をのせる？"
+        },
+        {
+          "EN": "A whole cabbage.",
+          "PL": "Całą kapustę.",
+          "JA": "キャベツをまるごと一つ。"
+        }
+      ],
+      [
+        {
+          "EN": "Is it too salty?",
+          "PL": "Nie jest za słona?",
+          "JA": "しょっぱすぎない？"
+        },
+        {
+          "EN": "No, but it needs honey.",
+          "PL": "Nie, ale brakuje miodu.",
+          "JA": "ううん、でもはちみつがいるね。"
+        }
+      ],
+      [
+        {
+          "EN": "How tall is it now?",
+          "PL": "Jak wysoka jest teraz?",
+          "JA": "今、どのくらいの高さ？"
+        },
+        {
+          "EN": "It’s as tall as a door.",
+          "PL": "Jest wysoka jak drzwi.",
+          "JA": "ドアと同じくらいだよ。"
+        }
+      ],
+      [
+        {
+          "EN": "How does the giant eat it?",
+          "PL": "Jak olbrzym ją zje?",
+          "JA": "巨人はどうやって食べる？"
+        },
+        {
+          "EN": "In one bite!",
+          "PL": "Na raz!",
+          "JA": "一口で！"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-missing-roar",
     "level": "A2",
     "fixedRoles": true,
     "title": {
@@ -303,6 +383,7 @@
     ]
   },
   {
+    "id": "post-for-a-cloud",
     "level": "A2",
     "title": {
       "EN": "Post for a cloud",
@@ -378,6 +459,7 @@
     ]
   },
   {
+    "id": "a-storm-on-the-radio",
     "level": "A2",
     "fixedRoles": true,
     "title": {
@@ -449,6 +531,158 @@
           "EN": "Stop when I say, “The sun is out!”",
           "PL": "Kiedy powiem: „Wyszło słońce!”",
           "JA": "「お日さまが出た！」って言ったらやめてね。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "the-museum-at-night",
+    "level": "A2",
+    "title": {
+      "EN": "The museum at night",
+      "PL": "Noc w muzeum",
+      "JA": "夜の美術館"
+    },
+    "goal": {
+      "EN": "Make up what the paintings do when nobody is there.",
+      "PL": "Wymyślcie, co robią obrazy, kiedy nikogo nie ma.",
+      "JA": "誰もいない夜、絵の中で何が起きるか想像しよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Which painting wakes up first?",
+          "PL": "Który obraz budzi się pierwszy?",
+          "JA": "最初に目を覚ますのは、どの絵？"
+        },
+        {
+          "EN": "The girl with the red umbrella.",
+          "PL": "Dziewczynka z czerwonym parasolem.",
+          "JA": "赤いかさの女の子の絵。"
+        }
+      ],
+      [
+        {
+          "EN": "Where does she go?",
+          "PL": "Dokąd idzie?",
+          "JA": "その子はどこへ行くの？"
+        },
+        {
+          "EN": "She climbs into the painting of the sea.",
+          "PL": "Wchodzi do obrazu z morzem.",
+          "JA": "海の絵の中に入っていくんだ。"
+        }
+      ],
+      [
+        {
+          "EN": "Who does she meet there?",
+          "PL": "Kogo tam spotyka?",
+          "JA": "そこで誰に会う？"
+        },
+        {
+          "EN": "A fisherman who has never seen rain.",
+          "PL": "Rybaka, który nigdy nie widział deszczu.",
+          "JA": "雨を見たことがない漁師さん。"
+        }
+      ],
+      [
+        {
+          "EN": "What does she give him?",
+          "PL": "Co mu daje?",
+          "JA": "女の子は何をあげる？"
+        },
+        {
+          "EN": "Her umbrella. Now he is waiting for rain.",
+          "PL": "Swój parasol. Teraz rybak czeka na deszcz.",
+          "JA": "かさ。漁師さんは今、雨を待っているよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What do visitors notice in the morning?",
+          "PL": "Co rano zauważają zwiedzający?",
+          "JA": "朝、お客さんは何に気づく？"
+        },
+        {
+          "EN": "There are wet footprints on the floor.",
+          "PL": "Na podłodze są mokre ślady stóp.",
+          "JA": "床にぬれた足あとがあるんだ。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "a-holiday-that-doesnt-exist-yet",
+    "level": "B1",
+    "title": {
+      "EN": "A holiday that doesn’t exist yet",
+      "PL": "Święto, którego jeszcze nie ma",
+      "JA": "まだない祝日"
+    },
+    "goal": {
+      "EN": "Invent a new holiday and explain its best tradition.",
+      "PL": "Wymyślcie nowe święto i jego najlepszą tradycję.",
+      "JA": "新しい祝日を作って、一番の楽しみを説明しよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What are we celebrating on this day?",
+          "PL": "Co świętujemy tego dnia?",
+          "JA": "どんなことを祝う日にする？"
+        },
+        {
+          "EN": "People who always let others go first.",
+          "PL": "Ludzi, którzy zawsze przepuszczają innych.",
+          "JA": "いつも人に先を譲ってくれる人たち。"
+        }
+      ],
+      [
+        {
+          "EN": "What does everyone have to do?",
+          "PL": "Co każdy musi zrobić?",
+          "JA": "その日、みんなは何をする決まり？"
+        },
+        {
+          "EN": "Write a thank-you note and hide it where the person will find it.",
+          "PL": "Napisać liścik z podziękowaniem i schować go tam, gdzie ta osoba go znajdzie.",
+          "JA": "お礼の手紙を書いて、その人が見つけそうな場所に隠すんだ。"
+        }
+      ],
+      [
+        {
+          "EN": "What’s the traditional food?",
+          "PL": "Jaka jest tradycyjna potrawa?",
+          "JA": "定番の食べ物は？"
+        },
+        {
+          "EN": "Soup, because you can’t eat it in a hurry.",
+          "PL": "Zupa, bo nie da się jej jeść w pośpiechu.",
+          "JA": "スープ。急いでは食べられないからね。"
+        }
+      ],
+      [
+        {
+          "EN": "What could go wrong?",
+          "PL": "Co może pójść nie tak?",
+          "JA": "困ったことが起きるとしたら？"
+        },
+        {
+          "EN": "Everyone might get stuck at the door, saying “After you.”",
+          "PL": "Wszyscy mogą utknąć w drzwiach, powtarzając: „Proszę przodem”.",
+          "JA": "みんながドアの前で「お先にどうぞ」と言い続けるかも。"
+        }
+      ],
+      [
+        {
+          "EN": "How would you persuade someone who hates holidays?",
+          "PL": "Jak przekonasz kogoś, kto nie lubi świąt?",
+          "JA": "祝日が苦手な人をどう誘う？"
+        },
+        {
+          "EN": "I’d tell them there are no speeches, and they can leave whenever they like.",
+          "PL": "Powiem, że nie ma przemówień i można wyjść w każdej chwili.",
+          "JA": "スピーチはないし、いつ帰ってもいいよと伝える。"
         }
       ]
     ]

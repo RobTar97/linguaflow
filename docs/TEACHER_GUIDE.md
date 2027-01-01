@@ -22,6 +22,26 @@ learner’s session.
 Use this path for homework, asynchronous preparation, station work, or a
 learner who needs extra rehearsal time.
 
+## Run pair practice in class
+
+Pair practice needs no room or account. Project one activity for everyone, or let
+each pair open it on a shared device.
+
+1. Pick an activity and copy its address. For example,
+   `/app/?pair=1&group=work&deck=first-day-at-work&lang=EN` opens the same activity
+   for everyone.
+2. Model the first turn with one learner, then close the example.
+3. Ask the listener to draw one follow-up card in at least two turns.
+4. Have pairs swap roles and repeat with different answers.
+5. Finish with a report: each person tells the class one thing about their
+   partner.
+
+Example: in “Picnic for two” (A1), B says “Let’s bring apples” and A draws
+“Why?”. B now has to give a reason, which the original question did not ask for.
+
+The suggested levels are a starting point. Try an activity yourself before you
+build a lesson on it.
+
 ## Prepare a live room
 
 1. Complete setup as **Teacher**.

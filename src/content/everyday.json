@@ -1,5 +1,6 @@
 [
   {
+    "id": "picnic-for-two",
     "level": "A1",
     "title": {
       "EN": "Picnic for two",
@@ -75,6 +76,7 @@
     ]
   },
   {
+    "id": "invent-a-pet",
     "level": "A1",
     "title": {
       "EN": "Invent a pet",
@@ -150,6 +152,84 @@
     ]
   },
   {
+    "id": "wheres-the-cat",
+    "level": "A1",
+    "fixedRoles": true,
+    "title": {
+      "EN": "Where’s the cat?",
+      "PL": "Gdzie jest kot?",
+      "JA": "ねこはどこ？"
+    },
+    "goal": {
+      "EN": "Hide an imaginary cat in the room. Your partner guesses where.",
+      "PL": "Ukryj w pokoju wymyślonego kota. Druga osoba zgaduje, gdzie jest.",
+      "JA": "部屋のどこかに想像のねこを隠して、場所を当ててもらおう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Is the cat under the table?",
+          "PL": "Czy kot jest pod stołem?",
+          "JA": "ねこはテーブルの下？"
+        },
+        {
+          "EN": "No, it isn’t.",
+          "PL": "Nie, tam go nie ma.",
+          "JA": "ううん、いないよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Is it near the door?",
+          "PL": "Jest blisko drzwi?",
+          "JA": "ドアの近く？"
+        },
+        {
+          "EN": "No. It’s near something warm.",
+          "PL": "Nie. Jest blisko czegoś ciepłego.",
+          "JA": "ちがうよ。あたたかい物の近く。"
+        }
+      ],
+      [
+        {
+          "EN": "Is the warm thing big?",
+          "PL": "Czy to ciepłe coś jest duże?",
+          "JA": "そのあたたかい物は大きい？"
+        },
+        {
+          "EN": "No, it’s small and bright.",
+          "PL": "Nie, jest małe i jasne.",
+          "JA": "ううん、小さくて明るいよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Is the cat behind the lamp?",
+          "PL": "Czy kot jest za lampą?",
+          "JA": "ねこはライトのうしろ？"
+        },
+        {
+          "EN": "Yes! You found it.",
+          "PL": "Tak! Mamy go.",
+          "JA": "あたり！見つけたね。"
+        }
+      ],
+      [
+        {
+          "EN": "What is the cat doing?",
+          "PL": "Co robi kot?",
+          "JA": "ねこは何をしている？"
+        },
+        {
+          "EN": "It’s sleeping. Be quiet!",
+          "PL": "Śpi. Cicho!",
+          "JA": "寝ているよ。しーっ！"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "a-rainy-afternoon",
     "level": "A2",
     "title": {
       "EN": "A rainy afternoon",
@@ -225,6 +305,7 @@
     ]
   },
   {
+    "id": "meet-at-the-station",
     "level": "A2",
     "fixedRoles": true,
     "title": {
@@ -301,6 +382,83 @@
     ]
   },
   {
+    "id": "soup-for-four",
+    "level": "A2",
+    "title": {
+      "EN": "Soup for four",
+      "PL": "Zupa dla czterech osób",
+      "JA": "四人分のスープ"
+    },
+    "goal": {
+      "EN": "Choose a soup and share the work.",
+      "PL": "Wybierzcie zupę i podzielcie się pracą.",
+      "JA": "どんなスープにするか決めて、仕事を分けよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What kind of soup shall we make?",
+          "PL": "Jaką zupę ugotujemy?",
+          "JA": "何のスープを作ろうか？"
+        },
+        {
+          "EN": "Tomato. It’s quick and everyone likes it.",
+          "PL": "Pomidorową. Szybko się ją robi i wszyscy ją lubią.",
+          "JA": "トマトスープ。早くできるし、みんな好きだから。"
+        }
+      ],
+      [
+        {
+          "EN": "What do we already have at home?",
+          "PL": "Co już mamy w domu?",
+          "JA": "家にもう何がある？"
+        },
+        {
+          "EN": "Onions and rice, but no tomatoes.",
+          "PL": "Cebulę i ryż, ale nie mamy pomidorów.",
+          "JA": "玉ねぎとお米はあるけど、トマトがないね。"
+        }
+      ],
+      [
+        {
+          "EN": "Is there anything someone can’t eat?",
+          "PL": "Czy ktoś czegoś nie może jeść?",
+          "JA": "食べられない物がある人はいる？"
+        },
+        {
+          "EN": "Yes, Leo can’t have milk.",
+          "PL": "Tak, Leo nie może pić mleka.",
+          "JA": "うん、レオは牛乳がだめなんだ。"
+        }
+      ],
+      [
+        {
+          "EN": "Who will cut the onions?",
+          "PL": "Kto pokroi cebulę?",
+          "JA": "玉ねぎは誰が切る？"
+        },
+        {
+          "EN": "I will, if you go to the shop.",
+          "PL": "Ja, jeśli pójdziesz do sklepu.",
+          "JA": "わたしが切るから、買い物をお願い。"
+        }
+      ],
+      [
+        {
+          "EN": "What time should we start cooking?",
+          "PL": "O której zaczniemy gotować?",
+          "JA": "何時から作り始める？"
+        },
+        {
+          "EN": "At six, so we can eat at seven.",
+          "PL": "O szóstej, żeby zjeść o siódmej.",
+          "JA": "六時。七時に食べられるように。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "a-new-neighbour",
     "level": "B1",
     "title": {
       "EN": "A new neighbour",
@@ -376,6 +534,83 @@
     ]
   },
   {
+    "id": "repair-it-or-replace-it",
+    "level": "B1",
+    "title": {
+      "EN": "Repair it or replace it?",
+      "PL": "Naprawić czy wymienić?",
+      "JA": "直す？それとも買い替える？"
+    },
+    "goal": {
+      "EN": "Decide what to do with a broken lamp.",
+      "PL": "Zdecydujcie, co zrobić z zepsutą lampą.",
+      "JA": "壊れたランプをどうするか決めよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What exactly is wrong with the lamp?",
+          "PL": "Co dokładnie jest nie tak z lampą?",
+          "JA": "ランプのどこが壊れているの？"
+        },
+        {
+          "EN": "The switch is loose, so it turns off by itself.",
+          "PL": "Włącznik jest obluzowany, więc lampa sama gaśnie.",
+          "JA": "スイッチがゆるくて、勝手に消えるんだ。"
+        }
+      ],
+      [
+        {
+          "EN": "Would a new one be cheaper?",
+          "PL": "Czy nowa nie byłaby tańsza?",
+          "JA": "新しく買うほうが安い？"
+        },
+        {
+          "EN": "Probably, but my grandmother gave me this one.",
+          "PL": "Pewnie tak, ale tę mam od babci.",
+          "JA": "たぶんね。でも、これは祖母にもらったんだ。"
+        }
+      ],
+      [
+        {
+          "EN": "Could we mend it safely ourselves?",
+          "PL": "Czy możemy bezpiecznie naprawić ją sami?",
+          "JA": "自分たちで安全に直せるかな？"
+        },
+        {
+          "EN": "I’m not sure. I’d rather not touch the wires.",
+          "PL": "Nie wiem. Wolę nie dotykać przewodów.",
+          "JA": "どうだろう。電線には触りたくないな。"
+        }
+      ],
+      [
+        {
+          "EN": "Who do we know that repairs things?",
+          "PL": "Kto ze znajomych umie naprawiać takie rzeczy?",
+          "JA": "修理ができる知り合いはいる？"
+        },
+        {
+          "EN": "There’s a repair afternoon at the library on Sunday.",
+          "PL": "W niedzielę w bibliotece jest popołudnie napraw.",
+          "JA": "日曜日に図書館で修理の会があるよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What should we do until Sunday?",
+          "PL": "Co zrobimy do niedzieli?",
+          "JA": "日曜日まではどうする？"
+        },
+        {
+          "EN": "Unplug it and use the small one from the hall.",
+          "PL": "Wyłączymy ją z gniazdka i weźmiemy małą z przedpokoju.",
+          "JA": "コンセントを抜いて、廊下の小さいランプを使おう。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "before-friday",
     "level": "B2",
     "title": {
       "EN": "Before Friday",

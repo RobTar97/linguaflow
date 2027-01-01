@@ -1,13 +1,19 @@
+import { readFileSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import type { Plugin } from "vite";
 import { topicCatalog } from "../src/catalog/topicCatalog";
-import { pairs } from "../src/content/pairs";
 import { categoryCopy } from "../src/content/topics";
 import type { Locale, Topic } from "../src/domain/types";
+import { contentCounts, homepageContent, minifyCss } from "./landing/page";
 
 const OUTPUT_DIR = resolve("dist");
+const LANDING_CSS = resolve("scripts/landing/landing.css");
+// The app and the generated pages share one set of colors and fonts.
+const TOKENS = minifyCss(readFileSync(resolve("src/styles/tokens.css"), "utf8"));
+const FONT_PRELOAD = `<link rel="preload" href="/fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin />`;
 const CONTENT_LAST_MODIFIED = "2026-08-04";
+const SITE_LAST_MODIFIED = "2027-01-01";
 const REPOSITORY_URL = "https://github.com/RobTar97/linguaflow";
 const locales: Locale[] = ["EN", "PL", "JA"];
 const languageLabels: Record<Locale, Record<Locale, string>> = {
@@ -138,74 +144,20 @@ function alternateLinks(baseUrl: string, topic?: Topic) {
 }
 
 function staticStyles() {
-  return `
-    :root{color:#10213b;background:#f7f9ff;font:16px/1.6 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f9ff}a{color:#244bd8;text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid #244bd8;outline-offset:4px}::selection{color:#10213b;background:#dce7ff}h1,h2,h3{text-wrap:balance}.skip-link{position:fixed;top:8px;left:16px;z-index:100;padding:12px 18px;color:#fff;background:#10213b;transform:translateY(-160%)}.skip-link:focus{transform:none}
+  return `${TOKENS}
+    :root{color:var(--ink);background:var(--canvas);font:1rem/1.6 var(--font);font-synthesis:none}:lang(ja){letter-spacing:0!important;word-spacing:0!important;word-break:auto-phrase}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--canvas)}a{color:var(--brand);text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--brand);outline-offset:4px}::selection{color:var(--ink);background:var(--mint)}h1,h2,h3{text-wrap:balance;word-spacing:.06em}b,strong{font-weight:600}.skip-link{position:fixed;top:8px;left:16px;z-index:100;padding:12px 18px;color:#fff;background:var(--ink);transform:translateY(-160%)}.skip-link:focus{transform:none}
     .page{width:min(1120px,calc(100% - 32px));margin:auto}.site-header,.site-footer{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:22px 0}
-    .site-header{position:relative;z-index:10}.brand{color:#10213b;font-size:1.25rem;font-weight:850;letter-spacing:-.04em;text-decoration:none;white-space:nowrap}.brand:before{content:"";display:inline-block;width:1.8em;height:1.8em;margin-right:6px;vertical-align:middle;background:url(/favicon.svg) center/contain no-repeat}.brand span{color:#294cdc}
-    nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}nav a{min-height:44px;padding:10px 12px;border-radius:999px;color:#394760;font-size:.9rem;font-weight:650;text-decoration:none}nav a:hover{color:#10213b;background:#eaf0ff}main{padding:42px 0 64px}.eyebrow{color:#355dff;font-size:.75rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
-    h1{max-width:850px;margin:.2em 0;font-size:clamp(2rem,6vw,4.3rem);line-height:1.05;letter-spacing:-.04em}h2{margin-top:2.4rem;line-height:1.2}
-    .lede{max-width:760px;color:#536078;font-size:1.15rem}.feature-visual{display:block;width:100%;height:auto;margin:28px 0;border:1px solid #dfe6f5;border-radius:24px;background:#fff;box-shadow:0 16px 42px rgba(26,45,90,.08)}.topic-visual{width:min(100%,544px)}.meta,.card,.prompt,.cta{border:1px solid #dfe6f5;border-radius:18px;background:#fff;box-shadow:0 10px 32px rgba(26,45,90,.05)}
-    .meta{display:flex;gap:12px;flex-wrap:wrap;padding:14px 18px}.meta span{font-weight:700}.prompt{padding:22px;font-size:1.15rem}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px}.card{display:block;padding:18px;color:inherit;text-decoration:none}.card:hover{border-color:#d46a50}
-    .card strong{display:block;margin-bottom:6px}.card small{color:#667177}.questions li,.steps li{margin:.65rem 0}.vocab{width:100%;table-layout:fixed;overflow-wrap:anywhere;border-collapse:collapse}.vocab th,.vocab td{padding:10px;border-bottom:1px solid #e5dfd8;text-align:left}
-    .cta{margin-top:32px;padding:24px}.button{display:inline-flex;min-height:48px;align-items:center;justify-content:center;margin-top:10px;padding:12px 18px;border-radius:14px;color:#fff;background:#355dff;font-weight:800;text-decoration:none;box-shadow:0 8px 22px rgba(53,93,255,.22);transition:transform 140ms ease,box-shadow 140ms ease}.button:hover{box-shadow:0 12px 28px rgba(53,93,255,.28);transform:translateY(-1px)}.button:active{transform:scale(.975)}
-    .site-footer{border-top:1px solid #dfe6f5;color:#66728a;font-size:.9rem}@media(max-width:640px){.site-header,.site-footer{align-items:flex-start;flex-direction:column}.site-header nav{width:100%;flex-wrap:wrap;padding-bottom:4px}.site-header nav a{white-space:nowrap}main{padding-top:24px}}
+    .site-header{position:relative;z-index:10}.brand{color:var(--ink);font-size:1.25rem;font-weight:700;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}.brand:before{content:"";display:inline-block;width:1.8em;height:1.8em;margin-right:6px;vertical-align:middle;background:url(/favicon.svg) center/contain no-repeat}.brand span{color:var(--brand)}
+    nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}nav a{min-height:44px;padding:10px 12px;border-radius:999px;color:var(--ink-2);font-size:.9rem;font-weight:500;text-decoration:none}nav a:hover{color:var(--ink);background:var(--brand-soft)}main{padding:42px 0 64px}.eyebrow{color:var(--brand);font-size:var(--text-sm);font-weight:700;}
+    h1{max-width:850px;margin:.2em 0;font-size:clamp(2rem,6vw,4.3rem);line-height:1.05;letter-spacing:-.02em}h2{margin-top:2.4rem;line-height:1.2}
+    .lede{max-width:760px;color:var(--ink-2);font-size:1.15rem}.feature-visual{display:block;width:100%;height:auto;margin:28px 0;border:1px solid var(--border);border-radius:24px;background:#fff;box-shadow:0 16px 42px rgb(14 26 61/.08)}.topic-visual{width:min(100%,544px)}.meta,.card,.prompt,.cta{border:1px solid var(--border);border-radius:18px;background:#fff;box-shadow:0 10px 32px rgb(14 26 61/.05)}
+    .meta{display:flex;gap:12px;flex-wrap:wrap;padding:14px 18px}.meta span{font-weight:600}.prompt{padding:22px;font-size:1.15rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px}.card{display:block;padding:18px;color:inherit;text-decoration:none}.card:hover{border-color:var(--brand)}
+    .card strong{display:block;margin-bottom:6px}.card small{color:var(--ink-3)}.questions li,.steps li{margin:.65rem 0}.vocab{width:100%;table-layout:fixed;overflow-wrap:anywhere;border-collapse:collapse}.vocab th,.vocab td{padding:10px;border-bottom:1px solid var(--border);text-align:left}
+    .cta{margin-top:32px;padding:24px}.button{display:inline-flex;min-height:48px;align-items:center;justify-content:center;margin-top:10px;padding:12px 18px;border-radius:14px;color:#fff;background:var(--brand);font-weight:700;text-decoration:none;box-shadow:0 8px 22px rgb(41 76 220/.22);transition:transform 140ms ease,box-shadow 140ms ease}.button:hover{box-shadow:0 12px 28px rgb(41 76 220/.28);transform:translateY(-1px)}.button:active{transform:scale(.975)}
+    .site-footer{border-top:1px solid var(--border);color:var(--ink-3);font-size:.9rem}@media(max-width:640px){.site-header,.site-footer{align-items:flex-start;flex-direction:column}.site-header nav{width:100%;flex-wrap:wrap;padding-bottom:4px}.site-header nav a{white-space:nowrap}main{padding-top:24px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.button:hover,.button:active{transform:none}}
-  `;
-}
-
-function homepageStyles() {
-  return `
-    :root{--home-ink:#0b1830;--home-paper:#f3f6fb;--home-white:#fff;--home-blue:#2855f5;--home-coral:#f45132;--home-mint:#9fe1c0;--home-lilac:#cfc3ff;--home-muted:#56647b;--home-rule:#cdd7e8}
-    body{overflow-x:clip;background:var(--home-paper);color:var(--home-ink)}.home{padding-top:0}.home section{scroll-margin-top:24px}.home-header{padding-block:18px;border-bottom:1px solid rgba(11,24,48,.12)}.home-header nav{gap:3px}.home-header .nav-cta{margin-inline-start:8px;padding-inline:17px;color:#fff;background:var(--home-ink)}.home-header .nav-cta:hover{color:#fff;background:var(--home-blue)}
-    .skip-link{position:fixed;z-index:100;top:10px;left:10px;padding:10px 14px;color:#fff;background:var(--home-ink);font-weight:800;text-decoration:none;transform:translateY(-160%)}.skip-link:focus{transform:none}.home-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(370px,.92fr);gap:clamp(40px,6vw,88px);align-items:center;min-height:0;padding:56px 0 72px}.home-hero-copy{position:relative;z-index:2;animation:hero-enter 620ms cubic-bezier(.16,1,.3,1) both}.home .eyebrow{margin:0;color:var(--home-blue);font-size:.75rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}.hero-kicker{display:flex;gap:10px;align-items:center;margin-bottom:22px}.hero-kicker:before{width:26px;height:2px;background:var(--home-coral);content:""}.home h1{margin:0;color:var(--home-ink);font-size:clamp(3.6rem,6.3vw,5.9rem);font-weight:850;line-height:1.01;letter-spacing:-.065em;text-wrap:balance}.home-hero-copy>.lede{max-width:610px;margin:30px 0 0;color:var(--home-muted);font-size:clamp(1.05rem,1.4vw,1.22rem);line-height:1.68}.home-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:32px}.home-actions .button{margin:0;padding-inline:23px;background:var(--home-blue);box-shadow:0 10px 30px rgba(40,85,245,.24)}.button-secondary{display:inline-flex;min-height:48px;align-items:center;justify-content:center;padding:11px 18px;border-bottom:1px solid var(--home-ink);color:var(--home-ink);font-weight:800;text-decoration:none;transition:color 180ms ease,border-color 180ms ease}.button-secondary:hover{color:var(--home-blue);border-color:var(--home-blue)}.home-trust{display:flex;gap:10px 22px;flex-wrap:wrap;margin:24px 0 0;padding:0;list-style:none;color:#46546b;font-size:.84rem;font-weight:700}.home-trust li{display:flex;align-items:center;gap:7px}.home-trust li:before{width:7px;height:7px;border:2px solid var(--home-blue);border-radius:50%;content:""}
-    .picnic{margin:auto;width:100%;max-width:560px;animation:visual-enter .45s ease-out both}.picnic img{width:100%;height:auto;display:block}.picnic figcaption{position:relative;margin:-16px 5% 0;padding:20px 24px;border-radius:22px;background:white;box-shadow:0 12px 36px #142b6517}.picnic strong{display:block;font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.25}.picnic summary{cursor:pointer;color:var(--home-blue);padding:12px 0;font-weight:700}.picnic p{margin:0;color:var(--home-muted)}.picnic details[open] p{animation:hero-enter .23s ease-out both}.home-proof{display:flex;gap:16px 34px;align-items:center;justify-content:space-between;padding:24px 0;border-block:1px solid var(--home-rule)}.proof-item{display:flex;gap:8px;align-items:baseline}.proof-item strong{color:var(--home-ink);font-size:1.65rem;line-height:1}.proof-item span{color:var(--home-muted);font-size:.82rem;font-weight:700}
-    .home-section{padding:112px 0}.section-heading{display:grid;grid-template-columns:minmax(0,.95fr) minmax(290px,.5fr);gap:clamp(32px,7vw,92px);align-items:end;margin-bottom:52px}.section-heading h2{max-width:730px;margin:8px 0 0;color:var(--home-ink);font-size:clamp(2.8rem,5.6vw,5.6rem);font-weight:900;line-height:.89;letter-spacing:-.065em;text-wrap:balance}.section-heading>p{max-width:520px;margin:0;color:var(--home-muted);font-size:1rem}
-    .role-section{padding-top:84px}.role-intro{display:flex;gap:30px;align-items:baseline;justify-content:space-between;margin-bottom:22px}.role-intro h2{margin:0;font-size:clamp(2rem,4vw,3.8rem);font-weight:800;letter-spacing:-.045em}.role-intro p{max-width:460px;margin:0;color:var(--home-muted)}.role-list{margin:0;padding:0;border-top:2px solid var(--home-ink);list-style:none}.role-list a{display:grid;grid-template-columns:minmax(180px,.55fr) minmax(280px,1fr) auto;gap:28px;align-items:center;min-height:142px;padding:24px 4px;border-bottom:1px solid var(--home-rule);color:var(--home-ink);text-decoration:none;transition:color 180ms ease,transform 180ms cubic-bezier(.16,1,.3,1)}.role-list strong{font-size:clamp(2.2rem,4vw,4.2rem);line-height:.9;letter-spacing:-.06em}.role-list span{max-width:530px;color:var(--home-muted)}.role-list b{font-size:1.55rem;font-weight:500}@media(hover:hover) and (pointer:fine){.role-list a:hover{color:var(--home-blue);transform:translateX(6px)}}
-    .studio-section{position:relative;width:100vw;margin-left:calc(50% - 50vw);padding:110px max(16px,calc((100vw - 1120px)/2));overflow:hidden;background:var(--home-ink);color:#fff}.studio-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(380px,1fr);gap:clamp(44px,7vw,100px);align-items:center}.studio-copy .eyebrow{color:var(--home-mint)}.studio-copy h2{max-width:580px;margin:10px 0 24px;font-size:clamp(3rem,6vw,6rem);font-weight:900;line-height:.86;letter-spacing:-.065em}.studio-copy p{max-width:540px;color:#bdc9dc}.studio-copy .studio-note{padding-top:22px;border-top:1px solid #34435c;color:#8fa0b9;font-size:.88rem}.studio-quote{position:relative;min-height:440px}.quote-mark{position:absolute;top:-90px;left:-28px;color:var(--home-coral);font-family:Georgia,serif;font-size:13rem;line-height:1}.quote-sheet{position:absolute;inset:48px 0 0 26px;padding:clamp(30px,5vw,62px);border:2px solid #fff;background:var(--home-paper);color:var(--home-ink);transform:rotate(1.5deg)}.quote-meta{display:flex;justify-content:space-between;color:#647189;font-family:ui-monospace,monospace;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.quote-question{margin:80px 0 48px;font-family:Iowan Old Style,Baskerville,Georgia,serif;font-size:clamp(1.8rem,3.6vw,3.2rem);line-height:1.1;letter-spacing:-.04em}.quote-support{padding-top:18px;border-top:1px solid var(--home-rule);color:var(--home-muted);font-size:.9rem}
-    .curriculum-section{padding-bottom:84px}.language-directory{display:flex;gap:12px 24px;flex-wrap:wrap;margin:0 0 34px}.language-directory a{min-height:44px;padding-block:9px;color:var(--home-ink);font-weight:800;text-decoration-thickness:2px}.topic-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0;border-top:2px solid var(--home-ink);list-style:none}.topic-directory li:nth-child(odd){padding-right:24px}.topic-directory li:nth-child(even){padding-left:24px;border-left:1px solid var(--home-rule)}.topic-directory a{display:grid;grid-template-columns:2.2rem 1fr auto;gap:10px;align-items:center;min-height:76px;border-bottom:1px solid var(--home-rule);color:var(--home-ink);text-decoration:none}.topic-directory i{color:var(--home-coral);font-family:ui-monospace,monospace;font-size:.75rem;font-style:normal}.topic-directory strong{font-size:1rem}.topic-directory span{color:var(--home-muted);font-family:ui-monospace,monospace;font-size:.75rem}.topic-directory a:hover strong{color:var(--home-blue)}.library-cta{display:flex;gap:18px;align-items:center;justify-content:space-between;margin-top:28px}.library-cta p{max-width:650px;margin:0;color:var(--home-muted)}.library-cta a{font-weight:850;white-space:nowrap}.open-section{display:grid;grid-template-columns:minmax(0,.9fr) minmax(280px,.45fr);gap:58px;align-items:end;margin-bottom:80px;padding:56px 0;border-block:1px solid var(--home-ink)}.open-section h2{max-width:720px;margin:8px 0 16px;font-size:clamp(2.6rem,5vw,5rem);line-height:.9;letter-spacing:-.06em}.open-section p{color:var(--home-muted)}.open-links{display:grid;border-top:1px solid var(--home-rule)}.open-links a{display:flex;min-height:52px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--home-rule);color:var(--home-ink);font-weight:780;text-decoration:none}.open-links a:after{content:"↗"}.open-links a:hover{color:var(--home-blue)}
-    .relay{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:start;view-timeline:--relay block}
-    .relay-art{position:sticky;top:16vh;display:grid;place-items:center}
-    .relay-art>*{grid-area:1/1;width:100%;height:auto}
-    .relay-art img{position:relative;width:90%;margin-top:10%}
-    .relay-copy{display:block;margin:0}
-    .relay-art b{position:relative;width:auto;padding:9px 18px;background:var(--home-mint);border-radius:24px 24px 4px;font-size:clamp(1rem,2vw,1.4rem);place-self:start end}
-    .relay-art b+b{place-self:end start;background:var(--home-blue);color:white;border-radius:24px 24px 24px 4px}
-    .relay-copy .button{margin-top:28px}
-    .launch{margin:0 auto 84px;max-width:940px}
-    .launch video{display:block;width:100%;height:auto;background:var(--home-ink);border-radius:20px}
-    .launch h2{font-size:clamp(2rem,4vw,3.6rem);line-height:1.1;letter-spacing:-.05em;margin:0}
-    .launch p{max-width:65ch;margin:16px 0 28px;color:var(--home-muted)}
-    .relay-copy ol{counter-reset:turn;list-style:none;padding:0;margin:24px 0 0}
-    .relay-copy li{position:relative;padding:23px 0 23px 54px;color:var(--home-muted);border-bottom:1px solid var(--home-rule)}
-    .relay-copy li:before{counter-increment:turn;content:counter(turn);position:absolute;left:0;width:36px;text-align:center;line-height:36px;border-radius:50%;color:white;background:var(--home-blue);font-weight:800}
-    .relay-copy strong,.pair-picks strong{display:block;color:var(--home-ink);font-size:1.35rem;letter-spacing:-.035em}
-    .pair-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px}
-    .pair-picks h2{grid-column:1/-1;margin:0 0 12px;font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-.055em;line-height:1.1}
-    .pair-picks a{padding:22px;border-radius:22px;background:#ffdfcd;color:#293952;text-decoration:none}
-    .pair-picks a:nth-of-type(2){background:#c4efdd}.pair-picks a:nth-of-type(3){background:#ffe9a3}.pair-picks a:last-child{background:#ded7ff}
-    .pair-picks span{display:block;margin:4px 0 20px;font-size:.87rem;font-weight:750}
-    .pair-picks strong:after{content:" ↗"}.pair-picks a:hover strong{text-decoration:underline}
-    @media(prefers-reduced-motion:no-preference){
-      @supports(animation-timeline:view()){
-        .relay-art img,.relay-art svg,.thread{animation:float-book linear both;animation-timeline:--relay;animation-range:entry 5% exit 75%}
-        .relay-art svg{animation-name:sky}.thread{animation-name:ink;animation-range:entry 8% cover 53%;stroke-dasharray:1}
-        .relay-art b{animation:answer linear both;animation-timeline:--relay;animation-range:cover 8% cover 27%}
-        .relay-art b+b{animation-range:cover 29% cover 47%}
-        @keyframes answer{from{opacity:0;translate:0 32px;scale:.87}to{opacity:1;translate:0;scale:1}}
-        .picnic img,.relay-copy li,.pair-picks a,.quote-sheet{animation:arrive linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
-        .picnic img{animation-name:sky;animation-range:exit 0% exit 100%}
-        @keyframes sky{from{translate:0 -3%}to{translate:0 6%}}
-        @keyframes float-book{from{translate:0 9%;rotate:-5deg}to{translate:0 -6%;rotate:4deg}}
-        @keyframes ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes arrive{from{translate:0 12px}to{translate:0 0}}
-      }
-    }
-    @keyframes hero-enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}@keyframes visual-enter{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
-    @media(max-width:900px){.home-header nav a:not(.nav-cta):nth-child(2){display:none}.home-hero{grid-template-columns:1fr;min-height:0;padding-top:44px}.home-proof{display:grid;grid-template-columns:repeat(2,1fr)}.section-heading,.studio-grid,.open-section{grid-template-columns:1fr}.relay{grid-template-columns:1fr;gap:22px}.relay-copy{order:-1}.relay-art{position:relative;top:auto;width:min(100%,420px);margin:auto}.home-proof .proof-item:last-child{grid-column:1/-1}.role-list a{grid-template-columns:minmax(150px,.45fr) 1fr auto}.studio-section{padding-block:88px}.studio-quote{min-height:420px}.topic-directory{grid-template-columns:1fr}.topic-directory li:nth-child(n){padding:0;border-left:0}.library-cta{align-items:flex-start;flex-direction:column}}
-    @media(max-width:640px){.home-header{align-items:center;flex-direction:row;gap:6px}.home-header nav{width:auto;overflow:visible;padding:0}.home-header nav a:not(.nav-cta){display:none}.home-header .nav-cta{margin:0;padding:10px;font-size:.8rem}.home-hero{padding:32px 0 42px}.home h1{font-size:clamp(2.8rem,12.5vw,4rem)}.home-hero-copy>.lede{margin-top:24px}.home-actions{align-items:stretch}.home-actions a{width:100%}.button-secondary{border:1px solid var(--home-rule)}.home-proof{gap:0;padding:8px 0}.proof-item{display:block;padding:15px 8px}.proof-item strong,.proof-item span{display:block}.home-section{padding:78px 0}.section-heading{margin-bottom:34px}.section-heading h2{font-size:clamp(2.7rem,13vw,4.2rem)}.role-intro{align-items:flex-start;flex-direction:column}.role-list a{grid-template-columns:1fr auto;gap:10px;min-height:0;padding:28px 0}.role-list strong{font-size:2.7rem}.role-list span{grid-column:1/-1;grid-row:2}.studio-section{padding-block:74px}.studio-copy h2{font-size:clamp(3.1rem,14vw,4.7rem)}.studio-quote{min-height:390px}.quote-sheet{inset:48px 4px 0 8px;padding:28px 24px}.quote-question{margin:64px 0 36px;font-size:1.8rem}.quote-mark{top:-60px;font-size:10rem}.topic-directory a{grid-template-columns:1.7rem 1fr auto}.open-section{margin-bottom:52px;padding-block:46px}.site-footer{width:calc(100% - 32px)}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.home-hero-copy,.picnic,.picnic details[open] p,.role-list li,.studio-copy,.quote-sheet,.topic-directory li{opacity:1;animation:none;transform:none}.role-list a,.button-secondary{transition:none}.role-list a:hover{transform:none}}
   `;
 }
 
@@ -263,6 +215,7 @@ function documentShell(options: {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <title>${escapeHtml(title)}</title>
+    ${FONT_PRELOAD}
     <style>${staticStyles()}${options.styles ?? ""}</style>
     ${options.stylesheet ? `<link rel="stylesheet" href="${options.stylesheet}" />` : ""}
     <script type="application/ld+json">${jsonLd(schema)}</script>
@@ -585,123 +538,13 @@ function supportingPage(
   });
 }
 
-function homepageContent() {
-  const featuredTopics = Array.from(
-    new Map(topicCatalog.all().map((topic) => [topic.category, topic])).values(),
-  );
-  const topicLinks = featuredTopics
-    .map(
-      (topic, index) =>
-        `<li><a href="${topicPath("EN", topic)}"><i>${String(index + 1).padStart(2, "0")}</i><strong>${escapeHtml(topic.title.EN)}</strong><span>${topic.level}</span></a></li>`,
-    )
-    .join("");
-  return `<main id="main-content" class="page home seo-fallback">
-    <section class="home-hero" aria-labelledby="home-heading">
-      <div class="home-hero-copy">
-        <div class="hero-kicker"><p class="eyebrow">Open-source language practice</p></div>
-        <h1 id="home-heading">Take turns. Talk together.</h1>
-        <p class="lede">LinguaFlow gives two people a question worth asking. Share one screen, listen to each other and practise speaking English, Polish or Japanese.</p>
-        <div class="home-actions">
-          <a class="button" href="/app/?pair=1">Try pair practice →</a>
-          <a class="button-secondary" href="#film">Watch the film · 26s</a>
-        </div>
-        <ul class="home-trust" aria-label="Product highlights">
-          <li>No account</li><li>English · Polski · 日本語</li>
-        </ul>
-      </div>
-      <figure class="picnic">
-        <img src="/images/picnic.svg" width="560" height="380" alt="Two friends agreeing to bring apples to a picnic" fetchpriority="high" />
-        <figcaption>
-          <strong>What fruit should we bring?</strong>
-          <details><summary>Show an example answer</summary><p>Let’s bring apples. What would you like to drink?</p></details>
-        </figcaption>
-      </figure>
-    </section>
-    <section class="home-proof" aria-label="LinguaFlow curriculum at a glance">
-      <div class="proof-item"><strong>48</strong><span>real-life topics</span></div>
-      <div class="proof-item"><strong>${pairs.length}</strong><span>pair activities</span></div>
-      <div class="proof-item"><strong>${pairs.reduce((n,d) => n + d.turns.length, 0) + topicCatalog.all().reduce((n,t) => n + 1 + t.followUps.EN.length, 0)}</strong><span>questions</span></div>
-      <div class="proof-item"><strong>3</strong><span>complete languages</span></div>
-      <div class="proof-item"><strong>A1–C1</strong><span>CEFR levels</span></div>
-    </section>
-    <section class="home-section relay" id="how-it-works" aria-labelledby="how-heading">
-      <div class="relay-art" aria-hidden="true">
-        <svg viewBox="0 0 520 420" fill="none">
-          <circle cx="260" cy="214" r="188" fill="#dce6ff"/>
-          <path class="thread" pathLength="1" stroke="#3057eb" stroke-width="4" stroke-linecap="round" d="M50 316C-28 206 52 84 161 59C273 32 345 73 331 38C315 2 263 65 380 70Q491 74 488 211L468 184L488 211L503 182"/>
-          <path fill="#ff744f" d="M85 39l7 22 22 7-22 7-7 22-7-22-22-7 22-7z"/>
-          <path stroke="#117258" stroke-width="6" stroke-linecap="round" d="M424 45l12-22m6 35 25-11m-11 32 23 3"/>
-        </svg>
-        <img loading="lazy" width="1050" height="840" src="/images/conversation.webp" alt="" />
-        <b>Let’s bring apples.</b><b>Red or green?</b>
-      </div>
-      <div class="relay-copy section-heading">
-        <h2 id="how-heading">It starts with an apple.</h2>
-        <ol>
-          <li><strong>“What fruit should we bring?”</strong>Two classmates are planning a picnic. One reads the question aloud. The other knows the word for apple, but needs a little help putting it in a sentence.</li>
-          <li><strong>“Let’s bring apples.”</strong>A tap reveals an example. Now the first speaker looks up from the screen and asks something that isn’t on the card: “Red or green?”</li>
-          <li><strong>“Green! What about drinks?”</strong>The listener becomes the speaker. Follow the A and B cues or stay with a good question a little longer. At the end, swap roles and plan a different picnic.</li>
-        </ol>
-        <a class="button" href="/app/?pair=1&amp;group=everyday">Try the picnic together</a>
-      </div>
-    </section>
-    <section class="launch" id="film" aria-labelledby="film-title">
-      <h2 id="film-title">Hear both sides of the conversation.</h2>
-      <p>Watch two speakers turn a single question into a plan. The film shows when to open an example, how to check a translation and when to hand the next question to your partner.</p>
-      <video controls playsinline preload="none" width="1920" height="1080" poster="/images/launch-poster.webp" aria-labelledby="film-title">
-        <source src="/media/linguaflow.mp4" type="video/mp4">
-        <track kind="captions" src="/media/linguaflow.en.vtt" srclang="en" label="English" default>
-        <a href="/media/linguaflow.mp4">Download the 26-second film</a>
-      </video>
-    </section>
-    <section class="pair-picks" aria-labelledby="pick-heading">
-      <h2 id="pick-heading">What will you try together?</h2>
-      <a href="/app/?pair=1&amp;group=play"><strong>Imagine &amp; play</strong><span>A1–A2</span>Draw a secret hat or run a moon café.</a>
-      <a href="/app/?pair=1&amp;group=travel"><strong>Travel &amp; services</strong><span>A2–B1</span>Catch a ferry or change hotel rooms.</a>
-      <a href="/app/?pair=1&amp;group=everyday"><strong>Everyday plans</strong><span>A1–B2</span>Invent a pet or settle a deadline.</a>
-      <a href="/app/?pair=1&amp;group=civic"><strong>Community decisions</strong><span>B1–C1</span>Share a hall or award a neighbourhood grant.</a>
-    </section>
-    <section class="role-section" aria-labelledby="role-heading">
-      <div class="role-intro"><h2 id="role-heading">How do you want to start?</h2><p>Practise on your own before a lesson, lead a group, or join a teacher’s room. Choose how you want to start and set your languages.</p></div>
-      <ul class="role-list">
-        <li><a href="/app/?role=learner"><strong>Learner</strong><span>Practise independently with one question at a time, optional support, useful vocabulary, and private notes that stay on your device.</span><b aria-hidden="true">→</b></a></li>
-        <li><a href="/app/?role=teacher"><strong>Teacher</strong><span>Choose a topic, prepare a room, and guide everyone through the same authored conversation without building another slide deck.</span><b aria-hidden="true">→</b></a></li>
-        <li><a href="/app/?role=student"><strong>Student</strong><span>Join with a short room code. Stay aligned with the teacher’s current question without an account, recording, or transcript.</span><b aria-hidden="true">→</b></a></li>
-      </ul>
-    </section>
-    <section class="studio-section" aria-labelledby="studio-heading">
-      <div class="studio-grid">
-        <div class="studio-copy">
-          <p class="eyebrow">For teachers</p>
-          <h2 id="studio-heading">One question for the whole class.</h2>
-          <p>Project one question for the room or let students join on their own devices. Give pairs time to talk, pause to collect a few answers, then ask each person to share one detail they remember about their partner.</p>
-          <a class="button" href="/app/?role=teacher">Teach a class</a>
-          <p class="studio-note">The default project does not grade speech, record audio, collect transcripts, require an account, or add advertising trackers. Live rooms are temporary and expire after eight hours.</p>
-        </div>
-        <div class="studio-quote" aria-label="Example LinguaFlow conversation prompt">
-          <span class="quote-mark" aria-hidden="true">“</span>
-          <article class="quote-sheet">
-            <div class="quote-meta"><span>Remote work</span><span>B2 · 02 / 06</span></div>
-            <p class="quote-question">What helps people feel connected when they work far apart?</p>
-            <p class="quote-support">Support can appear in English, Polish, or Japanese without replacing the language you are practising.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-    <section class="home-section curriculum-section" id="topic-library" aria-labelledby="library-heading">
-      <div class="section-heading">
-        <div><p class="eyebrow">The open conversation library</p><h2 id="library-heading">Explore 48 topics</h2></div>
-        <p>Every public topic includes a central prompt, at least five follow-up questions, vocabulary support, facilitation guidance, and a direct practice link. These featured starting points span all twelve curriculum categories.</p>
-      </div>
-      <nav class="language-directory" aria-label="Browse curriculum by language"><a href="/en/">Browse in English</a><a href="/pl/">Przeglądaj po polsku</a><a href="/ja/" lang="ja">日本語で見る</a></nav>
-      <ul class="topic-directory">${topicLinks}</ul>
-      <div class="library-cta"><p>Prefer a different subject? Explore the complete collection across daily life, work, travel, relationships, technology, health, education, environment, food, arts, science, and society.</p><a href="/en/">See all 48 topics →</a></div>
-    </section>
-    <section class="open-section" aria-labelledby="open-heading">
-      <div><p class="eyebrow">Open source</p><h2 id="open-heading">Make it your lesson.</h2><p>LinguaFlow is open source so a teacher can change a question, a speaker can improve a translation, and a school can run its own copy. Preview a topic pack in your browser before sharing it. Each pack records its authors and license. Personal notes and saved vocabulary stay on the learner’s device.</p></div>
-      <div class="open-links"><a href="/app/?contribute=1">Preview a topic pack</a><a href="/about/">About the project</a><a href="/privacy/">Privacy boundaries</a><a href="${REPOSITORY_URL}">Source on GitHub</a></div>
-    </section>
-  </main>`;
+function homepageTopicLinks() {
+  const featured = new Map(topicCatalog.all().map((topic) => [topic.category, topic])).values();
+  return Array.from(
+    featured,
+    (topic) =>
+      `<li><a href="${topicPath("EN", topic)}"><strong>${escapeHtml(topic.title.EN)}</strong><span>${topic.level}</span></a></li>`,
+  ).join("");
 }
 
 function homepageSchema(baseUrl: string) {
@@ -732,7 +575,8 @@ function homepageSchema(baseUrl: string) {
           priceCurrency: "USD",
         },
         featureList: [
-          "48 multilingual conversation topics",
+          `${contentCounts.topics} multilingual conversation topics`,
+          `${contentCounts.pairActivities} pair speaking activities`,
           "English, Polish, and Japanese interface and prompts",
           "CEFR levels A1 through C1",
           "Self-paced practice links",
@@ -747,7 +591,7 @@ function homepageSchema(baseUrl: string) {
 
 function homepagePage(baseUrl: string) {
   const description =
-    "Practise English, Polish, and Japanese with 48 free CEFR-level conversation topics, guided questions, vocabulary, and live teacher rooms.";
+    `Practise English, Polish, and Japanese with ${contentCounts.topics} free conversation topics, ${contentCounts.pairActivities} pair activities, vocabulary and live teacher rooms.`;
   return documentShell({
     baseUrl,
     locale: "EN",
@@ -758,7 +602,7 @@ function homepagePage(baseUrl: string) {
     alternates: alternateLinks(baseUrl),
     schema: homepageSchema(baseUrl),
     stylesheet: "/landing.css",
-    body: `<a class="skip-link" href="#main-content">Skip to content</a>${homepageHeader()}${homepageContent()}${footer()}`,
+    body: `<a class="skip-link" href="#main-content">Skip to content</a>${homepageHeader()}${homepageContent(homepageTopicLinks(), REPOSITORY_URL)}${footer()}`,
   });
 }
 
@@ -793,7 +637,7 @@ function sitemap(baseUrl: string) {
   const simplePaths = ["/", "/about/", "/privacy/", "/teachers/"];
   const entries = [
     ...simplePaths.map(
-      (path) => `<url><loc>${baseUrl}${path}</loc><lastmod>${CONTENT_LAST_MODIFIED}</lastmod></url>`,
+      (path) => `<url><loc>${baseUrl}${path}</loc><lastmod>${SITE_LAST_MODIFIED}</lastmod></url>`,
     ),
     ...locales.map((locale) => {
       const alternates = alternateLinks(baseUrl).replaceAll(
@@ -841,7 +685,7 @@ export function seoStaticPages(baseUrlValue: string): Plugin {
       const builtIndex = await readFile(builtIndexPath, "utf8");
       if (!builtIndex.includes('type="module"')) throw new Error("Missing workspace module");
       await writeOutput("app/index.html", workspacePage(builtIndex, baseUrl));
-      await writeOutput("landing.css", homepageStyles());
+      await writeOutput("landing.css", minifyCss(await readFile(LANDING_CSS, "utf8")));
       await writeOutput("index.html", homepagePage(baseUrl));
 
       for (const locale of locales) {
@@ -866,7 +710,7 @@ export function seoStaticPages(baseUrlValue: string): Plugin {
           "Learn how LinguaFlow’s open-source, multilingual conversation curriculum is built, reviewed, licensed, and maintained for learners and teachers.",
           "About LinguaFlow",
           `<p class="lede">LinguaFlow is an open-source language conversation platform maintained by RobTar97 and community contributors. Its purpose is simple: make thoughtful speaking practice easier to start, adapt, inspect, and share.</p>
-          <h2>What the project publishes</h2><p>The repository contains the complete English, Polish, and Japanese curriculum, topic metadata, interface translations, learner and teacher flows, accessibility behavior, security boundaries, and deployment configuration. The current library has 48 topics, 288 guided questions, 723 vocabulary entries, 12 visual categories, and CEFR coverage from A1 through C1.</p>
+          <h2>What the project publishes</h2><p>The repository contains the complete English, Polish, and Japanese curriculum, topic metadata, interface translations, learner and teacher flows, accessibility behavior, security boundaries, and deployment configuration. The current library has ${contentCounts.topics} topics with ${contentCounts.topicQuestions} guided questions, ${contentCounts.pairActivities} pair activities with ${contentCounts.pairQuestions} more, 723 vocabulary entries, 12 visual categories, and CEFR coverage from A1 through C1.</p>
           <h2>How quality is maintained</h2><p>Conversation content is human-reviewable source data rather than hidden generated output. Automated checks validate language coverage, question counts, vocabulary completeness, unique identifiers, pack safety, security patterns, production types, and performance budgets. Portable packs expose authorship, license, source, compatibility, and factual review assertions; missing review is shown openly as unreviewed.</p>
           <h2>Ownership, licensing, and contact</h2><p>LinguaFlow is released under the MIT License. Governance, security reporting, contribution expectations, architectural decisions, and release history are public in the source repository. Questions and non-sensitive feedback can be opened in GitHub issues. Security vulnerabilities should use GitHub private vulnerability reporting instead of a public issue.</p>
           <p><a href="${REPOSITORY_URL}">Inspect the source repository and project history</a>.</p>`,
@@ -915,7 +759,7 @@ export function seoStaticPages(baseUrlValue: string): Plugin {
       );
       await writeOutput(
         "404.html",
-        `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Page not found | LinguaFlow</title><style>${staticStyles()}</style></head><body>${header(baseUrl, "EN")}<main id="main-content" class="page"><h1>Page not found</h1><p class="lede">This address does not match a LinguaFlow topic or application page.</p><p><a class="button" href="${baseUrl}/">Return to LinguaFlow</a></p></main>${footer()}</body></html>`,
+        `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Page not found | LinguaFlow</title>${FONT_PRELOAD}<style>${staticStyles()}</style></head><body>${header(baseUrl, "EN")}<main id="main-content" class="page"><h1>Page not found</h1><p class="lede">This address does not match a LinguaFlow topic or application page.</p><p><a class="button" href="${baseUrl}/">Return to LinguaFlow</a></p></main>${footer()}</body></html>`,
       );
       await writeOutput("sitemap.xml", sitemap(baseUrl));
       await writeOutput(
@@ -924,7 +768,7 @@ export function seoStaticPages(baseUrlValue: string): Plugin {
       );
       await writeOutput(
         "llms.txt",
-        `# LinguaFlow\n> Open-source, account-free conversation practice for English, Polish, and Japanese learners, teachers, and classrooms.\n\n## Main pages\n- [Public homepage](${baseUrl}/): Searchable project overview and curriculum directory.\n- [Interactive workspace](${baseUrl}/app/): Learner, teacher, and student workspace (not indexed).\n- [English conversation questions](${baseUrl}/en/): 48 CEFR-level topic resources in English.\n- [Polish conversation questions](${baseUrl}/pl/): 48 CEFR-level topic resources in Polish.\n- [Japanese conversation questions](${baseUrl}/ja/): 48 CEFR-level topic resources in Japanese.\n- [Teacher guide](${baseUrl}/teachers/): Self-paced links and synchronized live rooms.\n- [About](${baseUrl}/about/): Project ownership, curriculum, review process, and license.\n- [Privacy](${baseUrl}/privacy/): Local storage and temporary-room data boundaries.\n- [Source code](${REPOSITORY_URL}): MIT-licensed implementation and authored curriculum.\n\n## Key facts\n- 48 conversation topics and 288 guided questions.\n- English, Polish, and Japanese content and interface copy.\n- CEFR levels A1, A2, B1, B2, and C1.\n- No account, advertising SDK, analytics cookie, audio recording, or transcript collection in the default project.\n- Live rooms expire after eight hours and can be ended by the teacher.\n- Content last reviewed: ${CONTENT_LAST_MODIFIED}.\n`,
+        `# LinguaFlow\n> Open-source, account-free conversation practice for English, Polish, and Japanese learners, teachers, and classrooms.\n\n## Main pages\n- [Public homepage](${baseUrl}/): Searchable project overview and curriculum directory.\n- [Interactive workspace](${baseUrl}/app/): Learner, teacher, and student workspace (not indexed).\n- [English conversation questions](${baseUrl}/en/): 48 CEFR-level topic resources in English.\n- [Polish conversation questions](${baseUrl}/pl/): 48 CEFR-level topic resources in Polish.\n- [Japanese conversation questions](${baseUrl}/ja/): 48 CEFR-level topic resources in Japanese.\n- [Teacher guide](${baseUrl}/teachers/): Self-paced links and synchronized live rooms.\n- [About](${baseUrl}/about/): Project ownership, curriculum, review process, and license.\n- [Privacy](${baseUrl}/privacy/): Local storage and temporary-room data boundaries.\n- [Source code](${REPOSITORY_URL}): MIT-licensed implementation and authored curriculum.\n\n## Key facts\n- ${contentCounts.topics} conversation topics with ${contentCounts.topicQuestions} guided questions.\n- ${contentCounts.pairActivities} two-person activities with ${contentCounts.pairQuestions} questions and example answers.\n- English, Polish, and Japanese content and interface copy.\n- CEFR levels A1, A2, B1, B2, and C1.\n- No account, advertising SDK, analytics cookie, audio recording, or transcript collection in the default project.\n- Live rooms expire after eight hours and can be ended by the teacher.\n- Content last reviewed: ${CONTENT_LAST_MODIFIED}.\n`,
       );
 
       const index = await readFile(builtIndexPath, "utf8");

@@ -44,6 +44,7 @@ import { SoundToggle } from "../../ui/SoundToggle";
 import { JapaneseReadingControls } from "../../ui/JapaneseReadingControls";
 import { JapaneseText } from "../../ui/JapaneseText";
 import { PairLink } from "../../ui/TurnCue";
+import { FollowUp } from "../../ui/FollowUp";
 import { Brand } from "../../ui/Brand";
 import { useLearningWorkspace } from "../../workspace/context";
 import { useTopicLibrary } from "../../packs/libraryContext";
@@ -1101,6 +1102,7 @@ function ConversationMode({
           ) : null}
           <small>{copy.sessionHint}</small>
         </div>
+        <FollowUp key={questionIndex} level={topic.level} language={questionLocale} support={supportLocale} locale={locale} />
 
         <div className="session-vocab">
           {session.vocabulary.slice(0, 4).map((item) => (

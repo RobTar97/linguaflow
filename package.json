@@ -1,7 +1,7 @@
 {
   "name": "linguaflow",
   "private": true,
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Open-source English, Polish, and Japanese conversation practice for learners and teachers.",
   "license": "MIT",
   "homepage": "https://linguaflow.witcherblade3.workers.dev",

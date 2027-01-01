@@ -42,6 +42,8 @@ export default function PairStudio() {
         {languages.map(l => <option key={l} value={l}>{localeNames[l]}</option>)}
       </select></label>
       <label>{{EN:"Category", PL:"Kategoria", JA:"カテゴリー"}[lang]}
+        <span className="deck-select">
+        <span aria-hidden="true">{groupNames[lang][group]}</span>
         <select value={group} onChange={e => {
           const next = e.target.value as Group;
           setGroup(next);
@@ -52,6 +54,7 @@ export default function PairStudio() {
           {(Object.keys(groups) as Group[]).map(g =>
             <option key={g} value={g}>{groupNames[lang][g]}</option>)}
         </select>
+        </span>
       </label>
     </div>
     <Collection key={group} group={group} lang={lang} />
@@ -90,11 +93,13 @@ function Collection({group, lang}: {group: Group; lang: Locale}) {
   const [question, example] = deck.turns[step] ?? [];
   return <>
     <div className="duet-options">
-      <label>{ui[2]}<select value={index} onChange={e => {
+      <label>{ui[2]}<span className="deck-select">
+        <span aria-hidden="true">{deck.level} · {deck.title[lang]}</span>
+        <select value={index} onChange={e => {
         setIndex(Number(e.target.value)); setStep(0); setSwap(false);
       }}>
         {pairs.map((item, i) => <option key={i} value={i}>{item.level} · {item.title[lang]}</option>)}
-      </select></label>
+      </select></span></label>
     </div>
     <section className="duet-card">
       <strong>{deck.goal[lang]}</strong>

@@ -1462,7 +1462,13 @@ summary:focus-visible {
 .duet footer { justify-content:space-between; margin-top:20px; flex-wrap:wrap; }
 .duet footer button { width:auto; flex: initial; }
 .duet footer button:disabled { opacity:.5; cursor:default; }
+.deck-select { position:relative; display:block; }
+.deck-select > span { display:none; }
 @media(max-width:640px) {
+  .deck-select > span { display:block; min-height:49px; margin-top:5px; padding:13px 28px 12px 12px; background:white; border:1px solid var(--border-strong); border-radius:12px; font-size:16px; line-height:1.35; overflow-wrap:anywhere; }
+  .deck-select:after { content:""; position:absolute; top:calc(50% - 5px); right:11px; width:6px; height:6px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); pointer-events:none; }
+  .deck-select:focus-within { outline:3px solid var(--brand); border-radius:12px; }
+  .deck-select select { position:absolute; inset:0; margin:0; height:100%; opacity:0; }
   .duet { padding:12px 0; }
   .duet h1,.duet .setup-header,.duet-options { margin-bottom:10px; }
   .duet-options label:last-child { flex:1.6 1 150px; }

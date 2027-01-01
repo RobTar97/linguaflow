@@ -18,7 +18,6 @@ import {
   startTransition,
   useMemo,
   useState,
-  type CSSProperties,
 } from "react";
 import { topicCategories, cefrLevels } from "../../catalog/topicCatalog";
 import {
@@ -44,6 +43,7 @@ import { SoundToggle } from "../../ui/SoundToggle";
 import { JapaneseReadingControls } from "../../ui/JapaneseReadingControls";
 import { JapaneseText } from "../../ui/JapaneseText";
 import { PairLink } from "../../ui/TurnCue";
+import { CategoryArtwork, TopicArtwork } from "../../ui/TopicArtwork";
 import { FollowUp } from "../../ui/FollowUp";
 import { Brand } from "../../ui/Brand";
 import { useLearningWorkspace } from "../../workspace/context";
@@ -513,13 +513,7 @@ function CategoryExplorer({
         ) : null}
       </div>
       <div className="category-grid">
-        {categories.map((item, index) => {
-          const column = index % 4;
-          const row = Math.floor(index / 4);
-          const style = {
-            "--category-x": `${column * 33.333}%`,
-            "--category-y": `${row * 50}%`,
-          } as CSSProperties;
+        {categories.map((item) => {
           return (
             <button
               className={selected === item ? "is-selected" : ""}
@@ -529,11 +523,7 @@ function CategoryExplorer({
               aria-pressed={selected === item}
               disabled={(counts.get(item) ?? 0) === 0}
             >
-              <span
-                className="category-art"
-                style={style}
-                aria-hidden="true"
-              />
+              <CategoryArtwork category={item} />
               <span>
                 <strong>{categoryCopy[item][locale]}</strong>
                 <small>
@@ -681,7 +671,7 @@ function TopicCard({
       className={`topic-card ${selected ? "is-selected" : ""}`}
     >
       <button className="topic-card-hitbox" type="button" onClick={onSelect}>
-        <TopicArt topic={topic} />
+        <TopicArtwork topic={topic} locale={locale} />
         <span className="topic-card-content">
           <strong><JapaneseText text={topic.title[locale]} language={locale} /></strong>
           <span className="topic-description"><JapaneseText text={topic.description[locale]} language={locale} /></span>
@@ -717,35 +707,6 @@ function TopicCard({
         <Bookmark size={18} fill={saved ? "currentColor" : "none"} />
       </button>
     </motion.article>
-  );
-}
-
-function TopicArt({ topic, large = false }: { topic: Topic; large?: boolean }) {
-  if (topic.artwork?.kind === "asset" && topic.artwork.objectUrl) {
-    return (
-      <img
-        className={`topic-art pack-topic-art ${large ? "is-large" : ""}`}
-        src={topic.artwork.objectUrl}
-        alt={topic.title.EN}
-        loading="lazy"
-        decoding="async"
-      />
-    );
-  }
-  const column = topic.artIndex % 4;
-  const row = Math.floor(topic.artIndex / 4);
-  const style = {
-    "--art-x": `${column * 33.333}%`,
-    "--art-y": `${row * 50}%`,
-  } as CSSProperties;
-  return (
-    <span
-      className={`topic-art art-${topic.artIndex} ${large ? "is-large" : ""}`}
-      data-atlas={topic.atlas ?? 1}
-      style={style}
-      role="img"
-      aria-label={topic.title.EN}
-    />
   );
 }
 
@@ -815,7 +776,7 @@ function TopicDetail({
         </button>
 
         <div className="detail-hero">
-          <TopicArt topic={topic} large />
+          <TopicArtwork topic={topic} locale={locale} large />
           <button
             className={`detail-save-icon ${saved ? "is-saved" : ""}`}
             type="button"
@@ -1047,7 +1008,7 @@ function ConversationMode({
         </div>
 
         <div className="session-topic">
-          <TopicArt topic={topic} />
+          <TopicArtwork topic={topic} locale={locale} />
           <div>
             <span>{categoryCopy[topic.category][locale]}</span>
             <h2 id="session-title"><JapaneseText text={topic.title[locale]} language={locale} /></h2>

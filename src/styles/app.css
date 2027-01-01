@@ -7,10 +7,6 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   --shadow-panel: 0 14px 38px rgb(14 26 61 / 0.07);
-  --topic-atlas: url("/images/linguaflow-topic-atlas.webp");
-  --topic-atlas-2: url("/images/linguaflow-topic-atlas-2.webp");
-  --topic-atlas-3: url("/images/linguaflow-topic-atlas-3.webp");
-  --category-atlas: url("/images/linguaflow-category-atlas.webp");
   --duration-fast: 120ms;
   --duration-normal: 200ms;
   --duration-moderate: 280ms;
@@ -407,10 +403,9 @@ summary:focus-visible {
   width: 48px;
   aspect-ratio: 4 / 3;
   border-radius: 8px;
-  background-color: var(--surface-muted);
-  background-image: var(--category-atlas);
-  background-position: var(--category-x) var(--category-y);
-  background-size: 400% 300%;
+  padding: 2px;
+  object-fit: contain;
+  background: var(--tint);
 }
 
 .category-grid strong,
@@ -567,21 +562,10 @@ summary:focus-visible {
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background-color: var(--surface-muted);
-  background-image: var(--topic-atlas, none);
-  background-position: var(--art-x) var(--art-y);
-  background-size: 400% 300%;
-  box-shadow: inset 0 -1px rgb(14 26 61 / 0.05);
+  padding: 2%;
+  object-fit: contain;
+  background: var(--tint);
 }
-
-.topic-art[data-atlas="2"] {
-  background-image: var(--topic-atlas-2);
-}
-
-.topic-art[data-atlas="3"] {
-  background-image: var(--topic-atlas-3);
-}
-
 
 .topic-card-content {
   display: flex;
@@ -3488,10 +3472,10 @@ body:has(dialog[open]) { overflow: hidden; }
 .contributor-preview-grid aside span { display: grid; align-content: center; gap: 4px; }
 .contributor-preview-grid aside small { color: var(--ink-3); }
 .lesson-sheet { padding: clamp(22px, 4vw, 48px); border: 1px solid var(--border); border-radius: 20px; background: white; }
-.lesson-sheet > .topic-art { width: 100%; height: 250px; border-radius: 15px; object-fit: cover; }
+.lesson-sheet > .topic-art { width: 100%; height: 250px; border-radius: 15px; }
 .lesson-sheet h2 { font-size: clamp(28px, 4vw, 42px); }
 .main-prompt-print { padding: 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--brand-subtle); font-size: var(--text-lg); }
-.pack-topic-art { display: block; object-fit: cover; }
+.pack-topic-art { padding: 0; object-fit: cover; }
 .data-action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 28px 0; }
 .data-action-grid > section,
 .import-preview { padding: 26px; border: 1px solid var(--border); border-radius: 18px; background: white; }

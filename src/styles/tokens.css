@@ -65,4 +65,12 @@
   --warn: #f0be67;
   --warn-soft: #ffebc1;
   --warn-ink: #6c4210;
+
+  /* Flat backdrops for pictures. */
+  --tint-1: #fee0d6;
+  --tint-2: #f6e7c3;
+  --tint-3: #ffdfe2;
+  --tint-4: #d0edfe;
+  --tint-5: #e1e7fe;
+  --tint-6: #caf3e0;
 }

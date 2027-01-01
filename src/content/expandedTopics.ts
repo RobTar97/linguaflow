@@ -14,7 +14,7 @@ interface TopicSeed {
   languages: Topic["languages"];
   category: Category;
   artIndex: number;
-  atlas: 1 | 2;
+  atlas: 4;
   title: Triple;
   description: Triple;
   mainPrompt: Triple;
@@ -62,8 +62,8 @@ const topicSeeds: TopicSeed[] = [
     level: "A1",
     languages: ["EN", "PL"],
     category: "Daily Life",
-    artIndex: 1,
-    atlas: 1,
+    artIndex: 0,
+    atlas: 4,
     title: ["My Neighborhood", "Moja okolica", "私の近所"],
     description: [
       "Describe the places and people near your home.",
@@ -114,8 +114,8 @@ const topicSeeds: TopicSeed[] = [
     level: "B1",
     languages: ["EN", "PL"],
     category: "Work & Career",
-    artIndex: 0,
-    atlas: 1,
+    artIndex: 1,
+    atlas: 4,
     title: [
       "Communication at Work",
       "Komunikacja w pracy",
@@ -170,8 +170,8 @@ const topicSeeds: TopicSeed[] = [
     level: "B2",
     languages: ["EN", "PL"],
     category: "Health & Wellness",
-    artIndex: 4,
-    atlas: 1,
+    artIndex: 2,
+    atlas: 4,
     title: ["Digital Wellbeing", "Cyfrowy dobrostan", "デジタル・ウェルビーイング"],
     description: [
       "Discuss how technology can support life without taking it over.",
@@ -223,7 +223,7 @@ const topicSeeds: TopicSeed[] = [
     languages: ["EN", "PL"],
     category: "Travel & Culture",
     artIndex: 3,
-    atlas: 1,
+    atlas: 4,
     title: ["Ethical Tourism", "Etyczna turystyka", "責任ある観光"],
     description: [
       "Debate how travel can benefit visitors and host communities.",
@@ -274,8 +274,8 @@ const topicSeeds: TopicSeed[] = [
     level: "A1",
     languages: ["EN", "JA"],
     category: "Daily Life",
-    artIndex: 1,
-    atlas: 1,
+    artIndex: 4,
+    atlas: 4,
     title: ["At the Café", "W kawiarni", "カフェで"],
     description: [
       "Practise ordering, asking simple questions, and talking about tastes.",
@@ -326,8 +326,8 @@ const topicSeeds: TopicSeed[] = [
     level: "A2",
     languages: ["EN", "JA"],
     category: "Education",
-    artIndex: 4,
-    atlas: 2,
+    artIndex: 5,
+    atlas: 4,
     title: ["Learning Through Games", "Nauka przez gry", "ゲームで学ぶ"],
     description: [
       "Share how games can make practice active and memorable.",
@@ -378,8 +378,8 @@ const topicSeeds: TopicSeed[] = [
     level: "B2",
     languages: ["EN", "JA"],
     category: "Work & Career",
-    artIndex: 9,
-    atlas: 2,
+    artIndex: 6,
+    atlas: 4,
     title: ["Giving Useful Feedback", "Dobra informacja zwrotna", "役立つフィードバック"],
     description: [
       "Explore how honest feedback can support growth without discouraging people.",
@@ -430,8 +430,8 @@ const topicSeeds: TopicSeed[] = [
     level: "C1",
     languages: ["EN", "JA"],
     category: "Travel & Culture",
-    artIndex: 2,
-    atlas: 1,
+    artIndex: 7,
+    atlas: 4,
     title: ["Preserving Local Culture", "Ochrona lokalnej kultury", "地域文化を守る"],
     description: [
       "Consider how traditions can remain meaningful as communities change.",
@@ -482,8 +482,8 @@ const topicSeeds: TopicSeed[] = [
     level: "A1",
     languages: ["PL", "JA"],
     category: "People & Relationships",
-    artIndex: 6,
-    atlas: 1,
+    artIndex: 8,
+    atlas: 4,
     title: ["Everyday Kindness", "Codzienna życzliwość", "日常の親切"],
     description: [
       "Talk about small actions that make another person's day better.",
@@ -534,8 +534,8 @@ const topicSeeds: TopicSeed[] = [
     level: "A2",
     languages: ["PL", "JA"],
     category: "Education",
-    artIndex: 5,
-    atlas: 2,
+    artIndex: 9,
+    atlas: 4,
     title: ["Study Routines", "Nawyki w nauce", "勉強の習慣"],
     description: [
       "Compare simple routines for learning regularly and remembering more.",
@@ -586,8 +586,8 @@ const topicSeeds: TopicSeed[] = [
     level: "B1",
     languages: ["PL", "JA"],
     category: "Environment",
-    artIndex: 7,
-    atlas: 2,
+    artIndex: 10,
+    atlas: 4,
     title: ["Better Public Spaces", "Lepsza przestrzeń publiczna", "よりよい公共空間"],
     description: [
       "Discuss what makes parks, streets, and squares welcoming for everyone.",
@@ -638,8 +638,8 @@ const topicSeeds: TopicSeed[] = [
     level: "C1",
     languages: ["PL", "JA"],
     category: "People & Relationships",
-    artIndex: 10,
-    atlas: 2,
+    artIndex: 11,
+    atlas: 4,
     title: ["Aging Societies", "Starzejące się społeczeństwa", "高齢化社会"],
     description: [
       "Examine how communities can support longer lives across generations.",

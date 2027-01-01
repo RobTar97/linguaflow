@@ -65,7 +65,7 @@ export interface FacilitationGuide {
 }
 
 export type TopicArtwork =
-  | { kind: "atlas"; index: number; atlas?: 1 | 2 | 3 }
+  | { kind: "atlas"; index: number; atlas?: 1 | 2 | 3 | 4 }
   | { kind: "asset"; path: string; objectUrl?: string };
 
 export interface Topic {
@@ -79,7 +79,7 @@ export interface Topic {
   followUps: Record<Locale, string[]>;
   vocabulary: Record<Locale, VocabularyItem[]>;
   artIndex: number;
-  atlas?: 1 | 2 | 3;
+  atlas?: 1 | 2 | 3 | 4;
   artwork?: TopicArtwork;
   facilitation?: FacilitationGuide;
   provenance?: TopicProvenance;

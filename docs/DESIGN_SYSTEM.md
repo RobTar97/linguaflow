@@ -59,6 +59,9 @@ text resets both and breaks lines between phrases where the browser supports it.
 | Mango | `--warn`, `--warn-soft`, `--warn-ink` | Warnings only |
 | Neutrals | `--ink`, `--ink-2`, `--ink-3`, `--canvas`, `--surface`, `--surface-muted`, `--border`, `--border-strong` | Text, backgrounds, edges |
 
+Pictures sit on the flat tints `--tint-1` to `--tint-6`. Each topic category has a
+fixed tint, set in `src/ui/TopicArtwork.tsx`.
+
 The neutrals carry a trace of cobalt, so greys and blues read as one family. The
 Blender scene and topic illustrations may use any color; the interface around
 them may not.

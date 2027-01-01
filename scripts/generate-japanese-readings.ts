@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import KuroshiroModule from "kuroshiro";
 import KuromojiAnalyzer from "kuroshiro-analyzer-kuromoji";
 import { topicCatalog } from "../src/catalog/topicCatalog";
+import { pairs } from "../src/content/pairs";
 
 interface KuromojiToken {
   surface_form: string;
@@ -45,6 +46,9 @@ for (const topic of topicCatalog.all()) {
   add(topic.facilitation?.sensitiveContent?.JA);
 }
 
+for (const deck of pairs) {
+  deck.turns.flat().forEach((line) => add(line.JA));
+}
 await kuroshiro.init(analyzer);
 
 const readings: Record<string, ReadingEntry> = {};

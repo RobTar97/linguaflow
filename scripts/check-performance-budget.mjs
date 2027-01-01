@@ -19,6 +19,7 @@ const limits = {
   largestImage: 600 * 1024,
   largestAudio: 16 * 1024,
   totalAudio: 32 * 1024,
+  offlinePrecache: 2.5 * 1024 * 1024,
 };
 
 async function walk(directory) {
@@ -36,6 +37,35 @@ const files = await walk(DIST_DIR);
 const indexHtml = await readFile(join(DIST_DIR, "app", "index.html"), "utf8");
 const entryScript =
   indexHtml.match(/<script[^>]+src="\/([^"]+\.js)"/)?.[1] ?? "";
+if (!entryScript) throw new Error("App entry script is missing from the built HTML.");
+// Vite may extract shared entry dependencies into modulepreload links. Count
+// those too, so splitting a bundle cannot hide initial-load regressions.
+const initialScripts = new Set([
+  entryScript,
+  ...[...indexHtml.matchAll(/<link\b[^>]*>/g)]
+    .map(([tag]) => /rel="modulepreload"/.test(tag)
+      ? tag.match(/href="\/([^"]+\.js)"/)?.[1] : undefined)
+    .filter(Boolean),
+]);
+const serviceWorker = await readFile(join(DIST_DIR, "app", "sw.js"), "utf8");
+const precacheFiles = new Set(
+  [...serviceWorker.matchAll(/\burl:"([^"]+)"/g)].map((match) => {
+    const url = new URL(match[1], "https://linguaflow.example/app/sw.js");
+    return url.pathname.slice(1);
+  }),
+);
+if (!precacheFiles.has(entryScript)) throw new Error("Offline cache paths must resolve to the built JS entry.");
+for (const collection of ["everyday", "travel", "play", "civic"]) {
+  if (![...precacheFiles].some(path => path.startsWith(`assets/${collection}-`) && path.endsWith(".json"))) {
+    throw new Error(`Missing offline activity collection: ${collection}`);
+  }
+}
+if (!precacheFiles.has("app/index.html")) {
+  throw new Error("Offline precache must include the app shell.");
+}
+if ([...precacheFiles].some((file) => file.endsWith(".html") && file !== "app/index.html")) {
+  throw new Error("Public HTML pages must not be downloaded during offline app installation.");
+}
 const totals = {
   javascriptGzip: 0,
   initialJavascriptGzip: 0,
@@ -46,6 +76,7 @@ const totals = {
   largestImage: 0,
   largestAudio: 0,
   totalAudio: 0,
+  offlinePrecache: 0,
 };
 let largestImageName = "";
 let largestAudioName = "";
@@ -53,6 +84,8 @@ let largestAudioName = "";
 for (const file of files) {
   const extension = extname(file).toLowerCase();
   const size = (await stat(file)).size;
+  const relativePath = relative(DIST_DIR, file).replaceAll("\\", "/");
+  if (precacheFiles.has(relativePath)) totals.offlinePrecache += size;
   if ([".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif"].includes(extension)) {
     if (size > totals.largestImage) {
       totals.largestImage = size;
@@ -80,7 +113,7 @@ for (const file of files) {
   }
   if (extension === ".js") {
     totals.javascriptGzip += gzipSize;
-    if (relative(DIST_DIR, file).replaceAll("\\", "/") === entryScript) {
+    if (initialScripts.has(relativePath)) {
       totals.initialJavascriptGzip += gzipSize;
       totals.documentAssetsGzip += gzipSize;
     }
@@ -101,12 +134,13 @@ console.log(
     `JavaScript gzip: ${kib(totals.javascriptGzip)} / ${kib(limits.javascriptGzip)}`,
     `Initial JavaScript gzip: ${kib(totals.initialJavascriptGzip)} / ${kib(limits.initialJavascriptGzip)}`,
     `CSS gzip: ${kib(totals.cssGzip)} / ${kib(limits.cssGzip)}`,
-    `Homepage + CSS + JS gzip: ${kib(totals.documentAssetsGzip)} / ${kib(limits.documentAssetsGzip)}`,
+    `App shell + CSS + JS gzip: ${kib(totals.documentAssetsGzip)} / ${kib(limits.documentAssetsGzip)}`,
     `Largest HTML gzip: ${kib(totals.largestHtmlGzip)} / ${kib(limits.largestHtmlGzip)}`,
     `Total generated HTML: ${kib(totals.totalHtml)} / ${kib(limits.totalHtml)}`,
     `Largest image: ${kib(totals.largestImage)} / ${kib(limits.largestImage)} (${largestImageName})`,
     `Largest audio: ${kib(totals.largestAudio)} / ${kib(limits.largestAudio)} (${largestAudioName})`,
     `Total audio: ${kib(totals.totalAudio)} / ${kib(limits.totalAudio)}`,
+    `Offline precache: ${kib(totals.offlinePrecache)} / ${kib(limits.offlinePrecache)} (${precacheFiles.size} files)`,
   ].join("\n"),
 );
 

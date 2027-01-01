@@ -13,7 +13,8 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { TurnCue } from "../../ui/TurnCue";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { categoryCopy } from "../../content/topics";
 import {
@@ -313,9 +314,10 @@ export default function RoomSession({ mode }: { mode: "teacher" | "student" }) {
                 <MessageCircle size={18} />
                 {phaseLabel}
               </span>
-              <AnimatePresence mode="sync">
+              {displayedQuestion && questionIndex !== null && !guided &&
+                <TurnCue turn={questionIndex} locale={profile!.goal.interfaceLocale} />}
                 <motion.p
-                  key={`${activeRoom.questionIndex}-${guided?.status ?? "shared"}`}
+                  key={`${questionIndex}-${guided?.status ?? "shared"}`}
                   variants={questionVariants(Boolean(reduceMotion))}
                   initial="hidden"
                   animate="visible"
@@ -329,7 +331,6 @@ export default function RoomSession({ mode }: { mode: "teacher" | "student" }) {
                     copy.trainingLobby
                   )}
                 </motion.p>
-              </AnimatePresence>
               {guided ? (
                 <p className="training-state-hint">
                   {guided.status === "lobby"
@@ -342,7 +343,7 @@ export default function RoomSession({ mode }: { mode: "teacher" | "student" }) {
                 </p>
               ) : null}
               {displayedSupportQuestion ? (
-                <details>
+                <details key={questionIndex}>
                   <summary>{copy.supportTranslation}</summary>
                   <p><JapaneseText text={displayedSupportQuestion} language={activeRoom.supportLanguage} /></p>
                 </details>

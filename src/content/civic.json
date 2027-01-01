@@ -1,0 +1,452 @@
+[
+  {
+    "level": "B1",
+    "title": {
+      "EN": "One room, two clubs",
+      "PL": "Jedna sala, dwa kluby",
+      "JA": "二つのサークルで一部屋を使う"
+    },
+    "goal": {
+      "EN": "Agree on a timetable for the choir and the chess club.",
+      "PL": "Ustalcie, kiedy z sali skorzysta chór, a kiedy klub szachowy.",
+      "JA": "合唱団とチェスクラブで部屋を使う時間を決めよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Why can’t both clubs meet in the hall at six?",
+          "PL": "Dlaczego oba kluby nie mogą się spotkać w sali o szóstej?",
+          "JA": "どうして両方とも6時に集まると困るの？"
+        },
+        {
+          "EN": "It’s hard to play chess when thirty people are singing.",
+          "PL": "Trudno grać w szachy, kiedy trzydzieści osób śpiewa.",
+          "JA": "30人が歌っていると、チェスに集中できないよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Which group needs to finish early?",
+          "PL": "Która grupa musi skończyć wcześniej?",
+          "JA": "早めに終わりたいのはどっち？"
+        },
+        {
+          "EN": "The choir. Several singers take the last bus at seven.",
+          "PL": "Chór. Kilka osób wraca ostatnim autobusem o siódmej.",
+          "JA": "合唱団だよ。何人かは7時の最終バスで帰るんだ。"
+        }
+      ],
+      [
+        {
+          "EN": "So could the chess players start at seven?",
+          "PL": "Czyli szachiści mogą zacząć o siódmej?",
+          "JA": "じゃあ、チェスは7時からでいい？"
+        },
+        {
+          "EN": "Yes, but they need ten minutes to set up the tables.",
+          "PL": "Tak, ale potrzebują dziesięciu minut na rozstawienie stołów.",
+          "JA": "うん。でも、テーブルを並べるのに10分かかるよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Who can help with the tables?",
+          "PL": "Kto może pomóc przy stołach?",
+          "JA": "誰がテーブルを並べるのを手伝える？"
+        },
+        {
+          "EN": "I live nearby, so I can stay after choir practice.",
+          "PL": "Mieszkam blisko, więc mogę zostać po próbie chóru.",
+          "JA": "家が近いから、合唱の練習が終わったら私が残るよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What times shall we put on the door?",
+          "PL": "Jakie godziny wywiesimy na drzwiach?",
+          "JA": "ドアの貼り紙には何時って書こうか？"
+        },
+        {
+          "EN": "Choir from six to ten to seven, then chess from seven.",
+          "PL": "Chór od 18.00 do 18.50, a szachy od 19.00.",
+          "JA": "合唱は18時から18時50分まで、チェスは19時からだね。"
+        }
+      ]
+    ]
+  },
+  {
+    "level": "B1",
+    "title": {
+      "EN": "The last box of apples",
+      "PL": "Ostatnia skrzynka jabłek",
+      "JA": "残り一箱のりんご"
+    },
+    "goal": {
+      "EN": "Decide how to share the garden harvest with neighbours who work late.",
+      "PL": "Ustalcie, jak podzielić plony z ogrodu z sąsiadami, którzy późno kończą pracę.",
+      "JA": "仕事で帰りが遅い人にも、共同菜園の収穫を分ける方法を考えよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "How many apples are left after the morning market?",
+          "PL": "Ile jabłek zostało po porannym targu?",
+          "JA": "朝市の後、りんごはいくつ残ってる？"
+        },
+        {
+          "EN": "We have one box left, with twenty apples in it.",
+          "PL": "Została nam jedna skrzynka, a w niej dwadzieścia jabłek.",
+          "JA": "あと一箱で、20個入ってるよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Why not give them all away now?",
+          "PL": "Dlaczego nie rozdamy teraz wszystkich jabłek?",
+          "JA": "今、全部配ってもいいんじゃない？"
+        },
+        {
+          "EN": "Four neighbours helped us pick them, but they’re still at work.",
+          "PL": "Czworo sąsiadów pomagało nam w zbiorach, ale są jeszcze w pracy.",
+          "JA": "収穫を手伝ってくれた近所の4人が、まだ仕事中なんだ。"
+        }
+      ],
+      [
+        {
+          "EN": "How many should we save for them?",
+          "PL": "Ile jabłek dla nich odłożymy?",
+          "JA": "その人たちの分は、いくつ取っておこうか？"
+        },
+        {
+          "EN": "Let’s save three each. That leaves eight for the people here.",
+          "PL": "Odłóżmy po trzy. Dla osób, które tu są, zostanie osiem.",
+          "JA": "一人3個ずつにしよう。ここにいる人には8個残るね。"
+        }
+      ],
+      [
+        {
+          "EN": "Where can they pick up their bags after work?",
+          "PL": "Gdzie po pracy mogą odebrać swoje torby?",
+          "JA": "仕事帰りにどこで受け取れるかな？"
+        },
+        {
+          "EN": "At the bakery next door. The owner offered to help.",
+          "PL": "W piekarni obok. Właścicielka zaproponowała pomoc.",
+          "JA": "隣のパン屋さんだよ。店主が預かってくれるって。"
+        }
+      ],
+      [
+        {
+          "EN": "What should we tell them if they can’t come tonight?",
+          "PL": "Co im powiemy, jeśli nie mogą dziś przyjść?",
+          "JA": "今夜来られない人には何て伝えようか？"
+        },
+        {
+          "EN": "Call me by eight and I’ll bring your apples tomorrow.",
+          "PL": "Zadzwoń do mnie do ósmej wieczorem, a jutro przyniosę ci jabłka.",
+          "JA": "夜8時までに電話をくれたら、明日りんごを届けるよ。"
+        }
+      ]
+    ]
+  },
+  {
+    "level": "B2",
+    "title": {
+      "EN": "A bus stop for market day",
+      "PL": "Przystanek na dzień targowy",
+      "JA": "市が立つ日のバス停"
+    },
+    "goal": {
+      "EN": "Recommend a temporary stop that works for shoppers and drivers.",
+      "PL": "Zaproponujcie tymczasowy przystanek dogodny dla kupujących i kierowców autobusów.",
+      "JA": "買い物客にもバスの運転手にも都合のいい臨時停留所を提案しよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Why do drivers want to move the stop on Saturdays?",
+          "PL": "Dlaczego kierowcy chcą w soboty zatrzymywać się gdzie indziej?",
+          "JA": "運転手が土曜だけバス停を移してほしいと言うのはなぜ？"
+        },
+        {
+          "EN": "Delivery vans block the corner, so buses struggle to turn.",
+          "PL": "Samochody dostawcze blokują róg ulicy i autobusom trudno skręcić.",
+          "JA": "配送車が角をふさいで、バスが曲がりにくいんだ。"
+        }
+      ],
+      [
+        {
+          "EN": "What would shoppers lose if we chose the station instead?",
+          "PL": "Co stracą kupujący, jeśli wybierzemy przystanek przy dworcu?",
+          "JA": "代わりに駅前にすると、買い物客は何に困る？"
+        },
+        {
+          "EN": "They’d have to carry their shopping uphill for ten minutes.",
+          "PL": "Musieliby przez dziesięć minut nieść zakupy pod górę.",
+          "JA": "荷物を持って坂道を10分も上ることになるよ。"
+        }
+      ],
+      [
+        {
+          "EN": "How does the library entrance compare?",
+          "PL": "A jak na tym tle wypada wejście do biblioteki?",
+          "JA": "図書館の入口ならどうかな？"
+        },
+        {
+          "EN": "It’s closer and the path is flat, but the pavement is narrow.",
+          "PL": "Jest bliżej i nie ma wzniesień, ale chodnik jest wąski.",
+          "JA": "駅より近くて道も平らだけど、歩道が狭いね。"
+        }
+      ],
+      [
+        {
+          "EN": "What would you ask the library staff before deciding?",
+          "PL": "O co warto zapytać pracowników biblioteki przed podjęciem decyzji?",
+          "JA": "決める前に図書館の職員に何を聞いておく？"
+        },
+        {
+          "EN": "Could passengers wait in the courtyard without blocking the entrance?",
+          "PL": "Czy pasażerowie mogliby czekać na dziedzińcu, nie blokując wejścia?",
+          "JA": "乗客が中庭で待っても、出入りの邪魔になりませんか？"
+        }
+      ],
+      [
+        {
+          "EN": "If they agree, how should we test the idea?",
+          "PL": "Jeśli się zgodzą, jak sprawdzimy ten pomysł w praktyce?",
+          "JA": "了承を得られたら、どうやって試そうか？"
+        },
+        {
+          "EN": "Try it for two Saturdays and ask both drivers and shoppers what went wrong.",
+          "PL": "Wypróbujmy to przez dwie soboty i zapytajmy kierowców i kupujących, co im przeszkadzało.",
+          "JA": "土曜に2回試して、運転手と買い物客の両方に困ったことがなかったか聞こう。"
+        }
+      ]
+    ]
+  },
+  {
+    "level": "B2",
+    "title": {
+      "EN": "A place at the repair table",
+      "PL": "Miejsce przy stole napraw",
+      "JA": "修理相談会の予約枠"
+    },
+    "goal": {
+      "EN": "Set a booking rule for a free repair session with eight places.",
+      "PL": "Ustalcie zasady zapisów na bezpłatne spotkanie z fachowcami od napraw. Jest osiem miejsc.",
+      "JA": "定員8人の無料修理相談会で、受け付けのルールを決めよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Who missed out when we took all the bookings online?",
+          "PL": "Kto nie dostał się na spotkanie, gdy zapisy były tylko przez internet?",
+          "JA": "ネット予約だけにしたら、どんな人が参加できなかった？"
+        },
+        {
+          "EN": "By the time people came to sign up in person, every place was taken.",
+          "PL": "Gdy ludzie przyszli zapisać się na miejscu, nie było już wolnych miejsc.",
+          "JA": "会場に申し込みに来た人が着いた頃には、もう満席だったよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Would a single queue on the day be fairer?",
+          "PL": "Czy jedna kolejka w dniu spotkania byłaby sprawiedliwsza?",
+          "JA": "当日、全員に並んでもらうほうが公平かな？"
+        },
+        {
+          "EN": "Only for people who can afford to wait all morning.",
+          "PL": "Tylko dla tych, którzy mogą sobie pozwolić na czekanie przez cały ranek.",
+          "JA": "午前中ずっと待てる人にとってはね。"
+        }
+      ],
+      [
+        {
+          "EN": "How would you divide the eight places?",
+          "PL": "Jak proponujesz podzielić osiem miejsc?",
+          "JA": "8人分の枠をどう分ける？"
+        },
+        {
+          "EN": "I’d take five bookings online and keep three places for walk-ins.",
+          "PL": "Proponuję pięć miejsc przez internet i trzy dla osób bez rezerwacji.",
+          "JA": "ネット予約を5人分にして、残りの3人分は予約なしで来る人に取っておきたいな。"
+        }
+      ],
+      [
+        {
+          "EN": "What if someone with a booking doesn’t turn up?",
+          "PL": "A jeśli ktoś się zapisze i nie przyjdzie?",
+          "JA": "予約した人が来なかったらどうする？"
+        },
+        {
+          "EN": "After ten minutes, offer the place to the first person on the waiting list.",
+          "PL": "Po dziesięciu minutach zaproponujmy miejsce pierwszej osobie z listy rezerwowej.",
+          "JA": "10分待ってから、キャンセル待ちの先頭の人に声をかけよう。"
+        }
+      ],
+      [
+        {
+          "EN": "How can we tell whether the split works?",
+          "PL": "Po czym poznamy, że taki podział się sprawdza?",
+          "JA": "この分け方でよかったか、どうやって確かめる？"
+        },
+        {
+          "EN": "Count how many people we turn away in each group, not just how many repairs we finish.",
+          "PL": "Policzmy nie tylko naprawione rzeczy, ale też osoby z każdej grupy, dla których zabrakło miejsc.",
+          "JA": "修理できた件数だけでなく、どちらの枠で何人断ったかも記録しよう。"
+        }
+      ]
+    ]
+  },
+  {
+    "level": "C1",
+    "title": {
+      "EN": "Whose voice is on the recording?",
+      "PL": "Czyj głos słychać na nagraniu?",
+      "JA": "録音に残った声"
+    },
+    "goal": {
+      "EN": "Resolve a dispute over a neighbourhood archive without speaking for the people recorded.",
+      "PL": "Rozstrzygnijcie spór o sąsiedzkie archiwum, nie wypowiadając się w imieniu nagranych osób.",
+      "JA": "録音された人の意向を勝手に決めつけずに、地域の記録をどう公開するか話し合おう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "The narrator approved the interview. Why hold back the recording?",
+          "PL": "Rozmówczyni zaakceptowała wywiad. Dlaczego wstrzymujemy publikację nagrania?",
+          "JA": "話し手の了承は得たのに、どうして録音の公開を見合わせるの？"
+        },
+        {
+          "EN": "Halfway through, a neighbour joins in. We never asked whether he wanted his story online.",
+          "PL": "W połowie rozmowy włącza się sąsiad. Nikt go nie zapytał, czy chce, żeby jego historia trafiła do internetu.",
+          "JA": "途中から近所の男性が話に加わるんだ。自分の話をネットに載せていいか、本人にはまだ聞いていないよ。"
+        }
+      ],
+      [
+        {
+          "EN": "How would you respond to the historian who calls any cut a distortion?",
+          "PL": "Co powiesz historykowi, który uważa każde cięcie za zniekształcenie relacji?",
+          "JA": "少しでも切れば証言がゆがむと言う歴史家に、どう答える？"
+        },
+        {
+          "EN": "I share your concern about context. Could we flag the gap and explain why it’s there?",
+          "PL": "Też zależy mi na zachowaniu kontekstu. Może zaznaczymy, gdzie pominęliśmy fragment i dlaczego?",
+          "JA": "私も話の前後関係は大切だと思います。どこを省いたか、理由を添えて明記してはどうでしょうか。"
+        }
+      ],
+      [
+        {
+          "EN": "Would a transcript with the neighbour’s name removed settle it?",
+          "PL": "Czy wystarczy opublikować zapis rozmowy bez nazwiska sąsiada?",
+          "JA": "男性の名前を伏せて文字起こしを公開すれば、問題は解決するかな？"
+        },
+        {
+          "EN": "Not necessarily. His account of running the village’s only cinema would give him away.",
+          "PL": "Niekoniecznie. Po opowieści o tym, jak prowadził jedyne kino we wsi, można by go rozpoznać.",
+          "JA": "そうとも限らないよ。村で唯一の映画館を経営していたと読めば、誰のことか分かってしまう。"
+        }
+      ],
+      [
+        {
+          "EN": "What if the narrator says the missing exchange changes her point?",
+          "PL": "A jeśli rozmówczyni powie, że bez tej wymiany zdań jej wypowiedź zmienia sens?",
+          "JA": "そのやり取りを省くと発言の意味が変わると、話し手に言われたら？"
+        },
+        {
+          "EN": "I’d invite her to record a fresh introduction, then let her judge whether the shorter version still works.",
+          "PL": "Zaproponuję jej nagranie nowego wstępu. Niech potem sama oceni, czy krótsza wersja oddaje jej myśl.",
+          "JA": "新たに前置きを録音してもらい、短い版でも言いたいことが伝わるか、ご本人に判断してもらいたいね。"
+        }
+      ],
+      [
+        {
+          "EN": "What can we commit to before the exhibition opens?",
+          "PL": "Co możemy obiecać przed otwarciem wystawy?",
+          "JA": "展示が始まるまでに、何なら約束できる？"
+        },
+        {
+          "EN": "We’ll seek his permission. Failing that, we’ll use only an extract she approves, or postpone the piece.",
+          "PL": "Zapytamy sąsiada o zgodę. Jeśli jej nie uzyskamy, pokażemy tylko fragment zaakceptowany przez rozmówczynię albo odłożymy prezentację wywiadu.",
+          "JA": "男性に公開の許可を求めます。許可が得られなければ、話し手が了承した抜粋だけを使うか、展示を延期します。"
+        }
+      ]
+    ]
+  },
+  {
+    "level": "C1",
+    "title": {
+      "EN": "A grant decided by applause?",
+      "PL": "Dotacja za najgłośniejsze brawa?",
+      "JA": "拍手の大きさで助成先を決める？"
+    },
+    "goal": {
+      "EN": "Agree on how to weigh a public vote when awarding a single neighbourhood grant.",
+      "PL": "Ustalcie, jaką wagę nadać głosom mieszkańców przy wyborze jednego projektu do dofinansowania.",
+      "JA": "地域の助成金を一つの事業に絞る際、住民投票の結果をどこまで反映するか決めよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "The concert won twice as many votes as the tool library. What does that establish?",
+          "PL": "Koncert dostał dwa razy tyle głosów co wypożyczalnia narzędzi. Czego to dowodzi?",
+          "JA": "コンサートの得票数は工具貸出事業の2倍だった。この結果から何が言える？"
+        },
+        {
+          "EN": "It tells us which proposal voters preferred, not how the whole district would have voted.",
+          "PL": "Wiemy, co wybrali głosujący, ale nie wiemy, jak zagłosowałaby cała dzielnica.",
+          "JA": "投票した人たちの好みは分かるけど、地区全体で投票しても同じ結果になったかは分からないね。"
+        }
+      ],
+      [
+        {
+          "EN": "How can we question turnout without dismissing the concert organisers’ efforts?",
+          "PL": "Jak poruszyć kwestię frekwencji, nie umniejszając wysiłku organizatorów koncertu?",
+          "JA": "コンサート主催者の努力を認めつつ、投票率への懸念をどう伝える？"
+        },
+        {
+          "EN": "You clearly mobilised your supporters. I’d also like to know who heard about the vote too late.",
+          "PL": "Udało wam się zachęcić wiele osób do głosowania. Chcę też ustalić, do kogo informacja o głosowaniu dotarła za późno.",
+          "JA": "多くの方に投票を呼びかけてくださったんですね。一方で、投票のお知らせが間に合わなかった方がいないかも確認したいです。"
+        }
+      ],
+      [
+        {
+          "EN": "What did we actually promise residents before voting began?",
+          "PL": "Co właściwie obiecaliśmy mieszkańcom przed głosowaniem?",
+          "JA": "そもそも投票前に住民とどんな約束をしたんだっけ？"
+        },
+        {
+          "EN": "The notice gave public support half the marks, with the rest split equally between cost and lasting benefit.",
+          "PL": "Według ogłoszenia połowę punktów przyznajemy za poparcie mieszkańców, a drugą połowę po równo za koszt i trwałość korzyści.",
+          "JA": "募集要項では、住民の支持が配点の半分で、残りを費用と効果の持続性に等分していたよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Would it be fair to give lasting benefit more weight now?",
+          "PL": "Czy byłoby uczciwie przyznać teraz więcej punktów za trwałość korzyści?",
+          "JA": "今から効果の持続性の配点を増やすのは公平かな？"
+        },
+        {
+          "EN": "That might favour the tool library, but changing the rules after seeing the vote would undermine either winner.",
+          "PL": "Wypożyczalnia mogłaby na tym zyskać, ale zmiana zasad po głosowaniu podważyłaby wiarygodność każdego rozstrzygnięcia.",
+          "JA": "工具の貸し出しには有利かもしれないけど、結果を見てからルールを変えたら、どちらが選ばれても疑問が残るよ。"
+        }
+      ],
+      [
+        {
+          "EN": "How should we explain the outcome if the concert loses overall?",
+          "PL": "Jak wyjaśnimy wynik, jeśli koncert przegra w łącznej punktacji?",
+          "JA": "総合点でコンサートが落選したら、どう説明しようか？"
+        },
+        {
+          "EN": "Publish both scorecards side by side and show exactly where the concert’s lead was overturned.",
+          "PL": "Pokażmy obie punktacje obok siebie i wskażmy dokładnie, w których kategoriach koncert stracił przewagę.",
+          "JA": "二つの事業の採点表を並べて公表し、どの項目で逆転したかを具体的に示そう。"
+        }
+      ]
+    ]
+  }
+]

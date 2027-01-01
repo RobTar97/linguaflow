@@ -39,9 +39,11 @@ import {
 } from "../../motion/presets";
 import { readShareIntent } from "../../platform/shareLinks";
 import { soundEffects } from "../../platform/soundEffects";
+import { Modal } from "../../ui/Modal";
 import { SoundToggle } from "../../ui/SoundToggle";
 import { JapaneseReadingControls } from "../../ui/JapaneseReadingControls";
 import { JapaneseText } from "../../ui/JapaneseText";
+import { PairLink } from "../../ui/TurnCue";
 import { useLearningWorkspace } from "../../workspace/context";
 import { useTopicLibrary } from "../../packs/libraryContext";
 
@@ -145,7 +147,7 @@ function ExploreExperience() {
 
   function selectTopic(topic: Topic) {
     startTransition(() => setSelectedId(topic.id));
-    setMobileDetailOpen(true);
+    if (window.matchMedia("(max-width: 880px)").matches) setMobileDetailOpen(true);
   }
 
   function clearFilters() {
@@ -161,6 +163,23 @@ function ExploreExperience() {
       window.history.replaceState({}, "", window.location.pathname);
     }
   }
+
+  const topicDetail = (
+    <TopicDetail
+      topic={selected}
+      locale={locale}
+      saved={savedIds.includes(selected.id)}
+      onSave={() => toggleSaved(selected.id)}
+      onStart={() => setSessionOpen(true)}
+      onCloseMobile={() => setMobileDetailOpen(false)}
+      copy={copy}
+      questionLocale={activeTargetLanguage}
+      note={topicNotes[selected.id] ?? ""}
+      onNoteChange={(note) => setTopicNote(selected.id, note)}
+      vocabularyBookmarks={vocabularyBookmarks}
+      onToggleVocabulary={toggleVocabularyBookmark}
+    />
+  );
 
   return (
     <div className="app-shell">
@@ -186,14 +205,10 @@ function ExploreExperience() {
         <section className="browse-column" aria-labelledby="browse-heading">
           <div className="browse-intro">
             <div>
-              <p className="eyebrow">
-                <MessageCircle size={15} aria-hidden="true" />
-                {workspaceCopy[locale].openSourceBeta}
-              </p>
               <h1 id="browse-heading">
                 {view === "browse" ? copy.heading : copy.saved}
               </h1>
-              <p>{view === "browse" ? copy.subheading : copy.noSavedBody}</p>
+              {view === "browse" && <p>{copy.subheading}</p>}
               <div className="active-learning-goal">
                 <Languages size={15} />
                 <span>
@@ -204,8 +219,9 @@ function ExploreExperience() {
                   {practiceIntent?.level ?? goal.level}
                 </span>
                 <button type="button" onClick={() => navigate("setup")}>
-                  Change
+                  {workspaceCopy[locale].setup}
                 </button>
+                <PairLink locale={locale} target={activeTargetLanguage} />
               </div>
             </div>
             <button
@@ -217,6 +233,12 @@ function ExploreExperience() {
               {copy.filters}
             </button>
           </div>
+
+          <label className="mobile-search">
+            <Search size={19} aria-hidden="true" />
+            <span className="sr-only">{copy.search}</span>
+            <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={copy.search} />
+          </label>
 
           {view === "browse" ? (
             <CategoryExplorer
@@ -297,25 +319,14 @@ function ExploreExperience() {
           </AnimatePresence>
         </section>
 
-        <aside
-          className={`detail-column ${mobileDetailOpen ? "is-mobile-open" : ""}`}
-          aria-label={selected.title[locale]}
-        >
-          <TopicDetail
-            topic={selected}
-            locale={locale}
-            saved={savedIds.includes(selected.id)}
-            onSave={() => toggleSaved(selected.id)}
-            onStart={() => setSessionOpen(true)}
-            onCloseMobile={() => setMobileDetailOpen(false)}
-            copy={copy}
-            questionLocale={activeTargetLanguage}
-            note={topicNotes[selected.id] ?? ""}
-            onNoteChange={(note) => setTopicNote(selected.id, note)}
-            vocabularyBookmarks={vocabularyBookmarks}
-            onToggleVocabulary={toggleVocabularyBookmark}
-          />
+        <aside className="detail-column" aria-label={selected.title[locale]}>
+          {!mobileDetailOpen && topicDetail}
         </aside>
+        {mobileDetailOpen ? (
+          <Modal className="topic-dialog" label={selected.title[locale]} onClose={() => setMobileDetailOpen(false)}>
+            {topicDetail}
+          </Modal>
+        ) : null}
       </main>
 
       <AnimatePresence>
@@ -386,7 +397,7 @@ function Header({
     <header
       className={`global-header ${showJapaneseReadings ? "has-japanese-readings" : ""}`}
     >
-      <a className="logo" href="#" aria-label="LinguaFlow home">
+      <a className="logo" href="/" aria-label="LinguaFlow home">
         <span className="logo-mark" aria-hidden="true">
           <MessageCircle size={22} fill="currentColor" />
           <span />
@@ -399,6 +410,7 @@ function Header({
       <nav className="main-nav" aria-label="Main navigation">
         <button
           className={view === "browse" ? "active" : ""}
+          aria-current={view === "browse" ? "page" : undefined}
           type="button"
           onClick={() => setView("browse")}
         >
@@ -406,6 +418,7 @@ function Header({
         </button>
         <button
           className={view === "saved" ? "active" : ""}
+          aria-current={view === "saved" ? "page" : undefined}
           type="button"
           onClick={() => setView("saved")}
         >
@@ -440,7 +453,7 @@ function Header({
         </label>
         <label className="locale-select">
           <Languages size={17} aria-hidden="true" />
-          <span className="sr-only">Interface language</span>
+          <span className="sr-only">{workspaceCopy[locale].interfaceLanguage}</span>
           <select
             value={locale}
             onChange={(event) => setLocale(event.target.value as Locale)}
@@ -460,7 +473,7 @@ function Header({
         <button
           className="profile-button"
           type="button"
-          aria-label="Learning setup"
+          aria-label={workspaceCopy[locale].setup}
           onClick={onOpenSetup}
         >
           <CircleUserRound size={24} />
@@ -489,11 +502,7 @@ function CategoryExplorer({
             <SlidersHorizontal size={16} />
             {uiCopy[locale].allCategories}
           </p>
-          <p>
-            {selected === "all"
-              ? uiCopy[locale].subheading
-              : categoryDescriptions[selected][locale]}
-          </p>
+          {selected !== "all" && <p>{categoryDescriptions[selected][locale]}</p>}
         </div>
         {selected !== "all" ? (
           <button type="button" onClick={() => onSelect("all")}>
@@ -521,8 +530,7 @@ function CategoryExplorer({
               <span
                 className="category-art"
                 style={style}
-                role="img"
-                aria-label={categoryCopy[item][locale]}
+                aria-hidden="true"
               />
               <span>
                 <strong>{categoryCopy[item][locale]}</strong>
@@ -889,7 +897,8 @@ function TopicDetail({
                   type="button"
                   className={vocabularyBookmarks.includes(`${topic.id}:${questionLocale}:${item.word}`) ? "is-saved" : ""}
                   onClick={() => onToggleVocabulary(`${topic.id}:${questionLocale}:${item.word}`)}
-                  aria-label={`Bookmark ${item.word}`}
+                  aria-label={`${workspaceCopy[locale].saveWord}: ${item.word}`}
+                  aria-pressed={vocabularyBookmarks.includes(`${topic.id}:${questionLocale}:${item.word}`)}
                 ><Bookmark size={15} /></button>
               </div>
             ))}
@@ -897,9 +906,9 @@ function TopicDetail({
         </section>
 
         <section className="detail-section learner-note">
-          <p className="section-label">Private topic note</p>
-          <textarea value={note} maxLength={2000} placeholder="Keep an idea, useful phrase, or question on this device…" onChange={(event) => onNoteChange(event.target.value)} />
-          <small>Stored on this device and included only when you export your learner data.</small>
+          <p className="section-label">{workspaceCopy[locale].privateNote}</p>
+          <textarea aria-label={workspaceCopy[locale].privateNote} value={note} maxLength={2000} placeholder={workspaceCopy[locale].notePlaceholder} onChange={(event) => onNoteChange(event.target.value)} />
+          <small>{workspaceCopy[locale].notePrivacy}</small>
         </section>
 
         {topic.provenance ? <details className="provenance-panel"><summary>Authorship and provenance</summary><p>{topic.provenance.authors.map((author) => author.displayName).join(", ")} · {topic.provenance.license} · {topic.provenance.packId}@{topic.provenance.packVersion}</p><p>{topic.provenance.reviews.length ? `${topic.provenance.reviews.length} factual review assertions` : "No review assertions have been recorded."}</p></details> : null}
@@ -963,13 +972,7 @@ function MobileFilters({
 }: FilterProps & { onClose: () => void }) {
   const reduceMotion = useReducedMotion();
   return (
-    <motion.div
-      className="sheet-backdrop"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      onMouseDown={onClose}
-    >
+    <Modal className="sheet-backdrop" label={props.copy.filters} onClose={onClose}>
       <motion.div
         className="filter-sheet"
         initial={{ transform: reduceMotion ? "none" : "translateY(100%)" }}
@@ -990,7 +993,7 @@ function MobileFilters({
           {props.copy.filters}
         </button>
       </motion.div>
-    </motion.div>
+    </Modal>
   );
 }
 
@@ -1015,12 +1018,7 @@ function ConversationMode({
   const reduceMotion = useReducedMotion();
 
   return (
-    <motion.div
-      className="session-backdrop"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-    >
+    <Modal className="session-backdrop" label={topic.title[locale]} onClose={onClose}>
       <motion.section
         className="session-panel"
         initial={{
@@ -1035,9 +1033,6 @@ function ConversationMode({
           scale: reduceMotion ? 1 : 0.99,
         }}
         transition={reduceMotion ? { duration: 0.12 } : spring}
-        aria-modal="true"
-        role="dialog"
-        aria-labelledby="session-title"
       >
         <div className="session-topbar">
           <div className="session-status">
@@ -1076,6 +1071,7 @@ function ConversationMode({
                 ease: motionEaseInOut,
               }}
               role="progressbar"
+              aria-label={copy.progress}
               aria-valuemin={1}
               aria-valuemax={sessionView.total}
               aria-valuenow={sessionView.index + 1}
@@ -1083,11 +1079,10 @@ function ConversationMode({
           </div>
         </div>
 
-        <div className="session-question-wrap">
+        <div className="session-question-wrap" aria-live="polite" aria-atomic="true">
           <span>
             {copy.question} {sessionView.index + 1}
           </span>
-          <AnimatePresence mode="sync">
             <motion.p
               key={questionIndex}
               variants={questionVariants(Boolean(reduceMotion))}
@@ -1097,9 +1092,8 @@ function ConversationMode({
             >
               <JapaneseText text={sessionView.question.target} language={questionLocale} />
             </motion.p>
-          </AnimatePresence>
           {sessionView.question.support ? (
-            <details className="session-support">
+            <details className="session-support" key={`support-${questionIndex}`}>
               <summary>{workspaceCopy[locale].supportTranslation}</summary>
               <p><JapaneseText text={sessionView.question.support} language={supportLocale} /></p>
             </details>
@@ -1120,6 +1114,7 @@ function ConversationMode({
           <button
             className="secondary-button"
             type="button"
+            aria-label={workspaceCopy[locale].previous}
             disabled={sessionView.isFirst}
             onClick={() => {
               setQuestionIndex((index) => session.previous(index));
@@ -1146,7 +1141,7 @@ function ConversationMode({
           </button>
         </div>
       </motion.section>
-    </motion.div>
+    </Modal>
   );
 }
 

@@ -1,15 +1,15 @@
 # Landing-page experience
 
-The public homepage has one job: help an adult learner, teacher, or student
+The public homepage has one job: help a learner, teacher, or student
 understand LinguaFlow and enter the right workspace path with confidence. It is
 an editorial introduction to conversation practice, not a second application
 dashboard.
 
 ## Experience contract
 
-The page leads with the promise “Talk about something real,” then explains the
-three decisions that begin practice: choose a language direction, choose a
-worthwhile subject, and speak independently or in a teacher-led room. Role
+The page leads with “Take turns. Talk together.” A pair can open a model
+exchange without JavaScript and enter `/app/?pair=1` without setting up a
+profile. The shared screen is independent of networked classrooms. Role
 links carry a validated `role=learner`, `role=teacher`, or `role=student` hint
 into the existing three-step setup flow. A valid room invitation still takes
 precedence and opens setup as a student.
@@ -22,27 +22,49 @@ teacher, privacy, about, and source links remain ordinary crawlable links.
 
 ## Visual and motion system
 
-The visual direction is a multilingual conversation atelier for adults:
-ink-blue typography, paper-like blue-white space, cobalt actions, coral
-emphasis, and mint or lilac editorial accents. Large condensed headlines,
-ruled lists, an intentionally clipped session image, and one prompt sheet avoid
-generic dashboard cards, floating feature chips, and ornamental statistics.
+Ink-blue text and cobalt actions frame a short illustrated exchange in
+`public/images/picnic.svg`. The apple appears before the reply. Avoid looping
+motion while people read. Keep the final state under reduced motion.
+The teaching sequence pairs a Blender render with an inline SVG path. Use
+`blender -b -t 4 -P scripts/render-conversation.py` from the repository root
+to regenerate the transparent WebP (Blender 5.2, Cycles). No Blender install is
+needed for the app build. Native view timelines drive the layers. Browsers
+without timeline support display a complete static illustration.
 
-The multilingual ribbon is the single continuous motion signature. Entrance
-and optional view-based reveals use only opacity and transforms. Motion is
-disabled under `prefers-reduced-motion: reduce`, including the ribbon, and all
-content remains fully visible. Interactive targets are at least 44 pixels high
-and keyboard focus uses a high-contrast coral outline.
+## Shared-screen teaching notes
+
+In pairs, choose A and B. Model the first exchange, close the example, then
+let students invent their own answers. Tap Next turn after both have spoken.
+At the end, recall a detail from the other person's answers and switch roles.
+For a projected class, each pair uses the same A/B cues. No room code is needed.
+
+The 24 original activities indexed by `src/content/pairs.ts` are separate from the core
+catalog. Their levels are teaching suggestions, not validated assessments.
+Use `/app/?pair=1&group=travel&lang=JA` for Japanese service scenarios.
+Available groups are `everyday`, `play`, `travel` and `civic`. Each JSON file
+contains six five-turn exchanges. When `fixedRoles` is true, retain each role
+until replay (e.g. ticket clerk and passenger); otherwise alternate each turn.
+The workspace fetches the selected JSON and precaches all four for offline use.
+Keep each question and example aligned across EN, PL and JA. Run
+`npm run generate:japanese-readings` after any Japanese edits.
+
+Design rationale: the [British Council pair-work guide](https://www.teachingenglish.org.uk/teaching-resources/teaching-primary/activities/level-1/working-pairs-and-groups)
+recommends modelling the task. The [CEFR Companion Volume, chapter 3](https://rm.coe.int/chapter-3-communicative-language-activities-and-strategies/1680a084b4)
+describes clarification strategies, reflected in the deadline activity.
+The [Japan Foundation's Irodori](https://www.irodori.jpf.go.jp/en/about.html)
+informed the concrete goals in travel activities. The [Council of Europe
+mediation overview](https://www.coe.int/en/web/common-european-framework-reference-languages/mediation)
+informed activities that ask speakers to reconcile different needs. The
+dialogues are original, not excerpts or translations of those resources.
 
 ## Content and performance rules
 
-- Keep the primary action singular and concrete: start speaking.
+- Keep pair practice one click away.
 - State account, recording, transcript, grading, advertising, and room-expiry
   boundaries accurately; do not imply speech recognition or AI tutoring.
 - Preserve the 48-topic and 288-question facts only while the catalog supports
   them.
-- Use the optimized 720- and 1200-pixel WebP session images already in
-  `public/images`; avoid external fonts, trackers, and homepage JavaScript.
+- Use local artwork; avoid external fonts, trackers, and homepage JavaScript.
 - Keep the generated homepage above the SEO audit's substantive-copy threshold
   and within the repository's HTML and image budgets.
 - Prefer one featured topic from every curriculum category over a dense grid of

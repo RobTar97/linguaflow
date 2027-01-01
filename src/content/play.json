@@ -1,0 +1,456 @@
+[
+  {
+    "level": "A1",
+    "fixedRoles": true,
+    "title": {
+      "EN": "A hat for a tree",
+      "PL": "Kapelusz dla drzewa",
+      "JA": "木のぼうし"
+    },
+    "goal": {
+      "EN": "Draw a hat in secret. Help your partner draw the same hat.",
+      "PL": "Narysuj kapelusz i nie pokazuj go drugiej osobie. Pomóż jej narysować taki sam.",
+      "JA": "ぼうしを描いて、相手に見せずに、同じものが描けるように説明しよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Which tree needs a hat?",
+          "PL": "Które drzewo potrzebuje kapelusza?",
+          "JA": "どの木にぼうしがいるの？"
+        },
+        {
+          "EN": "The little one.",
+          "PL": "To małe.",
+          "JA": "小さい木だよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What colour is the hat?",
+          "PL": "Jakiego koloru jest kapelusz?",
+          "JA": "ぼうしは何色？"
+        },
+        {
+          "EN": "It’s red.",
+          "PL": "Czerwony.",
+          "JA": "赤だよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What’s on the hat?",
+          "PL": "Co jest na kapeluszu?",
+          "JA": "ぼうしに何がついてるの？"
+        },
+        {
+          "EN": "Yellow stars.",
+          "PL": "Żółte gwiazdki.",
+          "JA": "黄色い星だよ。"
+        }
+      ],
+      [
+        {
+          "EN": "How many stars are there?",
+          "PL": "Ile jest gwiazdek?",
+          "JA": "星はいくつ？"
+        },
+        {
+          "EN": "There are three.",
+          "PL": "Trzy.",
+          "JA": "三つだよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Who’s sitting on top?",
+          "PL": "Kto siedzi na czubku?",
+          "JA": "てっぺんに座ってるのはだれ？"
+        },
+        {
+          "EN": "A little frog!",
+          "PL": "Mała żabka!",
+          "JA": "小さなカエルだよ！"
+        }
+      ]
+    ]
+  },
+  {
+    "level": "A1",
+    "title": {
+      "EN": "The robot dance",
+      "PL": "Taniec robota",
+      "JA": "ロボットダンス"
+    },
+    "goal": {
+      "EN": "Make up a robot dance and try it together.",
+      "PL": "Wymyślcie taniec robota i zatańczcie razem.",
+      "JA": "ロボットのダンスを考えて、二人で踊ってみよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "How do we start the dance?",
+          "PL": "Jak zaczynamy?",
+          "JA": "最初はどうする？"
+        },
+        {
+          "EN": "Put your hands up.",
+          "PL": "Ręce do góry.",
+          "JA": "両手を上げて。"
+        }
+      ],
+      [
+        {
+          "EN": "Do we move fast or slowly?",
+          "PL": "Ruszamy się szybko czy powoli?",
+          "JA": "速く動く？ それともゆっくり？"
+        },
+        {
+          "EN": "Very slowly.",
+          "PL": "Bardzo powoli.",
+          "JA": "すごくゆっくり。"
+        }
+      ],
+      [
+        {
+          "EN": "Which way do we turn?",
+          "PL": "W którą stronę się obracamy?",
+          "JA": "どっちを向くの？"
+        },
+        {
+          "EN": "Turn left.",
+          "PL": "W lewo.",
+          "JA": "左を向いて。"
+        }
+      ],
+      [
+        {
+          "EN": "How many times do we clap?",
+          "PL": "Ile razy klaszczemy?",
+          "JA": "何回手をたたく？"
+        },
+        {
+          "EN": "Twice.",
+          "PL": "Dwa razy.",
+          "JA": "2回だよ。"
+        }
+      ],
+      [
+        {
+          "EN": "How do we stop?",
+          "PL": "Jak kończymy taniec?",
+          "JA": "最後はどうやって止まるの？"
+        },
+        {
+          "EN": "Say “beep” and stand still!",
+          "PL": "Mówimy „bip” i zastygamy w miejscu!",
+          "JA": "「ピッ」と言って、ぴたっと止まるよ！"
+        }
+      ]
+    ]
+  },
+  {
+    "level": "A1",
+    "fixedRoles": true,
+    "title": {
+      "EN": "The moon café",
+      "PL": "Kawiarnia na Księżycu",
+      "JA": "月のカフェ"
+    },
+    "goal": {
+      "EN": "Take an order on the moon. Draw the food and drink.",
+      "PL": "Przyjmij zamówienie na Księżycu. Narysuj zamówione jedzenie i napój.",
+      "JA": "月のカフェで注文を聞いて、頼まれた食べ物と飲み物を描こう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What would you like to eat?",
+          "PL": "Co podać do jedzenia?",
+          "JA": "食べ物は何にしますか？"
+        },
+        {
+          "EN": "Moon cakes, please.",
+          "PL": "Poproszę księżycowe ciastka.",
+          "JA": "お月さまのケーキをください。"
+        }
+      ],
+      [
+        {
+          "EN": "How many would you like?",
+          "PL": "Ile podać?",
+          "JA": "いくつにしますか？"
+        },
+        {
+          "EN": "Two, please.",
+          "PL": "Poproszę dwa.",
+          "JA": "二つください。"
+        }
+      ],
+      [
+        {
+          "EN": "What shape do you want?",
+          "PL": "Jaki mają mieć kształt?",
+          "JA": "どんな形がいいですか？"
+        },
+        {
+          "EN": "Two little stars, please.",
+          "PL": "Poproszę dwie małe gwiazdki.",
+          "JA": "小さな星の形で二つお願いします。"
+        }
+      ],
+      [
+        {
+          "EN": "And what would you like to drink?",
+          "PL": "A co do picia?",
+          "JA": "飲み物は何にしますか？"
+        },
+        {
+          "EN": "Blue milk, please.",
+          "PL": "Poproszę niebieskie mleko.",
+          "JA": "青いミルクをください。"
+        }
+      ],
+      [
+        {
+          "EN": "Is the milk for you?",
+          "PL": "To mleko dla ciebie?",
+          "JA": "ミルクは自分で飲むんですか？"
+        },
+        {
+          "EN": "No, it’s for my space cat!",
+          "PL": "Nie, dla mojego kosmicznego kota!",
+          "JA": "いいえ、うちの宇宙ネコのです！"
+        }
+      ]
+    ]
+  },
+  {
+    "level": "A2",
+    "fixedRoles": true,
+    "title": {
+      "EN": "The missing roar",
+      "PL": "Gdzie się podział ryk?",
+      "JA": "消えたほえ声"
+    },
+    "goal": {
+      "EN": "Play a lion and a detective. Find the lion’s roar.",
+      "PL": "Zagrajcie lwa i detektywa. Odkryjcie, gdzie się podział ryk lwa.",
+      "JA": "ライオン役と探偵役に分かれて、ライオンのほえ声を探そう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "When did you last roar?",
+          "PL": "Kiedy ostatnio było słychać twój ryk?",
+          "JA": "最後にほえたのはいつ？"
+        },
+        {
+          "EN": "Just before breakfast.",
+          "PL": "Tuż przed śniadaniem.",
+          "JA": "朝ごはんのすぐ前だよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Where were you then?",
+          "PL": "Gdzie to było?",
+          "JA": "そのとき、どこにいたの？"
+        },
+        {
+          "EN": "In the kitchen, next to the fridge.",
+          "PL": "W kuchni, obok lodówki.",
+          "JA": "台所の冷蔵庫のそばだよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What happened next?",
+          "PL": "Co się potem stało?",
+          "JA": "そのあと、どうなったの？"
+        },
+        {
+          "EN": "I opened my mouth and heard a tiny meow.",
+          "PL": "Otwieram pysk, a tu cichutkie „miau”.",
+          "JA": "口を開けたら、小さく「ニャー」って聞こえたんだ。"
+        }
+      ],
+      [
+        {
+          "EN": "Was anyone else there?",
+          "PL": "Czy był tam ktoś jeszcze?",
+          "JA": "ほかにだれかいた？"
+        },
+        {
+          "EN": "Yes, a kitten was drinking milk.",
+          "PL": "Tak, mały kotek pił mleko.",
+          "JA": "うん、子ネコがミルクを飲んでたよ。"
+        }
+      ],
+      [
+        {
+          "EN": "How do we know who has your roar?",
+          "PL": "Jak sprawdzimy, kto ma twój ryk?",
+          "JA": "だれの声がライオンの声になったか、どうやって確かめよう？"
+        },
+        {
+          "EN": "Listen to that kitten. It’s roaring!",
+          "PL": "Posłuchaj tego kotka. Ryczy!",
+          "JA": "子ネコの声を聞いて。ガオーってほえてるよ！"
+        }
+      ]
+    ]
+  },
+  {
+    "level": "A2",
+    "title": {
+      "EN": "Post for a cloud",
+      "PL": "List do chmury",
+      "JA": "雲への手紙"
+    },
+    "goal": {
+      "EN": "Plan a way to deliver a letter to a moving cloud.",
+      "PL": "Wymyślcie, jak dostarczyć list do chmury, która płynie po niebie.",
+      "JA": "空を流れる雲に手紙を届ける方法を考えよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Which cloud is the letter for?",
+          "PL": "Do której chmury jest ten list?",
+          "JA": "どの雲に届ける手紙なの？"
+        },
+        {
+          "EN": "The one that looks like a whale.",
+          "PL": "Do tej, która wygląda jak wieloryb.",
+          "JA": "クジラみたいな雲だよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Where is it going?",
+          "PL": "Dokąd płynie?",
+          "JA": "どこに向かってるの？"
+        },
+        {
+          "EN": "It’s moving towards the sea.",
+          "PL": "Płynie w stronę morza.",
+          "JA": "海のほうに流れてるよ。"
+        }
+      ],
+      [
+        {
+          "EN": "How can we get the letter up there?",
+          "PL": "Jak dostarczymy list tak wysoko?",
+          "JA": "あんなに高いところまで、どうやって手紙を届ける？"
+        },
+        {
+          "EN": "Let’s tie it to a kite.",
+          "PL": "Przywiążmy go do latawca.",
+          "JA": "たこに結びつけよう。"
+        }
+      ],
+      [
+        {
+          "EN": "What if the letter gets wet?",
+          "PL": "A jeśli list zamoknie?",
+          "JA": "手紙がぬれたらどうする？"
+        },
+        {
+          "EN": "We can put it in a plastic bag first.",
+          "PL": "Najpierw włóżmy go do foliowej torebki.",
+          "JA": "先にビニール袋に入れておこう。"
+        }
+      ],
+      [
+        {
+          "EN": "How will we know the cloud got it?",
+          "PL": "Skąd będziemy wiedzieć, że list dotarł?",
+          "JA": "手紙が届いたって、どうやってわかるの？"
+        },
+        {
+          "EN": "We can ask it to send us a rainbow.",
+          "PL": "Poprośmy chmurę, żeby wysłała nam tęczę.",
+          "JA": "虹を送ってって雲に頼んでおこう。"
+        }
+      ]
+    ]
+  },
+  {
+    "level": "A2",
+    "fixedRoles": true,
+    "title": {
+      "EN": "A storm on the radio",
+      "PL": "Burza w radiu",
+      "JA": "ラジオの中の嵐"
+    },
+    "goal": {
+      "EN": "Tell a storm story. Let your partner make the sounds.",
+      "PL": "Opowiedz historię o burzy. Niech druga osoba naśladuje odgłosy.",
+      "JA": "嵐の話をする人と、音を出す人に分かれて演じよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Where does our story begin?",
+          "PL": "Gdzie zaczyna się nasza historia?",
+          "JA": "お話はどこから始まるの？"
+        },
+        {
+          "EN": "On a boat in the middle of a lake.",
+          "PL": "Na łódce na środku jeziora.",
+          "JA": "湖の真ん中に浮かぶボートの上だよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What do we hear first?",
+          "PL": "Co słychać na początku?",
+          "JA": "最初に何が聞こえる？"
+        },
+        {
+          "EN": "A few drops of rain hit the boat.",
+          "PL": "Kilka kropel deszczu uderza o łódkę.",
+          "JA": "雨がぽつぽつとボートに当たる音だよ。"
+        }
+      ],
+      [
+        {
+          "EN": "How can I make that sound?",
+          "PL": "Jak naśladować ten dźwięk?",
+          "JA": "その音はどうやって出せばいい？"
+        },
+        {
+          "EN": "Tap the table with one finger.",
+          "PL": "Postukaj jednym palcem w stół.",
+          "JA": "指一本で机をトントンたたいて。"
+        }
+      ],
+      [
+        {
+          "EN": "What should I do when the storm gets louder?",
+          "PL": "Co mam robić, kiedy burza się nasili?",
+          "JA": "嵐がひどくなったらどうする？"
+        },
+        {
+          "EN": "Use both hands and tap faster.",
+          "PL": "Stukaj szybciej, obiema rękami.",
+          "JA": "両手でもっと速くたたいて。"
+        }
+      ],
+      [
+        {
+          "EN": "When should I stop?",
+          "PL": "Kiedy mam przestać?",
+          "JA": "いつやめればいい？"
+        },
+        {
+          "EN": "Stop when I say, “The sun is out!”",
+          "PL": "Kiedy powiem: „Wyszło słońce!”",
+          "JA": "「お日さまが出た！」って言ったらやめてね。"
+        }
+      ]
+    ]
+  }
+]

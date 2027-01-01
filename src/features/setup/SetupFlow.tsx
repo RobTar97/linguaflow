@@ -3,7 +3,6 @@ import {
   ArrowRight,
   Check,
   GraduationCap,
-  Languages,
   Presentation,
   Users,
 } from "lucide-react";
@@ -140,7 +139,7 @@ export default function SetupFlow() {
               </li>
             ))}
           </ol>
-          <AnimatePresence mode="sync">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={step}
               className="setup-step"
@@ -157,15 +156,13 @@ export default function SetupFlow() {
             >
               {step === 0 ? (
                 <>
-                  <p className="eyebrow">
-                    <Languages size={15} />
-                    {copy.openSourceBeta}
-                  </p>
                   <h1>{copy.welcome}</h1>
                   <p className="setup-lead">{copy.welcomeBody}</p>
                   <label className="setup-field">
                     <span>{copy.yourName}</span>
                     <input
+                      autoComplete="given-name"
+                      maxLength={60}
                       value={name}
                       onChange={(event) => setName(event.target.value)}
                       placeholder={role === "teacher" ? "Kasia" : "Alex"}
@@ -181,6 +178,7 @@ export default function SetupFlow() {
                           key={option.role}
                           type="button"
                           className={role === option.role ? "selected" : ""}
+                          aria-pressed={role === option.role}
                           onClick={() => setRole(option.role)}
                         >
                           <span className="role-icon">
@@ -200,10 +198,6 @@ export default function SetupFlow() {
 
               {step === 1 ? (
                 <>
-                  <p className="eyebrow">
-                    <Languages size={15} />
-                    {copy.setup}
-                  </p>
                   <h1>{copy.languageSetupTitle}</h1>
                   <p className="setup-lead">{copy.languageSetupBody}</p>
                   <div className="language-setup-grid">
@@ -266,6 +260,7 @@ export default function SetupFlow() {
                         key={item}
                         type="button"
                         className={level === item ? "selected" : ""}
+                        aria-pressed={level === item}
                         onClick={() => setLevel(item)}
                       >
                         {item}

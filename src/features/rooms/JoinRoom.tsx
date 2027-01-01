@@ -49,7 +49,6 @@ export default function JoinRoom() {
           <span className="join-room-icon">
             <Users size={28} />
           </span>
-          <p className="eyebrow">{copy.join}</p>
           <h1>{copy.joinTitle}</h1>
           <p>{copy.joinIntro}</p>
           <form onSubmit={submit}>

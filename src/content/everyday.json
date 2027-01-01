@@ -1,0 +1,453 @@
+[
+  {
+    "level": "A1",
+    "title": {
+      "EN": "Picnic for two",
+      "PL": "Piknik we dwoje",
+      "JA": "二人でピクニック"
+    },
+    "goal": {
+      "EN": "Plan a picnic. Draw what you both want.",
+      "PL": "Zaplanujcie piknik. Narysujcie, co chcecie zabrać.",
+      "JA": "二人でピクニックの計画を立てて、持っていく物を描こう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What fruit should we bring?",
+          "PL": "Jakie owoce zabierzemy?",
+          "JA": "果物は何を持っていこうか？"
+        },
+        {
+          "EN": "Let’s bring apples.",
+          "PL": "Weźmy jabłka.",
+          "JA": "りんごにしよう。"
+        }
+      ],
+      [
+        {
+          "EN": "What would you like to drink?",
+          "PL": "Czego się napijesz?",
+          "JA": "何が飲みたい？"
+        },
+        {
+          "EN": "Some water, please.",
+          "PL": "Poproszę wodę.",
+          "JA": "お水がいいな。"
+        }
+      ],
+      [
+        {
+          "EN": "Where can we sit?",
+          "PL": "Gdzie możemy usiąść?",
+          "JA": "どこに座ろうか？"
+        },
+        {
+          "EN": "Under that tree.",
+          "PL": "Pod tamtym drzewem.",
+          "JA": "あの木の下にしよう。"
+        }
+      ],
+      [
+        {
+          "EN": "What can we play after lunch?",
+          "PL": "W co zagramy po obiedzie?",
+          "JA": "お昼の後、何をして遊ぶ？"
+        },
+        {
+          "EN": "We can play ball.",
+          "PL": "Możemy pograć w piłkę.",
+          "JA": "ボール遊びをしよう。"
+        }
+      ],
+      [
+        {
+          "EN": "What do we need to pack?",
+          "PL": "Co musimy spakować?",
+          "JA": "何をかばんに入れる？"
+        },
+        {
+          "EN": "Apples, water and a ball.",
+          "PL": "Jabłka, wodę i piłkę.",
+          "JA": "りんごとお水とボールだね。"
+        }
+      ]
+    ]
+  },
+  {
+    "level": "A1",
+    "title": {
+      "EN": "Invent a pet",
+      "PL": "Wymyślcie zwierzaka",
+      "JA": "ふしぎなペット"
+    },
+    "goal": {
+      "EN": "Draw one imaginary pet together.",
+      "PL": "Narysujcie razem wymyślone zwierzątko.",
+      "JA": "二人で想像したペットを一緒に描こう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "How big is our pet?",
+          "PL": "Jak duży jest nasz zwierzak?",
+          "JA": "どのくらいの大きさ？"
+        },
+        {
+          "EN": "It’s as big as a bus!",
+          "PL": "Jest wielki jak autobus!",
+          "JA": "バスくらい大きいよ！"
+        }
+      ],
+      [
+        {
+          "EN": "What colour is it?",
+          "PL": "Jakiego jest koloru?",
+          "JA": "何色？"
+        },
+        {
+          "EN": "It’s blue and yellow.",
+          "PL": "Jest niebiesko-żółty.",
+          "JA": "青と黄色だよ。"
+        }
+      ],
+      [
+        {
+          "EN": "How many legs does it have?",
+          "PL": "Ile ma nóg?",
+          "JA": "足は何本ある？"
+        },
+        {
+          "EN": "It has six legs.",
+          "PL": "Ma sześć nóg.",
+          "JA": "六本あるよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What does it eat?",
+          "PL": "Co je?",
+          "JA": "何を食べるの？"
+        },
+        {
+          "EN": "It eats socks!",
+          "PL": "Je skarpetki!",
+          "JA": "靴下を食べるよ！"
+        }
+      ],
+      [
+        {
+          "EN": "What should we call it?",
+          "PL": "Jak go nazwiemy?",
+          "JA": "どんな名前にする？"
+        },
+        {
+          "EN": "How about Socks?",
+          "PL": "Może Skarpetka?",
+          "JA": "くつしたくんはどう？"
+        }
+      ]
+    ]
+  },
+  {
+    "level": "A2",
+    "title": {
+      "EN": "A rainy afternoon",
+      "PL": "Deszczowe popołudnie",
+      "JA": "雨の日の午後"
+    },
+    "goal": {
+      "EN": "Your game outside is cancelled. Find a new plan.",
+      "PL": "Pada i nie możecie grać na dworze. Wymyślcie inny plan.",
+      "JA": "雨で外で遊べません。別の遊びを考えよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What can we do inside?",
+          "PL": "Co możemy robić w domu?",
+          "JA": "家の中で何ができる？"
+        },
+        {
+          "EN": "Let’s make a game.",
+          "PL": "Wymyślmy grę.",
+          "JA": "ゲームを作ろうよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What do we have here?",
+          "PL": "Co tu mamy?",
+          "JA": "ここには何がある？"
+        },
+        {
+          "EN": "We have paper and pens.",
+          "PL": "Mamy papier i długopisy.",
+          "JA": "紙とペンがあるよ。"
+        }
+      ],
+      [
+        {
+          "EN": "How do we start?",
+          "PL": "Jak zaczniemy?",
+          "JA": "まず何をする？"
+        },
+        {
+          "EN": "Draw a map and hide a star.",
+          "PL": "Narysuj mapę i ukryj gwiazdkę.",
+          "JA": "地図を描いて、星を隠そう。"
+        }
+      ],
+      [
+        {
+          "EN": "How do I win?",
+          "PL": "Jak mogę wygrać?",
+          "JA": "どうしたら勝てるの？"
+        },
+        {
+          "EN": "Find the star in ten seconds.",
+          "PL": "Znajdź gwiazdkę w dziesięć sekund.",
+          "JA": "十秒で星を見つけたら勝ちだよ。"
+        }
+      ],
+      [
+        {
+          "EN": "How can we make it harder?",
+          "PL": "Jak utrudnimy grę?",
+          "JA": "もっと難しくするには？"
+        },
+        {
+          "EN": "Let’s hide two stars.",
+          "PL": "Ukryjmy dwie gwiazdki.",
+          "JA": "星を二つ隠そう。"
+        }
+      ]
+    ]
+  },
+  {
+    "level": "A2",
+    "fixedRoles": true,
+    "title": {
+      "EN": "Meet at the station",
+      "PL": "Spotkanie na stacji",
+      "JA": "駅で待ち合わせ"
+    },
+    "goal": {
+      "EN": "Agree on a meeting point and a backup plan.",
+      "PL": "Ustalcie miejsce spotkania i plan awaryjny.",
+      "JA": "待ち合わせ場所と、会えないときの対策を決めよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What time can you get there?",
+          "PL": "O której możesz tam być?",
+          "JA": "何時に着けそう？"
+        },
+        {
+          "EN": "Around three.",
+          "PL": "Koło trzeciej.",
+          "JA": "三時ごろかな。"
+        }
+      ],
+      [
+        {
+          "EN": "Which exit should I take?",
+          "PL": "Którym wyjściem mam wyjść?",
+          "JA": "どの出口から出ればいい？"
+        },
+        {
+          "EN": "Take the north exit.",
+          "PL": "Wyjdź północnym wyjściem.",
+          "JA": "北口から出てね。"
+        }
+      ],
+      [
+        {
+          "EN": "What can you see near that exit?",
+          "PL": "Co widzisz przy tym wyjściu?",
+          "JA": "その出口の近くに何が見える？"
+        },
+        {
+          "EN": "There’s a red clock.",
+          "PL": "Jest tam czerwony zegar.",
+          "JA": "赤い時計があるよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What if my train is late?",
+          "PL": "A jeśli mój pociąg się spóźni?",
+          "JA": "電車が遅れたらどうしよう？"
+        },
+        {
+          "EN": "Send me a message.",
+          "PL": "Napisz do mnie.",
+          "JA": "メッセージを送ってね。"
+        }
+      ],
+      [
+        {
+          "EN": "Can we check the time and place again?",
+          "PL": "Możemy jeszcze raz potwierdzić godzinę i miejsce?",
+          "JA": "もう一度、時間と場所を確認してもいい？"
+        },
+        {
+          "EN": "Three by the red clock.",
+          "PL": "O trzeciej pod czerwonym zegarem.",
+          "JA": "三時に赤い時計の下だね。"
+        }
+      ]
+    ]
+  },
+  {
+    "level": "B1",
+    "title": {
+      "EN": "A new neighbour",
+      "PL": "Nowy sąsiad",
+      "JA": "新しいご近所さん"
+    },
+    "goal": {
+      "EN": "Plan a free welcome event for the neighbourhood.",
+      "PL": "Zaplanujcie bezpłatne spotkanie dla sąsiadów.",
+      "JA": "近所の人が無料で参加できる歓迎会を企画しよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What would help someone feel welcome?",
+          "PL": "Co pomoże komuś poczuć się u nas dobrze?",
+          "JA": "どうすれば初めての人も安心して参加できるかな？"
+        },
+        {
+          "EN": "Start with a short walk.",
+          "PL": "Zacznijmy od krótkiego spaceru.",
+          "JA": "短い散歩から始めよう。"
+        }
+      ],
+      [
+        {
+          "EN": "Where could we take the group?",
+          "PL": "Dokąd możemy zabrać grupę?",
+          "JA": "みんなをどこに案内しようか？"
+        },
+        {
+          "EN": "The park has a quiet garden.",
+          "PL": "W parku jest spokojny ogród.",
+          "JA": "公園に静かな庭があるよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Who might find that difficult?",
+          "PL": "Dla kogo to może być trudne?",
+          "JA": "それだと誰が困るかな？"
+        },
+        {
+          "EN": "Someone who can’t walk far.",
+          "PL": "Ktoś, kto nie może daleko chodzić.",
+          "JA": "長い距離を歩けない人かな。"
+        }
+      ],
+      [
+        {
+          "EN": "How could we include them?",
+          "PL": "Jak możemy im ułatwić udział?",
+          "JA": "その人も参加できるようにするには？"
+        },
+        {
+          "EN": "Let’s meet by the benches first.",
+          "PL": "Spotkajmy się najpierw przy ławkach.",
+          "JA": "まずベンチのそばに集まろう。"
+        }
+      ],
+      [
+        {
+          "EN": "What should the invitation say?",
+          "PL": "Co napiszemy w zaproszeniu?",
+          "JA": "案内には何て書こうか？"
+        },
+        {
+          "EN": "Join us for a chat or a walk.",
+          "PL": "Zapraszamy na pogawędkę lub spacer.",
+          "JA": "おしゃべりや散歩を一緒に楽しみませんか。"
+        }
+      ]
+    ]
+  },
+  {
+    "level": "B2",
+    "title": {
+      "EN": "Before Friday",
+      "PL": "Przed piątkiem",
+      "JA": "金曜日までに"
+    },
+    "goal": {
+      "EN": "The review moved to Friday. Agree on what to send and when.",
+      "PL": "Przegląd przeniesiono na piątek. Ustalcie, co i kiedy wysłać.",
+      "JA": "打ち合わせが金曜に変わりました。何をいつ送るか決めましょう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Which figures do you need for the review?",
+          "PL": "Jakich danych potrzebujesz na spotkanie?",
+          "JA": "打ち合わせにはどの数字が必要ですか？"
+        },
+        {
+          "EN": "Just the totals for each region.",
+          "PL": "Tylko sum dla poszczególnych regionów.",
+          "JA": "地域ごとの合計だけで大丈夫です。"
+        }
+      ],
+      [
+        {
+          "EN": "How soon can you confirm those totals?",
+          "PL": "Kiedy możesz potwierdzić te sumy?",
+          "JA": "その合計はいつ確認できそうですか？"
+        },
+        {
+          "EN": "By Thursday, unless a report is late.",
+          "PL": "Do czwartku, o ile raporty przyjdą na czas.",
+          "JA": "報告が遅れなければ木曜までには。"
+        }
+      ],
+      [
+        {
+          "EN": "By Thursday, do you mean before lunch or by the end of the day?",
+          "PL": "Mówiąc „do czwartku”, masz na myśli czwartek przed obiadem czy koniec dnia?",
+          "JA": "木曜というのは、お昼までですか、それとも終業までですか？"
+        },
+        {
+          "EN": "By five, to allow time for checks.",
+          "PL": "Do piątej, żeby był czas na sprawdzenie.",
+          "JA": "確認の時間を取るため、五時までです。"
+        }
+      ],
+      [
+        {
+          "EN": "What should we do if one region misses the deadline?",
+          "PL": "Co zrobimy, jeśli jeden region nie zdąży?",
+          "JA": "一つの地域が間に合わない場合はどうしましょうか？"
+        },
+        {
+          "EN": "Flag the gap rather than guessing.",
+          "PL": "Zaznaczmy brak danych, zamiast zgadywać.",
+          "JA": "推測せずに未提出と明記しましょう。"
+        }
+      ],
+      [
+        {
+          "EN": "Could you recap what we agreed?",
+          "PL": "Czy możesz podsumować nasze ustalenia?",
+          "JA": "決まったことをまとめてもらえますか？"
+        },
+        {
+          "EN": "Regional totals by five on Thursday, with gaps marked.",
+          "PL": "Sumy regionalne do siedemnastej w czwartek, z zaznaczonymi brakami.",
+          "JA": "木曜の五時までに地域別の合計を送り、未提出の箇所は明記します。"
+        }
+      ]
+    ]
+  }
+]

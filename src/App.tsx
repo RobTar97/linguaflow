@@ -7,6 +7,7 @@ import { TopicLibraryProvider } from "./packs/context";
 import { ConnectivityStatus } from "./ui/ConnectivityStatus";
 
 const ExploreExperience = lazy(() => import("./features/explore/ExploreExperience"));
+const PairStudio = lazy(() => import("./features/pairs/PairStudio"));
 const JoinRoom = lazy(() => import("./features/rooms/JoinRoom"));
 const RoomSession = lazy(() => import("./features/rooms/RoomSession"));
 const SetupFlow = lazy(() => import("./features/setup/SetupFlow"));
@@ -20,6 +21,9 @@ function WorkspaceRouter() {
   if (new URLSearchParams(window.location.search).has("contribute")) {
     return <ContributorPreview />;
   }
+
+  if (new URLSearchParams(window.location.search).get("pair") === "1" &&
+      !new URLSearchParams(window.location.search).has("room")) return <PairStudio />;
 
   if (!profile || route === "setup") {
     return <SetupFlow />;

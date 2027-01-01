@@ -15,6 +15,8 @@ All notable project changes are documented here.
   practice and in self-paced sessions.
 - An activity chooser with level filter, random pick and finished marks, links to
   a single activity, a recap after the last turn, and arrow-key navigation.
+- A design system guide and shared tokens for fonts, type sizes and colors, with
+  tests for contrast and stray colors.
 - A pair-activity guide and an issue form for wording, readings and levels.
 - Versioned `.lfpack` curriculum archives with bounded ZIP parsing, manifest
   and semantic validation, CLI build/validate commands, and IndexedDB install.
@@ -28,11 +30,19 @@ All notable project changes are documented here.
 ### Fixed
 
 - Twelve topics showed the artwork of another topic in the app.
+- Removed the white frames from twelve topic illustrations.
+- Japanese vocabulary was padded twice in practice sessions and live rooms.
+- Polish and Japanese labels were cut off on small phones in the category list and
+  live-room steps, and live rooms were wider than a 320px screen in Polish.
 - Corrected furigana for counters, dates, times and context-dependent words in
   existing and new Japanese text, and added word spacing to romaji.
 
 ### Changed
 
+- The app, homepage and topic pages now share one typeface, Rubik, served from
+  this site, and one palette built around the logo's cobalt. Small text grew from
+  as little as 8px to at least 13px, and labels are no longer uppercase.
+- README screenshots show the current design.
 - The homepage markup and stylesheet moved to `scripts/landing/`.
 - The total lazy JavaScript budget is now 208 KiB gzip for the activity chooser and
   follow-up cards. The initial JavaScript and CSS budgets are unchanged.

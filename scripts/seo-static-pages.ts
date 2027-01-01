@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import type { Plugin } from "vite";
@@ -8,6 +9,9 @@ import { contentCounts, homepageContent, minifyCss } from "./landing/page";
 
 const OUTPUT_DIR = resolve("dist");
 const LANDING_CSS = resolve("scripts/landing/landing.css");
+// The app and the generated pages share one set of colors and fonts.
+const TOKENS = minifyCss(readFileSync(resolve("src/styles/tokens.css"), "utf8"));
+const FONT_PRELOAD = `<link rel="preload" href="/fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin />`;
 const CONTENT_LAST_MODIFIED = "2026-08-04";
 const SITE_LAST_MODIFIED = "2027-01-01";
 const REPOSITORY_URL = "https://github.com/RobTar97/linguaflow";
@@ -140,19 +144,19 @@ function alternateLinks(baseUrl: string, topic?: Topic) {
 }
 
 function staticStyles() {
-  return `
-    :root{color:#10213b;background:#f7f9ff;font:16px/1.6 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f9ff}a{color:#244bd8;text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid #244bd8;outline-offset:4px}::selection{color:#10213b;background:#dce7ff}h1,h2,h3{text-wrap:balance}.skip-link{position:fixed;top:8px;left:16px;z-index:100;padding:12px 18px;color:#fff;background:#10213b;transform:translateY(-160%)}.skip-link:focus{transform:none}
+  return `${TOKENS}
+    :root{color:var(--ink);background:var(--canvas);font:1rem/1.6 var(--font);font-synthesis:none}:lang(ja){letter-spacing:0!important;word-spacing:0!important;word-break:auto-phrase}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--canvas)}a{color:var(--brand);text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--brand);outline-offset:4px}::selection{color:var(--ink);background:var(--mint)}h1,h2,h3{text-wrap:balance;word-spacing:.06em}b,strong{font-weight:600}.skip-link{position:fixed;top:8px;left:16px;z-index:100;padding:12px 18px;color:#fff;background:var(--ink);transform:translateY(-160%)}.skip-link:focus{transform:none}
     .page{width:min(1120px,calc(100% - 32px));margin:auto}.site-header,.site-footer{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:22px 0}
-    .site-header{position:relative;z-index:10}.brand{color:#10213b;font-size:1.25rem;font-weight:850;letter-spacing:-.04em;text-decoration:none;white-space:nowrap}.brand:before{content:"";display:inline-block;width:1.8em;height:1.8em;margin-right:6px;vertical-align:middle;background:url(/favicon.svg) center/contain no-repeat}.brand span{color:#294cdc}
-    nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}nav a{min-height:44px;padding:10px 12px;border-radius:999px;color:#394760;font-size:.9rem;font-weight:650;text-decoration:none}nav a:hover{color:#10213b;background:#eaf0ff}main{padding:42px 0 64px}.eyebrow{color:#355dff;font-size:.75rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
-    h1{max-width:850px;margin:.2em 0;font-size:clamp(2rem,6vw,4.3rem);line-height:1.05;letter-spacing:-.04em}h2{margin-top:2.4rem;line-height:1.2}
-    .lede{max-width:760px;color:#536078;font-size:1.15rem}.feature-visual{display:block;width:100%;height:auto;margin:28px 0;border:1px solid #dfe6f5;border-radius:24px;background:#fff;box-shadow:0 16px 42px rgba(26,45,90,.08)}.topic-visual{width:min(100%,544px)}.meta,.card,.prompt,.cta{border:1px solid #dfe6f5;border-radius:18px;background:#fff;box-shadow:0 10px 32px rgba(26,45,90,.05)}
-    .meta{display:flex;gap:12px;flex-wrap:wrap;padding:14px 18px}.meta span{font-weight:700}.prompt{padding:22px;font-size:1.15rem}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px}.card{display:block;padding:18px;color:inherit;text-decoration:none}.card:hover{border-color:#d46a50}
-    .card strong{display:block;margin-bottom:6px}.card small{color:#667177}.questions li,.steps li{margin:.65rem 0}.vocab{width:100%;table-layout:fixed;overflow-wrap:anywhere;border-collapse:collapse}.vocab th,.vocab td{padding:10px;border-bottom:1px solid #e5dfd8;text-align:left}
-    .cta{margin-top:32px;padding:24px}.button{display:inline-flex;min-height:48px;align-items:center;justify-content:center;margin-top:10px;padding:12px 18px;border-radius:14px;color:#fff;background:#355dff;font-weight:800;text-decoration:none;box-shadow:0 8px 22px rgba(53,93,255,.22);transition:transform 140ms ease,box-shadow 140ms ease}.button:hover{box-shadow:0 12px 28px rgba(53,93,255,.28);transform:translateY(-1px)}.button:active{transform:scale(.975)}
-    .site-footer{border-top:1px solid #dfe6f5;color:#66728a;font-size:.9rem}@media(max-width:640px){.site-header,.site-footer{align-items:flex-start;flex-direction:column}.site-header nav{width:100%;flex-wrap:wrap;padding-bottom:4px}.site-header nav a{white-space:nowrap}main{padding-top:24px}}
+    .site-header{position:relative;z-index:10}.brand{color:var(--ink);font-size:1.25rem;font-weight:700;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}.brand:before{content:"";display:inline-block;width:1.8em;height:1.8em;margin-right:6px;vertical-align:middle;background:url(/favicon.svg) center/contain no-repeat}.brand span{color:var(--brand)}
+    nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}nav a{min-height:44px;padding:10px 12px;border-radius:999px;color:var(--ink-2);font-size:.9rem;font-weight:500;text-decoration:none}nav a:hover{color:var(--ink);background:var(--brand-soft)}main{padding:42px 0 64px}.eyebrow{color:var(--brand);font-size:var(--text-sm);font-weight:700;}
+    h1{max-width:850px;margin:.2em 0;font-size:clamp(2rem,6vw,4.3rem);line-height:1.05;letter-spacing:-.02em}h2{margin-top:2.4rem;line-height:1.2}
+    .lede{max-width:760px;color:var(--ink-2);font-size:1.15rem}.feature-visual{display:block;width:100%;height:auto;margin:28px 0;border:1px solid var(--border);border-radius:24px;background:#fff;box-shadow:0 16px 42px rgb(14 26 61/.08)}.topic-visual{width:min(100%,544px)}.meta,.card,.prompt,.cta{border:1px solid var(--border);border-radius:18px;background:#fff;box-shadow:0 10px 32px rgb(14 26 61/.05)}
+    .meta{display:flex;gap:12px;flex-wrap:wrap;padding:14px 18px}.meta span{font-weight:600}.prompt{padding:22px;font-size:1.15rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px}.card{display:block;padding:18px;color:inherit;text-decoration:none}.card:hover{border-color:var(--brand)}
+    .card strong{display:block;margin-bottom:6px}.card small{color:var(--ink-3)}.questions li,.steps li{margin:.65rem 0}.vocab{width:100%;table-layout:fixed;overflow-wrap:anywhere;border-collapse:collapse}.vocab th,.vocab td{padding:10px;border-bottom:1px solid var(--border);text-align:left}
+    .cta{margin-top:32px;padding:24px}.button{display:inline-flex;min-height:48px;align-items:center;justify-content:center;margin-top:10px;padding:12px 18px;border-radius:14px;color:#fff;background:var(--brand);font-weight:700;text-decoration:none;box-shadow:0 8px 22px rgb(41 76 220/.22);transition:transform 140ms ease,box-shadow 140ms ease}.button:hover{box-shadow:0 12px 28px rgb(41 76 220/.28);transform:translateY(-1px)}.button:active{transform:scale(.975)}
+    .site-footer{border-top:1px solid var(--border);color:var(--ink-3);font-size:.9rem}@media(max-width:640px){.site-header,.site-footer{align-items:flex-start;flex-direction:column}.site-header nav{width:100%;flex-wrap:wrap;padding-bottom:4px}.site-header nav a{white-space:nowrap}main{padding-top:24px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.button:hover,.button:active{transform:none}}
   `;
 }
@@ -211,6 +215,7 @@ function documentShell(options: {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <title>${escapeHtml(title)}</title>
+    ${FONT_PRELOAD}
     <style>${staticStyles()}${options.styles ?? ""}</style>
     ${options.stylesheet ? `<link rel="stylesheet" href="${options.stylesheet}" />` : ""}
     <script type="application/ld+json">${jsonLd(schema)}</script>
@@ -754,7 +759,7 @@ export function seoStaticPages(baseUrlValue: string): Plugin {
       );
       await writeOutput(
         "404.html",
-        `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Page not found | LinguaFlow</title><style>${staticStyles()}</style></head><body>${header(baseUrl, "EN")}<main id="main-content" class="page"><h1>Page not found</h1><p class="lede">This address does not match a LinguaFlow topic or application page.</p><p><a class="button" href="${baseUrl}/">Return to LinguaFlow</a></p></main>${footer()}</body></html>`,
+        `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Page not found | LinguaFlow</title>${FONT_PRELOAD}<style>${staticStyles()}</style></head><body>${header(baseUrl, "EN")}<main id="main-content" class="page"><h1>Page not found</h1><p class="lede">This address does not match a LinguaFlow topic or application page.</p><p><a class="button" href="${baseUrl}/">Return to LinguaFlow</a></p></main>${footer()}</body></html>`,
       );
       await writeOutput("sitemap.xml", sitemap(baseUrl));
       await writeOutput(

@@ -124,6 +124,8 @@ text in the same pull request.
 - New sound works with the persistent mute control and is never the only feedback.
 - New copy is localized or explicitly documented as pending.
 - New topics pass catalog validation.
+- Styles use the tokens in [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md), not new
+  colors or fonts.
 - Screenshots are included for material visual changes.
 - New visual assets include provenance, dimensions, optimization, and alt/ARIA
   evidence.

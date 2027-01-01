@@ -10,6 +10,15 @@ or distribute the track separately. Replace the soundtrack for uses outside
 the license. The dialogue and two effects were generated with ElevenLabs for
 this video; no voice or audio service is contacted during playback.
 
+## Typeface
+
+The interface uses [Rubik](https://github.com/googlefonts/rubik), copyright 2015
+The Rubik Project Authors, under the SIL Open Font License 1.1. The files in
+`public/fonts/` are the unmodified Latin and Latin Extended subsets from Google
+Fonts. The license is in `public/fonts/OFL.txt`.
+
+## Code and data
+
 LinguaFlow includes an adapted version of Amicro's `fade-up` React motion
 primitive in `src/motion/AmicroFadeUp.tsx`.
 

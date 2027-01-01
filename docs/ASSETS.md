@@ -62,6 +62,9 @@ public topic pages as ordinary images and `ImageObject` schema. They are not 36
 new compositions. The interactive application continues to use the atlases to
 avoid many small requests.
 
+Artwork must fill its cell to the edge. The white frames in the third atlas were
+cropped out in January 2027, and its crops were exported again from the result.
+
 ## Product capture specification
 
 Use a clean local Worker build with seeded, fictional names only.

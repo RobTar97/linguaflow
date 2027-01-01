@@ -29,6 +29,7 @@ export default defineConfig(({ mode }) => {
           globPatterns: [
             "app/index.html",
             "assets/**/*.{js,css,woff2,lfpack,json}",
+            "fonts/*.woff2",
             "images/*atlas*.webp",
             "images/picnic/prop-*.webp",
             "data/*.json",

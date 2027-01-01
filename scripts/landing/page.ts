@@ -15,12 +15,12 @@ export const contentCounts = {
 const layers = ["clouds", "far", "mid", "near", "front"] as const;
 
 const picks: [Group, string, string, string][] = [
-  ["everyday", "Everyday plans", "#ffe0d2", "Pack a picnic, invent a pet or settle a deadline."],
-  ["play", "Imagine &amp; play", "#ffedb3", "Draw a secret hat or run a café on the moon."],
-  ["feelings", "Feelings &amp; friends", "#ffd9de", "Say no kindly, or make an apology that helps."],
-  ["travel", "Travel &amp; services", "#cfe9ff", "Catch the island ferry or report a leaking bottle."],
-  ["work", "Work &amp; study", "#dfd9ff", "Cancel a meeting or give feedback on a first draft."],
-  ["civic", "Community decisions", "#c9f0de", "Share one room between two clubs, or plan a bus stop."],
+  ["everyday", "Everyday plans", "#fee0d6", "Pack a picnic, invent a pet or settle a deadline."],
+  ["play", "Imagine &amp; play", "#f6e7c3", "Draw a secret hat or run a café on the moon."],
+  ["feelings", "Feelings &amp; friends", "#ffdfe2", "Say no kindly, or make an apology that helps."],
+  ["travel", "Travel &amp; services", "#d0edfe", "Catch the island ferry or report a leaking bottle."],
+  ["work", "Work &amp; study", "#e1e7fe", "Cancel a meeting or give feedback on a first draft."],
+  ["civic", "Community decisions", "#caf3e0", "Share one room between two clubs, or plan a bus stop."],
 ];
 
 function picture(name: string, size: [number, number]) {
@@ -50,7 +50,7 @@ function pickCards() {
 
 export function homepageContent(topicLinks: string, repositoryUrl: string) {
   const { topics, topicQuestions, pairActivities, pairQuestions } = contentCounts;
-  return `<main id="main-content" class="page home seo-fallback">
+  return `<main id="main-content" class="page home">
     <section class="story" aria-labelledby="home-heading">
       <i class="story-mark" id="how-it-works"></i>
       <div class="stage">

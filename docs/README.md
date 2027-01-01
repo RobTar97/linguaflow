@@ -11,6 +11,7 @@ LinguaFlow. Start with the path that matches what you want to accomplish.
 | Prepare or lead a class | [Teacher guide](TEACHER_GUIDE.md) | [Content guide](CONTENT_GUIDE.md) |
 | Understand the whole platform | [Open-platform guide](OPEN_PLATFORM.md) | [Architecture](ARCHITECTURE.md) |
 | Evolve the public first impression | [Landing-page experience](LANDING_PAGE.md) | [Motion](MOTION.md) and [SEO readiness](SEO.md) |
+| Change fonts, colors or styles | [Design system](DESIGN_SYSTEM.md) | [Motion](MOTION.md) |
 | Add or review a pair activity | [Pair activities](CONTENT_GUIDE.md#pair-activities) | [Contributing](../CONTRIBUTING.md) |
 | Add topics or translations | [Content guide](CONTENT_GUIDE.md) | [Contributing](../CONTRIBUTING.md) |
 | Build or validate a portable pack | [Topic-pack guide](TOPIC_PACKS.md) | [Contributor preview](/app/?contribute=1) |
@@ -45,6 +46,8 @@ LinguaFlow. Start with the path that matches what you want to accomplish.
   provenance, review assertions, CLI commands, and browser preview.
 - [AI authoring and BYOK](AI_AUTHORING.md) — proposed, provider-neutral draft
   generation with explicit credential, privacy, validation, and review bounds.
+- [Design system](DESIGN_SYSTEM.md) — typeface, type scale, color roles,
+  measured contrast, and the rules for new styles.
 - [Motion](MOTION.md), [sound design](SOUND_DESIGN.md), and
   [visual assets](ASSETS.md) — experience foundations and contribution rules.
 - [Landing-page experience](LANDING_PAGE.md) — the scroll-driven picnic scene,

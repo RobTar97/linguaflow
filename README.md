@@ -19,7 +19,7 @@ learners, teachers, and classrooms.
 [Documentation](docs/README.md) · [Open platform](docs/OPEN_PLATFORM.md) ·
 [Teaching](docs/TEACHER_GUIDE.md) · [Contributing](CONTRIBUTING.md) ·
 [Deploy](docs/DEPLOYMENT.md) · [Search readiness](docs/SEO.md) ·
-[Security](SECURITY.md) · [Assets](docs/ASSETS.md)
+[Security](SECURITY.md) · [Design system](docs/DESIGN_SYSTEM.md) · [Assets](docs/ASSETS.md)
 
 </div>
 

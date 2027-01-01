@@ -54,10 +54,22 @@ All notable project changes are documented here.
 - The JavaScript-free landing visual system is emitted as a cacheable static
   stylesheet; the total CSS budget is 16 KiB gzip while the combined document
   asset budget remains 200 KiB gzip.
+- Polished public-page typography and navigation, learner category browsing,
+  mobile search, touch targets, focus indicators, and mobile teacher setup.
+- Replaced practice, filter, and mobile topic overlays with native dialogs for
+  Escape dismissal, background isolation, and focus restoration. Added localized
+  note labels and exposed selected navigation, role, level, and bookmark states.
+- Reduced the offline installation from 232 files / 4.85 MB to 44 files / 1.77 MB
+  by excluding public curriculum pages and their separate illustrations. Added
+  an offline-download budget and included modulepreloads in initial JS checks.
+- Updated vulnerable development dependencies and the Vitest runner; the full
+  dependency audit reports no known vulnerabilities as of 2026-10-03.
+- Updated release smoke checks for semantic headings and working skip links.
+
 - Hardened topic-pack archive, metadata, learner-data import, installed-version,
   and imported-room-snapshot validation; added local pack removal and clearer
   contributor-preview accessibility and failure states.
-- The total lazy JavaScript budget is 202 KiB gzip to include portable archive,
+- The total lazy JavaScript budget is 204 KiB gzip to include portable archive,
   hardened data import, and offline modules; the stricter 90 KiB initial budget
   is unchanged and the current entry is below 70 KiB.
 

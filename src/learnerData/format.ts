@@ -34,7 +34,7 @@ function validProfile(value: unknown): value is WorkspaceProfile {
   const goal = profile.goal;
   return (
     typeof profile.name === "string" &&
-    profile.name.trim().length >= 1 &&
+    // Empty until someone joins a room, the only place that asks for a name.
     profile.name.length <= 50 &&
     typeof profile.role === "string" &&
     roles.has(profile.role as WorkspaceRole) &&

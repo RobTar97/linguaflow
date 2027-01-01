@@ -56,8 +56,10 @@ Never place either value in `wrangler.jsonc`, a committed `.env` file, a
 `VITE_*` variable, an issue, or a workflow literal. Vite-prefixed values are
 compiled into public browser JavaScript.
 
-Cloudflare Workers Builds can be used instead. Connect the GitHub repository
-in Cloudflare and use `npm run deploy` as the deploy command. Do not enable both
+Cloudflare Workers Builds can be used instead, and is how the public site is
+deployed. Connect the GitHub repository in Cloudflare. These builds use
+`PUBLIC_SITE_URL` from the build variables, or `homepage` in `package.json` when
+it is not set, so change `homepage` in a fork. Do not enable both
 automated paths for the same branch.
 
 ## Custom domain

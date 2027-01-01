@@ -17,8 +17,8 @@ import { secureRandomInt } from "../platform/secureRandom";
 import { readShareIntent } from "../platform/shareLinks";
 import { useTopicLibrary } from "../packs/libraryContext";
 import { LearningWorkspaceContext } from "./context";
+import { startingGoal, startingProfile } from "./firstVisit";
 import {
-  workspaceDefaults,
   type LearningWorkspaceValue,
   type ExtendedWorkspaceRoute,
   type WorkspaceRoute,
@@ -39,7 +39,11 @@ function createRoomCode() {
 }
 
 function initialProfile() {
-  return browserStorage.get<WorkspaceProfile | null>(PROFILE_KEY, null);
+  const stored = browserStorage.get<WorkspaceProfile | null>(PROFILE_KEY, null);
+  const profile = startingProfile(stored, window.location.search, navigator.language);
+  // The address loses its query once a practice session closes, so keep what the link said.
+  if (profile && profile !== stored) browserStorage.set(PROFILE_KEY, profile);
+  return profile;
 }
 
 function initialActiveRoom() {
@@ -50,8 +54,10 @@ function initialRoute(
   profile: WorkspaceProfile | null,
   activeRoom: LearningRoom | null = null,
 ): WorkspaceRoute {
-  if (!profile?.setupComplete) return "setup";
-  if (readShareIntent()?.kind === "join" && !activeRoom) return "join";
+  if (!profile || (!profile.setupComplete && profile.role !== "student")) return "setup";
+  const intent = readShareIntent()?.kind;
+  if (intent === "join" && !activeRoom) return "join";
+  if (intent === "practice") return "explore";
   if (profile.role === "teacher") {
     return activeRoom && roomService.canControl(activeRoom.code)
       ? "teacher-room"
@@ -113,14 +119,15 @@ export function LearningWorkspaceProvider({ children }: { children: ReactNode })
             ({
               name: "",
               role,
-              goal: workspaceDefaults.goal,
-              setupComplete: true,
+              goal: startingGoal(navigator.language),
+              setupComplete: false,
             } satisfies WorkspaceProfile);
           const next = { ...base, role };
           browserStorage.set(PROFILE_KEY, next);
           return next;
         });
-        setRoute(role === "teacher" ? "teacher" : role === "student" ? "join" : "explore");
+        // Students who came in through a room haven't chosen their own languages yet.
+        setRoute(role === "student" ? "join" : !profile?.setupComplete ? "setup" : role === "teacher" ? "teacher" : "explore");
       },
       navigate: setRoute,
       toggleSaved(topicId) {

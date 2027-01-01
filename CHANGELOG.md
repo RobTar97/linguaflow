@@ -6,6 +6,9 @@ All notable project changes are documented here.
 
 ### Added
 
+- A new launch film in the style of the homepage: animated in 3D, with the app's real
+  card, voices in all three languages and captions. Its full source is in
+  `scripts/film/`.
 - A scroll-driven picnic scene on the homepage, rendered in Blender from original
   geometry and animated with CSS only. It has a complete static version for
   reduced motion and older browsers, and scripts to rebuild it.
@@ -29,6 +32,13 @@ All notable project changes are documented here.
 
 ### Fixed
 
+- Search engines and link previews get the real address of the live site instead of a
+  placeholder.
+- Opening a practice link works for people who last used LinguaFlow as a teacher or a
+  student, and its languages and level are kept after a refresh.
+- Room options were covered by a floating button in the teacher studio.
+- The learner header overlapped its search box on medium-sized screens.
+- All known vulnerabilities in development dependencies (`npm audit` reports none).
 - Twelve topics showed the artwork of another topic in the app.
 - Japanese vocabulary was padded twice in practice sessions and live rooms.
 - Polish and Japanese labels were cut off on small phones in the category list and
@@ -38,6 +48,14 @@ All notable project changes are documented here.
 
 ### Changed
 
+- Setup is one screen instead of three, filled in from the browser's language. Names are
+  only asked for when someone joins a room.
+- Room invitations, the student entry and self-paced links skip setup.
+- Learners see every topic in their language pair, sorted by how close it is to their
+  level, instead of only the one or two at that exact level.
+- Teachers create a room right after picking a topic. Name, languages, level and format
+  moved into Room options.
+- A shorter README, and no more obsolete screenshots, plans or dated review reports.
 - Every topic and category has a new picture in the toy style of the homepage
   scene, and no two topics share one. The teachers page and link preview match.
   Pictures keep their proportions instead of being stretched to fit the card.
@@ -46,13 +64,13 @@ All notable project changes are documented here.
   as little as 8px to at least 13px, and labels are no longer uppercase.
 - README screenshots show the current design.
 - The homepage markup and stylesheet moved to `scripts/landing/`.
-- The total lazy JavaScript budget is now 208 KiB gzip for the activity chooser and
-  follow-up cards. The initial JavaScript and CSS budgets are unchanged.
+- Faster on phones: pair practice, setup and joining a room no longer wait for the topic
+  library, and the animation library is a third smaller. The total JavaScript budget is
+  200 KiB gzip, down from 208.
 - Rebuilt the public homepage as a faster editorial speaking experience with a
   single multilingual motion signature, clearer role paths, fewer dashboard
   patterns, stronger accessibility, and responsive layouts.
-- Landing-page role choices now carry safely into the three-step onboarding
-  flow while live-room invitations continue to select the student path.
+- Landing-page role choices carry into setup.
 - The JavaScript-free landing visual system is emitted as a cacheable static
   stylesheet; the total CSS budget is 16 KiB gzip while the combined document
   asset budget remains 200 KiB gzip.

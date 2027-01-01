@@ -4,8 +4,11 @@ import { fileURLToPath } from "node:url";
 
 const DIST_DIR = fileURLToPath(new URL("../dist/", import.meta.url));
 const REPOSITORY_URL = "https://github.com/RobTar97/linguaflow";
+// The same order as in vite.config.ts.
+const { homepage: liveUrl } = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
 const expectedBaseUrl = (
-  process.env.PUBLIC_SITE_URL || "https://linguaflow.example"
+  process.env.PUBLIC_SITE_URL ||
+  (process.env.WORKERS_CI ? liveUrl : "https://linguaflow.example")
 ).replace(/\/+$/, "");
 const failures = [];
 

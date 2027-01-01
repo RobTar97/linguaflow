@@ -22,7 +22,7 @@ export default function LearnerDataManager() {
   function downloadExport() {
     const data = createLearnerDataExport({
       appVersion: __APP_VERSION__,
-      ...(workspace.profile ? { profile: workspace.profile } : {}),
+      ...(workspace.profile?.setupComplete ? { profile: workspace.profile } : {}),
       library: {
         savedIds: workspace.savedIds,
         topicNotes: workspace.topicNotes,

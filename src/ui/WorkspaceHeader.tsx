@@ -13,7 +13,8 @@ const roleRoutes: Array<{ role: WorkspaceRole; copyKey: "practice" | "teach" | "
   { role: "student", copyKey: "join" },
 ];
 
-export function WorkspaceHeader() {
+/** `focused` leaves out the role menu, so students can't wander off in the middle of a class. */
+export function WorkspaceHeader({ focused = false }: { focused?: boolean }) {
   const { profile, switchRole, navigate, updateGoal } = useLearningWorkspace();
   if (!profile) return null;
   const copy = workspaceCopy[profile.goal.interfaceLocale];
@@ -23,7 +24,7 @@ export function WorkspaceHeader() {
       <button className="brand-button" type="button" onClick={() => switchRole("learner")}>
         <Brand />
       </button>
-      <nav className="role-navigation" aria-label="Workspace role">
+      {!focused && <nav className="role-navigation" aria-label="Workspace role">
         {roleRoutes.map((item) => (
           <button
             key={item.role}
@@ -35,7 +36,7 @@ export function WorkspaceHeader() {
             {copy[item.copyKey]}
           </button>
         ))}
-      </nav>
+      </nav>}
       <div className="workspace-header-actions">
         <span className="goal-summary">
           <Languages size={16} />

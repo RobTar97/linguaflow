@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<!-- The launch film. draw(n) sets every element for frame n; scripts/film/render.py captures it. -->
+<meta charset="utf-8">
+<title>LinguaFlow launch film</title>
+<link rel="stylesheet" href="/styles/app.css">
+<style>
+  /* The film uses the app's own stylesheet and fonts, so the card on screen is the real one. */
+  html, body { margin: 0; overflow: hidden; background: #000; }
+  #film { position: relative; width: 1920px; height: 1080px; overflow: hidden; color: var(--ink); font-family: Rubik, "Noto Sans JP", sans-serif; font-kerning: normal; }
+  #film > * { position: absolute; }
+  canvas, .field { inset: 0; width: 1920px; height: 1080px; }
+  .line { left: 0; top: 0; margin: 0; text-align: center; font-weight: 700; letter-spacing: -.03em; line-height: 1.08; white-space: nowrap; }
+  .line span { display: inline-block; }
+  .say { left: 0; top: 0; padding: 30px 48px 34px; border-radius: 46px; background: #fff; font-weight: 600; font-size: 62px; letter-spacing: -.02em; line-height: 1.1; white-space: nowrap; box-shadow: 0 14px 34px rgb(24 50 168 / .16); }
+  .say i { position: absolute; bottom: -34px; width: 56px; height: 40px; background: #fff; }
+  #phone { left: 0; top: 0; width: 430px; transform-origin: 0 0; }
+  #phone .duet { width: 430px; margin: 0; padding: 0; }
+  #phone .duet-card { box-shadow: 0 18px 50px rgb(6 16 70 / .34); border: 0; }
+  #phone .duet-turn { min-height: 0; }
+  #phone .duet h2 { font-size: 27px; }
+  #phone .duet details, #phone .duet-help .follow-up { width: 100%; }
+  #phone .fold { overflow: hidden; }
+  #finger { left: -46px; top: -46px; width: 92px; height: 92px; border-radius: 50%; background: rgb(14 26 61 / .28); border: 4px solid rgb(255 255 255 / .9); box-sizing: border-box; }
+  #ring { left: -46px; top: -46px; width: 92px; height: 92px; border-radius: 50%; border: 5px solid var(--brand); box-sizing: border-box; }
+  #name { display: flex; align-items: center; gap: 26px; }
+  #name img { width: 148px; height: 148px; }
+  #name b { color: var(--brand); font-weight: inherit; }
+</style>
+<div id="film">
+  <canvas id="plate" width="1920" height="1080"></canvas>
+  <p class="line" id="title" style="font-size:112px"></p>
+  <div class="say" id="b1">What fruit should we bring?<i></i></div>
+  <div class="say" id="m1">Let’s bring apples.<i></i></div>
+  <div class="say" id="b2">Red or green?<i></i></div>
+  <div class="say" id="m2">Green!<i></i></div>
+  <div class="field" id="cobalt" style="background:var(--brand)"></div>
+  <p class="line" id="stuck" style="font-size:230px;color:#fff">Stuck?</p>
+  <canvas id="helper" width="1920" height="1080"></canvas>
+  <div id="phone"><div class="duet"></div></div>
+  <div id="ring"></div>
+  <div id="finger"></div>
+  <div class="field" id="mint" style="background:var(--mint)"></div>
+  <canvas id="blue-actor" width="1920" height="1080"></canvas>
+  <p class="line" id="ja" lang="ja" style="font-size:124px"></p>
+  <div class="field" id="cobalt2" style="background:var(--brand)"></div>
+  <canvas id="mint-actor" width="1920" height="1080"></canvas>
+  <p class="line" id="pl" lang="pl" style="font-size:140px;color:#fff"></p>
+  <canvas id="dusk" width="1920" height="1080"></canvas>
+  <p class="line" id="name" style="font-size:150px"><img src="/favicon.svg" alt=""><span>Lingua<b>Flow</b></span></p>
+  <p class="line" id="turn" style="font-size:84px;color:var(--brand-dark)">Your turn.</p>
+  <p class="line" id="free" style="font-size:84px;color:var(--brand-dark)">Free and open source.</p>
+</div>
+<script>
+const FPS = 30;
+const $ = (id) => document.getElementById(id);
+const clamp = (v) => Math.min(Math.max(v, 0), 1);
+const part = (t, a, b) => clamp((t - a) / (b - a));
+const out = (k) => 1 - (1 - k) ** 4;
+const inOut = (k) => k * k * k * (k * (6 * k - 15) + 10);
+const mix = (a, b, k) => a + (b - a) * k;
+
+function put(el, x, y, { opacity = 1, scale = 1, blur = 0, ax = .5, ay = .5 } = {}) {
+  el.style.visibility = opacity > .001 ? "visible" : "hidden";
+  el.style.opacity = opacity;
+  el.style.filter = blur > .1 ? `blur(${blur}px)` : "none";
+  el.style.transformOrigin = `${ax * 100}% ${ay * 100}%`;
+  el.style.transform = `translate(${x - el.offsetWidth * ax}px, ${y - el.offsetHeight * ay}px) scale(${scale})`;
+}
+
+/** Lines arrive word by word, so the eye reads at the speed of the voice. */
+function words(el, rows) {
+  el.innerHTML = rows.map((row) => row.split("|").map((w) => `<span>${w}</span>`).join(el.lang === "ja" ? "" : " ")).join("<br>");
+}
+function arrive(el, t, start, step) {
+  [...el.querySelectorAll("span")].forEach((word, i) => {
+    const k = out(part(t, start + i * step, start + i * step + .5));
+    word.style.opacity = clamp(k * 1.6);
+    word.style.transform = `translateY(${(1 - k) * 46}px)`;
+  });
+}
+
+/** The film's one transition: a speech bubble that opens until it fills the frame. */
+function bubble(el, k, x, y, sign) {
+  el.style.visibility = k > 0 ? "visible" : "hidden";
+  if (k >= 1) { el.style.clipPath = "none"; return; }
+  const size = .03 + 1.75 * k * k * (1.6 - .6 * k), w = 1920 * size, h = 1300 * size, r = h * .42;
+  const cx = mix(x, 960, k), cy = mix(y, 540, k), l = cx - w / 2, u = cy - h / 2, b = cy + h / 2;
+  const tail = cx + sign * w * .2;
+  el.style.clipPath = `path("M${l + r} ${u}H${l + w - r}A${r} ${r} 0 0 1 ${l + w} ${u + r}V${b - r}A${r} ${r} 0 0 1 ${l + w - r} ${b}H${tail + h * .13}L${tail + sign * h * .12} ${b + h * .2}L${tail - h * .13} ${b}H${l + r}A${r} ${r} 0 0 1 ${l} ${b - r}V${u + r}A${r} ${r} 0 0 1 ${l + r} ${u}Z")`;
+}
+
+async function paint(canvas, file) {
+  const image = new Image();
+  image.src = file;
+  await image.decode();
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, 1920, 1080);
+  ctx.drawImage(image, 0, 0, 1920, 1080);
+}
+const shot = (name, n, type = "jpg") => `/3d/${name}/${String(n).padStart(4, "0")}.${type}`;
+
+/** A spoken line above its speaker. The tail stays on the head while the camera moves. */
+function say(el, t, from, to, head, aside, shift, rise, sign) {
+  const k = out(part(t, from, from + .32)), leave = inOut(part(t, to, to + .2));
+  const x = head[0] * 1920 + aside, y = head[1] * 1080 - rise;
+  const ax = .5 - shift / el.offsetWidth;
+  const tail = el.querySelector("i");
+  tail.style.left = `${ax * el.offsetWidth - 28}px`;
+  tail.style.clipPath = sign > 0 ? "polygon(0 0, 100% 0, 78% 100%)" : "polygon(0 0, 100% 0, 22% 100%)";
+  put(el, x, y, { opacity: clamp(k * 3) * (1 - leave), scale: mix(.55, 1, k) * mix(1, .9, leave), ax, ay: 1 });
+}
+
+// The app's own card, folded like the app folds it.
+const CARD = `<section class="duet-card">
+  <p class="duet-goal">Plan a picnic. Draw what you both want.</p>
+  <progress value="1" max="5"></progress>
+  <div class="duet-turn">
+    <div class="turn-cue"><b>A asks</b><svg width="78" height="32" viewBox="0 0 78 32"><path d="M5 17H72M67 12L72 17L67 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><g class="pass" fill="var(--brand)"><path d="M12 2h10a12 12 0 0 1 0 24h-6l-8 5 1-5A12 12 0 0 1 12 2Z"/><path d="M10 14h.1m7 0h.1m7 0h.1" stroke="white" stroke-width="4" stroke-linecap="round"/></g></svg><b>B answers</b></div>
+    <h2>What fruit should we bring?</h2>
+    <div class="duet-help">
+      <small>Listen, then ask about one detail.</small>
+      <details id="example"><summary>Example answer</summary><div class="fold"><p>Let’s bring apples.</p></div></details>
+      <details id="translation"><summary>Translation</summary><div class="fold"><p lang="pl">Jakie owoce zabierzemy?<br>Weźmy jabłka.</p><p lang="ja">果物は何を持っていこうか？<br>りんごにしよう。</p></div></details>
+      <div class="follow-up" id="follow"><div class="fold"><p><b>Go deeper</b><strong>Why?</strong><small lang="pl">Dlaczego?</small></p></div><button type="button">Draw a follow-up</button></div>
+    </div>
+  </div>
+  <footer><button type="button" class="secondary-button" disabled>Back</button><span>1 / 5</span><button type="button" class="primary-button">Next turn</button></footer>
+</section>`;
+
+function unfold(id, t, at) {
+  const box = $(id), fold = box.querySelector(".fold"), k = out(part(t, at, at + .5));
+  if (box.tagName === "DETAILS") box.open = t >= at;
+  fold.style.height = "auto";
+  const full = fold.scrollHeight;
+  fold.style.height = `${full * k}px`;
+  fold.style.opacity = clamp(k * 1.4);
+}
+
+const CARD_X = 745;
+
+function card(t) {
+  const phone = $("phone"), shown = t > 10.7 && t < 17.9;
+  phone.style.visibility = $("finger").style.visibility = $("ring").style.visibility = shown ? "visible" : "hidden";
+  if (!shown) return;
+  const taps = [["#example summary", 12.1], ["#translation summary", 13.77], ["#follow button", 15.9]];
+  taps.forEach(([pick, at]) => unfold(pick.split(" ")[0].slice(1), t, at + .06));
+  const button = phone.querySelector("#follow button");
+  button.textContent = t >= 15.96 ? "Another follow-up" : "Draw a follow-up";
+  for (const [pick, at] of taps) {
+    const target = phone.querySelector(pick), press = part(t, at - .1, at) * (1 - part(t, at, at + .25));
+    target.style.transform = `scale(${1 - .05 * press})`;
+  }
+  // Lay out at full size, then move the camera to whatever is being used.
+  phone.style.transform = "none";
+  const center = (pick) => { const r = phone.querySelector(pick).getBoundingClientRect(); return [(r.left + r.right) / 2, (r.top + r.bottom) / 2]; };
+  const middle = phone.offsetHeight / 2, centers = taps.map(([pick]) => center(pick));
+  const look = [[10.7, 1.9, middle], [12.0, 2.3, centers[0][1] - 20], [13.6, 2.3, center("#translation")[1] - 30], [15.6, 2.35, center("#follow")[1] - 46]];
+  let [, zoom, y] = look[0];
+  for (const [at, z, to] of look.slice(1)) {
+    const k = inOut(part(t, at - .75, at + .25));
+    zoom = mix(zoom, z, k); y = mix(y, to, k);
+  }
+  zoom *= 1 + .012 * (t - 10.7);
+  const rise = (1 - out(part(t, 10.72, 11.5))) * 1150;
+  const at = ([px, py]) => [CARD_X + (px - 215) * zoom, 540 + (py - y) * zoom + rise];
+  phone.style.transform = `translate(${CARD_X - 215 * zoom}px, ${540 - y * zoom + rise}px) scale(${zoom})`;
+  // The fingertip travels between targets and leaves a ring where it taps.
+  let spot = [1250, 1240], ring = 0, where = [0, 0], press = 0;
+  for (const [i, [, when]] of taps.entries()) {
+    const goal = at(centers[i]), k = inOut(part(t, when - .62, when - .06));
+    spot = [mix(spot[0], goal[0] + 70, k), mix(spot[1], goal[1] + 14, k)];
+    press = Math.max(press, part(t, when - .09, when) * (1 - part(t, when + .02, when + .2)));
+    if (t >= when && t < when + .5) { ring = part(t, when, when + .5); where = [goal[0] + 70, goal[1] + 14]; }
+  }
+  const away = inOut(part(t, 16.2, 16.7));
+  const finger = $("finger"), halo = $("ring");
+  finger.style.transform = `translate(${spot[0] + away * 420}px, ${spot[1] + away * 700}px) scale(${1 - .22 * press})`;
+  finger.style.opacity = part(t, 11.4, 11.6);
+  halo.style.transform = `translate(${where[0]}px, ${where[1]}px) scale(${1 + out(ring) * 1.5})`;
+  halo.style.opacity = ring ? 1 - ring : 0;
+}
+
+let heads;
+async function setup() {
+  words($("title"), ["Practise|a|language", "with|a|partner."]);
+  words($("ja"), ["果物は|何を|持って|いこうか？"]);
+  words($("pl"), ["Jakie|owoce|zabierzemy?"]);
+  document.querySelector(".duet").innerHTML = CARD;
+  heads = await (await fetch("/3d/picnic.json")).json();
+  await Promise.all([400, 600, 700].flatMap((w) => [document.fonts.load(`${w} 40px Rubik`, "Aaż"), document.fonts.load(`${w} 40px Rubik`, "ź")]));
+  await document.fonts.ready;
+  await $("film").querySelector("img").decode();
+}
+
+async function draw(n) {
+  const t = n / FPS, jobs = [];
+  // The picnic: title, then four spoken lines.
+  if (n < 300) jobs.push(paint($("plate"), shot("picnic", n)));
+  const gone = inOut(part(t, 2.3, 2.85));
+  put($("title"), 690, mix(330, 250, gone), { opacity: 1 - gone, scale: 1 + .3 * gone, blur: 9 * gone });
+  arrive($("title"), t, .36, .17);
+  const [blue, mint] = heads[Math.min(n, 299)];
+  say($("b1"), t, 3.0, 4.66, blue, 0, -40, 74, 1);
+  say($("m1"), t, 4.82, 6.5, mint, -110, -190, 84, 1);
+  say($("b2"), t, 6.68, 8.3, blue, 0, -40, 96, 1);
+  say($("m2"), t, 8.46, 9.3, mint, -110, -60, 84, 1);
+  // Inside Blue: the color field that carries the app.
+  const dive = part(t, 9.72, 9.9);
+  $("cobalt").style.opacity = dive;
+  $("cobalt").style.visibility = dive ? "visible" : "hidden";
+  const big = out(part(t, 10.0, 10.4)), push = out(part(t, 10.78, 11.4));
+  put($("stuck"), 960, 540 + (1 - big) * 120 - push * 820, { opacity: clamp(big * 2) * (1 - part(t, 11.2, 11.4)), scale: 1 + .05 * (t - 10) });
+  card(t);
+  // The same question in two more languages. Each color opens as a speech bubble.
+  const fruit = t > 15.96 && t < 17.9 ? $("follow").querySelector(".fold").getBoundingClientRect() : { top: 480, bottom: 560 };
+  const open = (at) => inOut(part(t, at - .16, at + .46) * .86 + .14 * part(t, at - .16, at));
+  const one = t < 16.88 ? 0 : open(17.04), two = t < 19.14 ? 0 : open(19.28), three = t < 21.04 ? 0 : open(21.2);
+  bubble($("mint"), one, 960, (fruit.top + fruit.bottom) / 2, 1);
+  bubble($("cobalt2"), two, 960, 640, -1);
+  const actor = (id, name, from, to, x = 0) => {
+    const canvas = $(id), on = t >= from && t < to;
+    canvas.style.visibility = on ? "visible" : "hidden";
+    if (!on) return;
+    canvas.style.transform = `translate(${x}px, ${(1 - out(part(t, from, from + .5))) * 760}px)`;
+    jobs.push(paint(canvas, shot(name, n, "png")));
+  };
+  actor("helper", "helper", 10.8, 17.7, 585);
+  actor("blue-actor", "japanese", 17.1, 19.6);
+  actor("mint-actor", "polish", 19.36, 21.5);
+  put($("ja"), 960, 232, { opacity: t >= 17.1 && t < 19.75 ? 1 : 0 });
+  arrive($("ja"), t, 17.14, .3);
+  put($("pl"), 960, 232, { opacity: t >= 19.36 && t < 21.6 ? 1 : 0 });
+  arrive($("pl"), t, 19.44, .26);
+  // Evening: the name, and whose turn it is.
+  bubble($("dusk"), three, 960, 640, 1);
+  if (three > 0) jobs.push(paint($("dusk"), shot("sunset", Math.max(n, 633))));
+  const name = out(part(t, 21.46, 22.0)), yours = out(part(t, 22.68, 23.05)), swap = inOut(part(t, 24.1, 24.45));
+  const settle = 1 + .006 * (t - 21.5);
+  put($("name"), 690, 300 + (1 - name) * 70, { opacity: clamp(name * 1.7), scale: settle });
+  put($("turn"), 690, 446 + (1 - yours) * 50 - swap * 40, { opacity: clamp(yours * 2) * (1 - swap), scale: settle });
+  put($("free"), 690, 446 + (1 - swap) * 40, { opacity: part(swap, .35, 1), scale: settle });
+  await Promise.all(jobs);
+  // Give large text layers time to paint before the frame is captured.
+  await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+}
+const ready = setup();
+</script>
+</html>

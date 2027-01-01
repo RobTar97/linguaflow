@@ -4,6 +4,12 @@
   "version": "0.5.0",
   "description": "Open-source English, Polish, and Japanese conversation practice for learners and teachers.",
   "license": "MIT",
+  "homepage": "https://linguaflow.witcherblade3.workers.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RobTar97/linguaflow.git"
+  },
+  "bugs": "https://github.com/RobTar97/linguaflow/issues",
   "keywords": [
     "language-learning",
     "conversation-practice",
@@ -18,7 +24,8 @@
   "overrides": {
     "brace-expansion": "5.0.12",
     "sharp": "0.35.5",
-    "undici": "7.30.0"
+    "glob": "^15.0.21",
+    "ws": "^8.23.4"
   },
   "type": "module",
   "scripts": {

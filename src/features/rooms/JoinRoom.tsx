@@ -54,7 +54,7 @@ export default function JoinRoom() {
           <form onSubmit={submit}>
             <label>
               <span>{copy.studentName}</span>
-              <input value={name} onChange={(event) => setName(event.target.value)} />
+              <input autoComplete="given-name" maxLength={50} value={name} onChange={(event) => setName(event.target.value)} />
             </label>
             <label>
               <span>{copy.enterCode}</span>
@@ -67,6 +67,7 @@ export default function JoinRoom() {
                     setError("");
                   }}
                   placeholder="ABC-123"
+                  autoComplete="off"
                   maxLength={7}
                   autoCapitalize="characters"
                 />

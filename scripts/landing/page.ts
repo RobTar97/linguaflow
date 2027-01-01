@@ -86,7 +86,7 @@ export function homepageContent(topicLinks: string, repositoryUrl: string) {
     </section>
     <section class="launch" id="film" aria-labelledby="film-title">
       <h2 id="film-title">Hear both sides of the conversation.</h2>
-      <p>In 26 seconds, two speakers turn a single question into a plan. The film shows when to open an example, how to check a translation and when to hand the next question to your partner.</p>
+      <p>Blue and Mint plan a picnic in 26 seconds. When Mint gets stuck, you see what to do: peek at an example, check the translation, then draw the next question.</p>
       <video controls playsinline preload="none" width="1920" height="1080" poster="/images/launch-poster.webp" aria-labelledby="film-title">
         <source src="/media/linguaflow.mp4" type="video/mp4">
         <track kind="captions" src="/media/linguaflow.en.vtt" srclang="en" label="English" default>

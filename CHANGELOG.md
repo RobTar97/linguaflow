@@ -4,6 +4,11 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+## 0.7.0 — 2027-01-01
+
+The homepage keeps telling its story below the picnic, and every public page now looks
+like part of it.
+
 ### Added
 
 - Two more scroll-driven scenes on the homepage. "Stuck?" opens as Mint's next speech

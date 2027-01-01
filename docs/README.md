@@ -14,7 +14,7 @@ LinguaFlow. Start with the path that matches what you want to accomplish.
 | Change fonts, colors or styles | [Design system](DESIGN_SYSTEM.md) | [Motion](MOTION.md) |
 | Add or review a pair activity | [Pair activities](CONTENT_GUIDE.md#pair-activities) | [Contributing](../CONTRIBUTING.md) |
 | Add topics or translations | [Content guide](CONTENT_GUIDE.md) | [Contributing](../CONTRIBUTING.md) |
-| Build or validate a portable pack | [Topic-pack guide](TOPIC_PACKS.md) | [Contributor preview](/app/?contribute=1) |
+| Build or validate a portable pack | [Topic-pack guide](TOPIC_PACKS.md) | [Contributor preview](https://linguaflow.witcherblade3.workers.dev/app/?contribute=1) |
 | Explore optional AI drafting | [AI authoring and BYOK](AI_AUTHORING.md) | [Proposed ADR](adr/0006-ai-authoring-is-optional-and-draft-first.md) |
 | Change code or product behavior | [Architecture](ARCHITECTURE.md) | [Product guide](PRODUCT.md) and [ADRs](adr/) |
 | Propose a major new function | [Community vision](VISION.md) | [Roadmap](ROADMAP.md) and [Governance](../GOVERNANCE.md) |

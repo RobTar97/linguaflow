@@ -649,10 +649,17 @@ def props():
 
 
 LAYERS = {"clouds": clouds, "far": far, "mid": mid, "near": near, "front": front}
-for job in (list(LAYERS) + ["cast", "props"]) if "all" in JOBS else JOBS:
-    clear()
-    if job in LAYERS:
-        LAYERS[job]()
-        shoot(job)
-    else:
-        {"cast": cast, "props": props}[job]()
+
+
+def main():
+    for job in (list(LAYERS) + ["cast", "props"]) if "all" in JOBS else JOBS:
+        clear()
+        if job in LAYERS:
+            LAYERS[job]()
+            shoot(job)
+        else:
+            {"cast": cast, "props": props}[job]()
+
+
+if __name__ == "__main__":
+    main()

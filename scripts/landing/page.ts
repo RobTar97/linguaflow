@@ -28,7 +28,7 @@ const picks: [Group, string][] = [
 ];
 
 function picture(name: string, size: [number, number]) {
-  return `<picture><source media="(max-width:640px)" srcset="/images/picnic/${name}-small.webp" /><img src="/images/picnic/${name}.webp" width="${size[0]}" height="${size[1]}" alt="" /></picture>`;
+  return `<picture><source media="(max-width:640px)" type="image/avif" srcset="/images/picnic/${name}-small.avif" /><source media="(max-width:640px)" srcset="/images/picnic/${name}-small.webp" /><img src="/images/picnic/${name}.webp" width="${size[0]}" height="${size[1]}" alt="" /></picture>`;
 }
 
 /** Width and height from a WebP header, so a new render needs no edits here. */
@@ -115,7 +115,7 @@ function closing() {
     </section>`;
 }
 
-export function homepageContent(topicTiles: string, starterBubbles: string, repositoryUrl: string) {
+export function homepageContent(topicTiles: string, starterBubbles: string, levelBubbles: string, repositoryUrl: string) {
   const { topics, topicQuestions, talkQuestions, pairActivities, pairQuestions } = contentCounts;
   return `<main id="main-content" class="page home">
     <section class="story" aria-labelledby="home-heading">
@@ -154,11 +154,13 @@ export function homepageContent(topicTiles: string, starterBubbles: string, repo
     </section>
     <section class="ways" aria-labelledby="ways-heading">
       <div class="lead">
-        <h2 id="ways-heading">Nine ways to get someone talking.</h2>
-        <div><p>Pick the start of a question and the app gives you the rest: ${talkQuestions} of them, easiest first if you’re new. Can’t find the words? Borrow the start of an answer, see an example or check the translation.</p>
+        <h2 id="ways-heading">Twelve ways to get someone talking.</h2>
+        <div><p>Pick the start of a question and the app gives you the rest: ${talkQuestions} of them, from “Do you like tea?” to questions that stay with you for a week. Pick your level and it starts there. Can’t find the words? Borrow the start of an answer, see an example or check the translation.</p>
         <a class="button" href="/app/?talk=1">Give me a question</a></div>
       </div>
       ${starterBubbles}
+      <h3>Or take a 30-minute lesson for your level.</h3>
+      ${levelBubbles}
     </section>
     <section class="picks" aria-labelledby="pick-heading">
       <div class="lead">

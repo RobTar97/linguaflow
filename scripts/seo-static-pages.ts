@@ -7,10 +7,14 @@ import { topicCatalog } from "../src/catalog/topicCatalog";
 import { categoryCopy } from "../src/content/topics";
 import { localeNames } from "../src/i18n/localeNames";
 import talk from "../src/content/talk.json";
-import type { TalkStarter } from "../src/domain/talkSession";
-import type { Locale, Topic } from "../src/domain/types";
+import { collections, type Group } from "../src/content/pairs";
+import { levels, type TalkStarter } from "../src/domain/talkSession";
+import type { Level, Locale, Topic } from "../src/domain/types";
+import { groupNames } from "../src/features/pairs/labels";
+import { levelNames } from "../src/i18n/workspaceCopy";
 import { categoryTint } from "../src/ui/categoryTint";
 import { contentCounts, homepageContent, minifyCss } from "./landing/page";
+import { lessonMinutes, levelGuides, levelPageCopy } from "./level-guides";
 
 const OUTPUT_DIR = resolve("dist");
 // The app and the generated pages share one set of colors and fonts.
@@ -25,8 +29,8 @@ function stylesheet(name: keyof typeof stylesheets) {
   return `<link rel="stylesheet" href="/${name}?v=${version}" />`;
 }
 const FONT_PRELOAD = `<link rel="preload" href="/fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin />`;
-const CONTENT_LAST_MODIFIED = "2027-01-01";
-const SITE_LAST_MODIFIED = "2027-01-01";
+const CONTENT_LAST_MODIFIED = "2027-01-02";
+const SITE_LAST_MODIFIED = "2027-01-02";
 const REPOSITORY_URL = "https://github.com/RobTar97/linguaflow";
 const locales: Locale[] = ["EN", "PL", "JA"];
 const starters = talk as TalkStarter[];
@@ -153,9 +157,17 @@ function starterPath(locale: Locale, { id }: TalkStarter) {
   return `/${localeConfig[locale].code}/questions/${id}/`;
 }
 
-/** Opens the app on questions in the language of the page. */
+function levelPath(locale: Locale, level: Level) {
+  return `/${localeConfig[locale].code}/levels/${level.toLowerCase()}/`;
+}
+
+/** Opens the app in the language of the page. */
+function appUrl(locale: Locale, query: string) {
+  return `/app/?${query}${locale === "EN" ? "" : `&amp;lang=${locale}&amp;ui=${locale}`}`;
+}
+
 function talkUrl(locale: Locale, id = "1") {
-  return locale === "EN" ? `/app/?talk=${id}` : `/app/?talk=${id}&amp;lang=${locale}&amp;ui=${locale}`;
+  return appUrl(locale, `talk=${id}`);
 }
 
 function alternateLinks(baseUrl: string, pathFor?: PathFor) {
@@ -319,6 +331,12 @@ function footer(locale: Locale, pathFor?: PathFor) {
 function starterBubbles(locale: Locale, except?: TalkStarter) {
   return `<ul class="bubbles">${starters.filter((starter) => starter !== except).map((starter) =>
     `<li><a href="${starterPath(locale, starter)}">${escapeHtml(starter.name[locale])}</a></li>`).join("")}</ul>`;
+}
+
+/** One lesson for each level, easiest first. */
+function levelBubbles(locale: Locale, except?: Level) {
+  return `<ul class="bubbles">${levels.filter((level) => level !== except).map((level) =>
+    `<li><a href="${levelPath(locale, level)}">${level} ${levelNames[locale][level]}</a></li>`).join("")}</ul>`;
 }
 
 /** Topic tiles on the homepage, in topic lists and under "Related". */
@@ -504,7 +522,7 @@ function topicPage(baseUrl: string, topic: Topic, locale: Locale) {
   });
 }
 
-/** One kind of question: twelve to ask, with ways to begin and example answers. */
+/** One kind of question: a dozen or more to ask, with ways to begin and example answers. */
 function starterPage(baseUrl: string, starter: TalkStarter, locale: Locale) {
   const copy = localeConfig[locale];
   const ui = shared[locale];
@@ -514,7 +532,7 @@ function starterPage(baseUrl: string, starter: TalkStarter, locale: Locale) {
   const levels = starter.questions.map(({ level }) => level).sort();
   const lede = ui.talkLede(starter.questions.length, [...new Set([levels[0], levels.at(-1)])].join("–"));
   const cta = `<a class="button" href="${talkUrl(locale, starter.id)}">${ui.talkCta}</a>`;
-  const samples = starter.questions.filter((_, index) => index % 4 === 1);
+  const samples = starter.questions.filter((_, index) => index % 5 === 1).slice(0, 3);
   const body = `${header(locale, "page", pathFor)}
     <main id="main-content" class="with-cta">
       <div class="band" style="--tint:var(--tint-${starter.tint})">
@@ -576,12 +594,93 @@ function starterPage(baseUrl: string, starter: TalkStarter, locale: Locale) {
   });
 }
 
+/** A 30-minute lesson for one level, with everything the library has for it. */
+function levelPage(baseUrl: string, level: Level, locale: Locale) {
+  const copy = localeConfig[locale];
+  const ui = levelPageCopy[locale];
+  const guide = levelGuides[locale][level];
+  const pathFor: PathFor = (code) => levelPath(code, level);
+  const canonical = `${baseUrl}${pathFor(locale)}`;
+  const kinds = starters
+    .map((starter) => ({ starter, questions: starter.questions.filter((question) => question.level === level) }))
+    .filter(({ questions }) => questions.length);
+  const total = kinds.reduce((sum, { questions }) => sum + questions.length, 0);
+  const activities = (Object.keys(collections) as Group[]).flatMap((group) =>
+    collections[group].filter((deck) => deck.level === level).map((deck) => ({ group, deck })));
+  const topics = topicCatalog.all().filter((topic) => topic.level === level);
+  const href = appUrl(locale, `talk=1&amp;level=${level}`);
+  const cta = `<a class="button" href="${href}">${ui.cta(level)}</a>`;
+  const description = ui.description(level, total, activities.length);
+  const body = `${header(locale, "page", pathFor)}
+    <main id="main-content" class="with-cta">
+      <div class="band" style="--tint:var(--tint-${levels.indexOf(level) + 1})">
+        <div class="page band-grid">
+          <div>
+            <a class="back" href="/${copy.code}/">${copy.hubHeading}</a>
+            <h1>${ui.heading(level)}</h1>
+            <p class="lede">${guide.can}</p>
+            ${cta}
+          </div>
+          <div class="samples" aria-hidden="true">${[1, 3, 5].map((index) => `<p>${escapeHtml(kinds[index].questions[0].ask[locale])}</p>`).join("")}</div>
+        </div>
+      </div>
+      <div class="page content">
+        <div class="topic-body">
+          <section><h2>${ui.plan}</h2><ol class="questions plan">${ui.steps.map((step, index) => `<li><b>${ui.minutes(lessonMinutes[index])}</b><span>${step}</span></li>`).join("")}</ol></section>
+          <aside class="use"><h2>${ui.tips}</h2><ul>${guide.tips.map((tip) => `<li>${tip}</li>`).join("")}</ul></aside>
+        </div>
+        <section><h2>${ui.questions(level)}</h2><div class="kinds">${kinds.map(({ starter, questions }) =>
+          `<div><h3><a href="${starterPath(locale, starter)}">${escapeHtml(starter.name[locale])}</a></h3><ul>${questions.map(({ ask }) => `<li>${escapeHtml(ask[locale])}</li>`).join("")}</ul></div>`).join("")}</div></section>
+        <section><h2>${ui.activities}</h2><ul class="decks">${activities.map(({ group, deck }) =>
+          `<li><a href="${appUrl(locale, `pair=1&amp;group=${group}&amp;deck=${deck.id}&amp;level=${level}`)}"><small>${escapeHtml(groupNames[locale][group])}</small><strong>${escapeHtml(deck.title[locale])}</strong><span>${escapeHtml(deck.goal[locale])}</span></a></li>`).join("")}</ul></section>
+        <section><h2>${ui.topics}</h2><ul class="wall">${topicTiles(topics, locale)}</ul></section>
+        <section><h2>${ui.others}</h2>${levelBubbles(locale, level)}</section>
+        ${invitation(shared[locale].again, href, ui.cta(level))}
+      </div>
+      <p class="cta-bar">${cta}</p>
+    </main>
+    ${footer(locale, pathFor)}`;
+  return documentShell({
+    baseUrl,
+    locale,
+    title: ui.title(level, levelNames[locale][level]),
+    description,
+    canonicalPath: pathFor(locale),
+    alternates: alternateLinks(baseUrl, pathFor),
+    body,
+    schema: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "LearningResource",
+          "@id": `${canonical}#resource`,
+          url: canonical,
+          name: ui.heading(level),
+          description,
+          inLanguage: copy.code,
+          educationalLevel: level,
+          learningResourceType: "Lesson plan",
+          timeRequired: "PT30M",
+          isAccessibleForFree: true,
+          license: `${REPOSITORY_URL}/blob/main/LICENSE`,
+          dateModified: CONTENT_LAST_MODIFIED,
+          isPartOf: { "@id": `${baseUrl}/#website` },
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [[copy.home, `${baseUrl}/`], [copy.hubHeading, `${baseUrl}/${copy.code}/`], [ui.heading(level), canonical]]
+            .map(([label, item], index) => ({ "@type": "ListItem", position: index + 1, name: label, item })),
+        },
+      ],
+    },
+  });
+}
+
 function hubPage(baseUrl: string, locale: Locale) {
   const copy = localeConfig[locale];
   const canonicalPath = `/${copy.code}/`;
   const canonical = `${baseUrl}${canonicalPath}`;
   const topics = topicCatalog.all();
-  const levels = [...new Set(topics.map((topic) => topic.level))].sort();
   const filter = ["", ...levels].map((level) =>
     `<input type="radio" name="level" id="l-${level || "all"}"${level ? "" : " checked"} /><label for="l-${level || "all"}">${level || shared[locale].all}</label>`,
   ).join("");
@@ -607,6 +706,8 @@ function hubPage(baseUrl: string, locale: Locale) {
       <div class="page hub">
         <h2>${shared[locale].ask}</h2>
         ${starterBubbles(locale)}
+        <h2>${levelPageCopy[locale].byLevel}</h2>
+        ${levelBubbles(locale)}
         <h2>${shared[locale].allTopics}</h2>
         <fieldset class="levels"><legend>${shared[locale].level}</legend>${filter}</fieldset>
         <ul class="wall">${topicTiles(topics, locale)}</ul>
@@ -734,7 +835,7 @@ function homepagePage(baseUrl: string) {
     alternates: alternateLinks(baseUrl),
     schema: homepageSchema(baseUrl),
     stylesheet: "landing.css",
-    body: `${header("EN", "home-header")}${homepageContent(topicTiles(featuredTopics(), "EN"), starterBubbles("EN"), REPOSITORY_URL)}${footer("EN")}`,
+    body: `${header("EN", "home-header")}${homepageContent(topicTiles(featuredTopics(), "EN"), starterBubbles("EN"), levelBubbles("EN"), REPOSITORY_URL)}${footer("EN")}`,
   });
 }
 
@@ -796,6 +897,15 @@ function sitemap(baseUrl: string) {
         return `<url><loc>${baseUrl}${starterPath(locale, starter)}</loc><lastmod>${CONTENT_LAST_MODIFIED}</lastmod>${alternates}</url>`;
       }),
     ),
+    ...levels.flatMap((level) =>
+      locales.map((locale) => {
+        const alternates = alternateLinks(baseUrl, (code) => levelPath(code, level)).replaceAll(
+          '<link rel="alternate"',
+          '<xhtml:link rel="alternate"',
+        );
+        return `<url><loc>${baseUrl}${levelPath(locale, level)}</loc><lastmod>${CONTENT_LAST_MODIFIED}</lastmod>${alternates}</url>`;
+      }),
+    ),
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -839,6 +949,9 @@ export function seoStaticPages(baseUrlValue: string): Plugin {
             `${localeConfig[locale].code}/questions/${starter.id}/index.html`,
             starterPage(baseUrl, starter, locale),
           );
+        }
+        for (const level of levels) {
+          await writeOutput(`${levelPath(locale, level).slice(1)}index.html`, levelPage(baseUrl, level, locale));
         }
         for (const topic of topicCatalog.all()) {
           await writeOutput(
@@ -896,6 +1009,7 @@ export function seoStaticPages(baseUrlValue: string): Plugin {
           "LinguaFlow gives language teachers a searchable library of CEFR-level conversation material and two simple ways to share it: independent practice links and synchronized live rooms.",
           [
             ["Prepare a speaking activity", `Choose one of ${contentCounts.topics} real-life topics or an installed portable topic pack, set the support and target languages, and select a level from A1 to C1. Each core topic includes a central question, at least five follow-up prompts, vocabulary, timing, objectives, warm-up guidance, and difficulty adaptations. Lesson notes have a print layout and installed content remains available during low connectivity.`],
+            ["Plan by level", `Each level has a 30-minute lesson with a plan, tips and everything in the library that fits: ${levels.map((level) => `<a href="${levelPath("EN", level)}">${level} ${levelNames.EN[level]}</a>`).join(", ")}.`],
             ["Send self-paced conversation practice", "A practice link preserves the topic, language direction, and CEFR level without creating a shared learner record. Each student moves through the questions independently. This is useful for homework, tutoring preparation, language exchange, and groups working at different speeds."],
             ["Guide a synchronized classroom room", "Create a room, share its short code or invite link, and advance one question for everyone. Students join with a display name and do not need an account. Temporary connection loss falls back to periodic refresh, and rooms expire after eight hours. The teacher can end a room immediately."],
             ["Adapt and contribute", "The curriculum and application are open source under the MIT License. Teachers can review every prompt, propose clearer level calibration, improve translations, add culturally relevant topics, or deploy an independent copy for their community."],
@@ -921,7 +1035,7 @@ export function seoStaticPages(baseUrlValue: string): Plugin {
       );
       await writeOutput(
         "llms.txt",
-        `# LinguaFlow\n> Open-source, account-free conversation practice for English, Polish, and Japanese learners, teachers, and classrooms.\n\n## Main pages\n- [Public homepage](${baseUrl}/): Searchable project overview and curriculum directory.\n- [Interactive workspace](${baseUrl}/app/): Learner, teacher, and student workspace (not indexed).\n- [English conversation questions](${baseUrl}/en/): ${contentCounts.topics} CEFR-level topic resources in English.\n- [Polish conversation questions](${baseUrl}/pl/): ${contentCounts.topics} CEFR-level topic resources in Polish.\n- [Japanese conversation questions](${baseUrl}/ja/): ${contentCounts.topics} CEFR-level topic resources in Japanese.\n${starters.map((starter) => `- [${starter.name.EN}](${baseUrl}${starterPath("EN", starter)}): ${starter.questions.length} questions with example answers.\n`).join("")}- [Teacher guide](${baseUrl}/teachers/): Self-paced links and synchronized live rooms.\n- [About](${baseUrl}/about/): Project ownership, curriculum, review process, and license.\n- [Privacy](${baseUrl}/privacy/): Local storage and temporary-room data boundaries.\n- [Source code](${REPOSITORY_URL}): MIT-licensed implementation and authored curriculum.\n\n## Key facts\n- ${contentCounts.topics} conversation topics with ${contentCounts.topicQuestions} guided questions.\n- ${contentCounts.talkQuestions} open questions in ${starters.length} kinds (“What if…?”, “Would you rather…?”), with answer starters and example answers.\n- ${contentCounts.pairActivities} two-person activities with ${contentCounts.pairQuestions} questions and example answers.\n- English, Polish, and Japanese content and interface copy.\n- CEFR levels A1, A2, B1, B2, and C1.\n- No account, advertising SDK, analytics cookie, audio recording, or transcript collection in the default project.\n- Live rooms expire after eight hours and can be ended by the teacher.\n- Content last reviewed: ${CONTENT_LAST_MODIFIED}.\n`,
+        `# LinguaFlow\n> Open-source, account-free conversation practice for English, Polish, and Japanese learners, teachers, and classrooms.\n\n## Main pages\n- [Public homepage](${baseUrl}/): Searchable project overview and curriculum directory.\n- [Interactive workspace](${baseUrl}/app/): Learner, teacher, and student workspace (not indexed).\n- [English conversation questions](${baseUrl}/en/): ${contentCounts.topics} CEFR-level topic resources in English.\n- [Polish conversation questions](${baseUrl}/pl/): ${contentCounts.topics} CEFR-level topic resources in Polish.\n- [Japanese conversation questions](${baseUrl}/ja/): ${contentCounts.topics} CEFR-level topic resources in Japanese.\n${starters.map((starter) => `- [${starter.name.EN}](${baseUrl}${starterPath("EN", starter)}): ${starter.questions.length} questions with example answers.\n`).join("")}${levels.map((level) => `- [${level} speaking lesson](${baseUrl}${levelPath("EN", level)}): A 30-minute plan with the questions, activities and topics for this level.\n`).join("")}- [Teacher guide](${baseUrl}/teachers/): Self-paced links and synchronized live rooms.\n- [About](${baseUrl}/about/): Project ownership, curriculum, review process, and license.\n- [Privacy](${baseUrl}/privacy/): Local storage and temporary-room data boundaries.\n- [Source code](${REPOSITORY_URL}): MIT-licensed implementation and authored curriculum.\n\n## Key facts\n- ${contentCounts.topics} conversation topics with ${contentCounts.topicQuestions} guided questions.\n- ${contentCounts.talkQuestions} open questions in ${starters.length} kinds (“What if…?”, “Would you rather…?”), with answer starters and example answers.\n- ${contentCounts.pairActivities} two-person activities with ${contentCounts.pairQuestions} questions and example answers.\n- English, Polish, and Japanese content and interface copy.\n- CEFR levels A1, A2, B1, B2, and C1.\n- No account, advertising SDK, analytics cookie, audio recording, or transcript collection in the default project.\n- Live rooms expire after eight hours and can be ended by the teacher.\n- Content last reviewed: ${CONTENT_LAST_MODIFIED}.\n`,
       );
 
       const index = await readFile(builtIndexPath, "utf8");

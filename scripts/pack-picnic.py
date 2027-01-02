@@ -1,4 +1,4 @@
-"""Turn the Blender renders in .vite/picnic into the public WebP files.
+"""Turn the Blender renders in .vite/picnic into the public WebP and AVIF files.
 
     python scripts/pack-picnic.py            write public/images/picnic
     python scripts/pack-picnic.py --preview  write a composite to .vite/picnic
@@ -55,6 +55,12 @@ def strip(images, width, path):
     sheet.putalpha(alpha)
     clean = Image.composite(sheet, Image.new("RGBA", sheet.size), alpha.point(lambda v: 255 if v else 0))
     clean.save(path, quality=78, alpha_quality=60, method=6)
+    return clean
+
+
+def phone(image, name):
+    """Phones get AVIF, about a third smaller. The WebP stays for older browsers."""
+    image.save(OUT / f"{name}-small.avif", quality=45, speed=2)
 
 
 def pack():
@@ -63,14 +69,17 @@ def pack():
         image = load(name)
         for width, tag in ((WIDE, ""), (SMALL, "-small")):
             size = (width, round(width * image.height / image.width))
-            image.resize(size, Image.LANCZOS).save(OUT / f"{name}{tag}.webp", quality=82, alpha_quality=90, method=6)
+            sized = image.resize(size, Image.LANCZOS)
+            sized.save(OUT / f"{name}{tag}.webp", quality=82, alpha_quality=90, method=6)
+            if tag:
+                phone(sized, name)
     cast = frames()
     strip(cast, 760, OUT / "cast.webp")
-    strip(cast, 480, OUT / "cast-small.webp")
+    phone(strip(cast, 480, OUT / "cast-small.webp"), "cast")
     for path in sorted((SRC / "props").glob("*.png")):
         Image.open(path).convert("RGBA").resize((420, 420), Image.LANCZOS).save(
             OUT / f"prop-{path.stem}.webp", quality=84, alpha_quality=90, method=6)
-    for path in sorted(OUT.glob("*.webp")):
+    for path in sorted(OUT.glob("*.*")):
         print(f"{path.stat().st_size / 1024:7.1f} KiB  {Image.open(path).size}  {path.name}")
 
 

@@ -48,17 +48,23 @@ const topicPages = indexPages.filter((file) =>
 const questionPages = indexPages.filter((file) =>
   /[\\/](en|pl|ja)[\\/]questions[\\/][a-z-]+[\\/]index\.html$/.test(file),
 );
+const levelPages = indexPages.filter((file) =>
+  /[\\/](en|pl|ja)[\\/]levels[\\/][abc][12][\\/]index\.html$/.test(file),
+);
 const canonicals = new Set();
 const topicImagePaths = new Set();
 
-if (indexPages.length !== 179) {
-  failures.push(`Expected 179 HTML entry pages, found ${indexPages.length}.`);
+if (indexPages.length !== 203) {
+  failures.push(`Expected 203 HTML entry pages, found ${indexPages.length}.`);
 }
-if (indexablePages.length !== 178) {
-  failures.push(`Expected 178 indexable HTML pages, found ${indexablePages.length}.`);
+if (indexablePages.length !== 202) {
+  failures.push(`Expected 202 indexable HTML pages, found ${indexablePages.length}.`);
 }
-if (questionPages.length !== 27) {
-  failures.push(`Expected 27 localized question pages, found ${questionPages.length}.`);
+if (questionPages.length !== 36) {
+  failures.push(`Expected 36 localized question pages, found ${questionPages.length}.`);
+}
+if (levelPages.length !== 15) {
+  failures.push(`Expected 15 localized lesson pages, found ${levelPages.length}.`);
 }
 if (topicPages.length !== 144) {
   failures.push(`Expected 144 localized topic pages, found ${topicPages.length}.`);
@@ -153,7 +159,7 @@ if (!/<script[^>]+src="\/assets\/[^"]+\.js"/.test(workspace)) {
   failures.push("Interactive workspace is missing its application entry script.");
 }
 
-for (const file of [...topicPages, ...questionPages]) {
+for (const file of [...topicPages, ...questionPages, ...levelPages]) {
   const html = await readFile(file, "utf8");
   const name = relative(DIST_DIR, file);
   for (const code of ["en", "pl", "ja", "x-default"]) {
@@ -167,7 +173,7 @@ for (const file of [...topicPages, ...questionPages]) {
   if (!html.includes('"@type":"BreadcrumbList"')) {
     failures.push(`${name}: missing BreadcrumbList schema.`);
   }
-  if (questionPages.includes(file)) continue;
+  if (!topicPages.includes(file)) continue;
   if (!html.includes('"@type":"ImageObject"')) {
     failures.push(`${name}: missing ImageObject schema.`);
   }
@@ -193,8 +199,8 @@ if (topicImagePaths.size !== 48) {
 
 const sitemap = await readFile(join(DIST_DIR, "sitemap.xml"), "utf8");
 const sitemapUrls = sitemap.match(/<url>/g)?.length ?? 0;
-if (sitemapUrls !== 178) {
-  failures.push(`Sitemap contains ${sitemapUrls} URLs; expected 178.`);
+if (sitemapUrls !== 202) {
+  failures.push(`Sitemap contains ${sitemapUrls} URLs; expected 202.`);
 }
 if (
   sitemap.includes("<priority>") ||
@@ -235,6 +241,7 @@ console.log(
     `Noindexed app entries: ${indexPages.length - indexablePages.length}`,
     `Localized topic pages: ${topicPages.length}`,
     `Localized question pages: ${questionPages.length}`,
+    `Localized lesson pages: ${levelPages.length}`,
     `Topic illustration assets: ${topicImagePaths.size}`,
     `Sitemap URLs: ${sitemapUrls}`,
     `Unique canonicals: ${canonicals.size}`,

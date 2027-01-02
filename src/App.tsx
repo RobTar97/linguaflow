@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import {
   LearningWorkspaceProvider,
 } from "./workspace/LearningWorkspace";
@@ -7,10 +7,20 @@ import { TopicLibraryProvider } from "./packs/context";
 import { useTopicLibrary } from "./packs/libraryContext";
 import { AppHeader } from "./ui/AppHeader";
 import { ConnectivityStatus } from "./ui/ConnectivityStatus";
+import { loadDecks, startingGroup } from "./features/pairs/decks";
+import { loadStarters } from "./features/talk/questions";
 
-const ExploreExperience = lazy(() => import("./features/explore/ExploreExperience"));
-const TalkStudio = lazy(() => import("./features/talk/TalkStudio"));
-const PairStudio = lazy(() => import("./features/pairs/PairStudio"));
+const loadExplore = () => import("./features/explore/ExploreExperience");
+const ExploreExperience = lazy(loadExplore);
+// On a slow phone every round trip counts, so the questions travel together with their screen.
+const TalkStudio = lazy(() => {
+  void loadStarters().catch(() => undefined);
+  return import("./features/talk/TalkStudio");
+});
+const PairStudio = lazy(() => {
+  void loadDecks(startingGroup()).catch(() => undefined);
+  return import("./features/pairs/PairStudio");
+});
 const JoinRoom = lazy(() => import("./features/rooms/JoinRoom"));
 const RoomSession = lazy(() => import("./features/rooms/RoomSession"));
 const SetupFlow = lazy(() => import("./features/setup/SetupFlow"));
@@ -26,10 +36,18 @@ const loading = (
 );
 
 function WorkspaceRouter() {
-  const { ready } = useTopicLibrary();
+  const { ready, load } = useTopicLibrary();
   const { profile, route, activeRoom } = useLearningWorkspace();
+  const contributing = new URLSearchParams(window.location.search).has("contribute");
+  const needsTopics = contributing || !["setup", "talk", "pairs", "join"].includes(route);
 
-  if (new URLSearchParams(window.location.search).has("contribute")) {
+  useEffect(() => {
+    if (!needsTopics) return;
+    load();
+    if (route === "explore") void loadExplore();
+  }, [load, needsTopics, route]);
+
+  if (contributing) {
     return <ContributorPreview />;
   }
 

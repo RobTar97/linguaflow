@@ -686,5 +686,157 @@
         }
       ]
     ]
+  },
+  {
+    "id": "an-advert-for-silence",
+    "level": "B2",
+    "title": {
+      "EN": "An advert for silence",
+      "PL": "Reklama ciszy",
+      "JA": "静けさの広告"
+    },
+    "goal": {
+      "EN": "Sell ten minutes of silence. Write one slogan and draw the poster.",
+      "PL": "Sprzedajcie dziesięć minut ciszy. Wymyślcie hasło i narysujcie plakat.",
+      "JA": "十分間の静けさを売り出そう。短い宣伝文句を一つ考えて、ポスターを描こう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Who would pay for ten minutes of silence?",
+          "PL": "Kto zapłaci za dziesięć minut ciszy?",
+          "JA": "十分間の静けさに、お金を払うのはどんな人？"
+        },
+        {
+          "EN": "Parents of small children, and anyone who shares an office with a loud phone talker.",
+          "PL": "Rodzice małych dzieci i każdy, kto dzieli biuro z kimś, kto głośno rozmawia przez telefon.",
+          "JA": "小さい子どもを育てている人や、電話の声が大きい同僚がいる人かな。"
+        }
+      ],
+      [
+        {
+          "EN": "How can we show silence in a picture?",
+          "PL": "Jak pokazać ciszę na obrazku?",
+          "JA": "静けさを絵で見せるには、どうすればいい？"
+        },
+        {
+          "EN": "What about a busy street where every speech bubble is empty?",
+          "PL": "Może ruchliwa ulica, na której wszystkie dymki są puste?",
+          "JA": "にぎやかな通りで、ふきだしが全部空っぽというのはどう？"
+        }
+      ],
+      [
+        {
+          "EN": "What would a customer complain about?",
+          "PL": "Na co mógłby narzekać klient?",
+          "JA": "お客さんからは、どんな苦情が来そう？"
+        },
+        {
+          "EN": "That they could still hear themselves think. We could offer a refund.",
+          "PL": "Że nadal słyszy własne myśli. Możemy zaproponować zwrot pieniędzy.",
+          "JA": "「自分の考えごとがうるさかった」と言われそう。返金を受け付けようか。"
+        }
+      ],
+      [
+        {
+          "EN": "Should our slogan be funny or calm?",
+          "PL": "Hasło ma być śmieszne czy spokojne?",
+          "JA": "宣伝文句は、おもしろいのと落ち着いたのと、どちらがいい？"
+        },
+        {
+          "EN": "Calm at first, with a small joke at the end. “Silence. Now with even less.”",
+          "PL": "Najpierw spokojne, z małym żartem na końcu. „Cisza. Teraz jeszcze mniej”.",
+          "JA": "最初は落ち着いていて、最後に少し笑えるのがいいな。「静けさ。さらに音を減らしました。」"
+        }
+      ],
+      [
+        {
+          "EN": "How do we advertise it without making any noise?",
+          "PL": "Jak to reklamować, nie robiąc hałasu?",
+          "JA": "音を立てずに宣伝するには、どうしたらいい？"
+        },
+        {
+          "EN": "Let’s leave blank cards on train seats. People will want to know why they’re empty.",
+          "PL": "Zostawmy puste kartki na siedzeniach w pociągu. Ludzie zaczną się zastanawiać, dlaczego nic na nich nie ma.",
+          "JA": "電車の席に、何も書いていないカードを置こう。どうして白紙なのか、みんな知りたくなるよ。"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "an-object-from-our-time",
+    "level": "C1",
+    "title": {
+      "EN": "An object from our time",
+      "PL": "Przedmiot z naszych czasów",
+      "JA": "五百年後の展示品"
+    },
+    "goal": {
+      "EN": "You work in a museum five hundred years from now. Explain one everyday object, slightly wrong.",
+      "PL": "Pracujecie w muzeum za pięćset lat. Objaśnijcie jeden codzienny przedmiot, trochę błędnie.",
+      "JA": "今から五百年後の博物館で、身近な物を一つ、少しだけ間違えて説明しよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What did people in the twenty-first century use this umbrella for?",
+          "PL": "Do czego ludzie w dwudziestym pierwszym wieku używali tego parasola?",
+          "JA": "二十一世紀の人々は、この「かさ」を何に使っていたのでしょうか？"
+        },
+        {
+          "EN": "Scholars agree it was ceremonial. It was carried for days, rarely opened, and eventually left on a train as an offering.",
+          "PL": "Badacze są zgodni, że miał znaczenie rytualne. Noszono go całymi dniami, rzadko otwierano, a na koniec zostawiano w pociągu jako dar.",
+          "JA": "儀式の道具だったというのが定説です。何日も持ち歩き、めったに開かず、最後は供え物として電車に残しました。"
+        }
+      ],
+      [
+        {
+          "EN": "Isn’t it likelier that it kept off the rain?",
+          "PL": "Czy nie jest bardziej prawdopodobne, że chronił przed deszczem?",
+          "JA": "雨から身を守るためだったと考えるほうが自然ではありませんか？"
+        },
+        {
+          "EN": "A charming theory, but it hardly explains why so many were found broken after the first windy day of autumn.",
+          "PL": "To urocza teoria, ale nie tłumaczy, dlaczego tyle z nich znajdowano połamanych po pierwszym wietrznym dniu jesieni.",
+          "JA": "おもしろい説ですが、秋の最初の強風のあとに、これほど多くが壊れて見つかる理由を説明できません。"
+        }
+      ],
+      [
+        {
+          "EN": "What does it tell us about how they lived together?",
+          "PL": "Co nam mówi o tym, jak ludzie żyli ze sobą?",
+          "JA": "当時の人間関係について、ここから何が分かりますか？"
+        },
+        {
+          "EN": "That sharing one was a serious step. Two people under a single umbrella were considered practically engaged.",
+          "PL": "Że dzielenie się nim było poważnym krokiem. Dwoje ludzi pod jednym parasolem uważano prawie za narzeczonych.",
+          "JA": "一本を分け合うのは、大きな決断でした。同じかさに入った二人は、婚約したも同然と見なされたのです。"
+        }
+      ],
+      [
+        {
+          "EN": "Which detail are you least sure about?",
+          "PL": "Który szczegół budzi największe wątpliwości?",
+          "JA": "一番自信のない部分はどこですか？"
+        },
+        {
+          "EN": "The curved handle. Some colleagues insist it was for hanging the object up, which strikes me as far too sensible.",
+          "PL": "Zakrzywiona rączka. Niektórzy twierdzą, że służyła do wieszania, co wydaje mi się o wiele za rozsądne.",
+          "JA": "曲がった持ち手です。掛けるためだと言う同僚もいますが、それではあまりにも合理的すぎます。"
+        }
+      ],
+      [
+        {
+          "EN": "What will people misunderstand about us from the things we leave behind?",
+          "PL": "Co ludzie źle o nas zrozumieją na podstawie rzeczy, które zostawimy?",
+          "JA": "私たちが残す物から、未来の人は何を誤解すると思いますか？"
+        },
+        {
+          "EN": "They’ll find thousands of chargers and conclude that we worshipped electricity. They won’t be entirely wrong.",
+          "PL": "Znajdą tysiące ładowarek i uznają, że czciliśmy elektryczność. Nie będą się całkiem mylić.",
+          "JA": "大量の充電器を見て、電気を信仰していたと考えるでしょう。完全な間違いとも言えませんね。"
+        }
+      ]
+    ]
   }
 ]

@@ -40,6 +40,19 @@
 .use ul li { padding: 12px 16px; border-radius: 16px; background: var(--mint-soft); color: var(--mint-ink); font-weight: 600; }
 .use p { margin: 10px 0 0; color: var(--ink-2); }
 .content .bubbles { margin-top: 28px; }
+.plan li { display: grid; grid-template-columns: 4em 1fr; }
+.plan b { line-height: 1.9; }
+/* Lesson pages: the questions in columns by kind, then the activities. */
+.kinds { margin-top: 28px; columns: 2; column-gap: clamp(32px, 6vw, 88px); }
+.kinds div { padding-bottom: 32px; break-inside: avoid; }
+.kinds h3 { margin: 0; font-size: var(--text-lg); }
+.kinds h3 a { display: inline-flex; min-height: 44px; align-items: center; color: var(--brand); }
+.kinds ul { margin: 0; padding: 0; list-style: none; }
+.kinds li { padding: 8px 0; font-size: 1.0625rem; line-height: 1.4; }
+.decks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; margin: 28px 0 0; padding: 0; list-style: none; }
+.decks a { display: grid; gap: 6px; height: 100%; align-content: start; padding: 20px; border-radius: 16px; background: var(--brand-soft); color: var(--ink); text-decoration: none; }
+.decks strong { font-size: var(--text-lg); line-height: 1.2; }
+.decks :is(small, span) { color: var(--ink-2); font-size: var(--text-sm); line-height: 1.45; }
 .use h2 { font-size: var(--text-lg); line-height: 1.25; }
 .use ol { margin: 14px 0 0; padding-left: 1.2em; color: var(--ink-2); }
 .use li + li { margin-top: 10px; }
@@ -107,6 +120,7 @@
   .cta-bar .button { width: 100%; min-height: 56px; box-shadow: 0 10px 30px rgb(14 26 61 / .3); }
   .with-cta :is(.band .button, .again) { display: none; }
   .samples p { font-size: 1.05rem; }
+  .kinds { columns: 1; }
   .vocab th:last-child, .vocab td:last-child { display: none; }
   .hub h2 { margin-top: 44px; }
   .levels legend { float: none; width: 100%; line-height: 1.4; }

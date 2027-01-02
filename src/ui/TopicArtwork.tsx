@@ -1,9 +1,15 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, SyntheticEvent } from "react";
 import type { Category, Locale, Topic } from "../domain/types";
 import { categoryTint, tints } from "./categoryTint";
 
 function tint(category: Category) {
   return { "--tint": categoryTint(category) } as CSSProperties;
+}
+
+/** Offline, a picture nobody has seen yet leaves its flat color instead of a broken icon. */
+function keepTint({ currentTarget }: SyntheticEvent<HTMLImageElement>) {
+  currentTarget.onerror = null;
+  currentTarget.src = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 }
 
 export function TopicArtwork({ topic, locale, large = false }: { topic: Topic; locale: Locale; large?: boolean }) {
@@ -19,6 +25,7 @@ export function TopicArtwork({ topic, locale, large = false }: { topic: Topic; l
       style={tint(topic.category)}
       loading="lazy"
       decoding="async"
+      onError={keepTint}
     />
   );
 }
@@ -33,6 +40,7 @@ export function CategoryArtwork({ category }: { category: Category }) {
       style={tint(category)}
       loading="lazy"
       decoding="async"
+      onError={keepTint}
     />
   );
 }

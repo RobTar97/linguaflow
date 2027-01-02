@@ -1,5 +1,523 @@
 [
   {
+    "id": "like",
+    "tint": 5,
+    "name": {
+      "EN": "Do you like…?",
+      "PL": "Czy lubisz…?",
+      "JA": "〜は好きですか？"
+    },
+    "hint": {
+      "EN": "Say yes or no, then one more thing.",
+      "PL": "Powiedz „tak” albo „nie” i dodaj jedną rzecz.",
+      "JA": "「はい」か「いいえ」のあとに、もう一つ言いましょう。"
+    },
+    "stem": {
+      "EN": "Do you like",
+      "PL": "lubisz",
+      "JA": "好きですか"
+    },
+    "frames": {
+      "EN": [
+        "Yes, I do. I like …",
+        "No, not really. I prefer …",
+        "It’s OK, but …"
+      ],
+      "PL": [
+        "Tak, bardzo. Lubię…",
+        "Nie za bardzo. Wolę…",
+        "Może być, ale…"
+      ],
+      "JA": [
+        "はい、好きです。特に…",
+        "いいえ、あまり。…のほうが好きです。",
+        "まあまあです。でも、…"
+      ]
+    },
+    "questions": [
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "Do you like tea?",
+          "PL": "Czy lubisz herbatę?",
+          "JA": "お茶は好きですか？"
+        },
+        "answer": {
+          "EN": "Yes, with milk.",
+          "PL": "Tak, z mlekiem.",
+          "JA": "はい、好きです。毎日飲みます。"
+        }
+      },
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "Do you like dogs?",
+          "PL": "Czy lubisz psy?",
+          "JA": "犬は好きですか？"
+        },
+        "answer": {
+          "EN": "Yes, I do. I have a small dog.",
+          "PL": "Tak. Mam małego psa.",
+          "JA": "はい。小さい犬がいます。"
+        }
+      },
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "Do you like your town?",
+          "PL": "Czy lubisz swoje miasto?",
+          "JA": "今住んでいる町は好きですか？"
+        },
+        "answer": {
+          "EN": "Yes. It’s small and quiet.",
+          "PL": "Tak. Jest małe i spokojne.",
+          "JA": "はい。小さくて、静かな町です。"
+        }
+      },
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "Do you like spicy food?",
+          "PL": "Czy lubisz ostre jedzenie?",
+          "JA": "からい食べ物は好きですか？"
+        },
+        "answer": {
+          "EN": "No, not really. I like sweet food.",
+          "PL": "Nie za bardzo. Wolę słodkie.",
+          "JA": "いいえ、あまり好きじゃないです。甘い物が好きです。"
+        }
+      },
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "Do you like mornings?",
+          "PL": "Czy lubisz poranki?",
+          "JA": "朝は好きですか？"
+        },
+        "answer": {
+          "EN": "No. I’m always tired.",
+          "PL": "Nie. Rano zawsze chce mi się spać.",
+          "JA": "いいえ。いつも眠いです。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "Do you like cooking for other people?",
+          "PL": "Czy lubisz gotować dla innych?",
+          "JA": "だれかのために料理をするのは好きですか？"
+        },
+        "answer": {
+          "EN": "Yes, but only for two or three people.",
+          "PL": "Tak, ale tylko dla dwóch, trzech osób.",
+          "JA": "はい。でも、人数が少ないときだけです。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "Do you like shopping for clothes?",
+          "PL": "Czy lubisz kupować ubrania?",
+          "JA": "服を買いに行くのは好きですか？"
+        },
+        "answer": {
+          "EN": "Not really. I buy the same shirt every year.",
+          "PL": "Nie bardzo. Co roku kupuję taką samą koszulę.",
+          "JA": "あまり好きじゃないです。毎年、同じシャツを買います。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "Do you like big parties?",
+          "PL": "Czy lubisz duże imprezy?",
+          "JA": "大きなパーティーは好きですか？"
+        },
+        "answer": {
+          "EN": "I like the first hour. Then I want to go home.",
+          "PL": "Lubię pierwszą godzinę. Potem chcę do domu.",
+          "JA": "最初の一時間は好きです。そのあとは帰りたくなります。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "Do you like surprises?",
+          "PL": "Czy lubisz niespodzianki?",
+          "JA": "サプライズは好きですか？"
+        },
+        "answer": {
+          "EN": "Only small ones. I need time to get ready for big changes.",
+          "PL": "Tylko małe. Na duże zmiany potrzebuję czasu.",
+          "JA": "小さいものなら好きです。大きな変化には準備の時間が必要です。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "Do you like working in a team?",
+          "PL": "Czy lubisz pracować w zespole?",
+          "JA": "チームで働くのは好きですか？"
+        },
+        "answer": {
+          "EN": "Yes, if everyone knows what they’re responsible for.",
+          "PL": "Tak, jeśli każdy wie, za co odpowiada.",
+          "JA": "はい、それぞれの担当が決まっていれば好きです。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "Do you like talking on the phone?",
+          "PL": "Czy lubisz rozmawiać przez telefon?",
+          "JA": "電話で話すのは好きですか？"
+        },
+        "answer": {
+          "EN": "With friends, yes. With strangers I prefer to write.",
+          "PL": "Ze znajomymi tak. Do obcych wolę pisać.",
+          "JA": "友だちとなら好きです。知らない人には、文字で連絡したいです。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "Do you like being the person who makes the decision?",
+          "PL": "Czy lubisz być osobą, która podejmuje decyzję?",
+          "JA": "自分が決める立場になるのは好きですか？"
+        },
+        "answer": {
+          "EN": "I like it until people start disagreeing.",
+          "PL": "Lubię, dopóki inni nie zaczynają się sprzeciwiać.",
+          "JA": "みんなの意見が分かれるまでは好きです。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "Do you like reading reviews before you choose a film?",
+          "PL": "Czy lubisz czytać recenzje, zanim wybierzesz film?",
+          "JA": "映画を選ぶ前に、感想や評価を読むのは好きですか？"
+        },
+        "answer": {
+          "EN": "No, they shape what I notice. I read them afterwards.",
+          "PL": "Nie, bo potem zwracam uwagę na to samo co recenzent. Czytam je po seansie.",
+          "JA": "いいえ、見方が決まってしまうからです。見たあとで読みます。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "Do you like it when friends give you honest advice?",
+          "PL": "Czy lubisz, kiedy znajomi szczerze ci doradzają?",
+          "JA": "友だちから正直な助言をもらうのは好きですか？"
+        },
+        "answer": {
+          "EN": "Yes, as long as I asked for it.",
+          "PL": "Tak, o ile proszę ich o radę.",
+          "JA": "はい。自分から相談したときなら、ありがたいです。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "Do you like being proved wrong?",
+          "PL": "Czy lubisz, kiedy ktoś udowodni ci błąd?",
+          "JA": "自分の間違いを証明されるのは好きですか？"
+        },
+        "answer": {
+          "EN": "In theory, yes. In practice I need about five minutes to be gracious about it.",
+          "PL": "W teorii tak. W praktyce potrzebuję z pięciu minut, żeby przyjąć to z klasą.",
+          "JA": "理屈では好きです。実際は、素直に認めるまで五分くらいかかります。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "Do you like the person you are at work?",
+          "PL": "Czy lubisz siebie w pracy?",
+          "JA": "仕事をしているときの自分は好きですか？"
+        },
+        "answer": {
+          "EN": "More than I used to. I’ve stopped performing confidence I don’t feel.",
+          "PL": "Bardziej niż kiedyś. Nie udaję już pewności siebie, której nie czuję.",
+          "JA": "前よりは好きです。自信があるふりをするのをやめたので。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "Do you like art that needs an explanation?",
+          "PL": "Czy lubisz sztukę, która wymaga objaśnień?",
+          "JA": "説明がないと分からない芸術は好きですか？"
+        },
+        "answer": {
+          "EN": "Occasionally. But if the label is more interesting than the work, something’s gone wrong.",
+          "PL": "Czasami. Ale jeśli opis jest ciekawszy od dzieła, coś poszło nie tak.",
+          "JA": "ときどき好きです。でも、作品より説明のほうがおもしろいなら、何かがおかしいと思います。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "can",
+    "tint": 1,
+    "name": {
+      "EN": "Can you…?",
+      "PL": "Czy umiesz…?",
+      "JA": "〜ができますか？"
+    },
+    "hint": {
+      "EN": "Say how well. Then ask your partner.",
+      "PL": "Powiedz, jak dobrze. Potem zapytaj drugą osobę.",
+      "JA": "どのくらいできるかも言って、相手にも聞きましょう。"
+    },
+    "stem": {
+      "EN": "Can you",
+      "PL": "umiesz",
+      "JA": "できますか"
+    },
+    "frames": {
+      "EN": [
+        "Yes, I can. I usually …",
+        "A little, but …",
+        "No, but I want to learn."
+      ],
+      "PL": [
+        "Tak, umiem. Zwykle…",
+        "Trochę, ale…",
+        "Nie, ale chcę się nauczyć."
+      ],
+      "JA": [
+        "はい、できます。よく…",
+        "少しできますが、…",
+        "いいえ、でも習いたいです。"
+      ]
+    },
+    "questions": [
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "Can you swim?",
+          "PL": "Czy umiesz pływać?",
+          "JA": "泳ぐことができますか？"
+        },
+        "answer": {
+          "EN": "Yes, but not very fast.",
+          "PL": "Tak, ale niezbyt szybko.",
+          "JA": "はい。でも、速くないです。"
+        }
+      },
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "Can you cook rice?",
+          "PL": "Czy umiesz ugotować ryż?",
+          "JA": "ご飯をたくことができますか？"
+        },
+        "answer": {
+          "EN": "Yes. I cook it every day.",
+          "PL": "Tak. Gotuję go codziennie.",
+          "JA": "はい。毎日たきます。"
+        }
+      },
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "Can you ride a bike?",
+          "PL": "Czy umiesz jeździć na rowerze?",
+          "JA": "自転車に乗ることができますか？"
+        },
+        "answer": {
+          "EN": "Yes. I ride to work.",
+          "PL": "Tak. Jeżdżę nim do pracy.",
+          "JA": "はい。自転車で仕事に行きます。"
+        }
+      },
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "Can you play an instrument?",
+          "PL": "Czy umiesz grać na jakimś instrumencie?",
+          "JA": "楽器をひくことができますか？"
+        },
+        "answer": {
+          "EN": "No, but my sister can play the piano.",
+          "PL": "Nie, ale moja siostra gra na pianinie.",
+          "JA": "いいえ。でも、姉はピアノがひけます。"
+        }
+      },
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "Can you draw a cat?",
+          "PL": "Czy umiesz narysować kota?",
+          "JA": "猫の絵をかくことができますか？"
+        },
+        "answer": {
+          "EN": "Yes, but it looks like a potato.",
+          "PL": "Tak, ale wygląda jak ziemniak.",
+          "JA": "はい。でも、じゃがいもみたいです。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "Can you count to ten in three languages?",
+          "PL": "Czy umiesz policzyć do dziesięciu w trzech językach?",
+          "JA": "三つの言葉で十まで数えることができますか？"
+        },
+        "answer": {
+          "EN": "Almost. I forget some numbers in Spanish.",
+          "PL": "Prawie. Po hiszpańsku zapominam niektórych liczb.",
+          "JA": "だいたいできます。スペイン語だけ、少し忘れました。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "Can you fix a broken chair?",
+          "PL": "Czy umiesz naprawić zepsute krzesło?",
+          "JA": "こわれたいすを直すことができますか？"
+        },
+        "answer": {
+          "EN": "I can try, but don’t sit on it.",
+          "PL": "Mogę spróbować, ale lepiej na nim nie siadać.",
+          "JA": "やってみます。でも、すわらないでください。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "Can you fall asleep anywhere?",
+          "PL": "Czy umiesz zasnąć wszędzie?",
+          "JA": "どこでも寝ることができますか？"
+        },
+        "answer": {
+          "EN": "On trains, yes. At home it takes an hour.",
+          "PL": "W pociągu tak. W domu trwa to godzinę.",
+          "JA": "電車なら寝られます。家では一時間かかります。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "Can you say no to your boss?",
+          "PL": "Czy umiesz powiedzieć szefowi „nie”?",
+          "JA": "上司に断ることができますか？"
+        },
+        "answer": {
+          "EN": "Yes, if I offer another solution.",
+          "PL": "Tak, jeśli zaproponuję inne rozwiązanie.",
+          "JA": "はい。ほかの方法も一緒に伝えれば言えます。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "Can you remember phone numbers without your phone?",
+          "PL": "Czy umiesz z pamięci podać jakiś numer telefonu?",
+          "JA": "スマホを見ないで、電話番号を言うことができますか？"
+        },
+        "answer": {
+          "EN": "Only two: my own and my parents’ old one.",
+          "PL": "Tylko dwa: mój i stary numer rodziców.",
+          "JA": "二つだけです。自分のと、両親の昔の番号です。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "Can you work with music on?",
+          "PL": "Czy umiesz pracować przy muzyce?",
+          "JA": "音楽を聞きながら仕事ができますか？"
+        },
+        "answer": {
+          "EN": "Yes, but only without words. Otherwise I start singing.",
+          "PL": "Tak, ale tylko bez słów. Inaczej zaczynam śpiewać.",
+          "JA": "歌のない曲ならできます。歌があると、一緒に歌ってしまうので。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "Can you disagree with a friend without raising your voice?",
+          "PL": "Czy umiesz nie zgodzić się z przyjacielem bez podnoszenia głosu?",
+          "JA": "大きな声を出さずに、友だちに反対意見を言うことができますか？"
+        },
+        "answer": {
+          "EN": "Usually. It helps to repeat their point before I make mine.",
+          "PL": "Zwykle tak. Pomaga powtórzyć najpierw, co ta osoba powiedziała.",
+          "JA": "たいていできます。先に相手の意見を繰り返すと、落ち着いて話せます。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "Can you explain your job to a child?",
+          "PL": "Czy umiesz wyjaśnić dziecku, na czym polega twoja praca?",
+          "JA": "自分の仕事を子どもに説明することができますか？"
+        },
+        "answer": {
+          "EN": "Barely. I usually say that I answer emails for money.",
+          "PL": "Ledwo. Zwykle mówię, że odpisuję na maile za pieniądze.",
+          "JA": "なんとかできます。「メールに返事をしてお金をもらう仕事」と言っています。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "Can you leave a job unfinished and still relax?",
+          "PL": "Czy umiesz odpoczywać, kiedy coś jest niedokończone?",
+          "JA": "やりかけの仕事があっても、ゆっくり休むことができますか？"
+        },
+        "answer": {
+          "EN": "Only if I write down what to do next.",
+          "PL": "Tylko wtedy, gdy zapiszę, co robić dalej.",
+          "JA": "次にすることを書いておけば、休めます。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "Can you tell when someone is being polite rather than honest?",
+          "PL": "Czy umiesz rozpoznać, kiedy ktoś jest raczej uprzejmy niż szczery?",
+          "JA": "相手が本音ではなく、気をつかって言っているのだと見分けることができますか？"
+        },
+        "answer": {
+          "EN": "Often. The giveaway is praise that’s oddly vague.",
+          "PL": "Często. Zdradzają to pochwały, które są dziwnie ogólne.",
+          "JA": "だいたい分かります。ほめ方が妙にあいまいなときは、たいていそうです。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "Can you hold two opposing ideas without picking a side?",
+          "PL": "Czy umiesz rozważać dwa sprzeczne poglądy, nie wybierając od razu strony?",
+          "JA": "対立する二つの考えを、どちらかに決めないまま受け止めることができますか？"
+        },
+        "answer": {
+          "EN": "For a while, though people tend to read it as indecision.",
+          "PL": "Przez jakiś czas, choć inni biorą to zwykle za brak zdecydowania.",
+          "JA": "しばらくはできます。ただ、優柔不断だと思われがちです。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "Can you describe a taste without comparing it to another food?",
+          "PL": "Czy umiesz opisać smak bez porównywania go do innego jedzenia?",
+          "JA": "ほかの食べ物にたとえずに、味を言葉で説明することができますか？"
+        },
+        "answer": {
+          "EN": "I can describe the texture. The taste itself slips away the moment I name it.",
+          "PL": "Umiem opisać konsystencję. Sam smak umyka, kiedy tylko próbuję go nazwać.",
+          "JA": "食感なら説明できます。味そのものは、言葉にしたとたんに逃げてしまいます。"
+        }
+      }
+    ]
+  },
+  {
     "id": "favourite",
     "tint": 1,
     "name": {
@@ -190,6 +708,58 @@
           "PL": "Tę o wujku, który na własny ślub pojechał złym pociągiem.",
           "JA": "おじが自分の結婚式の日に、電車を間違えた話です。"
         }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "What’s your favourite argument to have with friends?",
+          "PL": "Jaki temat do sporów ze znajomymi lubisz najbardziej?",
+          "JA": "友だちと言い合いになる話題で、一番好きなのは何ですか？"
+        },
+        "answer": {
+          "EN": "Which film ruined its own book. Nobody ever wins.",
+          "PL": "Który film zepsuł książkę. Nikt nigdy nie wygrywa.",
+          "JA": "どの映画が原作をだめにしたか、です。いつも決着がつきません。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "What’s your favourite example of a rule nobody follows?",
+          "PL": "Jaki przykład przepisu, którego nikt nie przestrzega, lubisz najbardziej?",
+          "JA": "だれも守っていない決まりの例で、一番好きなのは何ですか？"
+        },
+        "answer": {
+          "EN": "The sign in our office that says meetings end on time.",
+          "PL": "Tabliczka w naszym biurze: „Zebrania kończą się punktualnie”.",
+          "JA": "「会議は時間どおりに終わること」という、会社のはり紙です。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "What’s your favourite idea that you can’t fully defend?",
+          "PL": "Który swój pogląd lubisz najbardziej, choć nie umiesz go do końca obronić?",
+          "JA": "うまく説明できないけれど、一番好きな考え方は何ですか？"
+        },
+        "answer": {
+          "EN": "That a messy desk means a busy mind. The evidence is mostly my desk.",
+          "PL": "Że bałagan na biurku oznacza twórczy umysł. Głównym dowodem jest moje biurko.",
+          "JA": "机が散らかっている人ほど、頭がよく動くという考えです。証拠は自分の机だけですが。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "What’s your favourite word that doesn’t translate well?",
+          "PL": "Które słowo, trudne do przetłumaczenia, lubisz najbardziej?",
+          "JA": "ほかの言葉にうまく訳せない単語で、一番好きなのは何ですか？"
+        },
+        "answer": {
+          "EN": "The Polish “kombinować”. It’s somewhere between improvising and cheating.",
+          "PL": "„Kombinować”. To coś pomiędzy improwizacją a oszukiwaniem.",
+          "JA": "「もったいない」です。「無駄」だけでは、惜しい気持ちが伝わりません。"
+        }
       }
     ]
   },
@@ -373,6 +943,19 @@
         }
       },
       {
+        "level": "B1",
+        "ask": {
+          "EN": "How often do you make plans and then cancel them?",
+          "PL": "Jak często umawiasz się, a potem odwołujesz spotkanie?",
+          "JA": "約束をしたあとで断ることは、どのくらいありますか？"
+        },
+        "answer": {
+          "EN": "Not often, but I always feel guilty about it.",
+          "PL": "Rzadko, ale zawsze mam wyrzuty sumienia.",
+          "JA": "あまりありませんが、断ると申し訳ない気持ちになります。"
+        }
+      },
+      {
         "level": "B2",
         "ask": {
           "EN": "How often do you stop and question your own habits?",
@@ -383,6 +966,71 @@
           "EN": "Usually in January. By March I’m back to the old ones.",
           "PL": "Zwykle w styczniu. W marcu wracam do starych.",
           "JA": "たいてい一月です。三月には元に戻っています。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "How often do you change your opinion after reading something?",
+          "PL": "Jak często zmieniasz zdanie po przeczytaniu czegoś?",
+          "JA": "何かを読んで意見が変わることは、どのくらいありますか？"
+        },
+        "answer": {
+          "EN": "Less often than I’d like to admit.",
+          "PL": "Rzadziej, niż chcę przyznać.",
+          "JA": "正直に言うと、思っているより少ないです。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "How often do you compare yourself with other people?",
+          "PL": "Jak często porównujesz się z innymi?",
+          "JA": "自分をほかの人と比べることは、どのくらいありますか？"
+        },
+        "answer": {
+          "EN": "Mostly when I’m tired and scrolling on my phone.",
+          "PL": "Głównie wtedy, gdy ze zmęczenia przeglądam telefon.",
+          "JA": "疲れて、なんとなくスマホを見ているときによくあります。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "How often do you agree with someone just to end the conversation?",
+          "PL": "Jak często przyznajesz komuś rację tylko po to, żeby zakończyć rozmowę?",
+          "JA": "話を終わらせるためだけに相手に同意することは、どのくらいありますか？"
+        },
+        "answer": {
+          "EN": "More than I should. It saves an hour and costs a little self-respect.",
+          "PL": "Częściej, niż wypada. Oszczędzam godzinę, a tracę trochę szacunku do siebie.",
+          "JA": "よくあります。一時間は節約できますが、少し自分がいやになります。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "How often do you reconsider a belief you grew up with?",
+          "PL": "Jak często podważasz przekonania wyniesione z domu?",
+          "JA": "育った環境で身についた考えを疑うことは、どのくらいありますか？"
+        },
+        "answer": {
+          "EN": "Whenever I hear myself quoting my parents.",
+          "PL": "Zawsze, gdy słyszę, że mówię słowami rodziców.",
+          "JA": "気がつくと親と同じことを言っている、そんなときに疑います。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "How often do you say “it’s fine” when it isn’t?",
+          "PL": "Jak często mówisz „w porządku”, kiedy wcale tak nie jest?",
+          "JA": "本当は困っているのに「大丈夫」と言うことは、どのくらいありますか？"
+        },
+        "answer": {
+          "EN": "Daily. It’s less a lie than a request not to be asked.",
+          "PL": "Codziennie. To nie tyle kłamstwo, ile prośba, żeby nie pytać.",
+          "JA": "毎日です。うそというより、聞かないでほしいという合図です。"
         }
       }
     ]
@@ -447,6 +1095,19 @@
           "EN": "Breakfast, in the sun.",
           "PL": "Śniadanie, w słońcu.",
           "JA": "朝ごはんです。明るい所で食べたいです。"
+        }
+      },
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "Would you rather drink tea or coffee now?",
+          "PL": "Wolisz teraz wypić herbatę czy kawę?",
+          "JA": "お茶とコーヒー、今飲むならどちらがいいですか？"
+        },
+        "answer": {
+          "EN": "Coffee, please.",
+          "PL": "Kawę, poproszę.",
+          "JA": "コーヒーがいいです。"
         }
       },
       {
@@ -567,6 +1228,19 @@
         }
       },
       {
+        "level": "B2",
+        "ask": {
+          "EN": "Would you rather be underestimated or overestimated?",
+          "PL": "Wolisz, żeby cię nie doceniano czy żeby cię przeceniano?",
+          "JA": "実力より低く見られるのと、高く見られるのと、どちらがいいですか？"
+        },
+        "answer": {
+          "EN": "Underestimated. It’s easier to surprise people than to keep up.",
+          "PL": "Żeby mnie nie doceniano. Łatwiej zaskoczyć, niż sprostać.",
+          "JA": "低く見られるほうです。期待にこたえ続けるより、驚かせるほうが楽です。"
+        }
+      },
+      {
         "level": "C1",
         "ask": {
           "EN": "Would you rather see the past or the future for one day?",
@@ -577,6 +1251,32 @@
           "EN": "The past. Seeing the future might cost me my curiosity.",
           "PL": "Przeszłość. Przyszłość mogłaby odebrać mi ciekawość.",
           "JA": "過去です。未来を見たら、好奇心がなくなりそうですから。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "Would you rather be understood or be admired?",
+          "PL": "Wolisz, żeby ludzie cię rozumieli czy podziwiali?",
+          "JA": "理解されるのと、感心されるのと、どちらがいいですか？"
+        },
+        "answer": {
+          "EN": "Understood. Admiration tends to keep people at a distance.",
+          "PL": "Żeby rozumieli. Podziw trzyma ludzi na dystans.",
+          "JA": "理解されるほうです。感心されると、かえって距離ができますから。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "Would you rather live in a fair society or a free one?",
+          "PL": "Wolisz żyć w społeczeństwie sprawiedliwym czy wolnym?",
+          "JA": "公平な社会と自由な社会、暮らすならどちらがいいですか？"
+        },
+        "answer": {
+          "EN": "I’m not convinced you can keep one for long without the other.",
+          "PL": "Nie wiem, czy na dłuższą metę jedno przetrwa bez drugiego.",
+          "JA": "片方だけでは長く続かない気がするので、簡単には選べません。"
         }
       }
     ]
@@ -618,7 +1318,7 @@
     },
     "questions": [
       {
-        "level": "A1",
+        "level": "A2",
         "ask": {
           "EN": "Have you ever been to the sea in winter?",
           "PL": "Czy zdarzyło ci się być nad morzem zimą?",
@@ -761,6 +1461,19 @@
         }
       },
       {
+        "level": "B2",
+        "ask": {
+          "EN": "Have you ever stood up for someone you didn’t like?",
+          "PL": "Czy zdarzyło ci się stanąć w obronie kogoś, kogo nie lubisz?",
+          "JA": "好きではない人をかばったことがありますか？"
+        },
+        "answer": {
+          "EN": "Yes, at school. He was annoying, but the teacher was unfair.",
+          "PL": "Tak, w szkole. Ten kolega był irytujący, ale nauczyciel był niesprawiedliwy.",
+          "JA": "はい、学校で。苦手な人でしたが、先生の言い方が不公平だったので。"
+        }
+      },
+      {
         "level": "C1",
         "ask": {
           "EN": "Have you ever held an opinion that embarrasses you now?",
@@ -771,6 +1484,32 @@
           "EN": "Yes. I used to think that asking for help was a weakness.",
           "PL": "Tak. Proszenie o pomoc wydawało mi się kiedyś słabością.",
           "JA": "はい。人に助けを求めるのは弱いことだと思っていました。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "Have you ever won an argument and wished you hadn’t?",
+          "PL": "Czy zdarzyło ci się wygrać spór i tego żałować?",
+          "JA": "言い争いに勝って、後悔したことがありますか？"
+        },
+        "answer": {
+          "EN": "Yes. I was right about the money and wrong about the friendship.",
+          "PL": "Tak. Co do pieniędzy racja była po mojej stronie, co do przyjaźni już nie.",
+          "JA": "はい。お金の話では正しかったのですが、友だちを一人失いました。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "Have you ever felt like an outsider in a place you know well?",
+          "PL": "Czy zdarzyło ci się poczuć obco w dobrze znanym miejscu?",
+          "JA": "よく知っている場所で、よそ者のように感じたことがありますか？"
+        },
+        "answer": {
+          "EN": "Yes, back in my home town. Everyone remembered a version of me that no longer exists.",
+          "PL": "Tak, w rodzinnym mieście. Wszyscy pamiętali kogoś, kim już nie jestem.",
+          "JA": "はい、地元に帰ったときです。みんなが覚えていたのは、もういない昔の自分でした。"
         }
       }
     ]
@@ -822,6 +1561,32 @@
           "EN": "On Sunday. It was my sister’s birthday.",
           "PL": "W niedzielę. Moja siostra miała urodziny.",
           "JA": "日曜日です。妹の誕生日でした。"
+        }
+      },
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "When did you last see rain?",
+          "PL": "Kiedy ostatnio padał u ciebie deszcz?",
+          "JA": "最後に雨が降ったのはいつですか？"
+        },
+        "answer": {
+          "EN": "Yesterday evening.",
+          "PL": "Wczoraj wieczorem.",
+          "JA": "昨日の夜です。"
+        }
+      },
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "When did you last have friends at home?",
+          "PL": "Kiedy ostatnio odwiedzili cię znajomi?",
+          "JA": "最後に友だちが家に来たのはいつですか？"
+        },
+        "answer": {
+          "EN": "On Friday. We ate pizza.",
+          "PL": "W piątek. Była pizza.",
+          "JA": "金曜日です。ピザを食べました。"
         }
       },
       {
@@ -955,6 +1720,19 @@
         }
       },
       {
+        "level": "B2",
+        "ask": {
+          "EN": "When did you last ask for feedback and actually use it?",
+          "PL": "Kiedy ostatnio czyjaś uwaga naprawdę coś u ciebie zmieniła?",
+          "JA": "最後に人の意見を聞いて、実際に何かを変えたのはいつですか？"
+        },
+        "answer": {
+          "EN": "In spring. A friend said my stories were too long, so now I start with the ending.",
+          "PL": "Wiosną. Ktoś powiedział, że moje historie są za długie, więc teraz zaczynam od końca.",
+          "JA": "春です。話が長いと言われたので、結論から話すようにしました。"
+        }
+      },
+      {
         "level": "C1",
         "ask": {
           "EN": "When did you last notice that you’d been wrong for years?",
@@ -965,6 +1743,32 @@
           "EN": "Recently. I’d been singing the wrong words to my favourite song.",
           "PL": "Niedawno. Od lat śpiewam ulubioną piosenkę ze złymi słowami.",
           "JA": "最近です。大好きな歌の歌詞を、ずっと間違えて歌っていました。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "When did you last mourn something that wasn’t a person?",
+          "PL": "Kiedy ostatnio było ci żal czegoś, co nie było człowiekiem?",
+          "JA": "最後に、人ではない何かとの別れを悲しんだのはいつですか？"
+        },
+        "answer": {
+          "EN": "When our local bookshop closed. I miss the browsing more than the books.",
+          "PL": "Kiedy zamknięto naszą księgarnię. Bardziej niż książek brakuje mi buszowania między półkami.",
+          "JA": "近所の本屋が閉まったときです。本よりも、棚の間を歩く時間がなくなったのが悲しかったです。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "When did you last change how you tell a story about yourself?",
+          "PL": "Kiedy ostatnio zmieniła się twoja opowieść o sobie?",
+          "JA": "最後に、自分の過去についての話し方が変わったのはいつですか？"
+        },
+        "answer": {
+          "EN": "Last year. I stopped calling that job a failure and started calling it a detour.",
+          "PL": "W zeszłym roku. Tamta praca nie jest już dla mnie porażką, tylko objazdem.",
+          "JA": "去年です。前の仕事を「失敗」ではなく「回り道」と呼ぶようになりました。"
         }
       }
     ]
@@ -1160,6 +1964,32 @@
           "PL": "Opowiadanie historii przy stole, bez telefonów.",
           "JA": "スマホを置いて、食卓で昔の話をする習慣です。"
         }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "If you could ask one question and always get the truth, what would it be?",
+          "PL": "Możesz zadać jedno pytanie i zawsze usłyszeć prawdę. O co pytasz?",
+          "JA": "必ず本当の答えがもらえるなら、何を一つ聞きますか？"
+        },
+        "answer": {
+          "EN": "I’d ask people what they almost said to me but didn’t.",
+          "PL": "O to, co ludzie prawie mi powiedzieli, ale jednak nie.",
+          "JA": "「言おうとして、言わなかったことは何か」と聞きます。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "If you could remove one word from public debate, which would go?",
+          "PL": "Możesz usunąć z debaty publicznej jedno słowo. Które?",
+          "JA": "世の中の議論から言葉を一つなくせるなら、どれにしますか？"
+        },
+        "answer": {
+          "EN": "“Obviously”. It usually hides the very point that needs arguing.",
+          "PL": "„Oczywiście”. Zwykle ukrywa to, co właśnie trzeba udowodnić.",
+          "JA": "「当然」です。本当に話し合うべき点を隠してしまうからです。"
+        }
       }
     ]
   },
@@ -1223,6 +2053,19 @@
           "EN": "Mine would ask for more fish.",
           "PL": "Mój bez przerwy prosiłby o rybę.",
           "JA": "うちの猫は「魚をもっと」と言うと思います。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "What if you lost your keys today?",
+          "PL": "Co by było, gdyby dziś zginęły ci klucze?",
+          "JA": "もし今日かぎをなくしたら、どうしますか？"
+        },
+        "answer": {
+          "EN": "I’d call my sister. She has a second key.",
+          "PL": "Trzeba by zadzwonić do siostry. Ma drugi klucz.",
+          "JA": "姉に電話します。姉がもう一つ持っています。"
         }
       },
       {
@@ -1354,6 +2197,19 @@
           "PL": "Mielibyśmy mniej bohaterów, a więcej pytań.",
           "JA": "英雄が減って、疑問が増えると思います。"
         }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "What if forgetting were a choice?",
+          "PL": "Co by było, gdyby można było wybierać, o czym zapominamy?",
+          "JA": "もし忘れることを自分で選べたら、何が変わりますか？"
+        },
+        "answer": {
+          "EN": "We’d erase the embarrassment and lose whatever it taught us.",
+          "PL": "Pozbylibyśmy się wstydu, a razem z nim tego, czego nas nauczył.",
+          "JA": "恥ずかしい思い出は消えますが、そこから学んだことも消えると思います。"
+        }
       }
     ]
   },
@@ -1417,6 +2273,19 @@
           "EN": "It’s a perfect breakfast.",
           "PL": "To idealne śniadanie.",
           "JA": "朝ごはんに最高です。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "What do you think about rainy days?",
+          "PL": "Co myślisz o deszczowych dniach?",
+          "JA": "雨の日をどう思いますか？"
+        },
+        "answer": {
+          "EN": "I like them when I can stay at home.",
+          "PL": "Lubię je, kiedy mogę zostać w domu.",
+          "JA": "家にいられるなら好きです。"
         }
       },
       {
@@ -1547,6 +2416,19 @@
           "EN": "It’s easier to say when your rent is paid.",
           "PL": "Łatwiej to mówić, kiedy czynsz jest zapłacony.",
           "JA": "家賃の心配がない人には、言いやすい言葉だと思います。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "What do you think about the idea that success is mostly luck?",
+          "PL": "Co myślisz o poglądzie, że sukces to głównie szczęście?",
+          "JA": "「成功はほとんど運だ」という考えを、どう思いますか？"
+        },
+        "answer": {
+          "EN": "Luck opens the door, though the people who got in rarely mention who was left outside.",
+          "PL": "Szczęście otwiera drzwi, tylko że ci, którzy weszli, rzadko wspominają o tych, którzy zostali na zewnątrz.",
+          "JA": "運で道が開けることは多いのに、成功した人はあまりそれを話さないと思います。"
         }
       }
     ]
@@ -1741,6 +2623,239 @@
           "EN": "We don’t miss the place. We miss who we were there.",
           "PL": "Nie tęsknimy za miejscem, tylko za tym, kim tam byliśmy.",
           "JA": "なつかしいのは場所ではなく、そこにいたころの自分だからです。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "Why do people tell strangers things they’d never tell their friends?",
+          "PL": "Dlaczego ludzie zwierzają się obcym z tego, czego nie powiedzą przyjaciołom?",
+          "JA": "どうして人は、友だちには言えないことを知らない人に話すのですか？"
+        },
+        "answer": {
+          "EN": "A stranger can’t use it to rewrite everything they already know about you.",
+          "PL": "Obcy nie zacznie przez to patrzeć na ciebie inaczej.",
+          "JA": "知らない人なら、それまでの自分の印象が変わる心配がないからです。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ever-right",
+    "tint": 2,
+    "name": {
+      "EN": "Is it ever right to…?",
+      "PL": "Czy czasem wolno…?",
+      "JA": "〜てもいいときがありますか？"
+    },
+    "hint": {
+      "EN": "Say when yes, and when no.",
+      "PL": "Powiedz, kiedy tak, a kiedy nie.",
+      "JA": "いい場合と、よくない場合を話しましょう。"
+    },
+    "stem": {
+      "EN": "Is it ever right to",
+      "PL": "Czy czasem wolno",
+      "JA": "いいときがありますか"
+    },
+    "frames": {
+      "EN": [
+        "It depends on …",
+        "Only if …",
+        "I’d draw the line at …"
+      ],
+      "PL": [
+        "To zależy od…",
+        "Tylko jeśli…",
+        "Granicą jest dla mnie…"
+      ],
+      "JA": [
+        "…によると思います。",
+        "…なら、いいと思います。",
+        "…は、さすがによくないと思います。"
+      ]
+    },
+    "questions": [
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "Is it ever right to be late on purpose?",
+          "PL": "Czy czasem wolno celowo się spóźnić?",
+          "JA": "わざと遅れて行ってもいいときがありますか？"
+        },
+        "answer": {
+          "EN": "Yes, to a dinner party. The host always needs ten more minutes.",
+          "PL": "Tak, na kolację u znajomych. Gospodarze zawsze potrzebują jeszcze chwili.",
+          "JA": "はい、食事に招待されたときです。少し遅いほうが、相手も助かります。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "Is it ever right to read someone else’s messages?",
+          "PL": "Czy czasem wolno czytać cudze wiadomości?",
+          "JA": "人のメッセージを読んでもいいときがありますか？"
+        },
+        "answer": {
+          "EN": "Only if the person asks me to.",
+          "PL": "Tylko wtedy, gdy ta osoba o to poprosi.",
+          "JA": "本人にたのまれたときだけだと思います。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "Is it ever right to break a promise?",
+          "PL": "Czy czasem wolno złamać obietnicę?",
+          "JA": "約束を破ってもいいときがありますか？"
+        },
+        "answer": {
+          "EN": "Yes, if someone could get hurt. But I’d explain why.",
+          "PL": "Tak, jeśli komuś coś grozi. Ale trzeba wyjaśnić dlaczego.",
+          "JA": "だれかが危ないときはいいと思います。でも、理由は説明します。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "Is it ever right to give away a present you received?",
+          "PL": "Czy czasem wolno oddać komuś prezent, który się dostało?",
+          "JA": "もらったプレゼントをほかの人にあげてもいいときがありますか？"
+        },
+        "answer": {
+          "EN": "Yes, if the new person will really use it.",
+          "PL": "Tak, jeśli nowa osoba naprawdę go użyje.",
+          "JA": "はい。使ってくれる人にあげるなら、いいと思います。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "Is it ever right to lie to a friend?",
+          "PL": "Czy czasem wolno okłamać przyjaciela?",
+          "JA": "友だちにうそをついてもいいときがありますか？"
+        },
+        "answer": {
+          "EN": "To protect a surprise, yes. To protect myself, no.",
+          "PL": "Żeby nie zdradzić niespodzianki, tak. Żeby chronić siebie, nie.",
+          "JA": "サプライズを守るためならいいですが、自分を守るためならだめです。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "Is it ever right to ignore a rule?",
+          "PL": "Czy czasem wolno zignorować przepis?",
+          "JA": "規則を無視してもいいときがありますか？"
+        },
+        "answer": {
+          "EN": "If following it harms someone, I think you have to.",
+          "PL": "Jeśli jego przestrzeganie komuś szkodzi, to nawet trzeba.",
+          "JA": "守ることでだれかが傷つくなら、無視するべきだと思います。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "Is it ever right to quit without warning?",
+          "PL": "Czy czasem wolno odejść z pracy bez uprzedzenia?",
+          "JA": "前もって言わずに仕事をやめてもいいときがありますか？"
+        },
+        "answer": {
+          "EN": "Only if staying would damage your health.",
+          "PL": "Tylko wtedy, gdy pozostanie w niej szkodzi zdrowiu.",
+          "JA": "続けると体をこわす場合は、いいと思います。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "Is it ever right to correct a stranger?",
+          "PL": "Czy czasem wolno zwrócić uwagę obcej osobie?",
+          "JA": "知らない人に注意してもいいときがありますか？"
+        },
+        "answer": {
+          "EN": "If it’s about safety, yes. If it’s about grammar, never.",
+          "PL": "Jeśli chodzi o bezpieczeństwo, tak. Jeśli o gramatykę, nigdy.",
+          "JA": "安全のためならいいですが、言葉の使い方なら、絶対にしません。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "Is it ever right to keep a secret from your family?",
+          "PL": "Czy czasem wolno mieć tajemnicę przed rodziną?",
+          "JA": "家族に秘密を持ってもいいときがありますか？"
+        },
+        "answer": {
+          "EN": "Yes. Privacy isn’t the same as lying.",
+          "PL": "Tak. Prywatność to nie to samo co kłamstwo.",
+          "JA": "はい。話さないことと、うそをつくことは違います。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "Is it ever right to judge the past by today’s standards?",
+          "PL": "Czy czasem wolno oceniać przeszłość dzisiejszą miarą?",
+          "JA": "過去のできごとを今の基準で判断してもいいときがありますか？"
+        },
+        "answer": {
+          "EN": "Yes, provided we admit that our own standards will be judged too.",
+          "PL": "Tak, pod warunkiem że przyznamy, że i nasze normy ktoś kiedyś oceni.",
+          "JA": "はい。私たちの基準もいつか判断されると認めるなら、いいと思います。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "Is it ever right to separate the artist from the art?",
+          "PL": "Czy czasem wolno oddzielić artystę od jego dzieła?",
+          "JA": "作者と作品を分けて考えてもいいときがありますか？"
+        },
+        "answer": {
+          "EN": "It’s easier once the artist no longer profits from it.",
+          "PL": "Łatwiej to zrobić, kiedy artysta już na tym nie zarabia.",
+          "JA": "作者がもう利益を受けないなら、分けやすいと思います。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "Is it ever right to change someone’s mind without telling them you’re trying?",
+          "PL": "Czy czasem wolno wpływać na czyjeś zdanie, nie mówiąc o tym wprost?",
+          "JA": "説得しようとしていることを言わずに、人の考えを変えてもいいときがありますか？"
+        },
+        "answer": {
+          "EN": "We do it constantly. What matters is whether you’d be embarrassed to be found out.",
+          "PL": "Robimy to bez przerwy. Ważne, czy byłoby nam wstyd, gdyby to się wydało.",
+          "JA": "だれでも普段からしていることです。知られたら恥ずかしいかどうかが、境目だと思います。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "Is it ever right to leave a good question unanswered?",
+          "PL": "Czy czasem wolno zostawić dobre pytanie bez odpowiedzi?",
+          "JA": "よい質問に答えないままにしてもいいときがありますか？"
+        },
+        "answer": {
+          "EN": "Yes. Some answers only close a conversation that should stay open.",
+          "PL": "Tak. Niektóre odpowiedzi tylko zamykają rozmowę, która powinna trwać.",
+          "JA": "はい。答えを出すと終わってしまうけれど、続けたほうがいい話もあります。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "Is it ever right to put loyalty before fairness?",
+          "PL": "Czy czasem wolno postawić lojalność ponad sprawiedliwość?",
+          "JA": "公平さよりも、身近な人への義理を優先してもいいときがありますか？"
+        },
+        "answer": {
+          "EN": "In private, perhaps. In any public role it soon turns into favouritism.",
+          "PL": "Prywatnie może tak. W roli publicznej szybko robi się z tego kolesiostwo.",
+          "JA": "個人の関係ならあり得ます。公の立場では、ただのひいきになってしまいます。"
         }
       }
     ]

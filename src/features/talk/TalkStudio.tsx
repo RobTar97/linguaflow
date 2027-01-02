@@ -1,8 +1,8 @@
 import { Shuffle } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import talkUrl from "../../content/talk.json?url";
-import { questionsForLevel, splitAtStem, type TalkStarter } from "../../domain/talkSession";
-import type { Locale } from "../../domain/types";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { levels, questionsForLevel, splitAtStem, startersForLevel, type TalkStarter } from "../../domain/talkSession";
+import type { Level, Locale } from "../../domain/types";
+import { levelNames } from "../../i18n/workspaceCopy";
 import { japaneseReadings } from "../../platform/japaneseReadings";
 import { secureRandomInt } from "../../platform/secureRandom";
 import { soundEffects } from "../../platform/soundEffects";
@@ -12,19 +12,17 @@ import { Listen } from "../../ui/Listen";
 import { useSwipe } from "../../ui/useSwipe";
 import { useLearningWorkspace } from "../../workspace/context";
 import { talkLabels } from "./labels";
-
-let saved: TalkStarter[] | undefined;
+import { loadStarters } from "./questions";
 
 function useStarters(attempt: number) {
-  const [starters, setStarters] = useState(saved);
+  const [starters, setStarters] = useState<TalkStarter[]>();
   const [failed, setFailed] = useState(-1);
   useEffect(() => {
-    if (saved) return;
     let active = true;
-    fetch(talkUrl)
-      .then((response) => (response.ok ? response.json() : Promise.reject(new Error("Missing questions"))))
-      .then((data: TalkStarter[]) => { saved = data; if (active) setStarters(data); })
-      .catch(() => { if (active) setFailed(attempt); });
+    loadStarters().then(
+      (data) => { if (active) setStarters(data); },
+      () => { if (active) setFailed(attempt); },
+    );
     return () => { active = false; };
   }, [attempt]);
   return { starters, failed: failed === attempt };
@@ -39,12 +37,13 @@ function Question({ text, stem, language }: { text: string; stem: string; langua
 }
 
 export default function TalkStudio() {
-  const { profile } = useLearningWorkspace();
+  const { profile, updateGoal } = useLearningWorkspace();
   const { goal, setupComplete } = profile!;
   const { interfaceLocale: locale, targetLanguage: lang } = goal;
   const ui = talkLabels[locale];
   const [attempt, setAttempt] = useState(0);
-  const { starters, failed } = useStarters(attempt);
+  const { starters: all, failed } = useStarters(attempt);
+  const starters = useMemo(() => all && startersForLevel(all, goal.level), [all, goal.level]);
   const [starterId, setStarterId] = useState(() => new URLSearchParams(location.search).get("talk") ?? "");
   const [index, setIndex] = useState(0);
   const [moved, setMoved] = useState<"next" | "back">("next");
@@ -72,6 +71,13 @@ export default function TalkStudio() {
     history.replaceState(history.state, "", url);
   }
 
+  function changeLevel(level: Level) {
+    updateGoal({ level });
+    // The list changes order, so stay with the kind of question on the screen.
+    setStarterId(starter!.id);
+    show(0, "next");
+  }
+
   function forward() {
     soundEffects.play("question-step");
     if (last) open(upcoming!.id);
@@ -80,7 +86,8 @@ export default function TalkStudio() {
 
   function surprise() {
     const others = starters!.filter(({ id }) => id !== starter!.id);
-    open(others[secureRandomInt(others.length)].id, secureRandomInt(4));
+    // The first three are at the learner's level, or as near as this kind gets.
+    open(others[secureRandomInt(others.length)].id, secureRandomInt(3));
   }
 
   const back = index ? () => show(index - 1, "back") : undefined;
@@ -96,6 +103,7 @@ export default function TalkStudio() {
     function onKey(event: KeyboardEvent) {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       if (document.querySelector("dialog[open]")) return;
+      if (event.target instanceof Element && event.target.closest("select")) return;
       if (event.key === "ArrowRight" && question) forward();
       if (event.key === "ArrowLeft") back?.();
     }
@@ -124,7 +132,12 @@ export default function TalkStudio() {
       </div>
 
       <section className="talk-card" style={{ background: `var(--tint-${starter.tint})` }} {...swipe}>
-        <p className="talk-count">{index + 1} / {questions.length}<b>{question.level}</b></p>
+        <div className="talk-count">
+          <span>{index + 1} / {questions.length} · {question.level}</span>
+          <select aria-label={ui.level} value={goal.level} onChange={(event) => changeLevel(event.target.value as Level)}>
+            {levels.map((level) => <option key={level} value={level}>{level} {levelNames[locale][level]}</option>)}
+          </select>
+        </div>
         <div aria-live="polite" aria-atomic="true">
           <h2 key={question.ask.EN} className={`is-${moved}`} lang={lang.toLowerCase()}>
             <Question text={question.ask[lang]} stem={starter.stem[lang]} language={lang} />

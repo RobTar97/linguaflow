@@ -380,6 +380,82 @@
     ]
   },
   {
+    "id": "the-missing-last-page",
+    "level": "B2",
+    "title": {
+      "EN": "The missing last page",
+      "PL": "Brakująca ostatnia strona",
+      "JA": "最後のページがない本"
+    },
+    "goal": {
+      "EN": "The last page of a library book is gone. Invent an ending you both accept.",
+      "PL": "W książce z biblioteki brakuje ostatniej strony. Wymyślcie zakończenie, które wam obojgu odpowiada.",
+      "JA": "図書館の本から最後のページが消えていた。二人とも納得できる結末を考えよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What do we know about the story so far?",
+          "PL": "Co już wiemy o tej historii?",
+          "JA": "ここまでの話で、何が分かっている？"
+        },
+        {
+          "EN": "A lighthouse keeper receives letters from someone who died ten years ago.",
+          "PL": "Latarnik dostaje listy od kogoś, kto nie żyje od dziesięciu lat.",
+          "JA": "灯台で働く男の人に、十年前に亡くなった人から手紙が届くんだ。"
+        }
+      ],
+      [
+        {
+          "EN": "Who could really be writing the letters?",
+          "PL": "Kto naprawdę mógłby pisać te listy?",
+          "JA": "本当はだれが手紙を書いていると思う？"
+        },
+        {
+          "EN": "His daughter, perhaps. She may have wanted him to stop waiting.",
+          "PL": "Może jego córka. Mogła chcieć, żeby wreszcie przestał czekać.",
+          "JA": "娘かもしれない。もう待つのをやめてほしかったんじゃないかな。"
+        }
+      ],
+      [
+        {
+          "EN": "Should he find out, or should only the reader know?",
+          "PL": "Ma się o tym dowiedzieć czy niech wie tylko czytelnik?",
+          "JA": "本人が気づくのと、読者だけが知っているのと、どちらがいい？"
+        },
+        {
+          "EN": "Only the reader. If he finds out, the last letter loses its power.",
+          "PL": "Tylko czytelnik. Jeśli on się dowie, ostatni list straci siłę.",
+          "JA": "読者だけがいいな。本人が知ってしまうと、最後の手紙の重みがなくなるから。"
+        }
+      ],
+      [
+        {
+          "EN": "Isn’t that ending a bit too sad?",
+          "PL": "Czy to zakończenie nie jest trochę za smutne?",
+          "JA": "その結末は、少し悲しすぎない？"
+        },
+        {
+          "EN": "We could have him write back. Then it ends with hope, even if nobody reads it.",
+          "PL": "Może niech odpisze. Wtedy kończymy nadzieją, nawet jeśli nikt tego nie przeczyta.",
+          "JA": "返事を書くことにしようか。だれも読まないとしても、希望が残るよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What should the very last sentence be?",
+          "PL": "Jak ma brzmieć ostatnie zdanie?",
+          "JA": "最後の一文は、どうする？"
+        },
+        {
+          "EN": "“He put out the light and, for the first time, slept until morning.”",
+          "PL": "„Zgasił światło i po raz pierwszy spał do rana”.",
+          "JA": "「男は明かりを消し、初めて朝まで眠った。」"
+        }
+      ]
+    ]
+  },
+  {
     "id": "who-owns-the-song",
     "level": "C1",
     "title": {

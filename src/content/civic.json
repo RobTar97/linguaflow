@@ -1,5 +1,81 @@
 [
   {
+    "id": "a-party-on-our-street",
+    "level": "A1",
+    "title": {
+      "EN": "A party on our street",
+      "PL": "Święto naszej ulicy",
+      "JA": "近所のパーティー"
+    },
+    "goal": {
+      "EN": "Plan a small street party. Draw the street.",
+      "PL": "Zaplanujcie małe święto ulicy. Narysujcie ją.",
+      "JA": "近所の小さなパーティーを計画して、通りの絵を描こう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What day is good?",
+          "PL": "Jaki dzień będzie dobry?",
+          "JA": "何曜日がいい？"
+        },
+        {
+          "EN": "Sunday.",
+          "PL": "Niedziela.",
+          "JA": "日曜日がいいな。"
+        }
+      ],
+      [
+        {
+          "EN": "Who can bring a table?",
+          "PL": "Kto może przynieść stół?",
+          "JA": "テーブルはだれが持ってくる？"
+        },
+        {
+          "EN": "I can. I have two tables.",
+          "PL": "Ja. Mam dwa stoły.",
+          "JA": "私が持ってくるよ。二つあるから。"
+        }
+      ],
+      [
+        {
+          "EN": "What do we eat and drink?",
+          "PL": "Co będziemy jeść i pić?",
+          "JA": "食べ物と飲み物は何にする？"
+        },
+        {
+          "EN": "Bread, fruit and cold tea.",
+          "PL": "Chleb, owoce i zimną herbatę.",
+          "JA": "パンと果物と冷たいお茶にしよう。"
+        }
+      ],
+      [
+        {
+          "EN": "Where do the children play?",
+          "PL": "Gdzie bawią się dzieci?",
+          "JA": "子どもたちはどこで遊ぶ？"
+        },
+        {
+          "EN": "Next to the big tree.",
+          "PL": "Obok dużego drzewa.",
+          "JA": "大きい木のとなりがいいね。"
+        }
+      ],
+      [
+        {
+          "EN": "Do we have music?",
+          "PL": "Czy będzie muzyka?",
+          "JA": "音楽はある？"
+        },
+        {
+          "EN": "Yes! My neighbour plays the guitar.",
+          "PL": "Tak! Mój sąsiad gra na gitarze.",
+          "JA": "あるよ！近所の人がギターをひくんだ。"
+        }
+      ]
+    ]
+  },
+  {
     "id": "a-bench-for-the-park",
     "level": "A2",
     "title": {

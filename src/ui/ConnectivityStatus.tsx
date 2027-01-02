@@ -12,13 +12,16 @@ export function ConnectivityStatus() {
     const goOffline = () => setOnline(false);
     window.addEventListener("online", goOnline);
     window.addEventListener("offline", goOffline);
-    const applyUpdate = registerSW({
-      immediate: true,
-      onNeedRefresh() { setUpdateReady(true); },
-      onRegisteredSW(_url, registration) { if (registration) void registration.update(); },
-    });
-    update.current = applyUpdate;
+    // The offline copy downloads after the first screen, never next to it.
+    const offlineCopy = window.setTimeout(() => {
+      update.current = registerSW({
+        immediate: true,
+        onNeedRefresh() { setUpdateReady(true); },
+        onRegisteredSW(_url, registration) { if (registration) void registration.update(); },
+      });
+    }, 3000);
     return () => {
+      window.clearTimeout(offlineCopy);
       window.removeEventListener("online", goOnline);
       window.removeEventListener("offline", goOffline);
     };

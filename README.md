@@ -9,9 +9,8 @@
 
 **Questions that get two people talking in English, Polish or Japanese.**
 
-<a href="https://linguaflow.witcherblade3.workers.dev/app/?talk=1"><img src="artifacts/readme/button-open.webp" height="48" alt="Open the app"></a>
-&nbsp;
-<a href="https://linguaflow.witcherblade3.workers.dev/#film"><img src="artifacts/readme/button-film.webp" height="48" alt="Watch the film"></a>
+<a href="https://linguaflow.witcherblade3.workers.dev/app/?talk=1"><img src="artifacts/readme/button-open.webp" height="40" alt="Open the app"></a>
+<a href="https://linguaflow.witcherblade3.workers.dev/#film"><img src="artifacts/readme/button-film.webp" height="40" alt="Watch the film"></a>
 
 <a href="https://linguaflow.witcherblade3.workers.dev">
   <picture>
@@ -32,13 +31,14 @@ Speaking practice often stalls before the first sentence. Ask and Talk gives you
 question, and help for when you get stuck. It is free, works offline after the first
 visit, and has no accounts, advertising, tracking or AI at runtime.
 
-Every Talk question exists in three languages, with first words and an example answer:
+Every Talk question comes in three languages, with first words to borrow and an example
+answer:
 
-| | English | Polski | 日本語 |
-|---|---|---|---|
-| **Ask** | What if cats could talk? | Co by było, gdyby koty umiały mówić? | もし猫が話せたら、何と言うと思いますか？ |
-| **Start** | The first thing I’d do is … | Najpierw trzeba by było… | まず、…します。 |
-| **Answer** | Mine would ask for more fish. | Mój bez przerwy prosiłby o rybę. | うちの猫は「魚をもっと」と言うと思います。 |
+| | One question, one answer |
+|---|---|
+| **English** | **What if cats could talk?**<br>Mine would ask for more fish. |
+| **Polski** | **Co by było, gdyby koty umiały mówić?**<br>Mój bez przerwy prosiłby o rybę. |
+| **日本語** | **もし猫が話せたら、何と言うと思いますか？**<br>うちの猫は「魚をもっと」と言うと思います。 |
 
 ## Where to start
 

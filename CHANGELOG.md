@@ -33,7 +33,7 @@ A full review of the code, the security, how people find the site and how it is 
 - “Copied” appears only when something was copied. Otherwise the text is shown for copying.
 - Joining a full room says that it is full.
 - One student can no longer block the teacher by sending many requests from the school
-  network, and a flood of requests can no longer close the rooms of everyone for a day.
+  network, and a flood of requests no longer uses up the storage writes that rooms need.
 - Adding learner data from a file never removes your own notes.
 - A broken or harmful topic pack can't freeze the page or stop topics from opening.
 - Pictures in topic packs are visible on the live site.

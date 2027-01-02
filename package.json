@@ -56,8 +56,8 @@
     "framer-motion": "^12.43.0",
     "idb": "^8.0.4",
     "lucide-react": "^0.577.0",
-    "react": "~19.2.8",
-    "react-dom": "~19.2.8"
+    "react": "~19.2.9",
+    "react-dom": "~19.2.9"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261229.1",

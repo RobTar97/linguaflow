@@ -9,6 +9,7 @@ concept artwork as product evidence.
 | Class | Location | Rule |
 |---|---|---|
 | Product captures | `artifacts/` | Capture from the real application at the documented viewport. Do not retouch controls or invent states. |
+| Clips | `artifacts/readme/` | Record them with `scripts/readme/record.py`. See [README clips](#readme-clips). |
 | Public illustrations | `public/images/` | No embedded text, flags as language shorthand, third-party marks, or unlicensed characters. Record how the image was produced. |
 | Topic pictures | `public/images/topics/` | One picture per topic and category, in the shared toy style. See [Topic and category pictures](#topic-and-category-pictures). |
 | Install icons | `public/icon-*.png`, `public/apple-touch-icon.png` | Export from `public/favicon.svg`; do not redraw the brand mark with a generative model. |
@@ -77,6 +78,31 @@ To add or replace a picture:
 were made the same way: Blue stands at a board with three circles and teaches a
 mint, a yellow and a red speech bubble.
 
+## README clips
+
+The README and the guides show the real app in motion.
+[`scripts/readme/record.py`](../scripts/readme/record.py) opens it in Chromium, taps
+through a short scene and writes three files per clip:
+
+| File | Shown to |
+|---|---|
+| `{clip}.webp`, 1280 × 800 | Computers |
+| `{clip}-tall.webp`, 600 × 1067 | Screens up to 600 pixels wide |
+| `{clip}-still.webp` | People whose system asks for reduced motion |
+
+`home` is the homepage scene at 960 × 540 and has no tall version.
+
+```bash
+npm run preview:cloudflare               # in another terminal
+pip install playwright pillow
+python -m playwright install chromium
+python scripts/readme/record.py talk     # or every clip, without a name
+```
+
+To change a scene, edit its function in `record.py`. Keep one caption per step, leave
+each step on the screen for about two seconds, and keep a clip under 1.5 MB. Scrolling
+costs the most. Rooms in a clip are local, and the student is fictional.
+
 ## Product capture specification
 
 Use a clean local Worker build with seeded, fictional names only.
@@ -90,9 +116,8 @@ Use a clean local Worker build with seeded, fictional names only.
 - Preserve the entire viewport; crop only outside the viewport frame.
 - Use factual alt text that names the screen and visible task.
 
-Guided-training releases should include a current Teacher Studio capture, a
-teacher-room capture showing phase controls, and a student mobile capture
-showing synchronized progress.
+The three captures in use are the language setup, Teacher Studio and a guided room on a
+student’s phone. Everything else is a clip.
 
 ## Contribution and optimization rules
 

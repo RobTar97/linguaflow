@@ -4,6 +4,8 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+## 0.9.0 — 2027-01-02
+
 Everyone gets questions at their own level now, from a first sentence to a debate, and the
 app downloads less on a phone.
 
@@ -17,10 +19,14 @@ app downloads less on a phone.
   a plan, tips for whoever leads it, and matching questions, activities and topics.
 - Change your level on the Talk card itself. Links can carry a level too, such as
   `/app/?talk=what-if&level=A2`.
+- The README and the guides show each part of the app in a short clip, with a tall version
+  for phones and a still one for people who prefer less motion.
 - `AGENTS.md`, a one-page start for coding agents and new contributors.
 
 ### Changed
 
+- **Start conversation** stays on the screen while you look through a topic. On phones it
+  was two screens further down.
 - Kinds of question that fit your level come first in Talk.
 - Talk, Pairs and shared practice links show their first question sooner on slow phones,
   and the homepage downloads about a third less there.
@@ -31,6 +37,8 @@ app downloads less on a phone.
 
 ### Fixed
 
+- Japanese with furigana breaks between phrases, so “か？” no longer ends up alone on a line.
+- Vocabulary in the topic panel no longer breaks in the middle of a word on tablets.
 - “Have you ever swum in the sea in winter?” is an A2 question, not A1.
 
 ## 0.8.0 — 2027-01-02

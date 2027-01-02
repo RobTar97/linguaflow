@@ -511,7 +511,7 @@ summary:focus-visible {
 
 .vocabulary-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 7px;
   margin-top: 11px;
 }
@@ -551,11 +551,18 @@ summary:focus-visible {
   text-align: right;
 }
 
+/* Stays in reach while the questions and vocabulary scroll behind it. */
 .detail-actions {
+  position: sticky;
+  z-index: 5;
+  bottom: -18px;
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(150px, 0.7fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 9px;
-  padding-top: 20px;
+  margin: 20px -18px -18px;
+  padding: 12px 18px max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: var(--surface);
 }
 
 .primary-button,
@@ -1148,6 +1155,8 @@ button:active, .tabs a:active, summary:active { opacity: 0.72; }
   display: inline-grid;
   gap: 4px;
 }
+
+.japanese-phrase { display: inline-block; max-width: 100%; }
 
 .japanese-reading ruby {
   ruby-position: over;
@@ -2017,7 +2026,12 @@ body:has(dialog[open]) { overflow: hidden; }
 .modal-shell:not([open]) { display: none; }
 .modal-shell::backdrop { background: rgb(14 26 61 / 0.5); }
 .topic-dialog { padding: 0; background: var(--surface); }
-.topic-dialog .detail-panel { max-width: 760px; margin: auto; }
+.topic-dialog .detail-panel { max-width: 760px; margin: auto; padding-bottom: 0; overflow: visible; }
+.topic-dialog .detail-actions { bottom: 0; margin: 20px -15px 0; padding-inline: 15px; }
+.topic-dialog .detail-actions { grid-template-columns: 1fr; }
+.topic-dialog .detail-actions button { min-height: 56px; font-size: var(--text-md); }
+/* The picture already has a save button. */
+.topic-dialog .detail-actions .secondary-button { display: none; }
 .topic-dialog .mobile-back { display: flex; align-items: center; gap: 8px; min-height: 44px; border: 0; background: transparent; }
 .session-panel { max-height: calc(100dvh - 48px); }
 .session-actions { position: sticky; bottom: 0; padding-top: 12px; background: var(--surface); }
@@ -2117,7 +2131,7 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 
 @media (max-width: 880px) {
-  .topic-dialog .detail-panel { min-height: 100dvh; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+  .topic-dialog .detail-panel { min-height: 100dvh; }
 }
 
 @media (max-width: 560px) {
@@ -2171,11 +2185,6 @@ body:has(dialog[open]) { overflow: hidden; }
 
   .detail-heading {
     display: block;
-  }
-
-  .vocabulary-grid,
-  .detail-actions {
-    grid-template-columns: 1fr;
   }
 
   .topic-art.is-large {

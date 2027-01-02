@@ -8,7 +8,7 @@ Live: <https://linguaflow.witcherblade3.workers.dev>. Every merge to `main` depl
 
 ## Where the project stands
 
-- Released: **0.8.0** (2027-01-02). Newer work is under "Unreleased" in
+- Released: **0.9.0** (2027-01-02). Newer work goes under "Unreleased" in
   [CHANGELOG.md](CHANGELOG.md).
 - Content: 185 Talk questions in 12 kinds, 67 pair activities with 335 questions, 48 topics
   with 300 questions. Every level from A1 to C1 is covered in Talk, in every group of pair
@@ -47,6 +47,7 @@ npm run preview:cloudflare           # the real Worker with live rooms
 | `scripts/seo-static-pages.ts` | Every public page except the homepage body |
 | `scripts/level-guides.ts` | Words for the lesson page of each level |
 | `scripts/landing/` | Homepage body and the stylesheets of the public pages |
+| `scripts/readme/` | Records the clips in the README and the guides |
 
 Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before you move code between these.
 
@@ -78,6 +79,9 @@ The full version is in [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
 - Phones first: tap targets of 44px or more, one main action in reach of the thumb.
 - Public pages work without JavaScript. Motion is CSS and respects reduced motion.
 - No labels above headings, no section numbers, no gradients, no stock-looking pictures.
+
+- After a change to a screen that the README shows, run
+  `python scripts/readme/record.py talk` (or `pairs`, `topics`, `lesson`, `class`, `home`).
 
 ## Performance rules
 

@@ -47,6 +47,7 @@ npm run preview:cloudflare           # the real Worker with live rooms
 | `scripts/seo-static-pages.ts` | Every public page except the homepage body |
 | `scripts/level-guides.ts` | Words for the lesson page of each level |
 | `scripts/landing/` | Homepage body and the stylesheets of the public pages |
+| `scripts/brand/` | App icon source, and the export of the icons and the link preview |
 | `scripts/readme/` | Records the clips in the README and the guides |
 
 Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before you move code between these.

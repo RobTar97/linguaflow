@@ -131,10 +131,6 @@ summary:focus-visible {
   letter-spacing: -0.02em;
 }
 
-.logo-text span {
-  color: var(--brand);
-}
-
 .workspace {
   display: grid;
   max-width: 1500px;

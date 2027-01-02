@@ -198,7 +198,7 @@ function documentShell(options: {
     options;
   const canonical = `${baseUrl}${canonicalPath}`;
   const image = options.image ?? {
-    path: "/og-image-v3.jpg",
+    path: "/og-image-v4.jpg",
     alt: "Two speech-bubble characters share a picnic. One asks: What fruit should we bring?",
     width: 1280,
     height: 640,
@@ -294,7 +294,7 @@ function header(locale: Locale, className = "page", pathFor?: PathFor) {
       <a href="/teachers/">${copy.teachers}</a>`;
   // The phone menu is a native popover: no script, and Escape or a tap outside closes it.
   return `<a class="skip-link" href="#main-content">${copy.skip}</a><header class="site-header ${className}">
-    <a class="brand" href="/" aria-label="${copy.home}">Lingua<span>Flow</span></a>
+    <a class="brand" href="/" aria-label="${copy.home}">LinguaFlow</a>
     <nav aria-label="LinguaFlow">
       ${links}
       <a class="nav-cta" href="${talkUrl(locale)}">${copy.start}</a>
@@ -320,7 +320,7 @@ function footer(locale: Locale, pathFor?: PathFor) {
   const list = (title: string, links: [string, string, string?][]) =>
     `<div><b>${title}</b><ul>${links.map(([href, label, lang]) => `<li><a href="${href}"${lang ? ` lang="${lang}" hreflang="${lang}"` : ""}>${label}</a></li>`).join("")}</ul></div>`;
   return `<footer class="site-footer"><div class="page">
-    <div><a class="brand" href="/" aria-label="${copy.home}">Lingua<span>Flow</span></a><p>${copy.about}</p></div>
+    <div><a class="brand" href="/" aria-label="${copy.home}">LinguaFlow</a><p>${copy.about}</p></div>
     ${list(copy.practise, [[talkUrl(locale), copy.talk], ["/app/?pair=1", copy.pair], ["/app/?role=student", copy.join], ["/app/?role=teacher", copy.teach]])}
     ${list(copy.topics, languageLinks(pathFor))}
     ${list(copy.project, [["/teachers/", copy.teachers], ["/about/", copy.aboutLink], ["/privacy/", copy.privacy], [REPOSITORY_URL, copy.source]])}

@@ -12,8 +12,26 @@ concept artwork as product evidence.
 | Clips | `artifacts/readme/` | Record them with `scripts/readme/record.py`. See [README clips](#readme-clips). |
 | Public illustrations | `public/images/` | No embedded text, flags as language shorthand, third-party marks, or unlicensed characters. Record how the image was produced. |
 | Topic pictures | `public/images/topics/` | One picture per topic and category, in the shared toy style. See [Topic and category pictures](#topic-and-category-pictures). |
-| Install icons | `public/icon-*.png`, `public/apple-touch-icon.png` | Export from `public/favicon.svg`; do not redraw the brand mark with a generative model. |
-| Social preview | `public/og-image-v3.jpg` | The homepage scene at 1280 × 640, safe for a centered social crop. Update metadata and documentation together. |
+| Logo | `public/favicon.svg`, `public/logo-on-dark.svg` | Hand-written SVG. See [Logo](#logo). |
+| Install icons | `public/icon-*.png`, `public/apple-touch-icon.png` | Export from `scripts/brand/app-icon.svg` with `scripts/brand/export.py icons`. |
+| Social preview | `public/og-image-v4.jpg` | The homepage scene at 1280 × 640, safe for a centered social crop. Update metadata and documentation together. |
+
+## Logo
+
+The logo is an L built from the site's speech bubble: round corners and one sharp one,
+bottom left for the first speaker and bottom right for the second. Mint sits in the L
+and has the characters' eyes. There are three paths on a 64 × 64 grid, in `--brand`,
+`--mint` and `--ink`.
+
+| File | Use |
+|---|---|
+| `public/favicon.svg` | Browser tab, page headers, the app |
+| `public/logo-on-dark.svg` | Dark and cobalt backgrounds, with a white L |
+| `scripts/brand/app-icon.svg` | Source of the app icons, inside the area every phone shows |
+
+Write the name as one word in one color, “LinguaFlow”. Don't tilt the logo, outline it or
+add a gradient, and never redraw it with an image generator. After a change, run
+`python scripts/brand/export.py icons`, then `preview`.
 
 ## Picnic scene and activity props
 

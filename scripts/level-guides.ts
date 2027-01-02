@@ -145,7 +145,7 @@ export const levelPageCopy = {
   EN: {
     byLevel: "Lessons by level",
     heading: (level: Level) => `${level} speaking lesson`,
-    title: (level: Level, name: string) => `${level} English Speaking Lesson: ${name} | LinguaFlow`,
+    title: (level: Level, name: string) => `${level} English Speaking Lesson: ${name} | Ask and Talk`,
     description: (level: Level, questions: number, activities: number) =>
       `A 30-minute ${level} English speaking lesson with ${questions} questions, ${activities} pair activities and tips for teachers. Free, no account.`,
     cta: (level: Level) => `Start with ${level} questions`,
@@ -166,7 +166,7 @@ export const levelPageCopy = {
   PL: {
     byLevel: "Lekcje według poziomu",
     heading: (level: Level) => `Lekcja mówienia ${level}`,
-    title: (level: Level, name: string) => `Polski ${level}, lekcja mówienia: ${name} | LinguaFlow`,
+    title: (level: Level, name: string) => `Polski ${level}, lekcja mówienia: ${name} | Ask and Talk`,
     description: (level: Level, questions: number, activities: number) =>
       `Trzydziestominutowa lekcja mówienia po polsku na poziomie ${level}. Pytania: ${questions}, ćwiczenia w parach: ${activities}, do tego wskazówki. Za darmo.`,
     cta: (level: Level) => `Zacznij od pytań ${level}`,
@@ -187,7 +187,7 @@ export const levelPageCopy = {
   JA: {
     byLevel: "レベル別のレッスン",
     heading: (level: Level) => `${level}の会話レッスン`,
-    title: (level: Level, name: string) => `日本語会話 ${level}（${name}）30分レッスン | LinguaFlow`,
+    title: (level: Level, name: string) => `日本語会話 ${level}（${name}）30分レッスン | Ask and Talk`,
     description: (level: Level, questions: number, activities: number) =>
       `${level}レベルの日本語会話を30分で練習。質問${questions}問、ペア練習${activities}種類、進め方のヒントつき。無料、登録なしで使えます。`,
     cta: (level: Level) => `${level}の質問で始める`,

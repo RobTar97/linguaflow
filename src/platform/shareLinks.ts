@@ -27,7 +27,7 @@ function currentSearch() {
 
 function currentUrl() {
   return typeof window === "undefined"
-    ? "https://linguaflow.example/"
+    ? "https://askandtalk.example/"
     : window.location.href;
 }
 

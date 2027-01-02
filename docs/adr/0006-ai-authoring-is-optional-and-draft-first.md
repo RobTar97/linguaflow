@@ -6,7 +6,7 @@
 ## Context
 
 Contributors may benefit from generating a first draft of conversation
-questions, translations, vocabulary, and facilitation notes. LinguaFlow's
+questions, translations, vocabulary, and facilitation notes. Ask and Talk's
 current strengths are an inspectable authored curriculum, no required account
 or API key, a restrictive Content Security Policy, and factual review
 provenance. A naive browser BYOK implementation could persist credentials,

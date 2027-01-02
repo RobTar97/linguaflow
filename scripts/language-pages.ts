@@ -118,7 +118,7 @@ interface TeacherCopy {
 
 export const teacherCopy: Record<Locale, TeacherCopy> = {
   EN: {
-    title: "Free Speaking Lessons for Language Teachers | LinguaFlow",
+    title: "Free Speaking Lessons for Language Teachers | Ask and Talk",
     description: "Ready speaking lessons in English, Polish and Japanese, from A1 to C1. Open a live class room in a minute. Free, and students don’t need an account.",
     heading: "Your next speaking lesson is ready",
     lede: "Pick a level, open a room and give the class something worth talking about. It’s free, and neither you nor your students need an account.",
@@ -131,11 +131,11 @@ export const teacherCopy: Record<Locale, TeacherCopy> = {
       ["Send practice home", "A practice link opens the topic in the languages and at the level you chose. Everyone goes at their own pace, and nobody is graded."],
       ["Print it, or teach without internet", "Topics come with a warm-up, vocabulary, and easier and harder versions. You can print the notes. Practice you have opened before keeps working offline. Live rooms need a connection."],
       ["What happens to students’ data?", "A room holds their names and the current question. It disappears after eight hours, or when you end it. Nothing is recorded and there are no ads or trackers. Nicknames work fine. More in the <a href=\"/privacy/\">privacy page</a>."],
-      ["What does it cost?", "Nothing. LinguaFlow is open source under the MIT License, so a school can also change it and run its own copy."],
+      ["What does it cost?", "Nothing. Ask and Talk is open source under the MIT License, so a school can also change it and run its own copy."],
     ],
   },
   PL: {
-    title: "Darmowe lekcje konwersacji dla nauczycieli | LinguaFlow",
+    title: "Darmowe lekcje konwersacji dla nauczycieli | Ask and Talk",
     description: "Gotowe lekcje mówienia po angielsku, polsku i japońsku, od A1 do C1. Pokój dla klasy otworzysz w minutę. Za darmo, a uczniowie nie potrzebują konta.",
     heading: "Następna lekcja konwersacji jest gotowa",
     lede: "Wybierz poziom, otwórz pokój i daj klasie temat, o którym chce się rozmawiać. To nic nie kosztuje i nikt nie musi zakładać konta.",
@@ -148,11 +148,11 @@ export const teacherCopy: Record<Locale, TeacherCopy> = {
       ["Ćwiczenie do domu", "Link do ćwiczenia otwiera temat w wybranych językach i na wybranym poziomie. Każdy pracuje we własnym tempie i nikt nie dostaje ocen."],
       ["Wydrukuj albo ucz bez internetu", "Tematy mają rozgrzewkę, słownictwo oraz łatwiejszy i trudniejszy wariant. Notatki można wydrukować. Otwarte wcześniej ćwiczenia działają bez połączenia. Pokoje na żywo wymagają internetu."],
       ["Co z danymi uczniów?", "Pokój przechowuje imiona i bieżące pytanie. Znika po ośmiu godzinach albo wtedy, gdy go zakończysz. Niczego nie nagrywamy, nie ma reklam ani śledzenia. Wystarczy pseudonim. Więcej na <a href=\"/privacy/\" hreflang=\"en\">stronie o prywatności</a> (po angielsku)."],
-      ["Ile to kosztuje?", "Nic. LinguaFlow to otwarty projekt na licencji MIT, więc szkoła może go też zmienić i uruchomić własną kopię."],
+      ["Ile to kosztuje?", "Nic. Ask and Talk to otwarty projekt na licencji MIT, więc szkoła może go też zmienić i uruchomić własną kopię."],
     ],
   },
   JA: {
-    title: "会話の授業にそのまま使える無料教材｜先生向け LinguaFlow",
+    title: "会話の授業にそのまま使える無料教材｜先生向け Ask and Talk",
     description: "英語・ポーランド語・日本語の会話レッスンを、A1からC1まで無料で使えます。クラス用のルームは1分で作れて、生徒のアカウントは不要です。",
     heading: "次の会話の授業、もう準備できています",
     lede: "レベルを選んでルームを作るだけで、クラスに話したくなる質問を出せます。無料で、先生も生徒もアカウントは要りません。",
@@ -165,7 +165,7 @@ export const teacherCopy: Record<Locale, TeacherCopy> = {
       ["宿題として送る", "練習リンクを送ると、選んだ言語とレベルでトピックが開きます。それぞれのペースで進められ、採点はありません。"],
       ["印刷しても、オフラインでも", "トピックにはウォームアップ、語彙、やさしくする方法と難しくする方法がついています。授業メモは印刷できます。一度開いた練習はオフラインでも使えます。ライブルームには接続が必要です。"],
       ["生徒の情報はどうなりますか？", "ルームに残るのは名前と今の質問だけです。8時間後、または先生が終了したときに消えます。録音も広告も追跡もありません。ニックネームでも大丈夫です。詳しくは<a href=\"/privacy/\" hreflang=\"en\">プライバシーのページ</a>（英語）をご覧ください。"],
-      ["料金はかかりますか？", "かかりません。LinguaFlowはMITライセンスのオープンソースなので、学校で内容を変えて独自に運用することもできます。"],
+      ["料金はかかりますか？", "かかりません。Ask and TalkはMITライセンスのオープンソースなので、学校で内容を変えて独自に運用することもできます。"],
     ],
   },
 };

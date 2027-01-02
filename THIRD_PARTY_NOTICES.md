@@ -2,7 +2,7 @@
 
 ## Landing-page film
 
-The finished film in `public/media/linguaflow.mp4` incorporates an edited
+The finished film in `public/media/ask-and-talk.mp4` incorporates an edited
 excerpt of [Dance with Me by Ahjay Stelino](https://mixkit.co/free-stock-music/discover/dance-with-me/)
 under the [Mixkit Stock Music Free License](https://mixkit.co/license/#musicFree).
 The music is not licensed under this repository's MIT license. Do not extract

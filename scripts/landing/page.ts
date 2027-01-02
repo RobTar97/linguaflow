@@ -133,7 +133,7 @@ export function homepageContent(topicTiles: string, starterBubbles: string, leve
         ${scene()}
         <div class="hero-copy">
           <h1 id="home-heading">Take turns. Talk together.</h1>
-          <p>LinguaFlow gives two people a question worth asking. Share one screen and practise speaking English, Polish or Japanese. It’s free, and there is no account.</p>
+          <p>Ask and Talk gives two people a question worth asking. Share one screen and practise speaking English, Polish or Japanese. It’s free, and there is no account.</p>
           <div class="home-actions">
             <a class="button" href="/app/?pair=1">Try pair practice</a>
             <a class="button-quiet" href="#film">Watch the film</a>
@@ -186,9 +186,9 @@ export function homepageContent(topicTiles: string, starterBubbles: string, leve
         <p>Blue and Mint plan a picnic in 26 seconds, with voices in English, Polish and Japanese. When Mint gets stuck, you see what to do.</p>
       </div>
       <video controls playsinline preload="none" width="1920" height="1080" poster="/images/launch-poster.webp" aria-labelledby="film-title">
-        <source src="/media/linguaflow.mp4" type="video/mp4">
-        <track kind="captions" src="/media/linguaflow.en.vtt" srclang="en" label="English" default>
-        <a href="/media/linguaflow.mp4">Download the 26-second film</a>
+        <source src="/media/ask-and-talk.mp4" type="video/mp4">
+        <track kind="captions" src="/media/ask-and-talk.en.vtt" srclang="en" label="English" default>
+        <a href="/media/ask-and-talk.mp4">Download the 26-second film</a>
       </video>
     </section>
     <section class="class" aria-labelledby="class-heading">
@@ -213,7 +213,7 @@ export function homepageContent(topicTiles: string, starterBubbles: string, leve
     </section>
     <section class="open" aria-labelledby="open-heading">
       <h2 id="open-heading">Make it your lesson.</h2>
-      <div><p>LinguaFlow is open source. A teacher can change a question, a speaker can improve a translation and a school can run its own copy. Preview a topic pack in your browser before you share it. Each pack records its authors and license.</p>
+      <div><p>Ask and Talk is open source. A teacher can change a question, a speaker can improve a translation and a school can run its own copy. Preview a topic pack in your browser before you share it. Each pack records its authors and license.</p>
       <p class="open-links"><a href="${repositoryUrl}">Source on GitHub</a><a href="/app/?contribute=1">Preview a topic pack</a><a href="/about/">About the project</a></p></div>
     </section>
     ${closing()}

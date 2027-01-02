@@ -1,6 +1,6 @@
 # Cloudflare deployment
 
-LinguaFlow deploys to Cloudflare Workers as one unit:
+Ask and Talk deploys to Cloudflare Workers as one unit:
 
 - Vite static assets are served from Cloudflare’s asset layer;
 - `/api/rooms/*` is handled by the Worker;
@@ -24,7 +24,7 @@ provisions the Durable Object namespaces declared in `wrangler.jsonc`.
    `npx wrangler deploy --dry-run`.
 6. Deploy with `npm run deploy`.
 
-Local and CI builds default to `https://linguaflow.example` so SEO artifacts
+Local and CI builds default to `https://askandtalk.example` so SEO artifacts
 can be validated before a domain exists. The deploy preflight rejects that
 placeholder and refuses to publish without a real HTTPS origin.
 
@@ -69,12 +69,49 @@ tests every pull request without secrets.
 
 ## Custom domain
 
-After the first deployment, open **Workers & Pages → linguaflow → Settings →
-Domains & Routes** and add a domain managed by the same Cloudflare account.
-The application uses relative same-origin APIs, so no source change is needed.
-The custom domain must match `PUBLIC_SITE_URL`. If the canonical domain changes,
-update the variable, rebuild, redeploy, and submit the new sitemap; avoid
-publishing two self-canonical copies on workers.dev and the custom domain.
+The application uses relative same-origin APIs, so no source change is needed for a
+domain. Add one managed by the same Cloudflare account under **Workers & Pages →
+linguaflow → Settings → Domains & Routes → Add → Custom Domain**. It must match
+`PUBLIC_SITE_URL`.
+
+### Move the public site to its own domain
+
+**Not done yet (2027-01-03).** The plan is `askandtalk.com`. It was unregistered on
+2027-01-02 and nobody has bought it, so don't write it anywhere as the live address.
+Until then the site stays on `linguaflow.witcherblade3.workers.dev`.
+
+The maintainer does these:
+
+1. Check that the name is still free, and search the trademark registers again if months
+   have passed: [TMview](https://www.tmdn.org/tmview/) and
+   [J-PlatPat](https://www.j-platpat.inpit.go.jp/t0100).
+2. Buy it in the Cloudflare account that runs the Worker. `.com` cost
+   [$11.17 a year](https://pricing.registrar.cloudflare.com/) in December 2026. Turn on
+   auto-renew and two-factor login.
+3. Confirm the verification email. Cloudflare
+   [parks a domain](https://developers.cloudflare.com/registrar/faq/) whose owner doesn't.
+4. Add the domain to the Worker as above. Cloudflare
+   [creates the DNS record and certificate](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
+5. If `PUBLIC_SITE_URL` is set in the build variables, change it to the new address.
+
+Then, in one pull request, after the new address opens:
+
+6. Change `homepage` in `package.json`, and every `workers.dev` link in `README.md`,
+   `AGENTS.md` and `docs/`. Find them with `rg "witcherblade3\.workers\.dev"`. Canonical
+   links, the sitemap, `robots.txt` and `llms.txt` follow by themselves.
+7. Run `npm run check` and merge. After the deploy, run
+   `npm run smoke:deployment -- https://askandtalk.com` and teach one test class there.
+8. Redirect `www` to the bare domain with a
+   [redirect rule](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/#redirect-between-www-and-root-domain).
+9. Redirect the old address, path for path, with a permanent redirect. Do it only after
+   step 7 passes. Don't send every request of the new site through the Worker for this:
+   static files are free and Worker requests are limited per day.
+10. Follow [When the domain changes](SEO.md#when-the-domain-changes) for Search Console.
+
+Saved words, notes and progress belong to an address, and a browser doesn't carry them to
+another one. Before the old address redirects, tell people to use **Download my data**
+there and add the file on the new one. Installed apps have to be installed again. This is
+the reason to move before many people use the site.
 
 ## Local production preview
 

@@ -1,6 +1,6 @@
 # Sound design
 
-LinguaFlow uses sound as quiet confirmation, not decoration. A learner must be
+Ask and Talk uses sound as quiet confirmation, not decoration. A learner must be
 able to understand and complete every flow with the application muted.
 
 ## Product rules

@@ -54,7 +54,7 @@ async def capture(frames, folder):
 
 def encode():
     cues = json.loads((WORK / "cues.json").read_text(encoding="utf8"))
-    target = ROOT / "public/media/linguaflow.mp4"
+    target = ROOT / "public/media/ask-and-talk.mp4"
     subprocess.run([
         "ffmpeg", "-v", "error", "-y", "-framerate", str(cues["fps"]), "-i", str(WORK / "frames/%04d.png"),
         "-i", str(WORK / "mix.wav"), "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,"

@@ -6,7 +6,7 @@
 ## Context
 
 Conversation products can begin with matching, chat, lessons, or authored
-prompts. LinguaFlow needs to serve independent learners and teachers while
+prompts. Ask and Talk needs to serve independent learners and teachers while
 remaining useful before accounts, realtime infrastructure, or AI exist.
 
 ## Decision

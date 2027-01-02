@@ -10,7 +10,7 @@ Pick what you want to do. Each row opens one guide.
   </picture>
 </a>
 
-## Use LinguaFlow
+## Use Ask and Talk
 
 | You want to | Read |
 |---|---|
@@ -45,6 +45,7 @@ Pick what you want to do. Each row opens one guide.
 | You want to | Read |
 |---|---|
 | Host your own copy | [Deployment](DEPLOYMENT.md) |
+| Move the site to its own domain | [Domain plan](DEPLOYMENT.md#move-the-public-site-to-its-own-domain) |
 | Check the security boundaries | [Security model](SECURITY_MODEL.md) |
 | Help people find the site | [SEO](SEO.md) |
 | Publish a version | [Release checklist](RELEASE_CHECKLIST.md) |

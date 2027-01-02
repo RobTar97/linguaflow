@@ -8,7 +8,7 @@ const REPOSITORY_URL = "https://github.com/RobTar97/linguaflow";
 const { homepage: liveUrl } = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
 const expectedBaseUrl = (
   process.env.PUBLIC_SITE_URL ||
-  (process.env.WORKERS_CI ? liveUrl : "https://linguaflow.example")
+  (process.env.WORKERS_CI ? liveUrl : "https://askandtalk.example")
 ).replace(/\/+$/, "");
 const failures = [];
 
@@ -154,12 +154,12 @@ const video = homepageMain.match(/<video\b[^>]*>/i)?.[0] ?? "";
 if (!video.includes('preload="none"') || !video.includes("controls") || /\bautoplay\b/i.test(video)) {
   failures.push("The launch film needs native controls and user-initiated playback.");
 }
-for (const asset of ["images/launch-poster.webp", "media/linguaflow.mp4", "media/linguaflow.en.vtt"]) {
+for (const asset of ["images/launch-poster.webp", "media/ask-and-talk.mp4", "media/ask-and-talk.en.vtt"]) {
   if (!homepageMain.includes(`"/${asset}"`) || !files.includes(join(DIST_DIR, asset))) {
     failures.push(`Missing launch film resource: ${asset}.`);
   }
 }
-const captions = await readFile(join(DIST_DIR, "media/linguaflow.en.vtt"), "utf8");
+const captions = await readFile(join(DIST_DIR, "media/ask-and-talk.en.vtt"), "utf8");
 if (!captions.startsWith("WEBVTT") || !captions.includes("-->") || !homepageMain.includes('kind="captions"')) {
   failures.push("The launch film requires an English caption track.");
 }
@@ -247,7 +247,7 @@ const hasRepositoryLink = markdownLinks.some(
     url.hostname === "github.com" &&
     url.pathname.replace(/\/$/, "") === "/RobTar97/linguaflow",
 );
-if (!llms.includes("# LinguaFlow") || !hasRepositoryLink) {
+if (!llms.includes("# Ask and Talk") || !hasRepositoryLink) {
   failures.push("llms.txt is missing the project identity or source link.");
 }
 

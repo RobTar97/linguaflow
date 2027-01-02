@@ -2,7 +2,7 @@
 
 ## Product promise
 
-LinguaFlow helps people begin and sustain useful language conversations. It
+Ask and Talk helps people begin and sustain useful language conversations. It
 does not attempt to grade speech, replace a teacher, or simulate a social
 network in the first public release.
 
@@ -62,7 +62,7 @@ frequent ambiguity:
 
 ## Capability model
 
-LinguaFlow has four connected product surfaces:
+Ask and Talk has four connected product surfaces:
 
 | Surface | Primary user | Current responsibility |
 |---|---|---|

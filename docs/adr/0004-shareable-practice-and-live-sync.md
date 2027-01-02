@@ -13,7 +13,7 @@ synchronization.
 
 ## Decision
 
-LinguaFlow exposes two explicit sharing paths.
+Ask and Talk exposes two explicit sharing paths.
 
 1. A self-paced URL contains a validated topic ID, support language, target
    language, and CEFR level. It creates no server state. Each browser owns its

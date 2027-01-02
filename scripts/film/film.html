@@ -2,7 +2,7 @@
 <html lang="en">
 <!-- The launch film. draw(n) sets every element for frame n; scripts/film/render.py captures it. -->
 <meta charset="utf-8">
-<title>LinguaFlow launch film</title>
+<title>Ask and Talk launch film</title>
 <link rel="stylesheet" href="/styles/app.css">
 <style>
   /* The film uses the app's own stylesheet and fonts, so the card on screen is the real one. */
@@ -46,7 +46,7 @@
   <canvas id="mint-actor" width="1920" height="1080"></canvas>
   <p class="line" id="pl" lang="pl" style="font-size:140px;color:#fff"></p>
   <canvas id="dusk" width="1920" height="1080"></canvas>
-  <p class="line" id="name" style="font-size:150px"><img src="/favicon.svg" alt=""><span>LinguaFlow</span></p>
+  <p class="line" id="name" style="font-size:150px"><img src="/favicon.svg" alt=""><span>Ask and Talk</span></p>
   <p class="line" id="turn" style="font-size:84px;color:var(--brand-dark)">Your turn.</p>
   <p class="line" id="free" style="font-size:84px;color:var(--brand-dark)">Free and open source.</p>
 </div>
@@ -234,7 +234,7 @@ async function draw(n) {
   // Evening: the name, and whose turn it is.
   bubble($("dusk"), three, 960, 640, 1);
   if (three > 0) jobs.push(paint($("dusk"), shot("sunset", Math.max(n, 633))));
-  const name = out(part(t, 21.46, 22.0)), yours = out(part(t, 22.68, 23.05)), swap = inOut(part(t, 24.1, 24.45));
+  const name = out(part(t, 21.36, 21.9)), yours = out(part(t, 22.68, 23.05)), swap = inOut(part(t, 24.1, 24.45));
   const settle = 1 + .006 * (t - 21.5);
   put($("name"), 690, 300 + (1 - name) * 70, { opacity: clamp(name * 1.7), scale: settle });
   put($("turn"), 690, 446 + (1 - yours) * 50 - swap * 40, { opacity: clamp(yours * 2) * (1 - swap), scale: settle });

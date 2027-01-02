@@ -7,7 +7,7 @@
   </picture>
 </a>
 
-# LinguaFlow
+# Ask and Talk
 
 **Questions that get two people talking in English, Polish or Japanese.**
 
@@ -22,7 +22,7 @@
 
 </div>
 
-Speaking practice often stalls before the first sentence. LinguaFlow gives you the
+Speaking practice often stalls before the first sentence. Ask and Talk gives you the
 question, and help for when you get stuck. It is free, works offline after the first
 visit, and has no accounts, advertising, tracking or AI at runtime.
 
@@ -135,7 +135,7 @@ npm run dev
 
 ## Host your own
 
-LinguaFlow is one Cloudflare Worker with static files and two Durable Object classes. It
+Ask and Talk is one Cloudflare Worker with static files and two Durable Object classes. It
 needs no database and no application secrets. Set `PUBLIC_SITE_URL` to your address, then:
 
 ```bash
@@ -195,7 +195,7 @@ Levels are suggestions until teachers check them. Correcting one sentence is the
 
 ## Privacy and security
 
-LinguaFlow doesn't collect email addresses, recordings, transcripts or analytics. Room
+Ask and Talk doesn't collect email addresses, recordings, transcripts or analytics. Room
 codes give access to a class. They are not proof of identity, so use first names or
 nicknames. Read the [privacy boundary](docs/PRIVACY.md) and
 [security model](docs/SECURITY_MODEL.md) before running it for a school, and report

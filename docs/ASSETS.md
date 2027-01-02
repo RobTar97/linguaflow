@@ -1,6 +1,6 @@
 # Visual asset guide
 
-LinguaFlow keeps generated illustrations, application captures, icons, and
+Ask and Talk keeps generated illustrations, application captures, icons, and
 sound cues separate so contributors can review provenance and avoid presenting
 concept artwork as product evidence.
 
@@ -18,19 +18,18 @@ concept artwork as product evidence.
 
 ## Logo
 
-The logo is an L built from the site's speech bubble: round corners and one sharp one,
-bottom left for the first speaker and bottom right for the second. Mint sits in the L
-and has the characters' eyes. There are three paths on a 64 × 64 grid, in `--brand`,
+The logo is a lowercase “a” built from the site's two speech bubbles. Cobalt bends over
+mint and makes the stem. Mint is the bowl, with one sharp corner and the characters' eyes. There are three paths on a 64 × 64 grid, in `--brand`,
 `--mint` and `--ink`.
 
 | File | Use |
 |---|---|
 | `public/favicon.svg` | Browser tab, page headers, the app |
-| `public/logo-on-dark.svg` | Dark and cobalt backgrounds, with a white L |
+| `public/logo-on-dark.svg` | Dark and cobalt backgrounds, with a white stem |
 | `scripts/brand/app-icon.svg` | Source of the app icons, inside the area every phone shows |
 
-Write the name as one word in one color, “LinguaFlow”. Don't tilt the logo, outline it or
-add a gradient, and never redraw it with an image generator. After a change, run
+Write the name in one color, “Ask and Talk”, with a small “and”. Don't shorten it to
+“A&T”. Don't tilt the logo, outline it or add a gradient, and never redraw it with an image generator. After a change, run
 `python scripts/brand/export.py icons`, then `preview`.
 
 ## Picnic scene and activity props
@@ -63,7 +62,7 @@ Every picture belongs to the world of the homepage scene: small toy objects, and
 the blue and mint speech bubbles instead of people. There are no human figures,
 so nothing suggests that one nationality speaks one language.
 
-The pictures were generated for LinguaFlow on 2027-01-01 with the built-in image
+The pictures were generated for Ask and Talk on 2027-01-01 with the built-in image
 tool of OpenAI's Codex CLI. The only reference images were our own Blender
 renders: the six activity props and the homepage scene. The exact wording is in
 the repository:
@@ -92,7 +91,7 @@ To add or replace a picture:
    products, letters, flags and extra limbs.
 4. Put the sheets in one folder and run `python scripts/topic-art/pack.py folder`.
 
-`public/images/linguaflow-class-720.webp` and `-1200.webp` on the teachers page
+`public/images/ask-and-talk-class-720.webp` and `-1200.webp` on the teachers page
 were made the same way: Blue stands at a board with three circles and teaches a
 mint, a yellow and a red speech bubble.
 

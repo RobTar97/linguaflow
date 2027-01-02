@@ -48,7 +48,7 @@ try {
   await access(path.join(root, "dist", "index.html"));
   await waitForWorker();
 
-  const filmUrl = origin + "/media/linguaflow.mp4";
+  const filmUrl = origin + "/media/ask-and-talk.mp4";
   const film = await fetch(filmUrl);
   assert.equal(film.status, 200);
   const bytes = Buffer.from(await film.arrayBuffer());
@@ -372,9 +372,10 @@ try {
   for (const socket of sockets) socket.close();
 
   // One student uses up the requests of the whole school network, and a new made-up token
-  // each time doesn't help. The teacher still teaches.
+  // each time doesn't help. The teacher still teaches. The count starts again every full
+  // minute, so 250 requests reach the limit of 120 even when a minute ends halfway.
   let refused = 0;
-  for (let index = 0; index < 150 && !refused; index += 1) {
+  for (let index = 0; index < 250 && !refused; index += 1) {
     const { response } = await jsonRequest("/api/rooms/TST-9990/join", "POST", {}, {
       authorization: "Bearer " + token("made-up"),
     });

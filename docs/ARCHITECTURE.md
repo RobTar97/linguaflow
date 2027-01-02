@@ -1,6 +1,6 @@
 # Architecture
 
-LinguaFlow combines a statically generated public curriculum site with a
+Ask and Talk combines a statically generated public curriculum site with a
 client-side React workspace at `/app/`. Both are organized around product
 boundaries rather than technical file types and are generated from the same
 validated topic catalog.

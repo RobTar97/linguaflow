@@ -1,4 +1,4 @@
-# LinguaFlow topic packs
+# Ask and Talk topic packs
 
 Topic packs are versioned, portable curriculum archives. A pack can be validated and previewed without an account, installed in a browser for offline practice, reviewed in source control, and shared independently from the application release cycle.
 
@@ -19,7 +19,7 @@ assets/
 
 The publishable manifest contract is [topic-pack-manifest-1.0.schema.json](../schemas/topic-pack-manifest-1.0.schema.json).
 
-Authorship is not the same as review. If a pack has no review assertions, LinguaFlow labels it as unreviewed; it never invents a reviewer or qualification.
+Authorship is not the same as review. If a pack has no review assertions, Ask and Talk labels it as unreviewed; it never invents a reviewer or qualification.
 
 ## Safety and validation
 

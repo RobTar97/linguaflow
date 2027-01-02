@@ -1,4 +1,4 @@
-# LinguaFlow context
+# Ask and Talk context
 
 Use this glossary when discussing product behavior or naming code.
 

@@ -1,4 +1,4 @@
-# Contributing to LinguaFlow
+# Contributing to Ask and Talk
 
 Thank you for helping make meaningful speaking practice easier to access.
 Contributions can be code, topic cards, translations, accessibility fixes,

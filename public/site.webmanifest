@@ -1,6 +1,6 @@
 {
-  "name": "LinguaFlow",
-  "short_name": "LinguaFlow",
+  "name": "Ask and Talk",
+  "short_name": "Ask and Talk",
   "description": "Open-source conversation practice for English, Polish, and Japanese learners and teachers.",
   "start_url": "/app/",
   "scope": "/app/",

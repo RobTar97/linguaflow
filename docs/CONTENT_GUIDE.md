@@ -1,6 +1,6 @@
 # Topic and translation guide
 
-Topic content is the heart of LinguaFlow. A strong card should help two people
+Topic content is the heart of Ask and Talk. A strong card should help two people
 start speaking within seconds and continue for 15–25 minutes.
 
 ## Topic shape

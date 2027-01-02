@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://linguaflow.org/schemas/topic-pack-manifest-1.0.json",
-  "title": "LinguaFlow topic pack manifest 1.0",
+  "title": "Ask and Talk topic pack manifest 1.0",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "id", "version", "title", "description", "defaultLocale", "locales", "license", "authors", "compatibility"],

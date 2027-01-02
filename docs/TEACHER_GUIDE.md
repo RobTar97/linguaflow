@@ -1,6 +1,6 @@
 # Teacher guide
 
-![Teacher Studio with the guided-training session format selected](../artifacts/linguaflow-teacher-studio-guided-v2.png)
+![Teacher Studio with the guided-training session format selected](../artifacts/ask-and-talk-teacher-studio.png)
 
 Ask and Talk supports self-paced assignments and two live-room formats. Choose
 the path before sharing anything so learners know who controls the pace and

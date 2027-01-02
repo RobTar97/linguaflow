@@ -10,7 +10,7 @@ teaching feedback, tests, or documentation.
 2. For a substantial product or architecture change, open a proposal first.
 3. Keep one pull request focused on one coherent outcome.
 4. Never include learner names, classroom recordings, API keys, or private data.
-5. Read [GOVERNANCE.md](GOVERNANCE.md) for decision and maintainer expectations.
+5. Read the [governance guide](.github/GOVERNANCE.md) for decision and maintainer expectations.
 
 The [documentation index](docs/README.md) maps guides by task. The
 [open-platform guide](docs/OPEN_PLATFORM.md) explains the current extension
@@ -30,8 +30,8 @@ npm run check
 ```
 
 For room-backend work, also run `npm run preview:cloudflare` and test with two
-separate browser sessions. See `docs/DEPLOYMENT.md` for the full production
-smoke test. `npm run dev` intentionally uses a local room adapter.
+separate browser sessions. See the [deployment guide](docs/DEPLOYMENT.md) for the full
+production smoke test. `npm run dev` intentionally uses a local room adapter.
 
 ## Contribution paths
 

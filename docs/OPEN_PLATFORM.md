@@ -30,7 +30,7 @@ making contributors adopt a proprietary service.
 | Teacher Studio | Implemented | Topic, language direction, level, room name, and session-format setup |
 | Live rooms | Implemented | Shared-question and eight-step guided sessions with synchronized state |
 | Public curriculum website | Implemented | Static localized topic pages, sitemap, schema, and crawl controls |
-| Self-hosting | Implemented | One Cloudflare Worker with static assets and two Durable Object classes |
+| Self-hosting | Implemented | One Cloudflare Worker with static assets and one Durable Object class for live rooms |
 | Topic-pack interchange | Implemented | Versioned `.lfpack` manifest, CLI/browser validation, preview, and local installation |
 | Community review metadata | Implemented foundation | Authorship, license, source revision, and factual review assertions with explicit unreviewed state |
 | Teacher facilitation | Implemented foundation | Baseline notes for all core topics and printable lesson sheets |
@@ -256,7 +256,7 @@ A substantial proposal should include:
 
 Open a feature proposal before implementation when a change creates a new
 shared format, service dependency, trust boundary, or long-lived state. The
-[governance process](../GOVERNANCE.md) explains how proposals move from
+[governance process](../.github/GOVERNANCE.md) explains how proposals move from
 exploration to an accepted roadmap item.
 
 ## Stability note

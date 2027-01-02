@@ -52,15 +52,17 @@ npm run preview:cloudflare           # the real Worker with live rooms
 | `src/features/` | One folder per screen: setup, talk, pairs, explore, teacher, rooms |
 | `src/workspace/` | Profile, routes and addresses. Add a screen in `address.ts` first |
 | `src/platform/` | Browser storage, speech, sound and the room connection |
-| `worker/` | API, rooms and rate limiter |
+| `worker/` | API, rooms and request limits |
 | `scripts/seo-static-pages.ts` | Every public page except the homepage body |
 | `scripts/level-guides.ts` | Words for the lesson page of each level |
 | `scripts/language-pages.ts` | Words for the teacher pages and the lists with translations |
 | `scripts/landing/` | Homepage body and the stylesheets of the public pages |
-| `scripts/brand/` | App icon source, and the export of the icons and the link preview |
+| `scripts/brand/` | Exports the app icons, the link preview, and the README logo and buttons |
 | `scripts/readme/` | Records the clips in the README and the guides |
 
-Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before you move code between these.
+Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before you move code between these. The
+[glossary](docs/GLOSSARY.md) has the words to use in names, and the
+[documentation index](docs/README.md) has everything else.
 
 ## Content rules
 
@@ -90,7 +92,6 @@ The full version is in [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
 - Phones first: tap targets of 44px or more, one main action in reach of the thumb.
 - Public pages work without JavaScript. Motion is CSS and respects reduced motion.
 - No labels above headings, no section numbers, no gradients, no stock-looking pictures.
-
 - After a change to a screen that the README shows, run
   `python scripts/readme/record.py talk` (or `pairs`, `topics`, `lesson`, `class`, `home`).
 
@@ -111,7 +112,6 @@ The full version is in [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
   writing it, wait for storage only. Any other `await` lets another student's request in,
   and one of the two gets lost.
 - The live connection carries every change. Ask the server again only when it is down.
-
 - Count requests with the rate limiting bindings, never in a Durable Object. Storage
   writes are limited per day, and a flood would close every room.
 
@@ -121,6 +121,16 @@ The full version is in [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
 - Never commit keys, `.dev.vars` or real names. `npm run audit:secrets` checks.
 - The content security policy allows only files from this site. Don't loosen it to add a
   service.
+
+## Documentation rules
+
+- Change the guide in the same pull request as the screen, command or format it describes.
+- `scripts/docs.test.ts` fails on a broken link or a wrong count in the README or this
+  file. Correct the document, not the test.
+- The README is a visitor's first page: short text, one clip per section. Look at it on
+  GitHub in light mode, dark mode and on a phone. More in
+  [docs/GITHUB.md](docs/GITHUB.md#the-repository-page).
+- Don't add files to the root folder if they can live in `docs/` or `.github/`.
 
 ## Git and releases
 

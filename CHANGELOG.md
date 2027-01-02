@@ -8,6 +8,8 @@ All notable project changes are documented here.
 
 - LinguaFlow is now called Ask and Talk, and has a new logo. Many other language apps were
   called LinguaFlow. Saved words, notes, rooms and links keep working.
+- The project page on GitHub shows the logo, where to start, and one question in all three
+  languages. The documents match how the site runs today.
 
 ## 0.10.0 — 2027-01-02
 

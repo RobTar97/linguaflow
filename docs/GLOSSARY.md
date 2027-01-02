@@ -1,6 +1,6 @@
-# Ask and Talk context
+# Glossary
 
-Use this glossary when discussing product behavior or naming code.
+The words Ask and Talk uses for its parts. Use them in issues, documents and code names.
 
 - **Interface language**: language used by navigation and instructions.
 - **Support language**: language used for translations and explanations.

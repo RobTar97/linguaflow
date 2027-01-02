@@ -1,6 +1,6 @@
 # Learner guide
 
-![One setup screen with language, translations, level and way to practise](../artifacts/linguaflow-language-setup-v2.png)
+![One setup screen with language, translations, level and way to practise](../artifacts/ask-and-talk-language-setup.png)
 
 ## Independent practice
 
@@ -111,7 +111,7 @@ translation. In a live room, only the teacher controls the shared question.
 
 ### During guided training
 
-![Guided student room on a mobile viewport](../artifacts/linguaflow-guided-student-mobile-v2.png)
+![Guided student room on a mobile viewport](../artifacts/ask-and-talk-student-phone.png)
 
 The room begins in **Get ready** while the teacher checks the group. Once the
 teacher starts, the phase row moves through warm-up, practice, reflection, and

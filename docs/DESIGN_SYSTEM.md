@@ -1,5 +1,7 @@
 # Design system
 
+![The palette: cobalt for questions and actions, mint for answers and follow-ups, ink for text, a pale blue canvas and six soft tints behind pictures](../artifacts/readme/colors.webp)
+
 One file holds the fonts, type sizes and colors for the whole product:
 [`src/styles/tokens.css`](../src/styles/tokens.css). The app imports it, and the
 homepage and every generated topic page inline the same file at build time. Change

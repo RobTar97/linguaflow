@@ -19,7 +19,7 @@ transcripts, grades, payment data, or permanent attendance.
 ```mermaid
 flowchart LR
   U["Untrusted browser input"] --> V["Worker validation"]
-  V --> L["Per-client rate limiter"]
+  V --> L["Request limits per client"]
   L --> R["Room Durable Object"]
   G["Reviewed code on main"] --> D["Cloudflare Workers Builds or GitHub Actions"]
   D --> C["Cloudflare account"]

@@ -10,6 +10,7 @@ concept artwork as product evidence.
 |---|---|---|
 | Product captures | `artifacts/` | Capture from the real application at the documented viewport. Do not retouch controls or invent states. |
 | Clips | `artifacts/readme/` | Record them with `scripts/readme/record.py`. See [README clips](#readme-clips). |
+| README graphics | `artifacts/readme/logo*`, `button-*`, `colors` | Draw them in `scripts/brand/readme.html` and export with `scripts/brand/export.py readme`. The logo has a version for dark mode. |
 | Public illustrations | `public/images/` | No embedded text, flags as language shorthand, third-party marks, or unlicensed characters. Record how the image was produced. |
 | Topic pictures | `public/images/topics/` | One picture per topic and category, in the shared toy style. See [Topic and category pictures](#topic-and-category-pictures). |
 | Logo | `public/favicon.svg`, `public/logo-on-dark.svg` | Hand-written SVG. See [Logo](#logo). |
@@ -30,7 +31,7 @@ mint and makes the stem. Mint is the bowl, with one sharp corner and the charact
 
 Write the name in one color, “Ask and Talk”, with a small “and”. Don't shorten it to
 “A&T”. Don't tilt the logo, outline it or add a gradient, and never redraw it with an image generator. After a change, run
-`python scripts/brand/export.py icons`, then `preview`.
+`python scripts/brand/export.py icons`, then `readme` and `preview`.
 
 ## Picnic scene and activity props
 

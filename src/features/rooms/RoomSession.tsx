@@ -31,6 +31,7 @@ import { motionEaseInOut, questionVariants } from "../../motion/presets";
 import { MotionFeatures } from "../../motion/MotionFeatures";
 import { buildJoinUrl } from "../../platform/shareLinks";
 import { roomService, type RoomConnectionStatus } from "../../platform/roomService";
+import { copyText } from "../../platform/clipboard";
 import { soundEffects } from "../../platform/soundEffects";
 import { JapaneseText } from "../../ui/JapaneseText";
 import { useLearningWorkspace } from "../../workspace/context";
@@ -114,10 +115,10 @@ function RoomSession({ mode }: { mode: "teacher" | "student" }) {
     return (
       <div className="workspace-page">
         <main className="empty-state" role="alert">
-          <h1>Topic pack required</h1>
-          <p>This room uses a topic pack that is not installed on this device.</p>
+          <h1>{copy.topicMissing}</h1>
+          <p>{copy.topicMissingHint}</p>
           <button className="secondary-button" type="button" onClick={() => void leaveRoom()}>
-            <ArrowLeft size={18} /> Leave room
+            <ArrowLeft size={18} /> {copy.leaveRoom}
           </button>
         </main>
       </div>
@@ -203,14 +204,14 @@ function RoomSession({ mode }: { mode: "teacher" | "student" }) {
   }
 
   async function copyCode() {
-    await navigator.clipboard?.writeText(activeRoom!.code);
+    if (!(await copyText(activeRoom!.code))) return;
     setCopied("code");
     soundEffects.play("action-success");
     window.setTimeout(() => setCopied(null), 1200);
   }
 
   async function copyInviteLink() {
-    await navigator.clipboard?.writeText(buildJoinUrl(activeRoom!.code));
+    if (!(await copyText(buildJoinUrl(activeRoom!.code)))) return;
     setCopied("link");
     soundEffects.play("action-success");
     window.setTimeout(() => setCopied(null), 1200);
@@ -476,7 +477,6 @@ function RoomSession({ mode }: { mode: "teacher" | "student" }) {
                   <li key={participant.id}>
                     <span>{participant.name.slice(0, 1).toUpperCase()}</span>
                     <strong>{participant.name}</strong>
-                    <small>{participant.status}</small>
                   </li>
                 ))}
               </ul>

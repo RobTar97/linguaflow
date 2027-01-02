@@ -6,20 +6,21 @@ import { fileURLToPath } from "node:url";
 const DIST_DIR = fileURLToPath(new URL("../dist/", import.meta.url));
 const limits = {
   // Every script the app can load, including screens most people never open.
-  // The cap below is the one learners feel on a first visit.
-  javascriptGzip: 200 * 1024,
+  // The cap below is the one learners feel on a first visit. The last 4 KiB came with the
+  // Polish and Japanese data screen and the connection checks of live rooms.
+  javascriptGzip: 204 * 1024,
   initialJavascriptGzip: 90 * 1024,
   // Nobody loads the app's stylesheet and a public page's together, so each has
   // its own limit. The public limit applies to the larger of landing.css and pages.css.
   appCssGzip: 13 * 1024,
   publicCssGzip: 7 * 1024,
   documentAssetsGzip: 200 * 1024,
-  // The homepage. It carries its own sections, the phone menu and an AVIF and a WebP
-  // address for every phone picture, without a script.
-  largestHtmlGzip: 9.5 * 1024,
-  // All 203 pages together, about 19 KiB each. Nobody downloads this; it catches
+  // A hundred Japanese questions with romaji and translation. It is all text, and the page
+  // has one picture. The homepage follows with about 9 KiB.
+  largestHtmlGzip: 12 * 1024,
+  // All 211 pages together, about 19 KiB each. Nobody downloads this; it catches
   // markup that grows on every page. Raise it only when pages are added.
-  totalHtml: 4 * 1024 * 1024,
+  totalHtml: 4.25 * 1024 * 1024,
   largestImage: 600 * 1024,
   largestAudio: 16 * 1024,
   totalAudio: 32 * 1024,

@@ -55,7 +55,7 @@ export default function PairStudio() {
     const next = [...done, id];
     setDone(next);
     // Practice still works when storage is full or blocked.
-    try { browserStorage.set(DONE_KEY, next); } catch { /* progress is optional */ }
+    browserStorage.set(DONE_KEY, next);
   }
 
   return (

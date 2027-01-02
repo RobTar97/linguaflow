@@ -12,17 +12,19 @@ export interface TopicPackRepository {
 }
 
 class IndexedDbTopicPackRepository implements TopicPackRepository {
-  private database: Promise<IDBPDatabase<PackDatabase>>;
+  private database?: Promise<IDBPDatabase<PackDatabase>>;
 
-  constructor() {
-    this.database = openDB<PackDatabase>("linguaflow-topic-packs", 1, {
+  /** Opens on first use. Some browsers refuse it, and that must not stop the app. */
+  private async open() {
+    this.database ??= openDB<PackDatabase>("linguaflow-topic-packs", 1, {
       upgrade(database) { database.createObjectStore("packs", { keyPath: "key" }); },
     });
+    return this.database;
   }
 
-  async all() { return (await this.database).getAll("packs"); }
+  async all() { return (await this.open()).getAll("packs"); }
   async replace(pack: InstalledPackRecord) {
-    const database = await this.database;
+    const database = await this.open();
     const transaction = database.transaction("packs", "readwrite");
     const existing = await transaction.store.getAll();
     await Promise.all(
@@ -33,7 +35,7 @@ class IndexedDbTopicPackRepository implements TopicPackRepository {
     await transaction.store.put(pack);
     await transaction.done;
   }
-  async remove(key: string) { await (await this.database).delete("packs", key); }
+  async remove(key: string) { await (await this.open()).delete("packs", key); }
 }
 
 export const topicPackRepository: TopicPackRepository = new IndexedDbTopicPackRepository();

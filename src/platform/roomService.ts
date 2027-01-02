@@ -220,19 +220,45 @@ export function createWorkerRoomAdapter(): RoomAdapter {
       }
       let socket: WebSocket | null = null;
       let reconnectTimer = 0;
-      let closed = false;
+      let attempts = 0;
       let connected = false;
+      let answered = true;
+
+      // A phone that slept or changed networks can hold a dead socket that never closes.
+      const lost = (dead: WebSocket | null) => {
+        if (!dead || dead !== socket) return;
+        socket = null;
+        dead.close();
+        onStatus("reconnecting");
+        // Spread out, or a whole class would come back in the same moment.
+        const wait = Math.min(30_000, 1_000 * 2 ** attempts) * (0.5 + Math.random());
+        attempts += 1;
+        reconnectTimer = window.setTimeout(connect, wait);
+      };
+      const heartbeat = window.setInterval(() => {
+        if (socket?.readyState !== WebSocket.OPEN) return;
+        if (!answered) return lost(socket);
+        answered = false;
+        socket.send("ping");
+      }, 25_000);
 
       const connect = () => {
         onStatus(connected ? "reconnecting" : "connecting");
         const url = new URL(`/api/rooms/${encodeURIComponent(code)}/live`, window.location.href);
         url.protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-        socket = new WebSocket(url);
-        socket.addEventListener("open", () => {
+        const current = new WebSocket(url);
+        socket = current;
+        current.addEventListener("open", () => {
+          if (current !== socket) return;
           connected = true;
+          answered = true;
           onStatus("live");
         });
-        socket.addEventListener("message", (event) => {
+        current.addEventListener("message", (event) => {
+          if (current !== socket) return;
+          answered = true;
+          attempts = 0;
+          if (event.data === "pong") return;
           try {
             const message = JSON.parse(String(event.data)) as { type?: string; room?: unknown };
             const room = normalizeRoomSnapshot(message.room);
@@ -242,19 +268,17 @@ export function createWorkerRoomAdapter(): RoomAdapter {
             // Keep the last trusted Room snapshot when a frame is malformed.
           }
         });
-        socket.addEventListener("close", () => {
-          if (closed) return;
-          onStatus("reconnecting");
-          reconnectTimer = window.setTimeout(connect, 1_500);
-        });
-        socket.addEventListener("error", () => socket?.close());
+        current.addEventListener("close", () => lost(current));
+        current.addEventListener("error", () => lost(current));
       };
 
       connect();
       return () => {
-        closed = true;
+        const open = socket;
+        socket = null;
+        window.clearInterval(heartbeat);
         window.clearTimeout(reconnectTimer);
-        socket?.close(1000, "Session view closed");
+        open?.close(1000, "Session view closed");
       };
     },
     async setQuestion(code, questionIndex, teacherToken) {
@@ -322,20 +346,33 @@ export function createRoomClient(adapter: RoomAdapter, storage: KeyValueStorage)
       onStatus: (status: RoomConnectionStatus) => void,
       onEnded?: () => void,
     ) {
-      const stopAdapter = adapter.subscribe(code, onRoom, onStatus, onEnded);
+      let live = false;
+      let version = 0;
+      const stopAdapter = adapter.subscribe(
+        code,
+        (room) => { version += 1; onRoom(room); },
+        (status) => { live = status === "live"; onStatus(status); },
+        onEnded,
+      );
       const refresh = () => {
-        if (typeof document === "undefined" || document.visibilityState === "visible") {
-          void adapter.get(code).then(onRoom).catch((error) => {
-            if (error instanceof RoomServiceError && error.status === 404) onEnded?.();
-          });
-        }
+        if (typeof document !== "undefined" && document.visibilityState !== "visible") return;
+        const asked = version;
+        void adapter.get(code).then((room) => {
+          // Something newer arrived over the live connection while this was on its way.
+          if (asked === version) onRoom(room);
+        }).catch((error) => {
+          if (asked === version && error instanceof RoomServiceError && error.status === 404) onEnded?.();
+        });
       };
-      const interval = typeof window === "undefined"
-        ? undefined
-        : window.setInterval(refresh, adapter.refreshIntervalMs);
+      if (typeof window === "undefined") return stopAdapter;
+      // The live connection brings every change. Asking again is only for when it is down.
+      const interval = window.setInterval(() => { if (!live) refresh(); }, adapter.refreshIntervalMs);
+      document.addEventListener("visibilitychange", refresh);
       return () => {
+        version = -1;
         stopAdapter();
-        if (interval !== undefined) window.clearInterval(interval);
+        window.clearInterval(interval);
+        document.removeEventListener("visibilitychange", refresh);
       };
     },
     async setQuestion(code: string, questionIndex: number) {
@@ -346,12 +383,19 @@ export function createRoomClient(adapter: RoomAdapter, storage: KeyValueStorage)
     async end(code: string) {
       const token = teacherToken(code);
       if (!token) throw new RoomServiceError("Teacher authorization is missing.", 403);
-      await adapter.end(code, token);
+      await adapter.end(code, token).catch((error) => {
+        // A room that has already expired is as ended as it gets.
+        if (!(error instanceof RoomServiceError) || error.status !== 404) throw error;
+      });
       storage.remove(`${TEACHER_TOKEN_PREFIX}${code}`);
     },
     async leave(code: string) {
-      const id = participantId(code);
-      await adapter.leave(code, id, participantToken(code));
+      try {
+        await adapter.leave(code, participantId(code), participantToken(code));
+      } catch (error) {
+        // Nobody is kept in a room by a bad connection. The name stays ours for coming back.
+        if (!(error instanceof RoomServiceError) || ![403, 404].includes(error.status)) return;
+      }
       storage.remove(`${PARTICIPANT_ID_PREFIX}${code}`);
       storage.remove(`${PARTICIPANT_TOKEN_PREFIX}${code}`);
     },

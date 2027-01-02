@@ -40,6 +40,11 @@
 .use ul li { padding: 12px 16px; border-radius: 16px; background: var(--mint-soft); color: var(--mint-ink); font-weight: 600; }
 .use p { margin: 10px 0 0; color: var(--ink-2); }
 .content .bubbles { margin-top: 28px; }
+/* Questions with their translation, in two columns where there is room. */
+.phrases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); column-gap: clamp(32px, 6vw, 88px); }
+.questions.phrases li { font-size: 1.1875rem; }
+.questions.phrases small { margin-left: 0; }
+.content nav + .use { max-width: 720px; margin-top: 40px; }
 .plan li { display: grid; grid-template-columns: 4em 1fr; }
 .plan b { line-height: 1.9; }
 /* Lesson pages: the questions in columns by kind, then the activities. */

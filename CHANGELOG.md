@@ -4,6 +4,37 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+A full review of the code, of how people find the site and of how it is described.
+
+### Added
+
+- 100 Polish or Japanese questions with English next to them, for people who aren't ready to
+  do without. The same lists exist for Polish and Japanese speakers, in three languages and
+  sorted from A1 to C1. Japanese has romaji.
+- The page for teachers in Polish and Japanese. All three now say what a lesson looks like,
+  what it costs and what happens to students' names.
+- “Your data” in Polish and Japanese, and the messages about connection and updates.
+- A screen with a reload button when part of the app doesn't download. It used to stay empty.
+
+### Fixed
+
+- When a whole class joined at the same moment, most names disappeared from the room. In a
+  test with 29 students only 6 were left. Now everyone stays.
+- Students can leave a room without a connection, or after it has expired.
+- A phone that slept or changed networks notices that its live connection is gone and gets
+  a new one.
+- Rooms ask the server for news only when the live connection is down. A school behind one
+  address no longer runs into the request limit.
+- The app works when the browser refuses to save anything, as some private windows do.
+- “Copied” appears only when something was copied. Otherwise the text is shown for copying.
+- Joining a full room says that it is full.
+
+### Changed
+
+- Page titles say how many questions there are, in which language and for which level.
+- The homepage says at the top that LinguaFlow is free and has no accounts.
+- The “About” page is shorter and says what still needs checking by native speakers.
+
 ## 0.9.1 — 2027-01-02
 
 LinguaFlow has a new logo, drawn from the site's own speech bubbles.

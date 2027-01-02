@@ -8,7 +8,7 @@
 - [ ] `AGENTS.md` names the released version and the current counts.
 - [ ] Topic validation covers every supported pair and CEFR level.
 - [ ] `npm run audit:secrets` reports no credential patterns.
-- [ ] `npm run audit:seo` reports 202 unique canonical pages, 144 localized
+- [ ] `npm run audit:seo` reports 210 unique canonical pages, 144 localized
       topic resources, 36 question pages and 15 lesson pages.
 - [ ] `npm run check:deploy` accepts the final `PUBLIC_SITE_URL`.
 - [ ] `npm audit --audit-level=high` reports no known high-severity dependency

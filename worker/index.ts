@@ -223,7 +223,27 @@ async function fetchAsset(request: Request, env: Env, url: URL) {
 }
 
 function clientIdentity(request: Request) {
-  return request.headers.get("CF-Connecting-IP")?.trim() || "anonymous";
+  const ip = request.headers.get("CF-Connecting-IP")?.trim();
+  if (!ip) return "anonymous";
+  if (!ip.includes(":")) return ip;
+  // One IPv6 customer owns at least a /64, so the other half of the address is free to change.
+  const [head, tail = ""] = ip.split("::");
+  const start = head.split(":").filter(Boolean);
+  const end = tail.split(":").filter(Boolean);
+  const gap = ip.includes("::") ? Math.max(0, 8 - start.length - end.length) : 0;
+  return [...start, ...Array<string>(gap).fill("0"), ...end]
+    .slice(0, 4)
+    .map((part) => part.replace(/^0+(?=.)/, "").toLowerCase())
+    .join(":");
+}
+
+/** Compares a secret without revealing through timing how much of it was right. */
+function bearerMatches(request: Request, token: string | undefined) {
+  const given = new TextEncoder().encode(request.headers.get("Authorization") ?? "");
+  const expected = new TextEncoder().encode("Bearer " + (token ?? ""));
+  return Boolean(token) &&
+    given.byteLength === expected.byteLength &&
+    crypto.subtle.timingSafeEqual(given, expected);
 }
 
 async function clientKey(value: string) {
@@ -262,8 +282,9 @@ async function applyRateLimit(
 ): Promise<Response | null> {
   const isCreate = route.kind === "create";
   const isMutation = request.method !== "GET" && request.method !== "HEAD";
+  // A school often shares one address, so these limits leave room for several classes.
   const rateBucket = isCreate ? "create" : isMutation ? "write" : "read";
-  const rateLimit = isCreate ? 15 : isMutation ? 90 : 300;
+  const rateLimit = isCreate ? 15 : isMutation ? 120 : 600;
   let rateResponse: Response;
 
   try {
@@ -332,6 +353,12 @@ export class ApiRateLimiter extends DurableObject<Env> {
 }
 
 export class RoomCoordinator extends DurableObject<Env> {
+  constructor(ctx: DurableObjectState, env: Env) {
+    super(ctx, env);
+    // Answers the connection check of every browser without waking the room.
+    ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping", "pong"));
+  }
+
   private broadcast(room: LearningRoom) {
     const message = JSON.stringify({ type: "room", room });
     for (const socket of this.ctx.getWebSockets()) {
@@ -378,22 +405,8 @@ export class RoomCoordinator extends DurableObject<Env> {
     return stored;
   }
 
-  private authorized(request: Request, stored: StoredRoom) {
-    const authorization = request.headers.get("Authorization");
-    return authorization === "Bearer " + stored.teacherToken;
-  }
-
-  webSocketMessage(ws: WebSocket, message: string | ArrayBuffer) {
-    if (message !== "ping") return;
-    try {
-      ws.send("pong");
-    } catch {
-      try {
-        ws.close(1011, "WebSocket response failed");
-      } catch {
-        // The peer may already be gone.
-      }
-    }
+  webSocketMessage() {
+    // Rooms only send. The one expected message, "ping", is answered automatically.
   }
 
   webSocketClose() {
@@ -421,11 +434,20 @@ export class RoomCoordinator extends DurableObject<Env> {
       return methodNotAllowed(allowedMethods.join(", "));
     }
 
+    // Read the body before the room. While a body arrives, other requests are handled, and a
+    // room read earlier would be out of date: a whole class joining at once lost most names.
+    // From here to each write, the only waits are for storage, which lets nobody in between.
+    const body = (request.method === "POST" || request.method === "PATCH"
+      ? await request.json().catch(() => null)
+      : null) as {
+      room?: unknown;
+      teacherToken?: unknown;
+      participant?: unknown;
+      participantToken?: unknown;
+      questionIndex?: unknown;
+    } | null;
+
     if (route.kind === "create") {
-      const body = (await request.json().catch(() => null)) as {
-        room?: unknown;
-        teacherToken?: unknown;
-      } | null;
       const room = normalizeRoomForCreation(body?.room);
       if (
         !room ||
@@ -475,10 +497,6 @@ export class RoomCoordinator extends DurableObject<Env> {
     }
 
     if (route.kind === "join") {
-      const body = (await request.json().catch(() => null)) as {
-        participant?: unknown;
-        participantToken?: unknown;
-      } | null;
       const participant = normalizeRoomParticipant(body?.participant);
       if (
         !participant ||
@@ -511,12 +529,9 @@ export class RoomCoordinator extends DurableObject<Env> {
     }
 
     if (route.kind === "room" && request.method === "PATCH") {
-      if (!this.authorized(request, stored)) {
+      if (!bearerMatches(request, stored.teacherToken)) {
         return json({ error: "Teacher authorization required." }, 403);
       }
-      const body = (await request.json().catch(() => null)) as {
-        questionIndex?: unknown;
-      } | null;
       if (!isValidRoomCursor(stored.room, body?.questionIndex)) {
         return json({ error: "Invalid question index." }, 400);
       }
@@ -527,12 +542,7 @@ export class RoomCoordinator extends DurableObject<Env> {
     }
 
     if (route.kind === "participant") {
-      const authorization = request.headers.get("Authorization");
-      const participantToken = stored.participantTokens?.[route.participantId];
-      if (
-        !participantToken ||
-        authorization !== "Bearer " + participantToken
-      ) {
+      if (!bearerMatches(request, stored.participantTokens?.[route.participantId])) {
         return json({ error: "Participant authorization required." }, 403);
       }
       const nextParticipants = stored.room.participants.filter(
@@ -548,7 +558,7 @@ export class RoomCoordinator extends DurableObject<Env> {
     }
 
     if (route.kind === "room" && request.method === "DELETE") {
-      if (!this.authorized(request, stored)) {
+      if (!bearerMatches(request, stored.teacherToken)) {
         return json({ error: "Teacher authorization required." }, 403);
       }
       await this.clearStoredRoom();

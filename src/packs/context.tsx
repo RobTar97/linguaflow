@@ -11,6 +11,8 @@ export function TopicLibraryProvider({ children }: { children: ReactNode }) {
   const [coreTopics, setCoreTopics] = useState<readonly import("../domain/types").Topic[]>([]);
   const [ready, setReady] = useState(false);
 
+  const [failure, setFailure] = useState<unknown>(null);
+
   const refresh = useCallback(async () => {
     setPacks(await topicPackRepository.all());
     setReady(true);
@@ -22,7 +24,7 @@ export function TopicLibraryProvider({ children }: { children: ReactNode }) {
     if (started.current) return;
     started.current = true;
     void Promise.all([
-      topicPackRepository.all(),
+      topicPackRepository.all().catch(() => []),
       import("../catalog/topicCatalog"),
       import("./bundled"),
     ]).then(async ([records, core, bundled]) => {
@@ -33,13 +35,16 @@ export function TopicLibraryProvider({ children }: { children: ReactNode }) {
           ? inspectTopicPackArchive(new Uint8Array(await response.arrayBuffer()))
           : null;
         return result?.accepted?.record ?? null;
-      }));
+      }).map((pack) => pack.catch(() => null)));
       setPacks(records);
       setBundledPacks(approved.filter((pack): pack is InstalledPackRecord => Boolean(pack)));
       setCoreTopics(core.topicCatalog.all());
       setReady(true);
-    }).catch(() => { started.current = false; });
+    }).catch(setFailure);
   }, []);
+
+  // Without the built-in topics there is nothing to show. The error screen offers a reload.
+  if (failure) throw failure;
 
   const activeBundledPacks = useMemo(
     () => bundledPacks.filter(

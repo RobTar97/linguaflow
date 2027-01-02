@@ -34,6 +34,7 @@ import {
 } from "../../motion/presets";
 import { MotionFeatures } from "../../motion/MotionFeatures";
 import { readShareIntent } from "../../platform/shareLinks";
+import { copyText } from "../../platform/clipboard";
 import { soundEffects } from "../../platform/soundEffects";
 import { Modal } from "../../ui/Modal";
 import { JapaneseText } from "../../ui/JapaneseText";
@@ -396,7 +397,7 @@ function TopicDetail({
   const reduceMotion = useReducedMotion();
 
   async function copyQuestion(question: string, index: number) {
-    await navigator.clipboard?.writeText(question);
+    if (!(await copyText(question))) return;
     setCopiedIndex(index);
     window.setTimeout(() => setCopiedIndex(null), 1200);
   }
@@ -525,7 +526,7 @@ function TopicDetail({
           <small>{workspaceCopy[locale].notePrivacy}</small>
         </section>
 
-        {topic.provenance ? <details className="provenance-panel"><summary>Authorship and provenance</summary><p>{topic.provenance.authors.map((author) => author.displayName).join(", ")} · {topic.provenance.license} · {topic.provenance.packId}@{topic.provenance.packVersion}</p><p>{topic.provenance.reviews.length ? `${topic.provenance.reviews.length} factual review assertions` : "No review assertions have been recorded."}</p></details> : null}
+        {topic.provenance ? <details className="provenance-panel"><summary>{{ EN: "Author and license", PL: "Autor i licencja", JA: "作者とライセンス" }[locale]}</summary><p>{topic.provenance.authors.map((author) => author.displayName).join(", ")} · {topic.provenance.license} · {topic.provenance.packId}@{topic.provenance.packVersion}</p></details> : null}
 
         <div className="detail-actions">
           <button className="primary-button" type="button" onClick={onStart}>

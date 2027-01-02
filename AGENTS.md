@@ -13,7 +13,8 @@ Live: <https://linguaflow.witcherblade3.workers.dev>. Every merge to `main` depl
 - Content: 185 Talk questions in 12 kinds, 67 pair activities with 335 questions, 48 topics
   with 300 questions. Every level from A1 to C1 is covered in Talk, in every group of pair
   activities and in the topics.
-- Public pages: 202, including a 30-minute lesson for each level and language.
+- Public pages: 210, including a 30-minute lesson for each level and language, and six
+  lists of 100 questions with translations.
 - Open: Polish and Japanese need [review by native speakers](docs/CONTENT_GUIDE.md#review-status),
   levels need review by teachers, and the site needs Google Search Console and field
   performance data.
@@ -46,6 +47,7 @@ npm run preview:cloudflare           # the real Worker with live rooms
 | `worker/` | API, rooms and rate limiter |
 | `scripts/seo-static-pages.ts` | Every public page except the homepage body |
 | `scripts/level-guides.ts` | Words for the lesson page of each level |
+| `scripts/language-pages.ts` | Words for the teacher pages and the lists with translations |
 | `scripts/landing/` | Homepage body and the stylesheets of the public pages |
 | `scripts/brand/` | App icon source, and the export of the icons and the link preview |
 | `scripts/readme/` | Records the clips in the README and the guides |
@@ -94,6 +96,13 @@ The full version is in [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
 - The offline copy downloads after the first screen. Topic pictures are not in it; they
   are kept as people see them, and a missing one leaves its flat color.
 - New homepage pictures need an AVIF version for phones and a WebP fallback.
+
+## Live rooms
+
+- In `RoomCoordinator`, read the request body before the room. Between reading the room and
+  writing it, wait for storage only. Any other `await` lets another student's request in,
+  and one of the two gets lost.
+- The live connection carries every change. Ask the server again only when it is down.
 
 ## Security and privacy
 

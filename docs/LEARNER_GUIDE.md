@@ -22,6 +22,14 @@ Japanese readings.
 
 ### Talk
 
+<a href="https://linguaflow.witcherblade3.workers.dev/app/?talk=what-if">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../artifacts/readme/talk-still.webp">
+    <source media="(max-width: 600px)" srcset="../artifacts/readme/talk-tall.webp">
+    <img src="../artifacts/readme/talk.webp" alt="Talk on a phone: choosing “What if…?”, opening help, lowering the level and going to the next question">
+  </picture>
+</a>
+
 1. Pick the start of a question, such as **What if…?**, or tap **Surprise me**.
 2. Answer out loud. Swipe or tap **Next** for another question.
 3. Stuck? **Help me start** gives you the first words, **Example answer** shows one
@@ -50,6 +58,14 @@ you can follow with a friend.
 
 ### Topics
 
+<a href="https://linguaflow.witcherblade3.workers.dev/app/?tab=topics">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../artifacts/readme/topics-still.webp">
+    <source media="(max-width: 600px)" srcset="../artifacts/readme/topics-tall.webp">
+    <img src="../artifacts/readme/topics.webp" alt="Topics on a phone: searching for “space”, opening a topic and starting the conversation">
+  </picture>
+</a>
+
 Search for a word, or choose a level and a category. Open a card to see its questions
 and vocabulary, save it for later or start the conversation.
 
@@ -63,6 +79,14 @@ target language, and level already selected. You control **Next question**.
 Your progress is private to that browser tab and does not move anyone else.
 
 ## Practising with a partner
+
+<a href="https://linguaflow.witcherblade3.workers.dev/app/?pair=1">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../artifacts/readme/pairs-still.webp">
+    <source media="(max-width: 600px)" srcset="../artifacts/readme/pairs-tall.webp">
+    <img src="../artifacts/readme/pairs.webp" alt="Pairs on a phone in Japanese: A asks, the translation opens, a follow-up question appears, and then B asks">
+  </picture>
+</a>
 
 1. Open **Pairs** on one phone, tablet or laptop, or go straight to `/app/?pair=1`.
 2. Tap the activity at the top to see all of them. Filter by level, or tap

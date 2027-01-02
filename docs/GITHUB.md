@@ -7,8 +7,8 @@ to accept contributions.
 
 Use the following repository description:
 
-> Open-source EN/PL/JA conversation practice: open questions, pair activities,
-> 48 CEFR-aligned topics and live teacher-led rooms on Cloudflare.
+> Questions that get two people talking in English, Polish or Japanese. Free and open
+> source, with pair activities, A1–C1 lessons and live class rooms. No accounts, no tracking.
 
 Recommended topics:
 
@@ -27,8 +27,8 @@ open-source
 ```
 
 Use `artifacts/linguaflow-github-banner.jpg` as the repository social preview.
-The image is 1280 × 640 and contains no embedded text, so GitHub’s title and
-description remain legible in different contexts.
+The image is 1280 × 640. Upload it under **Settings → General → Social preview**;
+GitHub has no API for it.
 
 ## Recommended repository settings
 

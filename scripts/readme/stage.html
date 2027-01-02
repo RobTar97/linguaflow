@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>README clip stage</title>
+<link rel="stylesheet" href="/__stage/tokens.css">
+<style>
+  /* record.py fills this page with the real app in iframes. */
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body { position: relative; background: var(--stage); color: var(--ink); font-family: var(--font); }
+  body.dark { color: #fff; }
+  #caption {
+    position: absolute; left: 72px; top: 0; bottom: 120px; width: 640px;
+    display: flex; align-items: center;
+    font-size: 76px; font-weight: 700; line-height: 1.06; letter-spacing: -.02em; text-wrap: balance;
+  }
+  #mint { position: absolute; left: 72px; bottom: 48px; height: 150px; }
+  .frame { position: absolute; overflow: hidden; background: var(--canvas); box-shadow: 0 18px 50px rgb(14 26 61 / .16); }
+  .frame iframe { display: block; border: 0; transform-origin: 0 0; }
+  #tap {
+    position: absolute; z-index: 9; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%;
+    border: 4px solid #fff; background: rgb(14 26 61 / .45); opacity: 0; transform: scale(1.5);
+    transition: opacity .18s, transform .18s; pointer-events: none;
+  }
+  #tap.near { opacity: 1; transform: scale(1); }
+  #tap.down { opacity: 1; transform: scale(.72); }
+  body.tall #caption { left: 44px; right: 44px; top: 36px; bottom: auto; width: auto; height: 132px; font-size: 56px; }
+  body.two #caption { top: 40px; right: 64px; bottom: auto; left: 64px; width: auto; height: 76px; font-size: 60px; }
+  body.two.tall #caption { left: 44px; right: 44px; top: 36px; height: 124px; font-size: 54px; }
+  body.tall #mint, body.two #mint { display: none; }
+</style>
+<body>
+  <p id="caption"></p>
+  <img id="mint" src="/images/sections/mint-cheer.webp" alt="">
+  <div id="tap"></div>
+  <script>
+    /* frames: [{ name, src, width, height, scale, x, y, radius }], x and y in stage pixels */
+    function setStage({ color, dark, tall, frames }) {
+      document.body.style.setProperty("--stage", color);
+      document.body.classList.toggle("dark", dark);
+      document.body.classList.toggle("tall", tall);
+      document.body.classList.toggle("two", frames.length > 1);
+      for (const f of frames) {
+        const box = document.createElement("div");
+        box.className = "frame";
+        box.style.cssText = `left:${f.x}px;top:${f.y}px;width:${f.width * f.scale}px;height:${f.height * f.scale}px;border-radius:${f.radius}px`;
+        const view = document.createElement("iframe");
+        view.name = f.name;
+        view.src = f.src;
+        view.width = f.width;
+        view.height = f.height;
+        view.style.transform = `scale(${f.scale})`;
+        box.append(view);
+        document.body.append(box);
+      }
+    }
+    function say(text) { document.getElementById("caption").firstChild?.remove(); document.getElementById("caption").append(text); }
+    function finger(state, x, y) {
+      const dot = document.getElementById("tap");
+      if (x !== undefined) { dot.style.left = `${x}px`; dot.style.top = `${y}px`; }
+      dot.className = state;
+    }
+  </script>
+</body>
+</html>

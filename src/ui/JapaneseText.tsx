@@ -1,6 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { Locale } from "../domain/types";
-import type { JapaneseReadingEntry } from "../domain/japaneseReading";
+import { readingPhrases, type JapaneseReadingEntry } from "../domain/japaneseReading";
 import { japaneseReadings } from "../platform/japaneseReadings";
 
 export function JapaneseText({
@@ -48,18 +48,22 @@ export function JapaneseText({
     <span className={`japanese-reading ${className ?? ""}`} lang="ja">
       <span className="japanese-reading-primary">
         {preferences.furigana && entry
-          ? entry.segments.map((segment, index) =>
-              segment.reading ? (
-                <ruby key={`${segment.text}-${index}`}>
-                  {segment.text}
-                  <rp>（</rp>
-                  <rt>{segment.reading}</rt>
-                  <rp>）</rp>
-                </ruby>
-              ) : (
-                segment.text
-              ),
-            )
+          ? readingPhrases(entry.segments).map(({ parts, whole }, phrase) => (
+              <span key={phrase} className={whole ? "japanese-phrase" : undefined}>
+                {parts.map((segment, index) =>
+                  segment.reading ? (
+                    <ruby key={index}>
+                      {segment.text}
+                      <rp>（</rp>
+                      <rt>{segment.reading}</rt>
+                      <rp>）</rp>
+                    </ruby>
+                  ) : (
+                    segment.text
+                  ),
+                )}
+              </span>
+            ))
           : text}
       </span>
       {preferences.romaji && entry?.romaji ? (

@@ -24,6 +24,14 @@ learner who needs extra rehearsal time.
 
 ## Take a ready lesson for your level
 
+<a href="https://linguaflow.witcherblade3.workers.dev/en/levels/a1/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../artifacts/readme/lesson-still.webp">
+    <source media="(max-width: 600px)" srcset="../artifacts/readme/lesson-tall.webp">
+    <img src="../artifacts/readme/lesson.webp" alt="The A1 lesson page on a phone: a plan with minutes, questions and pair activities">
+  </picture>
+</a>
+
 Open `/en/levels/a1/` and change `a1` to your level, or `en` to `pl` or `ja`. Each page has
 a 30-minute plan:
 
@@ -82,7 +90,13 @@ is visible before the room starts.
 
 ### Choose a live format
 
-![Teacher controls for an eight-step guided room](../artifacts/linguaflow-guided-teacher-room-v2.png)
+<a href="https://linguaflow.witcherblade3.workers.dev/app/?role=teacher">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../artifacts/readme/class-still.webp">
+    <source media="(max-width: 600px)" srcset="../artifacts/readme/class-tall.webp">
+    <img src="../artifacts/readme/class.webp" alt="The teacher opens a room, a student joins with the code, and both screens move to the next question together">
+  </picture>
+</a>
 
 - **Guided training** is the default for a complete activity. Its eight
   synchronized steps are lobby, warm-up, four practice prompts, reflection,

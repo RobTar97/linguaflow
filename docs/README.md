@@ -1,92 +1,70 @@
 # Documentation
 
-This directory explains how to use, understand, extend, review, and operate
-LinguaFlow. Start with the path that matches what you want to accomplish.
+Pick what you want to do. Each row opens one guide.
 
-## Choose your path
+<a href="https://linguaflow.witcherblade3.workers.dev/app/?talk=what-if">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../artifacts/readme/talk-still.webp">
+    <source media="(max-width: 600px)" srcset="../artifacts/readme/talk-tall.webp">
+    <img src="../artifacts/readme/talk.webp" alt="Talk on a phone: choosing a kind of question, opening help, changing the level and going to the next question">
+  </picture>
+</a>
 
-| You want to… | Start here | Continue with |
-|---|---|---|
-| Practise independently | [Learner guide](LEARNER_GUIDE.md) | [Product guide](PRODUCT.md) |
-| Prepare or lead a class | [Teacher guide](TEACHER_GUIDE.md) | [Content guide](CONTENT_GUIDE.md) |
-| Understand the whole platform | [Open-platform guide](OPEN_PLATFORM.md) | [Architecture](ARCHITECTURE.md) |
-| Evolve the public first impression | [Landing-page experience](LANDING_PAGE.md) | [Motion](MOTION.md) and [SEO readiness](SEO.md) |
-| Change fonts, colors or styles | [Design system](DESIGN_SYSTEM.md) | [Motion](MOTION.md) |
-| Add or review a pair activity | [Pair activities](CONTENT_GUIDE.md#pair-activities) | [Contributing](../CONTRIBUTING.md) |
-| Add topics or translations | [Content guide](CONTENT_GUIDE.md) | [Contributing](../CONTRIBUTING.md) |
-| Build or validate a portable pack | [Topic-pack guide](TOPIC_PACKS.md) | [Contributor preview](https://linguaflow.witcherblade3.workers.dev/app/?contribute=1) |
-| Explore optional AI drafting | [AI authoring and BYOK](AI_AUTHORING.md) | [Proposed ADR](adr/0006-ai-authoring-is-optional-and-draft-first.md) |
-| Start coding, or point a coding agent here | [AGENTS.md](../AGENTS.md) | [Architecture](ARCHITECTURE.md) |
-| Change code or product behavior | [Architecture](ARCHITECTURE.md) | [Product guide](PRODUCT.md) and [ADRs](adr/) |
-| Propose a major new function | [Community vision](VISION.md) | [Roadmap](ROADMAP.md) and [Governance](../GOVERNANCE.md) |
-| Self-host LinguaFlow | [Deployment guide](DEPLOYMENT.md) | [Security model](SECURITY_MODEL.md) |
-| Prepare a release | [Release checklist](RELEASE_CHECKLIST.md) | [GitHub operations](GITHUB.md) |
+## Use LinguaFlow
 
-## Product and community
+| You want to | Read |
+|---|---|
+| Practise alone or with a friend | [Learner guide](LEARNER_GUIDE.md) |
+| Teach with it | [Teacher guide](TEACHER_GUIDE.md) |
+| Know what it stores about you | [Privacy boundary](PRIVACY.md) |
 
-- [Product guide](PRODUCT.md) — promise, users, journeys, content principles,
-  success signals, and non-goals.
-- [Open-platform guide](OPEN_PLATFORM.md) — current capabilities, domain
-  objects, extension seams, compatibility rules, and proposed community
-  functions.
-- [Community vision](VISION.md) — north star, strategic pillars, future
-  scenarios, decision filters, and measurable outcomes.
-- [Roadmap](ROADMAP.md) — ordered work areas and contribution opportunities;
-  direction rather than delivery dates.
-- [Learner guide](LEARNER_GUIDE.md) and [teacher guide](TEACHER_GUIDE.md) —
-  role-specific product instructions.
+## Add or correct content
 
-## Building and contributing
+| You want to | Read |
+|---|---|
+| Correct a sentence, or add questions | [Content guide](CONTENT_GUIDE.md) |
+| Add a pair activity | [Pair activities](CONTENT_GUIDE.md#pair-activities) |
+| Share topics as a file | [Topic packs](TOPIC_PACKS.md), then the [preview page](https://linguaflow.witcherblade3.workers.dev/app/?contribute=1) |
+| Draft topics with AI | [AI authoring](AI_AUTHORING.md), a proposal that is not built yet |
 
-- [Architecture](ARCHITECTURE.md) — code boundaries, state, Worker design, and
-  stable extension seams.
-- [Content guide](CONTENT_GUIDE.md) — topic shape, talk questions, pair activities, follow-up
-  cards, Japanese readings, CEFR calibration, translation review, artwork, and
-  validation.
-- [Topic packs](TOPIC_PACKS.md) — portable archive format, validation limits,
-  provenance, review assertions, CLI commands, and browser preview.
-- [AI authoring and BYOK](AI_AUTHORING.md) — proposed, provider-neutral draft
-  generation with explicit credential, privacy, validation, and review bounds.
-- [Design system](DESIGN_SYSTEM.md) — typeface, type scale, color roles,
-  measured contrast, and the rules for new styles.
-- [Motion](MOTION.md), [sound design](SOUND_DESIGN.md), and
-  [visual assets](ASSETS.md) — experience foundations and contribution rules.
-- [Landing-page experience](LANDING_PAGE.md) — the scroll-driven picnic scene,
-  how to rebuild it, role-aware onboarding, and the review checklist.
-- [Architecture decision records](adr/) — durable decisions and their context.
-- [Contributing](../CONTRIBUTING.md) — contribution paths, proposal
-  expectations, checks, and pull-request evidence.
+## Change the code
 
-## Operating and releasing
+| You want to | Read |
+|---|---|
+| Start, or point a coding agent here | [AGENTS.md](../AGENTS.md) |
+| Open a pull request | [Contributing](../CONTRIBUTING.md) |
+| Understand how the parts connect | [Architecture](ARCHITECTURE.md) and the [decision records](adr/) |
+| Change colors, fonts or styles | [Design system](DESIGN_SYSTEM.md) |
+| Change movement or sound | [Motion](MOTION.md) and [sound design](SOUND_DESIGN.md) |
+| Replace a picture or record the README clips | [Visual assets](ASSETS.md) |
+| Change the homepage | [Landing page](LANDING_PAGE.md) |
+| Propose a larger function | [Open platform](OPEN_PLATFORM.md) |
 
-- [Deployment](DEPLOYMENT.md) — local production preview, Cloudflare setup,
-  automated deployment, smoke testing, and rollback.
-- [Security model](SECURITY_MODEL.md) and [privacy boundary](PRIVACY.md) —
-  protected assets, trust boundaries, controls, retention, and limitations.
-- [SEO readiness](SEO.md) — generated public pages, metadata, launch sequence,
-  and post-launch measurements.
-- [Release checklist](RELEASE_CHECKLIST.md) and [GitHub operations](GITHUB.md)
-  — maintainer release procedure and repository configuration.
+## Run and release it
 
-## Status language
+| You want to | Read |
+|---|---|
+| Host your own copy | [Deployment](DEPLOYMENT.md) |
+| Check the security boundaries | [Security model](SECURITY_MODEL.md) |
+| Help people find the site | [SEO](SEO.md) |
+| Publish a version | [Release checklist](RELEASE_CHECKLIST.md) |
+| Configure the repository | [GitHub operations](GITHUB.md) |
 
-Roadmap and platform documents use three labels:
+## Know where it is going
 
-- **Implemented** — available on the default branch and covered by current
-  documentation or checks.
-- **Planned** — accepted direction with a known user need, but not a delivery
-  promise.
-- **Exploring** — a problem or opportunity that still needs evidence, design,
-  safety review, or an architecture decision.
+| You want to | Read |
+|---|---|
+| See what is planned | [Roadmap](ROADMAP.md) |
+| Know who it is for and what it won't do | [Product guide](PRODUCT.md) |
+| Read the long-term idea | [Community vision](VISION.md) |
+| Know who decides | [Governance](../GOVERNANCE.md) |
 
-An idea is not part of the product contract merely because it appears in a
-vision or roadmap document.
+These documents use three labels. **Implemented** is on `main` today. **Planned** is an
+accepted direction without a date. **Exploring** still needs evidence or a design. An idea
+in a vision or roadmap document is not a promise.
 
-## Documentation contract
+## Keeping this up to date
 
-When a change affects a public flow, command, data shape, privacy boundary,
-extension point, or deployment step, update the relevant guide in the same pull
-request. Long guides should lead with the important outcome, use consistent
-heading levels, and link to code rather than duplicating implementation details.
-Review documentation freshness at least once per quarter and during every
-tagged release.
+If a change affects a screen, command, data format, privacy boundary or deployment step,
+update its guide in the same pull request. Lead with the result, keep headings in order,
+and link to code instead of repeating it.

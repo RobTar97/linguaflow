@@ -53,9 +53,8 @@
 
 ## Repository and operations
 
-- [ ] README screenshots and deployment instructions are current.
-- [ ] Teacher Studio, guided teacher-room, and guided student-mobile captures
-      match the release UI and contain only fictional identities.
+- [ ] README clips show the current screens, and deployment instructions are current.
+- [ ] Language setup, Teacher Studio, and guided student-mobile captures match the release UI and contain only fictional identities.
 - [ ] License, contribution, conduct, security, and privacy files are present.
 - [ ] GitHub issue forms and pull-request template render correctly.
 - [ ] Branch protection requires the CI check.

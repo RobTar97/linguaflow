@@ -22,6 +22,16 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+      # React 19.3 adds 9 KB to the first download of every screen, for features
+      # this app doesn't use. Measured 2027-01-02. Security fixes still come through.
+      - dependency-name: react
+        versions: ["19.3.x"]
+      - dependency-name: react-dom
+        versions: ["19.3.x"]
+      - dependency-name: "@types/react"
+        versions: ["19.3.x"]
+      - dependency-name: "@types/react-dom"
+        versions: ["19.3.x"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

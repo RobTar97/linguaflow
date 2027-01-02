@@ -26,7 +26,7 @@ try {
 async function request(path, expectedStatus = 200) {
   const response = await fetch(new URL(path, origin), {
     redirect: "manual",
-    headers: { "User-Agent": "LinguaFlow deployment smoke test" },
+    headers: { "User-Agent": "Ask and Talk deployment smoke test" },
   });
   assert.equal(
     response.status,

@@ -1,6 +1,6 @@
 # Support
 
-LinguaFlow is maintained by its open-source community.
+Ask and Talk is maintained by its open-source community.
 
 - For reproducible defects, use the bug-report issue form.
 - For product ideas, use the feature-proposal form.

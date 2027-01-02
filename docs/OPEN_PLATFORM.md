@@ -2,7 +2,7 @@
 
 **Status:** Implemented foundation with planned extension contracts.
 
-LinguaFlow is an open-source conversation-practice platform, not only a single
+Ask and Talk is an open-source conversation-practice platform, not only a single
 hosted application. The current repository contains a complete learner and
 teacher experience, a validated multilingual curriculum, static public topic
 pages, and an optional real-time classroom backend. The platform direction is
@@ -261,7 +261,7 @@ exploration to an accepted roadmap item.
 
 ## Stability note
 
-LinguaFlow does not yet publish a versioned JavaScript SDK or promise a stable
+Ask and Talk does not yet publish a versioned JavaScript SDK or promise a stable
 third-party HTTP API. Domain types and internal contracts can evolve before
 version 1.0, but changes should include migration notes and preserve existing
 room and content behavior when practical. The first intended public extension

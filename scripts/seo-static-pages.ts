@@ -67,7 +67,7 @@ const localeConfig = {
       "Use the follow-up questions naturally instead of treating them as a test.",
       "Review the vocabulary only when a speaker needs support.",
     ],
-    cta: "Practise this topic in LinguaFlow",
+    cta: "Practise this topic in Ask and Talk",
     allTopics: "All English conversation topics",
     category: "Category",
     level: "CEFR level",
@@ -96,7 +96,7 @@ const localeConfig = {
       "Zadawaj pytania dodatkowe naturalnie, bez zamieniania rozmowy w test.",
       "Sięgaj do słownictwa wtedy, gdy rozmówca potrzebuje wsparcia.",
     ],
-    cta: "Ćwicz ten temat w LinguaFlow",
+    cta: "Ćwicz ten temat w Ask and Talk",
     allTopics: "Wszystkie tematy po polsku",
     category: "Kategoria",
     level: "Poziom CEFR",
@@ -125,7 +125,7 @@ const localeConfig = {
       "テストのようにせず、会話の流れに合わせて追加質問を使いましょう。",
       "話し手が必要なときだけ語彙サポートを確認しましょう。",
     ],
-    cta: "LinguaFlowでこのトピックを練習",
+    cta: "Ask and Talkでこのトピックを練習",
     allTopics: "日本語の会話トピック一覧",
     category: "カテゴリー",
     level: "CEFRレベル",
@@ -230,7 +230,7 @@ function documentShell(options: {
     <link rel="canonical" href="${canonical}" />
     ${options.alternates ?? ""}
     <meta property="og:type" content="${options.type ?? "article"}" />
-    <meta property="og:site_name" content="LinguaFlow" />
+    <meta property="og:site_name" content="Ask and Talk" />
     <meta property="og:locale" content="${copy.og}" />
     <meta property="og:title" content="${escapeHtml(title)}" />
     <meta property="og:description" content="${escapeHtml(description)}" />
@@ -261,36 +261,36 @@ function documentShell(options: {
 
 const shared = {
   EN: {
-    skip: "Skip to content", home: "LinguaFlow home", topics: "Topics", teachers: "For teachers", start: "Start speaking",
+    skip: "Skip to content", home: "Ask and Talk home", topics: "Topics", teachers: "For teachers", start: "Start speaking",
     about: "Open-source conversation practice for two people or a whole class. MIT License.",
     practise: "Practise", pair: "Pair practice", solo: "On your own", join: "Join a room", teach: "Teach a class",
     project: "Project", aboutLink: "About", privacy: "Privacy", source: "Source on GitHub",
     level: "Level", all: "All", again: "Now say it out loud.",
     menu: "Menu", close: "Close", talk: "Talk", ask: "Start with a question", askMore: "More ways to ask", allTopics: "All topics",
     begin: "Ways to begin an answer", talkCta: "Talk about these questions",
-    talkTitle: (name: string, n: number) => `${name} ${n} Conversation Questions | LinguaFlow`,
+    talkTitle: (name: string, n: number) => `${name} ${n} Conversation Questions | Ask and Talk`,
     talkLede: (n: number, range: string) => `${n} questions from ${range}, each with an example answer. Read one aloud, answer it, then swap.`,
   },
   PL: {
-    skip: "Przejdź do treści", home: "Strona główna LinguaFlow", topics: "Tematy", teachers: "Dla nauczycieli", start: "Zacznij mówić",
+    skip: "Przejdź do treści", home: "Strona główna Ask and Talk", topics: "Tematy", teachers: "Dla nauczycieli", start: "Zacznij mówić",
     about: "Otwarty projekt do ćwiczenia rozmów, we dwoje albo z całą klasą. Licencja MIT.",
     practise: "Ćwicz", pair: "Ćwiczenia w parach", solo: "Samodzielnie", join: "Dołącz do pokoju", teach: "Poprowadź lekcję",
     project: "Projekt", aboutLink: "O projekcie", privacy: "Prywatność", source: "Kod na GitHubie",
     level: "Poziom", all: "Wszystkie", again: "A teraz powiedz to na głos.",
     menu: "Menu", close: "Zamknij", talk: "Rozmowa", ask: "Zacznij od pytania", askMore: "Inne rodzaje pytań", allTopics: "Wszystkie tematy",
     begin: "Jak zacząć odpowiedź", talkCta: "Porozmawiaj o tych pytaniach",
-    talkTitle: (name: string, n: number) => `${name} ${n} pytań do rozmowy | LinguaFlow`,
+    talkTitle: (name: string, n: number) => `${name} ${n} pytań do rozmowy | Ask and Talk`,
     talkLede: (n: number, range: string) => `${n} pytań na poziomach ${range}, każde z przykładową odpowiedzią. Przeczytaj jedno na głos, odpowiedz, a potem się zamieńcie.`,
   },
   JA: {
-    skip: "本文へ移動", home: "LinguaFlow ホーム", topics: "トピック", teachers: "先生向け", start: "話してみる",
+    skip: "本文へ移動", home: "Ask and Talk ホーム", topics: "トピック", teachers: "先生向け", start: "話してみる",
     about: "二人でもクラスでも使える、オープンソースの会話練習。MITライセンス。",
     practise: "練習する", pair: "ペア練習", solo: "ひとりで", join: "ルームに参加", teach: "授業で使う",
-    project: "プロジェクト", aboutLink: "LinguaFlowについて", privacy: "プライバシー", source: "GitHubのソースコード",
+    project: "プロジェクト", aboutLink: "Ask and Talkについて", privacy: "プライバシー", source: "GitHubのソースコード",
     level: "レベル", all: "すべて", again: "さあ、声に出してみましょう。",
     menu: "メニュー", close: "閉じる", talk: "話す", ask: "質問から始める", askMore: "ほかの聞き方", allTopics: "すべてのトピック",
     begin: "答え方のヒント", talkCta: "この質問で話してみる",
-    talkTitle: (name: string, n: number) => `${name} 会話の質問${n}選 | LinguaFlow`,
+    talkTitle: (name: string, n: number) => `${name} 会話の質問${n}選 | Ask and Talk`,
     talkLede: (n: number, range: string) => `${range}レベルの質問が${n}問。どれも答えの例つきです。声に出して読み、答えたら交代しましょう。`,
   },
 } as const;
@@ -309,8 +309,8 @@ function header(locale: Locale, className = "page", pathFor?: PathFor) {
       <a href="${teacherPath(locale)}">${copy.teachers}</a>`;
   // The phone menu is a native popover: no script, and Escape or a tap outside closes it.
   return `<a class="skip-link" href="#main-content">${copy.skip}</a><header class="site-header ${className}">
-    <a class="brand" href="/" aria-label="${copy.home}">LinguaFlow</a>
-    <nav aria-label="LinguaFlow">
+    <a class="brand" href="/" aria-label="${copy.home}">Ask and Talk</a>
+    <nav aria-label="Ask and Talk">
       ${links}
       <a class="nav-cta" href="${talkUrl(locale)}">${copy.start}</a>
     </nav>
@@ -335,7 +335,7 @@ function footer(locale: Locale, pathFor?: PathFor) {
   const list = (title: string, links: [string, string, string?][]) =>
     `<div><b>${title}</b><ul>${links.map(([href, label, lang]) => `<li><a href="${href}"${lang ? ` lang="${lang}" hreflang="${lang}"` : ""}>${label}</a></li>`).join("")}</ul></div>`;
   return `<footer class="site-footer"><div class="page">
-    <div><a class="brand" href="/" aria-label="${copy.home}">LinguaFlow</a><p>${copy.about}</p></div>
+    <div><a class="brand" href="/" aria-label="${copy.home}">Ask and Talk</a><p>${copy.about}</p></div>
     ${list(copy.practise, [[talkUrl(locale), copy.talk], ["/app/?pair=1", copy.pair], ["/app/?role=student", copy.join], ["/app/?role=teacher", copy.teach]])}
     ${list(copy.topics, languageLinks(pathFor))}
     ${list(copy.project, [[teacherPath(locale), copy.teachers], ["/about/", copy.aboutLink], ["/privacy/", copy.privacy], [REPOSITORY_URL, copy.source]])}
@@ -378,7 +378,7 @@ function topicTitle(topic: Topic, locale: Locale) {
   return {
     EN: fitting(60, `${name}: ${count} English Conversation Questions (${topic.level})`, `${name}: ${count} Conversation Questions (${topic.level})`, `${name}: ${topic.level} Conversation Questions`),
     PL: fitting(60, `${name}: ${count} pytań do rozmowy po polsku (${topic.level})`, `${name}: ${count} pytań do rozmowy (${topic.level})`),
-    JA: fitting(62, `${name}｜日本語会話の質問${count}問（${topic.level}）| LinguaFlow`, `${name}｜日本語会話の質問${count}問（${topic.level}）`),
+    JA: fitting(62, `${name}｜日本語会話の質問${count}問（${topic.level}）| Ask and Talk`, `${name}｜日本語会話の質問${count}問（${topic.level}）`),
   }[locale];
 }
 
@@ -653,7 +653,7 @@ function levelPage(baseUrl: string, level: Level, locale: Locale) {
   return documentShell({
     baseUrl,
     locale,
-    title: fitting(66, ui.title(level, levelNames[locale][level]), ui.title(level, levelNames[locale][level]).replace(" | LinguaFlow", "")),
+    title: fitting(66, ui.title(level, levelNames[locale][level]), ui.title(level, levelNames[locale][level]).replace(" | Ask and Talk", "")),
     description,
     canonicalPath: pathFor(locale),
     alternates: alternateLinks(baseUrl, pathFor),
@@ -792,7 +792,7 @@ function teacherPage(baseUrl: string, locale: Locale) {
     sections: copy.sections.map(([title, text]) => [title, text.replace("{levels}", levelLinks)]),
     next: { text: copy.closing, href: "/app/?role=teacher", label: copy.cta },
     schemaType: "WebPage",
-    image: { path: "/images/linguaflow-class-1200.webp", alt: copy.imageAlt, width: 1200, height: 675 },
+    image: { path: "/images/ask-and-talk-class-1200.webp", alt: copy.imageAlt, width: 1200, height: 675 },
   });
 }
 
@@ -890,7 +890,7 @@ function supportingPage({ baseUrl, path, title, description, heading, lede, sect
       <main id="main-content">
         <div class="band"><div class="page${image ? " band-grid" : ""}">
           <div><h1>${heading}</h1><p class="lede">${lede}</p>${action}</div>
-          ${image ? `<picture><source media="(max-width: 720px)" srcset="/images/linguaflow-class-720.webp" /><img class="feature-visual" src="${image.path}" width="${image.width}" height="${image.height}" alt="${image.alt}" fetchpriority="high" /></picture>` : ""}
+          ${image ? `<picture><source media="(max-width: 720px)" srcset="/images/ask-and-talk-class-720.webp" /><img class="feature-visual" src="${image.path}" width="${image.width}" height="${image.height}" alt="${image.alt}" fetchpriority="high" /></picture>` : ""}
         </div></div>
         <div class="page content">
           <div class="reading">${sections.map(([title, text]) => `<section class="split"><h2>${title}</h2><p>${text}</p></section>`).join("")}</div>
@@ -914,7 +914,7 @@ function homepageSchema(baseUrl: string) {
         "@type": "WebSite",
         "@id": `${baseUrl}/#website`,
         url: `${baseUrl}/`,
-        name: "LinguaFlow",
+        name: "Ask and Talk",
         description:
           "Open-source conversation practice for English, Polish, and Japanese learners, teachers, and classrooms.",
         inLanguage: ["en", "pl", "ja"],
@@ -924,7 +924,7 @@ function homepageSchema(baseUrl: string) {
         // Other products share the name. This ties the site to its source.
         "@type": "Organization",
         "@id": `${baseUrl}/#organization`,
-        name: "LinguaFlow",
+        name: "Ask and Talk",
         url: `${baseUrl}/`,
         logo: `${baseUrl}/icon-512.png`,
         sameAs: [REPOSITORY_URL],
@@ -932,7 +932,7 @@ function homepageSchema(baseUrl: string) {
       {
         "@type": "WebApplication",
         "@id": `${baseUrl}/#application`,
-        name: "LinguaFlow",
+        name: "Ask and Talk",
         url: `${baseUrl}/`,
         applicationCategory: "EducationalApplication",
         operatingSystem: "Any",
@@ -965,7 +965,7 @@ function homepagePage(baseUrl: string) {
   return documentShell({
     baseUrl,
     locale: "EN",
-    title: "English, Polish & Japanese Speaking Practice | LinguaFlow",
+    title: "English, Polish & Japanese Speaking Practice | Ask and Talk",
     description,
     canonicalPath: "/",
     type: "website",
@@ -989,7 +989,7 @@ function workspacePage(index: string, baseUrl: string) {
     .replace(/\s*<link rel="alternate"[^>]+\/>/g, "")
     .replace(
       /<title>[^<]+<\/title>/,
-      "<title>LinguaFlow Workspace</title>",
+      "<title>Ask and Talk Workspace</title>",
     )
     .replace(
       /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
@@ -1084,10 +1084,10 @@ export function seoStaticPages(baseUrlValue: string): Plugin {
         supportingPage({
           baseUrl,
           path: "/about/",
-          title: "About LinguaFlow: Free, Open-Source Speaking Practice",
-          description: "Who makes LinguaFlow, what is in it, what still needs checking and how to help. Free and open source, with no accounts, ads or tracking.",
-          heading: "About LinguaFlow",
-          lede: "Most language apps have you tapping. LinguaFlow gives two people a question and then gets out of the way, because you learn to speak by speaking to someone.",
+          title: "About Ask and Talk: Free, Open-Source Speaking Practice",
+          description: "Who makes Ask and Talk, what is in it, what still needs checking and how to help. Free and open source, with no accounts, ads or tracking.",
+          heading: "About Ask and Talk",
+          lede: "Most language apps have you tapping. Ask and Talk gives two people a question and then gets out of the way, because you learn to speak by speaking to someone.",
           sections: [
             ["What is in it", `There are ${contentCounts.talkQuestions} open questions with example answers, ${contentCounts.pairActivities} pair activities with ${contentCounts.pairQuestions} more, and ${contentCounts.topics} topics with ${contentCounts.topicQuestions} questions and ${contentCounts.words} words to go with them. Everything exists in English, Polish and Japanese, from A1 to C1.`],
             ["Who makes it", `RobTar97, with help from <a href="${REPOSITORY_URL}/graphs/contributors">contributors</a>. There is no company behind it and nothing to buy.`],
@@ -1103,14 +1103,14 @@ export function seoStaticPages(baseUrlValue: string): Plugin {
         supportingPage({
           baseUrl,
           path: "/privacy/",
-          title: "Privacy: What LinguaFlow Stores, and What It Doesn’t",
-          description: "LinguaFlow has no accounts, ads, analytics or recordings. See what stays in your browser and what a class room holds for eight hours.",
-          heading: "Privacy at LinguaFlow",
+          title: "Privacy: What Ask and Talk Stores, and What It Doesn’t",
+          description: "Ask and Talk has no accounts, ads, analytics or recordings. See what stays in your browser and what a class room holds for eight hours.",
+          heading: "Privacy at Ask and Talk",
           lede: "No account, no ads, no analytics, and nobody listens in. Your practice stays in your browser.",
           sections: [
             ["Information kept in your browser", "Your display name, role, interface language, support language, target language, CEFR level, saved topic identifiers, private topic notes, vocabulary bookmarks, installed topic packs, active-room state, and sound preference are stored in the current browser. You can export the learner-owned portion as versioned JSON and preview a merge before importing it elsewhere. Room history and access tokens are excluded. “Delete my data” in the app removes all of it, which is worth doing on a shared computer."],
             ["Temporary live-room information", "A teacher-created room stores a short access code, room name, teacher display name, topic selection, language choices, current question index, and participant display names and statuses. Production rooms expire after eight hours and can be ended earlier by the teacher. Room codes are classroom access codes, not identity authentication, so participants should use first names, initials, or classroom nicknames."],
-            ["Information the application does not collect", "LinguaFlow does not collect audio, video, conversation transcripts, email addresses, passwords, precise location, payment data, advertising identifiers, or analytics cookies. The deployed infrastructure may process ordinary request metadata such as IP addresses temporarily for delivery, security, and rate limiting. Self-hosted operators are responsible for their own infrastructure logs and institutional policies."],
+            ["Information the application does not collect", "Ask and Talk does not collect audio, video, conversation transcripts, email addresses, passwords, precise location, payment data, advertising identifiers, or analytics cookies. The deployed infrastructure may process ordinary request metadata such as IP addresses temporarily for delivery, security, and rate limiting. Self-hosted operators are responsible for their own infrastructure logs and institutional policies."],
             ["Open implementation", "The storage boundaries, room expiration, API validation, and security headers are documented in the public repository. This page describes the default project; an independent deployment may add services with different practices and should publish its own notice."],
           ],
           next: { text: "Nothing to sign up for.", href: "/app/?talk=1", label: "Start speaking" },
@@ -1119,7 +1119,7 @@ export function seoStaticPages(baseUrlValue: string): Plugin {
       );
       await writeOutput(
         "404.html",
-        `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,follow"><title>Page not found | LinguaFlow</title><link rel="icon" href="/favicon.svg" type="image/svg+xml" />${FONT_PRELOAD}<style>${BASE_STYLES}</style>${stylesheet("pages.css")}</head><body>${header("EN")}<main id="main-content"><div class="band lost"><div class="page band-grid"><div><h1>Mint can’t find that page.</h1><p class="lede">The address may have changed, or it never existed. Pick another way to start talking.</p><p><a class="button" href="/app/?pair=1">Try pair practice</a> <a class="button-quiet" href="/en/">See all topics</a></p></div><img class="feature-visual topic-visual" src="/images/sections/mint-puzzled.webp" width="360" height="350" alt="" /></div></div></main>${footer("EN")}</body></html>`,
+        `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,follow"><title>Page not found | Ask and Talk</title><link rel="icon" href="/favicon.svg" type="image/svg+xml" />${FONT_PRELOAD}<style>${BASE_STYLES}</style>${stylesheet("pages.css")}</head><body>${header("EN")}<main id="main-content"><div class="band lost"><div class="page band-grid"><div><h1>Mint can’t find that page.</h1><p class="lede">The address may have changed, or it never existed. Pick another way to start talking.</p><p><a class="button" href="/app/?pair=1">Try pair practice</a> <a class="button-quiet" href="/en/">See all topics</a></p></div><img class="feature-visual topic-visual" src="/images/sections/mint-puzzled.webp" width="360" height="350" alt="" /></div></div></main>${footer("EN")}</body></html>`,
       );
       await writeOutput("sitemap.xml", sitemap(baseUrl));
       await writeOutput(
@@ -1128,7 +1128,7 @@ export function seoStaticPages(baseUrlValue: string): Plugin {
       );
       await writeOutput(
         "llms.txt",
-        `# LinguaFlow\n> Open-source, account-free conversation practice for English, Polish, and Japanese learners, teachers, and classrooms.\n\n## Main pages\n- [Public homepage](${baseUrl}/): Searchable project overview and curriculum directory.\n- [Interactive workspace](${baseUrl}/app/): Learner, teacher, and student workspace (not indexed).\n- [English conversation questions](${baseUrl}/en/): ${contentCounts.topics} CEFR-level topic resources in English.\n- [Polish conversation questions](${baseUrl}/pl/): ${contentCounts.topics} CEFR-level topic resources in Polish.\n- [Japanese conversation questions](${baseUrl}/ja/): ${contentCounts.topics} CEFR-level topic resources in Japanese.\n${starters.map((starter) => `- [${starter.name.EN}](${baseUrl}${starterPath("EN", starter)}): ${starter.questions.length} questions with example answers.\n`).join("")}${levels.map((level) => `- [${level} speaking lesson](${baseUrl}${levelPath("EN", level)}): A 30-minute plan with the questions, activities and topics for this level.\n`).join("")}${bilingualPairs.map(({ reader, target }) => `- [${bilingualText(reader, target).heading}](${baseUrl}${bilingualPath(reader, target)}): In ${languageLabels.EN[target]}, translated into ${languageLabels.EN[reader]}.\n`).join("")}- [For teachers](${baseUrl}/teachers/): Lesson plans, practice links and live rooms.\n- [About](${baseUrl}/about/): Project ownership, curriculum, review process, and license.\n- [Privacy](${baseUrl}/privacy/): Local storage and temporary-room data boundaries.\n- [Source code](${REPOSITORY_URL}): MIT-licensed implementation and authored curriculum.\n\n## Key facts\n- ${contentCounts.topics} conversation topics with ${contentCounts.topicQuestions} guided questions.\n- ${contentCounts.talkQuestions} open questions in ${starters.length} kinds (“What if…?”, “Would you rather…?”), with answer starters and example answers.\n- ${contentCounts.pairActivities} two-person activities with ${contentCounts.pairQuestions} questions and example answers.\n- English, Polish, and Japanese content and interface copy.\n- CEFR levels A1, A2, B1, B2, and C1.\n- No account, advertising SDK, analytics cookie, audio recording, or transcript collection in the default project.\n- Live rooms expire after eight hours and can be ended by the teacher.\n- Content last reviewed: ${CONTENT_LAST_MODIFIED}.\n`,
+        `# Ask and Talk\n> Open-source, account-free conversation practice for English, Polish, and Japanese learners, teachers, and classrooms.\n\n## Main pages\n- [Public homepage](${baseUrl}/): Searchable project overview and curriculum directory.\n- [Interactive workspace](${baseUrl}/app/): Learner, teacher, and student workspace (not indexed).\n- [English conversation questions](${baseUrl}/en/): ${contentCounts.topics} CEFR-level topic resources in English.\n- [Polish conversation questions](${baseUrl}/pl/): ${contentCounts.topics} CEFR-level topic resources in Polish.\n- [Japanese conversation questions](${baseUrl}/ja/): ${contentCounts.topics} CEFR-level topic resources in Japanese.\n${starters.map((starter) => `- [${starter.name.EN}](${baseUrl}${starterPath("EN", starter)}): ${starter.questions.length} questions with example answers.\n`).join("")}${levels.map((level) => `- [${level} speaking lesson](${baseUrl}${levelPath("EN", level)}): A 30-minute plan with the questions, activities and topics for this level.\n`).join("")}${bilingualPairs.map(({ reader, target }) => `- [${bilingualText(reader, target).heading}](${baseUrl}${bilingualPath(reader, target)}): In ${languageLabels.EN[target]}, translated into ${languageLabels.EN[reader]}.\n`).join("")}- [For teachers](${baseUrl}/teachers/): Lesson plans, practice links and live rooms.\n- [About](${baseUrl}/about/): Project ownership, curriculum, review process, and license.\n- [Privacy](${baseUrl}/privacy/): Local storage and temporary-room data boundaries.\n- [Source code](${REPOSITORY_URL}): MIT-licensed implementation and authored curriculum.\n\n## Key facts\n- ${contentCounts.topics} conversation topics with ${contentCounts.topicQuestions} guided questions.\n- ${contentCounts.talkQuestions} open questions in ${starters.length} kinds (“What if…?”, “Would you rather…?”), with answer starters and example answers.\n- ${contentCounts.pairActivities} two-person activities with ${contentCounts.pairQuestions} questions and example answers.\n- English, Polish, and Japanese content and interface copy.\n- CEFR levels A1, A2, B1, B2, and C1.\n- No account, advertising SDK, analytics cookie, audio recording, or transcript collection in the default project.\n- Live rooms expire after eight hours and can be ended by the teacher.\n- Content last reviewed: ${CONTENT_LAST_MODIFIED}.\n`,
       );
 
       const index = await readFile(builtIndexPath, "utf8");

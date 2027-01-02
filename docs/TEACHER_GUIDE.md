@@ -2,7 +2,7 @@
 
 ![Teacher Studio with the guided-training session format selected](../artifacts/linguaflow-teacher-studio-guided-v2.png)
 
-LinguaFlow supports self-paced assignments and two live-room formats. Choose
+Ask and Talk supports self-paced assignments and two live-room formats. Choose
 the path before sharing anything so learners know who controls the pace and
 whether the room follows a structured sequence.
 
@@ -134,7 +134,7 @@ someone keeps coming back, end the room and share a new code. Rooms expire after
 eight hours, and
 ending a room deletes its current state. Students need only the invite link or
 room code. The teacher’s browser keeps a private control token, so keep that
-browser profile available for the session. Do not use LinguaFlow as an
+browser profile available for the session. Do not use Ask and Talk as an
 attendance system or enter sensitive student data.
 
 Guided phase, pause state, and progress use the same room snapshot as the

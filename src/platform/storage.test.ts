@@ -13,7 +13,7 @@ describe("browser storage", () => {
     expect(browserStorage.get("note", null)).toBeNull();
   });
 
-  it("erases what belongs to LinguaFlow and nothing else", () => {
+  it("erases what belongs to Ask and Talk and nothing else", () => {
     const stored: Record<string, unknown> = { "linguaflow-profile-v2": "{}", "linguaflow:pairs-done": "[]", "other-site": "1" };
     Object.defineProperty(stored, "removeItem", { value: (key: string) => { delete stored[key]; } });
     vi.stubGlobal("window", { localStorage: stored });

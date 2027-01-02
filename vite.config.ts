@@ -9,7 +9,7 @@ export default defineConfig(({ mode }) => {
   // Cloudflare builds publish, so they fall back to the real address, not the placeholder.
   const publicSiteUrl =
     env.PUBLIC_SITE_URL ||
-    (env.WORKERS_CI ? packageJson.homepage : "https://linguaflow.example");
+    (env.WORKERS_CI ? packageJson.homepage : "https://askandtalk.example");
 
   return {
     plugins: [

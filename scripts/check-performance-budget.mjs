@@ -58,7 +58,7 @@ const initialScripts = new Set([
 const serviceWorker = await readFile(join(DIST_DIR, "app", "sw.js"), "utf8");
 const precacheFiles = new Set(
   [...serviceWorker.matchAll(/\burl:"([^"]+)"/g)].map((match) => {
-    const url = new URL(match[1], "https://linguaflow.example/app/sw.js");
+    const url = new URL(match[1], "https://askandtalk.example/app/sw.js");
     return url.pathname.slice(1);
   }),
 );

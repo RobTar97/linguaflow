@@ -1,7 +1,7 @@
 # Landing-page experience
 
 The public homepage has one job: help a learner, teacher, or student
-understand LinguaFlow and enter the right workspace path with confidence. It is
+understand Ask and Talk and enter the right workspace path with confidence. It is
 an editorial introduction to conversation practice, not a second application
 dashboard.
 
@@ -117,7 +117,7 @@ Keep the left third of the scene quiet. The headline sits there on wide screens.
 ## Launch film
 
 The same picnic plays as a 26-second film at `/#film`: 1920×1080 at 30 fps, with
-captions in `public/media/linguaflow.en.vtt`. Keep playback optional, with native
+captions in `public/media/ask-and-talk.en.vtt`. Keep playback optional, with native
 controls, no autoplay and no preload, and keep the film out of the app precache. Read
 [the soundtrack terms](../THIRD_PARTY_NOTICES.md) before you adapt it.
 

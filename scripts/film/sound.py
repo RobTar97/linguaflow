@@ -41,7 +41,7 @@ LINES = {
     "n4": (ALICE, "en", 100, 14.5, 0, "[warmly] Then draw the next question."),
     "ja": (HARU, "ja", 100, 17.14, 0, "[cheerful] 果物は何を持っていこうか？"),
     "pl": (HANNA, "pl", 100, 19.48, 0, "[cheerful] Jakie owoce zabierzemy?"),
-    "n6": (ALICE, "en", 100, 21.5, 0, "[warmly] LinguaFlow."),
+    "n6": (ALICE, "en", 100, 21.5, 0, "[warmly] Ask and Talk."),
     "b3": (WILL, "en", 100, 22.72, -.3, "[cheerful] Your turn!"),
     "m3": (JESSICA, "en", 100, 22.74, .3, "[cheerful] Your turn!"),
 }
@@ -148,7 +148,7 @@ def write_captions(lines):
         if LINES[name][1] != "en":
             text += "\n(What fruit should we bring?)"
         blocks.append(f"{clock(line['start'])} --> {clock(end)}\n{text}")
-    (AUDIO.parents[2] / "public/media/linguaflow.en.vtt").write_text("\n\n".join(blocks) + "\n", encoding="utf8", newline="\n")
+    (AUDIO.parents[2] / "public/media/ask-and-talk.en.vtt").write_text("\n\n".join(blocks) + "\n", encoding="utf8", newline="\n")
 
 
 def place(track, sound, start, pan):

@@ -36,9 +36,9 @@ export default function ContributorPreview() {
   }
 
   return <div className="contributor-workspace">
-    <header className="contributor-header"><a href="/" aria-label="LinguaFlow home"><Brand /></a><a className="text-button" href="/app/"><ArrowLeft size={17} /> Workspace</a></header>
+    <header className="contributor-header"><a href="/" aria-label="Ask and Talk home"><Brand /></a><a className="text-button" href="/app/"><ArrowLeft size={17} /> Workspace</a></header>
     <main className="contributor-main">
-      <header><p className="eyebrow"><PackageCheck size={18} /> Contributor preview</p><h1>Validate a topic pack before you share it</h1><p>This public, account-free workspace checks the portable archive and shows the learner, teacher, provenance, and print content LinguaFlow will use.</p></header>
+      <header><p className="eyebrow"><PackageCheck size={18} /> Contributor preview</p><h1>Validate a topic pack before you share it</h1><p>This public, account-free workspace checks the portable archive and shows the learner, teacher, provenance, and print content Ask and Talk will use.</p></header>
       <label className="pack-dropzone"><Upload size={28} /><strong>Choose a .lfpack archive</strong><span>ZIP-based, maximum 25 MiB. Files stay in this browser unless you install the pack.</span><input type="file" accept=".lfpack,application/zip" onChange={(event) => event.target.files?.[0] && void inspect(event.target.files[0])} /></label>
       {validation ? <section className={`validation-summary ${validation.valid ? "is-valid" : "is-invalid"}`} aria-live="polite"><h2>{validation.valid ? <CheckCircle2 /> : <AlertTriangle />}{validation.valid ? "Pack is valid" : "Pack needs changes"}</h2>{validation.issues.length ? <ul>{validation.issues.map((item, index) => <li key={`${item.code}-${index}`}><strong>{item.severity}: {item.code}</strong><code>{item.path}</code><span>{item.message}</span></li>)}</ul> : <p>No issues found.</p>}</section> : null}
       {accepted && topic ? <>

@@ -1,6 +1,6 @@
 # Motion system
 
-LinguaFlow motion should clarify cause and continuity without competing with
+Ask and Talk motion should clarify cause and continuity without competing with
 reading or speaking.
 
 ## Principles

@@ -29,9 +29,9 @@ const ContributorPreview = lazy(() => import("./features/contribute/ContributorP
 const LearnerDataManager = lazy(() => import("./features/data/LearnerDataManager"));
 
 const loading = (
-  <main className="route-loading" role="status" aria-label="LinguaFlow">
+  <main className="route-loading" role="status" aria-label="Ask and Talk">
     <span aria-hidden="true" />
-    LinguaFlow
+    Ask and Talk
   </main>
 );
 

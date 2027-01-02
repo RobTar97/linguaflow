@@ -5,7 +5,7 @@
 ## Independent practice
 
 1. On the first screen, choose the language you want to speak, the language for
-   translations and your level. LinguaFlow suggests the first two from your browser.
+   translations and your level. Ask and Talk suggests the first two from your browser.
 2. Press **Start**. The first question is already on the screen.
 
 The bar has four places. On a phone it is at the bottom of the screen.

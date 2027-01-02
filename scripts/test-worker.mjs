@@ -48,7 +48,7 @@ try {
   await access(path.join(root, "dist", "index.html"));
   await waitForWorker();
 
-  const filmUrl = origin + "/media/linguaflow.mp4";
+  const filmUrl = origin + "/media/ask-and-talk.mp4";
   const film = await fetch(filmUrl);
   assert.equal(film.status, 200);
   const bytes = Buffer.from(await film.arrayBuffer());

@@ -1,6 +1,6 @@
-# Working on LinguaFlow
+# Working on Ask and Talk
 
-Instructions for coding agents, and a fast start for people. LinguaFlow gives two people
+Instructions for coding agents, and a fast start for people. Ask and Talk gives two people
 a question worth asking in English, Polish or Japanese, with help for when they get stuck.
 It is free and open source, and it has no accounts, tracking or AI at runtime.
 
@@ -20,6 +20,10 @@ Live: <https://linguaflow.witcherblade3.workers.dev>. Every merge to `main` depl
   performance data.
 
 Update this section in the same pull request that changes it.
+
+The project was called LinguaFlow until January 2027. Saved-data keys, the Worker, the pack
+format and the repository keep `linguaflow` in their names. Renaming a key would delete what
+people saved.
 
 ## Commands
 
@@ -118,7 +122,7 @@ The full version is in [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
 
 - Branch from `main`, one topic per pull request, squash merge. CI must pass and review
   comments must be resolved.
-- Write commit titles and changelog lines for people who use LinguaFlow: say what changed
+- Write commit titles and changelog lines for people who use Ask and Talk: say what changed
   for them.
 - Add a line under "Unreleased" in the changelog for every visible change.
 - A release needs the maintainer's decision. Then follow

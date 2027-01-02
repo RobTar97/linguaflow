@@ -10,7 +10,7 @@ Pick what you want to do. Each row opens one guide.
   </picture>
 </a>
 
-## Use LinguaFlow
+## Use Ask and Talk
 
 | You want to | Read |
 |---|---|

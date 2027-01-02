@@ -2,7 +2,7 @@
 
 **Status:** Proposed extension contract; not enabled in the default build.
 
-LinguaFlow can make question authoring faster without turning generated text
+Ask and Talk can make question authoring faster without turning generated text
 into trusted curriculum. The recommended feature is an optional contributor
 tool that creates a **draft topic**, validates it, and opens it in the existing
 preview workspace. It is not an AI conversation partner and it never publishes,
@@ -16,11 +16,11 @@ installs, bundles, or marks content as reviewed automatically.
    and a short topic brief.
 3. They choose a configured provider connection and see where the request and
    credential will travel before continuing.
-4. LinguaFlow requests structured topic data: title, description, main prompt,
+4. Ask and Talk requests structured topic data: title, description, main prompt,
    follow-ups, vocabulary, and facilitation suggestions.
 5. The response is treated as untrusted input and passed through the same pack
    validator used for imported `.lfpack` archives.
-6. The contributor reviews every locale, edits outside LinguaFlow if needed,
+6. The contributor reviews every locale, edits outside Ask and Talk if needed,
    adds authorship and license information, then exports a draft pack.
 7. Human language and CEFR review remain separate factual assertions. Generation
    never creates a review assertion.
@@ -42,7 +42,7 @@ flowchart LR
 
 The browser sends the authoring request directly to an explicitly configured
 HTTP(S) endpoint. This works well with a local or user-operated
-OpenAI-compatible gateway and keeps LinguaFlow infrastructure out of the
+OpenAI-compatible gateway and keeps Ask and Talk infrastructure out of the
 credential path.
 
 - The credential exists in React memory only and is cleared by refresh, tab
@@ -118,7 +118,7 @@ contributor; generation disclosure does not imply authorship or review.
 ## Data minimization
 
 Authoring requests may contain only the fields visible in the draft form.
-LinguaFlow must not attach learner profiles, private notes, vocabulary
+Ask and Talk must not attach learner profiles, private notes, vocabulary
 bookmarks, saved topics, room participants, room codes, teacher tokens, or
 usage history. Sensitive-topic warnings should be requested as curriculum
 metadata, not inferred from learner information.

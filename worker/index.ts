@@ -215,7 +215,7 @@ async function serveFilm(request: Request, response: Response) {
 async function fetchAsset(request: Request, env: Env, url: URL) {
   try {
     const response = await env.ASSETS.fetch(request);
-    if (url.pathname === "/media/linguaflow.mp4") return await serveFilm(request, response);
+    if (url.pathname === "/media/ask-and-talk.mp4") return await serveFilm(request, response);
     if (url.pathname !== "/app" && !url.pathname.startsWith("/app/")) {
       return response;
     }

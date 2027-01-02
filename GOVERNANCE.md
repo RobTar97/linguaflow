@@ -1,6 +1,6 @@
 # Governance
 
-LinguaFlow is an open-source educational project maintained in public. This
+Ask and Talk is an open-source educational project maintained in public. This
 document explains how decisions are made and how contributors can take on more
 responsibility.
 

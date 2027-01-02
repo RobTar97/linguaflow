@@ -6,7 +6,7 @@ const coreProvenance: TopicProvenance = {
   packId: "linguaflow-core",
   packVersion: "0.5.0",
   license: "MIT",
-  authors: [{ displayName: "LinguaFlow contributors", url: "https://github.com/RobTar97/linguaflow" }],
+  authors: [{ displayName: "Ask and Talk contributors", url: "https://github.com/RobTar97/linguaflow" }],
   sourceUrl: "https://github.com/RobTar97/linguaflow",
   reviews: [],
 };

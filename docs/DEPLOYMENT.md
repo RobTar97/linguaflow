@@ -1,6 +1,6 @@
 # Cloudflare deployment
 
-LinguaFlow deploys to Cloudflare Workers as one unit:
+Ask and Talk deploys to Cloudflare Workers as one unit:
 
 - Vite static assets are served from Cloudflare’s asset layer;
 - `/api/rooms/*` is handled by the Worker;
@@ -24,7 +24,7 @@ provisions the Durable Object namespaces declared in `wrangler.jsonc`.
    `npx wrangler deploy --dry-run`.
 6. Deploy with `npm run deploy`.
 
-Local and CI builds default to `https://linguaflow.example` so SEO artifacts
+Local and CI builds default to `https://askandtalk.example` so SEO artifacts
 can be validated before a domain exists. The deploy preflight rejects that
 placeholder and refuses to publish without a real HTTPS origin.
 

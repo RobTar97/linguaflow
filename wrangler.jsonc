@@ -9,7 +9,7 @@
     "binding": "ASSETS",
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/app/*", "/api", "/api/*", "/media/linguaflow.mp4"]
+    "run_worker_first": ["/app/*", "/api", "/api/*", "/media/ask-and-talk.mp4"]
   },
   "observability": {
     "enabled": true,

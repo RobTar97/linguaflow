@@ -36,5 +36,5 @@ update persists and broadcasts the cursor. Missing session metadata means
   cursor bound.
 - A future plan with more steps needs a new plan version and a compatible
   cursor range; it must not silently reinterpret version 1 rooms.
-- The cursor describes orchestration only. LinguaFlow still stores no answers,
+- The cursor describes orchestration only. Ask and Talk still stores no answers,
   grades, recordings, or transcripts.

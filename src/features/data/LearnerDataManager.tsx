@@ -37,7 +37,7 @@ const allCopy = {
     eraseTitle: "Delete everything from this device",
     eraseHint: "Useful on a shared or school computer. Your name, settings, notes, saved topics, topic packs and room keys are deleted from this browser. You can’t undo it. If you lead a class, end the room first.",
     eraseAction: "Delete my data",
-    eraseSure: "Delete all LinguaFlow data from this browser?",
+    eraseSure: "Delete all Ask and Talk data from this browser?",
   },
   PL: {
     back: "Wróć do ćwiczeń",
@@ -69,7 +69,7 @@ const allCopy = {
     eraseTitle: "Usuń wszystko z tego urządzenia",
     eraseHint: "Przydatne na wspólnym albo szkolnym komputerze. Z tej przeglądarki znikną: imię, ustawienia, notatki, zapisane tematy, zestawy tematów i klucze do pokojów. Nie da się tego cofnąć. Jeśli prowadzisz zajęcia, najpierw zakończ pokój.",
     eraseAction: "Usuń moje dane",
-    eraseSure: "Usunąć wszystkie dane LinguaFlow z tej przeglądarki?",
+    eraseSure: "Usunąć wszystkie dane Ask and Talk z tej przeglądarki?",
   },
   JA: {
     back: "練習に戻る",
@@ -101,7 +101,7 @@ const allCopy = {
     eraseTitle: "この端末のデータをすべて削除",
     eraseHint: "共用や学校のパソコンで便利です。名前、設定、メモ、保存したトピック、トピックパック、ルームのキーがこのブラウザから削除されます。元に戻すことはできません。授業中の先生は、先にルームを終了してください。",
     eraseAction: "データを削除する",
-    eraseSure: "このブラウザにあるLinguaFlowのデータをすべて削除しますか？",
+    eraseSure: "このブラウザにあるAsk and Talkのデータをすべて削除しますか？",
   },
 };
 
@@ -133,7 +133,7 @@ export default function LearnerDataManager() {
     const url = URL.createObjectURL(new Blob([`${JSON.stringify(data, null, 2)}\n`], { type: "application/json" }));
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = `linguaflow-data-${new Date().toISOString().slice(0, 10)}.json`;
+    anchor.download = `ask-and-talk-data-${new Date().toISOString().slice(0, 10)}.json`;
     anchor.click();
     URL.revokeObjectURL(url);
   }

@@ -1,6 +1,6 @@
 # Search and deployment readiness
 
-LinguaFlow’s searchable surface is generated from the same validated topic
+Ask and Talk’s searchable surface is generated from the same validated topic
 catalog as the application. Search pages never duplicate the curriculum in a
 second hand-maintained data source.
 
@@ -19,7 +19,7 @@ searches.
 | All 48 Japanese topic descriptions were too long for a search result, because the limit counted letters instead of width | Limits follow the width people see |
 | Searches such as “Polish conversation questions with English” return ten-line lists, and we had the questions but no page with translations | Six pages at `/{locale}/learn/{language}/` with 100 questions each |
 | The teacher page was English only, for readers coming from Polish and Japanese pages | `/pl/teachers/` and `/ja/teachers/` |
-| Several other products are called LinguaFlow, so the name alone can't be won | An `Organization` that points to this repository. A name and domain of its own would help more |
+| At least 15 other products are called LinguaFlow, most of them for language learning, so the old name couldn't be won | The project is called Ask and Talk. TMview and J-PlatPat had no such mark on 2027-01-02. Internal names such as `linguaflow:pairs-done` stay, so nobody loses saved work |
 | The site lives on a `workers.dev` address | Open. A domain should come before any promotion, because links and reputation stay with the address |
 
 ## Generated public architecture
@@ -77,8 +77,8 @@ Keywords describe the actual content and are not repeated unnaturally.
 | what if / would you rather / have you ever questions | `/en/questions/what-if/` and the other kinds, with alternates |
 | A1 / B2 English speaking lesson, 日本語会話 中級 | `/en/levels/a1/` and the other levels, with alternates |
 | topic-specific questions by CEFR level | corresponding localized topic page |
-| LinguaFlow privacy, data, or account requirements | `/privacy/` |
-| LinguaFlow open source, license, or maintainer | `/about/` |
+| Ask and Talk privacy, data, or account requirements | `/privacy/` |
+| Ask and Talk open source, license, or maintainer | `/about/` |
 
 The 48 topic pages target their natural long-tail subject. Category and
 level-filter pages should only be added when they include distinct educational

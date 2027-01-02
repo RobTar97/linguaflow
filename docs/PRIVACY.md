@@ -1,6 +1,6 @@
 # Privacy and classroom data
 
-LinguaFlow is designed to collect very little data.
+Ask and Talk is designed to collect very little data.
 
 ## Stored in the user’s browser
 
@@ -23,12 +23,12 @@ worth doing on a shared or school computer.
 - participating students’ display names and generated session IDs.
 
 Rooms automatically expire after eight hours. Ending a room deletes its state
-immediately. LinguaFlow does not provide attendance records or permanent
+immediately. Ask and Talk does not provide attendance records or permanent
 conversation history.
 
 The API derives a short SHA-256 value from the connecting network address to
 count requests for one minute. The raw address is not written to
-LinguaFlow application storage. Cloudflare still processes ordinary network
+Ask and Talk application storage. Cloudflare still processes ordinary network
 metadata as the hosting provider.
 
 ## Not collected by this repository

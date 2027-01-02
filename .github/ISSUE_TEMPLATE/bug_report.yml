@@ -1,11 +1,11 @@
 name: Bug report
-description: Report a reproducible problem in LinguaFlow.
+description: Report a reproducible problem in Ask and Talk.
 title: "[Bug]: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
-      value: Thanks for helping improve LinguaFlow. Do not include private learner data.
+      value: Thanks for helping improve Ask and Talk. Do not include private learner data.
   - type: dropdown
     id: flow
     attributes:

@@ -1,6 +1,6 @@
 # Code of Conduct
 
-LinguaFlow is a learning community. We expect participation to be welcoming,
+Ask and Talk is a learning community. We expect participation to be welcoming,
 patient, curious, and respectful across differences in language ability,
 culture, identity, experience, and technical background.
 
@@ -26,4 +26,4 @@ remove content, restrict participation, or ban contributors when necessary.
 Reports will be handled as confidentially as reasonably possible.
 
 This policy applies in project repositories, discussions, events, and other
-spaces where someone is representing LinguaFlow.
+spaces where someone is representing Ask and Talk.

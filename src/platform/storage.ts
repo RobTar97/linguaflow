@@ -35,7 +35,7 @@ export const browserStorage: KeyValueStorage = {
   },
 };
 
-/** Forgets everything LinguaFlow keeps in this browser, including names and room keys. */
+/** Forgets everything Ask and Talk keeps in this browser, including names and room keys. */
 export function eraseBrowserStorage() {
   memory.clear();
   try {

@@ -4,7 +4,7 @@
 
 ## North star
 
-LinguaFlow should become the easiest open, trustworthy, and adaptable way for
+Ask and Talk should become the easiest open, trustworthy, and adaptable way for
 people to create and sustain meaningful language conversations—across
 self-study, classrooms, language exchanges, and community-run deployments.
 

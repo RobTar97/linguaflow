@@ -1,6 +1,6 @@
 # Security model
 
-This document describes the security properties of the reference LinguaFlow
+This document describes the security properties of the reference Ask and Talk
 deployment. It is not a substitute for an institution’s own risk assessment.
 
 ## Protected assets
@@ -11,7 +11,7 @@ deployment. It is not a substitute for an institution’s own risk assessment.
 - contributor and release integrity;
 - browser-stored learning preferences and teacher control tokens.
 
-LinguaFlow deliberately does not store passwords, email addresses, recordings,
+Ask and Talk deliberately does not store passwords, email addresses, recordings,
 transcripts, grades, payment data, or permanent attendance.
 
 ## Trust boundaries

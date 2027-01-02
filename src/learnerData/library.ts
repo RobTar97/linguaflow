@@ -116,11 +116,14 @@ export function mergeLearnerLibrary(
   imported: LearnerDataExport["library"],
   replaceConflicts = false,
 ): LearnerLibrary {
+  // A file can hold as many notes as fit in total. Your own stay, and the rest fills up.
+  const notes = new Map(Object.entries(current.topicNotes));
+  for (const [topicId, note] of Object.entries(imported.topicNotes)) {
+    if (notes.has(topicId) ? replaceConflicts : notes.size < MAX_NOTES) notes.set(topicId, note);
+  }
   return normalizeLibrary({
     savedIds: [...current.savedIds, ...imported.savedTopicIds],
-    topicNotes: replaceConflicts
-      ? { ...current.topicNotes, ...imported.topicNotes }
-      : { ...imported.topicNotes, ...current.topicNotes },
+    topicNotes: Object.fromEntries(notes),
     vocabularyBookmarks: [...current.vocabularyBookmarks, ...imported.vocabularyBookmarks],
   });
 }

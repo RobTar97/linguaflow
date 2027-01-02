@@ -26,9 +26,13 @@ export default function ContributorPreview() {
       setResult({ validation: { valid: false, issues: [{ severity: "error", code: "archive.size", path: "archive", message: "The archive exceeds 25 MiB." }] } });
       return;
     }
-    const next = inspectTopicPackArchive(new Uint8Array(await file.arrayBuffer()));
-    setResult(next);
-    if (next.accepted) setLocale(next.accepted.record.manifest.defaultLocale);
+    try {
+      const next = inspectTopicPackArchive(new Uint8Array(await file.arrayBuffer()));
+      setResult(next);
+      if (next.accepted) setLocale(next.accepted.record.manifest.defaultLocale);
+    } catch {
+      setResult({ validation: { valid: false, issues: [{ severity: "error", code: "archive.invalid", path: "archive", message: "The pack could not be read." }] } });
+    }
   }
 
   return <div className="contributor-workspace">

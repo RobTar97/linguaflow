@@ -104,6 +104,9 @@ The full version is in [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
   and one of the two gets lost.
 - The live connection carries every change. Ask the server again only when it is down.
 
+- Count requests with the rate limiting bindings, never in a Durable Object. Storage
+  writes are limited per day, and a flood would close every room.
+
 ## Security and privacy
 
 - No analytics, no accounts, no recordings. Rooms expire after eight hours.

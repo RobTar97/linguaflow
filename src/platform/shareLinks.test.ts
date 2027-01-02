@@ -14,6 +14,7 @@ describe("share links", () => {
       kind: "join",
       code: "ABC-123",
     });
+    expect(readShareIntent("?room=ABC-1234")).toEqual({ kind: "join", code: "ABC-1234" });
   });
 
   it("round-trips a self-paced practice assignment", () => {

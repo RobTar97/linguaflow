@@ -21,7 +21,7 @@ flowchart LR
   U["Untrusted browser input"] --> V["Worker validation"]
   V --> L["Per-client rate limiter"]
   L --> R["Room Durable Object"]
-  G["Encrypted GitHub secrets"] --> D["Deployment action"]
+  G["Reviewed code on main"] --> D["Cloudflare Workers Builds or GitHub Actions"]
   D --> C["Cloudflare account"]
   C --> W["Worker code + static assets"]
   T["Teacher token in localStorage"] --> V
@@ -39,8 +39,13 @@ request size, origin, and rate limits.
 - The default application has no AI provider. The proposed optional BYOK
   authoring flow keeps a contributor-entered key in memory for the active page
   only; it must not enter storage, URLs, logs, exports, room state, or caches.
-- Cloudflare credentials exist only in encrypted GitHub Actions secrets or the
-  deployer’s authenticated Wrangler session.
+- Cloudflare credentials exist only in the deployer’s authenticated Wrangler
+  session and in the one service that deploys: the build token of Workers Builds, or
+  encrypted GitHub Actions secrets.
+- A build runs code from its branch and from every dependency. Keep preview builds off
+  in Workers Builds, so that only reviewed code runs next to the build token.
+- Dependabot waits seven days before it proposes a new release. Security fixes don’t
+  wait.
 - Variables prefixed with `VITE_` are treated as public build-time values and
   must never contain credentials.
 - `npm run audit:secrets` rejects common credential formats before other release
@@ -61,8 +66,11 @@ request size, origin, and rate limits.
 - Teacher actions require a separate UUID token held only by the creating
   browser. The token is sent in an `Authorization` header and is never returned
   in room responses. The Worker compares it in constant time.
-- Participant removal requires a separate browser-held UUID token created when
-  joining. Public participant IDs alone cannot remove someone from a room.
+- New codes have four digits, which makes 124 million combinations.
+- Students can remove only themselves, with a separate UUID token that their browser
+  created when they joined. Public participant IDs alone cannot remove someone. The
+  teacher can remove anyone.
+- A room takes 50 people and 150 live connections. Above that, browsers ask over HTTP.
 - Tokens and room references are removed from the browser when a teacher ends a
   room.
 
@@ -80,11 +88,18 @@ request size, origin, and rate limits.
 - Room codes, language codes, CEFR levels, names, participant status, topic IDs,
   dates, and question indexes are validated.
 - Display names and room names are trimmed before storage.
-- Reads, writes, and room creation have separate one-minute rate buckets for each
+- A request that another website starts is refused, reads included.
+- Reads, writes, and room creation have separate one-minute limits for each
   IPv4 address or IPv6 /64 network. A school often shares one address, so the
-  limits leave room for whole classes.
-- Client addresses are SHA-256-derived before selecting a rate-limit object; raw
-  addresses are not written to application storage.
+  limits leave room for whole classes. Teacher actions and leaving are counted for their
+  token, which the room checks before it changes anything. One student on the school
+  network can’t stop the teacher.
+- Cloudflare’s rate limiting binding keeps the counts. A refused request writes nothing
+  to storage, which matters because rooms stop for the day when an account on the free
+  plan reaches its daily number of writes. The limits are approximate and apply in each
+  Cloudflare location.
+- Client addresses are SHA-256-derived before they are used to count requests, and are
+  not written to application storage.
 - Unexpected backend failures return a generic `503` message rather than
   internal details.
 
@@ -99,11 +114,17 @@ Self-paced URLs contain only a topic ID, language direction, and level. Live
 invite URLs contain only the temporary room code. Neither URL includes a
 teacher token, learner identity, answer, or transcript.
 
+Topic packs and learner data come from files that other people can make. A pack is
+unpacked step by step and stops at 50 MiB or 400 files, whatever sizes it claims. Every
+language in it is checked, also one that the topic doesn’t need. An import never removes
+your own notes to make room. The pack command-line tool refuses links that lead out of
+the pack folder.
+
 ## Retention
 
 Room state is deleted when the teacher ends the room or eight hours after room
-creation. Rate-limit counters expire after approximately one minute. Browser
-preferences remain until the user resets site data.
+creation. Rate-limit counters expire after approximately one minute. Data in the
+browser stays until someone chooses “Delete my data” in the app or clears site data.
 
 ## Known limitations
 
@@ -112,7 +133,9 @@ preferences remain until the user resets site data.
 - `localStorage` is readable by JavaScript running on the same origin; preserving
   a strict content-security policy and dependency hygiene is essential.
 - Rate limiting is an abuse-reduction control, not a complete denial-of-service
-  defense.
+  defense. Someone with many addresses can still use up the daily requests of a free
+  Cloudflare plan, or fill a room as fast as the teacher empties it. Ending the room and
+  sharing a new code is the way out.
 - The reference app has no teacher account recovery. Losing the creating
   browser’s token means losing teacher control of that room.
 - Deployers remain responsible for Cloudflare account security, custom domains,

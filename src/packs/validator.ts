@@ -13,6 +13,7 @@ export const PACK_LIMITS = {
   uncompressedBytes: 50 * 1024 * 1024,
   assetBytes: 1024 * 1024,
   topicCount: 100,
+  fileCount: 400,
 } as const;
 
 const locales = new Set<Locale>(["EN", "PL", "JA"]);
@@ -116,6 +117,17 @@ function validateLocalized(
       issues.push(issue("error", "localized.missing", `${path}.${locale}`, `A ${locale} value up to ${maximum} characters is required.`));
     }
   }
+  // The app shows any language it finds, so one that isn't required still has to be text.
+  for (const [locale, text] of Object.entries(localized)) {
+    if (!required.includes(locale as Locale) && (typeof text !== "string" || text.length > maximum)) {
+      issues.push(issue("error", "localized.invalid", `${path}.${locale}`, `Expected text up to ${maximum} characters.`));
+    }
+  }
+}
+
+/** The required languages, and any other that the value contains. */
+function localesIn(value: unknown, required: readonly Locale[]) {
+  return Array.from(new Set([...required, ...Object.keys(value && typeof value === "object" ? value : {}) as Locale[]]));
 }
 
 function validateTopic(
@@ -142,13 +154,15 @@ function validateTopic(
   validateLocalized(topic.title, `${path}.title`, requiredLocales, issues, 160);
   validateLocalized(topic.description, `${path}.description`, requiredLocales, issues, 1_000);
   validateLocalized(topic.mainPrompt, `${path}.mainPrompt`, requiredLocales, issues, 500);
-  for (const locale of requiredLocales) {
+  for (const locale of localesIn(topic.followUps, requiredLocales)) {
     const questions = topic.followUps?.[locale];
     if (!Array.isArray(questions) || questions.length < 5 || questions.length > 12 || questions.some((item) => !boundedText(item, 500))) {
       issues.push(issue("error", "topic.followUps", `${path}.followUps.${locale}`, "Provide 5–12 follow-up questions up to 500 characters each."));
     } else if (new Set(questions.map((item) => item.trim())).size !== questions.length) {
       issues.push(issue("error", "topic.followUps.duplicate", `${path}.followUps.${locale}`, "Follow-up questions must be unique."));
     }
+  }
+  for (const locale of localesIn(topic.vocabulary, requiredLocales)) {
     const words = topic.vocabulary?.[locale];
     if (!Array.isArray(words) || words.length < 5 || words.length > 12 || words.some((item) => !boundedText(item?.word, 120) || !boundedText(item?.translation, 160) || !boundedText(item?.part, 40))) {
       issues.push(issue("error", "topic.vocabulary", `${path}.vocabulary.${locale}`, "Provide 5–12 complete vocabulary items."));
@@ -166,13 +180,17 @@ function validateTopic(
   validateLocalized(topic.facilitation?.warmUp, `${path}.facilitation.warmUp`, [manifest.defaultLocale], issues);
   validateLocalized(topic.facilitation?.easier, `${path}.facilitation.easier`, [manifest.defaultLocale], issues);
   validateLocalized(topic.facilitation?.harder, `${path}.facilitation.harder`, [manifest.defaultLocale], issues);
-  const objectives = topic.facilitation?.objectives?.[manifest.defaultLocale];
-  if (!Array.isArray(objectives) || objectives.length < 1 || objectives.length > 8 || objectives.some((item) => !boundedText(item, 300))) {
-    issues.push(issue("error", "topic.facilitation.objectives", `${path}.facilitation.objectives.${manifest.defaultLocale}`, "Provide 1–8 learning objectives in the default locale."));
+  if (topic.facilitation?.sensitiveContent !== undefined) {
+    validateLocalized(topic.facilitation.sensitiveContent, `${path}.facilitation.sensitiveContent`, [manifest.defaultLocale], issues);
   }
-  const tips = topic.facilitation?.tips?.[manifest.defaultLocale];
-  if (!Array.isArray(tips) || tips.length < 1 || tips.length > 8 || tips.some((item) => !boundedText(item, 300))) {
-    issues.push(issue("error", "topic.facilitation.tips", `${path}.facilitation.tips.${manifest.defaultLocale}`, "Provide 1–8 facilitation tips in the default locale."));
+  for (const [name, label] of [["objectives", "learning objectives"], ["tips", "facilitation tips"]] as const) {
+    const lists = topic.facilitation?.[name];
+    for (const locale of localesIn(lists, [manifest.defaultLocale])) {
+      const items = lists?.[locale];
+      if (!Array.isArray(items) || items.length < 1 || items.length > 8 || items.some((item) => !boundedText(item, 300))) {
+        issues.push(issue("error", `topic.facilitation.${name}`, `${path}.facilitation.${name}.${locale}`, `Provide 1–8 ${label}.`));
+      }
+    }
   }
   if (topic.authors && (!Array.isArray(topic.authors) || topic.authors.length > 20 || topic.authors.some((author) => !validContributor(author)))) {
     issues.push(issue("error", "topic.authors", `${path}.authors`, "Topic authors must contain bounded display names and optional HTTP(S) URLs."));

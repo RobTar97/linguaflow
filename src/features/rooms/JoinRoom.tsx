@@ -1,7 +1,7 @@
 import { ArrowRight, Hash, LoaderCircle } from "lucide-react";
 import { useState } from "react";
 import { workspaceCopy } from "../../i18n/workspaceCopy";
-import { readShareIntent } from "../../platform/shareLinks";
+import { readShareIntent, ROOM_CODE_PATTERN } from "../../platform/shareLinks";
 import { soundEffects } from "../../platform/soundEffects";
 import { ClassSwitch } from "../../ui/ClassSwitch";
 import { useLearningWorkspace } from "../../workspace/context";
@@ -18,7 +18,7 @@ export default function JoinRoom() {
   const [joining, setJoining] = useState(false);
 
   function formatCode(value: string) {
-    const compact = value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+    const compact = value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 7);
     return compact.length > 3
       ? `${compact.slice(0, 3)}-${compact.slice(3)}`
       : compact;
@@ -26,7 +26,7 @@ export default function JoinRoom() {
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
-    if (!name.trim() || !/^[A-Z]{3}-[0-9]{3}$/.test(code)) return;
+    if (!name.trim() || !ROOM_CODE_PATTERN.test(code)) return;
     setJoining(true);
     const result = await joinRoom(code, name);
     setError(
@@ -67,9 +67,9 @@ export default function JoinRoom() {
                     setCode(formatCode(event.target.value));
                     setError("");
                   }}
-                  placeholder="ABC-123"
+                  placeholder="ABC-1234"
                   autoComplete="off"
-                  maxLength={7}
+                  maxLength={8}
                   autoCapitalize="characters"
                 />
               </div>
@@ -78,7 +78,7 @@ export default function JoinRoom() {
             <button
               className="primary-button"
               type="submit"
-              disabled={joining || !name.trim() || !/^[A-Z]{3}-[0-9]{3}$/.test(code)}
+              disabled={joining || !name.trim() || !ROOM_CODE_PATTERN.test(code)}
             >
               {joining ? <LoaderCircle className="spin-icon" size={18} /> : null}
               {joining ? copy.joiningRoom : copy.joinRoom}

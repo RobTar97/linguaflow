@@ -46,6 +46,10 @@ describe("local Room adapter", () => {
     expect((await adapter.get("ABC-123")).questionIndex).toBe(2);
     await adapter.leave("ABC-123", "12345678-1234-1234-1234-123456789abc", participantToken);
     expect((await adapter.get("ABC-123")).participants).toEqual([]);
+    await adapter.join("ABC-123", { id: "12345678-1234-1234-1234-123456789abd", name: "Guest", status: "ready" }, participantToken);
+    await expect(adapter.leave("ABC-123", "12345678-1234-1234-1234-123456789abd", "wrong".repeat(7))).rejects.toMatchObject({ status: 403 });
+    await adapter.leave("ABC-123", "12345678-1234-1234-1234-123456789abd", teacherToken);
+    expect((await adapter.get("ABC-123")).participants).toEqual([]);
     await adapter.end("ABC-123", teacherToken);
     await expect(adapter.get("ABC-123")).rejects.toMatchObject({ status: 404 });
   });

@@ -129,7 +129,9 @@ teacher wants to improvise timing around one prompt.
 Rooms synchronize immediately through the included Cloudflare Worker. A status
 badge shows whether the live connection is active; periodic refresh remains a
 fallback during a temporary reconnect. Students can always leave, even without a
-connection. Rooms expire after eight hours, and
+connection. To take out a joke name or a guest, press the cross next to it. If
+someone keeps coming back, end the room and share a new code. Rooms expire after
+eight hours, and
 ending a room deletes its current state. Students need only the invite link or
 room code. The teacher’s browser keeps a private control token, so keep that
 browser profile available for the session. Do not use LinguaFlow as an

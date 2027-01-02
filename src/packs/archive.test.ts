@@ -62,4 +62,39 @@ describe("topic pack archives", () => {
     expect(result.valid).toBe(false);
     expect(result.issues).toContainEqual(expect.objectContaining({ code: "archive.path" }));
   });
+
+  it("measures what comes out of an archive, not the sizes it claims", () => {
+    const archive = zipSync({ "assets/big.bin": new Uint8Array(51 * 1024 * 1024) }, { level: 9 });
+    expect(archive.byteLength).toBeLessThan(100_000);
+    // Claim zero bytes in the local header and in the directory.
+    const view = new DataView(archive.buffer, archive.byteOffset, archive.byteLength);
+    for (let at = 0; at + 4 <= archive.byteLength; at += 1) {
+      const signature = view.getUint32(at, true);
+      if (signature === 0x04034b50) view.setUint32(at + 22, 0, true);
+      if (signature === 0x02014b50) view.setUint32(at + 24, 0, true);
+    }
+    expect(readTopicPackArchive(archive).issues).toContainEqual(expect.objectContaining({ code: "archive.expandedSize" }));
+  });
+
+  it("rejects broken archives and ones with too many files", () => {
+    const whole = writeTopicPackArchive(pack);
+    for (const bytes of [whole.subarray(0, whole.byteLength / 3), strToU8("not a ZIP file"), new Uint8Array()]) {
+      expect(readTopicPackArchive(bytes).issues).toContainEqual(expect.objectContaining({ code: "archive.invalid" }));
+    }
+    const crowded = zipSync(Object.fromEntries(Array.from({ length: 401 }, (_, index) => [`assets/${index}.png`, new Uint8Array(1)])));
+    expect(readTopicPackArchive(crowded).issues).toContainEqual(expect.objectContaining({ code: "archive.fileCount" }));
+  });
+
+  it("checks languages that a topic has but doesn't need", () => {
+    for (const change of [
+      (item: PortableTopic) => { Object.assign(item.vocabulary, { JA: {} }); },
+      (item: PortableTopic) => { Object.assign(item.followUps, { JA: "text" }); },
+      (item: PortableTopic) => { Object.assign(item.title, { JA: { toString: 1 } }); },
+      (item: PortableTopic) => { Object.assign(item.facilitation.tips!, { JA: [5] }); },
+    ]) {
+      const invalid = structuredClone(topic);
+      change(invalid);
+      expect(readTopicPackArchive(writeTopicPackArchive({ ...pack, topics: [invalid] })).valid).toBe(false);
+    }
+  });
 });

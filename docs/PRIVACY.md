@@ -12,7 +12,8 @@ LinguaFlow is designed to collect very little data.
 - a teacher authorization token when that browser creates a room.
 
 This information uses browser `localStorage`. Users can remove it through
-browser site-data controls or reset their LinguaFlow setup.
+browser site-data controls, or with **Your data → Delete my data** in the app. That is
+worth doing on a shared or school computer.
 
 ## Stored by the Cloudflare room service
 
@@ -26,7 +27,7 @@ immediately. LinguaFlow does not provide attendance records or permanent
 conversation history.
 
 The API derives a short SHA-256 value from the connecting network address to
-select a one-minute rate-limit bucket. The raw address is not written to
+count requests for one minute. The raw address is not written to
 LinguaFlow application storage. Cloudflare still processes ordinary network
 metadata as the hosting provider.
 

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTopicLibrary } from "../../packs/libraryContext";
 import { LEARNER_DATA_MAX_BYTES, parseLearnerData, type LearnerDataExport } from "../../learnerData/format";
 import { createLearnerDataExport } from "../../learnerData/library";
+import { eraseBrowserStorage } from "../../platform/storage";
 import { useLearningWorkspace } from "../../workspace/context";
 
 const allCopy = {
@@ -33,6 +34,10 @@ const allCopy = {
     installed: "Added by you",
     remove: "Remove",
     removeFailed: "The pack could not be removed.",
+    eraseTitle: "Delete everything from this device",
+    eraseHint: "Useful on a shared or school computer. Your name, settings, notes, saved topics, topic packs and room keys are deleted from this browser. You can’t undo it. If you lead a class, end the room first.",
+    eraseAction: "Delete my data",
+    eraseSure: "Delete all LinguaFlow data from this browser?",
   },
   PL: {
     back: "Wróć do ćwiczeń",
@@ -61,6 +66,10 @@ const allCopy = {
     installed: "Dodany przez Ciebie",
     remove: "Usuń",
     removeFailed: "Nie udało się usunąć zestawu.",
+    eraseTitle: "Usuń wszystko z tego urządzenia",
+    eraseHint: "Przydatne na wspólnym albo szkolnym komputerze. Z tej przeglądarki znikną: imię, ustawienia, notatki, zapisane tematy, zestawy tematów i klucze do pokojów. Nie da się tego cofnąć. Jeśli prowadzisz zajęcia, najpierw zakończ pokój.",
+    eraseAction: "Usuń moje dane",
+    eraseSure: "Usunąć wszystkie dane LinguaFlow z tej przeglądarki?",
   },
   JA: {
     back: "練習に戻る",
@@ -89,6 +98,10 @@ const allCopy = {
     installed: "自分で追加",
     remove: "削除",
     removeFailed: "パックを削除できませんでした。",
+    eraseTitle: "この端末のデータをすべて削除",
+    eraseHint: "共用や学校のパソコンで便利です。名前、設定、メモ、保存したトピック、トピックパック、ルームのキーがこのブラウザから削除されます。元に戻すことはできません。授業中の先生は、先にルームを終了してください。",
+    eraseAction: "データを削除する",
+    eraseSure: "このブラウザにあるLinguaFlowのデータをすべて削除しますか？",
   },
 };
 
@@ -159,6 +172,13 @@ export default function LearnerDataManager() {
     setComplete(true);
   }
 
+  async function erase() {
+    if (!window.confirm(copy.eraseSure)) return;
+    await Promise.all(packs.filter(({ key }) => !bundledPackKeys.has(key)).map(({ key }) => remove(key).catch(() => undefined)));
+    eraseBrowserStorage();
+    window.location.assign("/");
+  }
+
   return <div className="workspace-page">
     <main className="data-manager compact-workspace" ref={mainRef} tabIndex={-1}>
       <button className="text-button" type="button" onClick={() => workspace.navigate("talk")}><ArrowLeft size={17} /> {copy.back}</button>
@@ -171,6 +191,7 @@ export default function LearnerDataManager() {
       {pending ? <section className="import-preview"><h2>{copy.preview}</h2><dl><div><dt>{copy.topics}</dt><dd>{pending.library.savedTopicIds.length}</dd></div><div><dt>{copy.notes}</dt><dd>{Object.keys(pending.library.topicNotes).length}</dd></div><div><dt>{copy.words}</dt><dd>{pending.library.vocabularyBookmarks.length}</dd></div><div><dt>{copy.packs}</dt><dd>{pending.installedPacks.length}</dd></div></dl>{missingPackRefs.length ? <p className="import-warning" role="status">{copy.missing} {missingPackRefs.map(({ id }) => id).join(", ")}</p> : null}<label><input type="checkbox" checked={replaceConflicts} onChange={(event) => setReplaceConflicts(event.target.checked)} /> {copy.useNotes}</label>{pending.profile ? <label><input type="checkbox" checked={replaceProfile} onChange={(event) => setReplaceProfile(event.target.checked)} /> {copy.useProfile}</label> : null}<button className="primary-button" type="button" onClick={merge}>{copy.merge}</button></section> : null}
       {packs.length ? <section className="installed-pack-manager"><h2>{copy.packTitle}</h2><p>{copy.packHint}</p><ul>{packs.map((pack) => <li key={pack.key}><span><strong>{pack.manifest.title[workspace.profile?.goal.interfaceLocale ?? pack.manifest.defaultLocale] ?? pack.manifest.title[pack.manifest.defaultLocale]}</strong><small>{pack.manifest.id}@{pack.manifest.version} · {bundledPackKeys.has(pack.key) ? copy.builtIn : copy.installed}</small></span>{bundledPackKeys.has(pack.key) ? null : <button className="secondary-button" type="button" onClick={async () => { try { setPackError(""); await remove(pack.key); } catch { setPackError(copy.removeFailed); } }}>{copy.remove}</button>}</li>)}</ul>{packError ? <p className="validation-errors" role="alert">{packError}</p> : null}</section> : null}
       {complete ? <p className="success-message" role="status"><CheckCircle2 size={18} /> {copy.merged}</p> : null}
+      <section className="installed-pack-manager"><h2>{copy.eraseTitle}</h2><p>{copy.eraseHint}</p><button className="secondary-button" type="button" onClick={() => void erase()}>{copy.eraseAction}</button></section>
     </main>
   </div>;
 }

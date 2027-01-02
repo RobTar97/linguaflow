@@ -12,6 +12,7 @@ import {
   RotateCcw,
   Sparkles,
   Users,
+  X,
 } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import * as m from "framer-motion/m";
@@ -49,6 +50,7 @@ function RoomSession({ mode }: { mode: "teacher" | "student" }) {
     updateRoomQuestion,
     refreshRoom,
     leaveRoom,
+    removeParticipant,
   } = useLearningWorkspace();
   const reduceMotion = useReducedMotion();
   const copy = workspaceCopy[profile!.goal.interfaceLocale];
@@ -198,6 +200,15 @@ function RoomSession({ mode }: { mode: "teacher" | "student" }) {
     setControlError("");
     try {
       await leaveRoom(mode === "teacher");
+    } catch {
+      setControlError(copy.roomServiceError);
+    }
+  }
+
+  async function handleRemove(participantId: string) {
+    setControlError("");
+    try {
+      await removeParticipant(participantId);
     } catch {
       setControlError(copy.roomServiceError);
     }
@@ -477,6 +488,15 @@ function RoomSession({ mode }: { mode: "teacher" | "student" }) {
                   <li key={participant.id}>
                     <span>{participant.name.slice(0, 1).toUpperCase()}</span>
                     <strong>{participant.name}</strong>
+                    {mode === "teacher" ? (
+                      <button
+                        type="button"
+                        aria-label={copy.removeParticipant.replace("{name}", participant.name)}
+                        onClick={() => void handleRemove(participant.id)}
+                      >
+                        <X size={18} />
+                      </button>
+                    ) : null}
                   </li>
                 ))}
               </ul>

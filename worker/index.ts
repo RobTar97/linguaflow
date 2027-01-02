@@ -2,6 +2,7 @@ import {
   isValidRoomCursor,
   normalizeRoomForCreation,
   normalizeRoomParticipant,
+  MAX_ROOM_PARTICIPANTS,
   ROOM_CODE_PATTERN,
   ROOM_LIFETIME_MS,
 } from "../src/domain/room";
@@ -11,7 +12,9 @@ import { DurableObject } from "cloudflare:workers";
 interface Env {
   ASSETS: Fetcher;
   ROOMS: DurableObjectNamespace;
-  RATE_LIMITER: DurableObjectNamespace;
+  CREATE_LIMIT: RateLimit;
+  CHANGE_LIMIT: RateLimit;
+  READ_LIMIT: RateLimit;
 }
 
 interface StoredRoom {
@@ -22,6 +25,8 @@ interface StoredRoom {
 }
 
 const MAX_BODY_BYTES = 64 * 1024;
+// 50 students, the teacher, and time for connections that a phone dropped without saying so.
+const MAX_LIVE_CONNECTIONS = 150;
 
 type ApiRoute =
   | { kind: "api-root" }
@@ -60,9 +65,9 @@ function parseApiRoute(pathname: string): ApiRoute {
   if (pathname === "/api/rooms") return { kind: "create" };
 
   const match = pathname.match(
-    /^\/api\/rooms\/([A-Z]{3}-[0-9]{3})(?:\/(join|live|participants\/([0-9a-f-]{16,80})))?$/,
+    /^\/api\/rooms\/([^/]+)(?:\/(join|live|participants\/([0-9a-f-]{16,80})))?$/,
   );
-  if (!match) return { kind: "unknown" };
+  if (!match || !ROOM_CODE_PATTERN.test(match[1])) return { kind: "unknown" };
 
   const code = match[1];
   const suffix = match[2];
@@ -125,7 +130,11 @@ async function validateRequestSecurity(
     request.headers.get("Upgrade")?.toLowerCase() === "websocket";
   const isMutation = request.method !== "GET" && request.method !== "HEAD";
 
-  if (isWebSocket && request.headers.get("Origin") !== url.origin) {
+  // Another website couldn't read the answer, but it could use up a visitor's requests.
+  if (
+    (isWebSocket && request.headers.get("Origin") !== url.origin) ||
+    request.headers.get("Sec-Fetch-Site") === "cross-site"
+  ) {
     return json({ error: "Cross-origin requests are not allowed." }, 403);
   }
 
@@ -238,12 +247,16 @@ function clientIdentity(request: Request) {
 }
 
 /** Compares a secret without revealing through timing how much of it was right. */
+function secretsMatch(given: string, secret: string | undefined) {
+  const left = new TextEncoder().encode(given);
+  const right = new TextEncoder().encode(secret ?? "");
+  return Boolean(secret) &&
+    left.byteLength === right.byteLength &&
+    crypto.subtle.timingSafeEqual(left, right);
+}
+
 function bearerMatches(request: Request, token: string | undefined) {
-  const given = new TextEncoder().encode(request.headers.get("Authorization") ?? "");
-  const expected = new TextEncoder().encode("Bearer " + (token ?? ""));
-  return Boolean(token) &&
-    given.byteLength === expected.byteLength &&
-    crypto.subtle.timingSafeEqual(given, expected);
+  return secretsMatch(request.headers.get("Authorization") ?? "", token && `Bearer ${token}`);
 }
 
 async function clientKey(value: string) {
@@ -256,99 +269,36 @@ async function clientKey(value: string) {
   ).join("");
 }
 
-interface RateBucket {
-  count: number;
-  resetAt: number;
-}
-
-function positiveInteger(value: string | null, fallback: number) {
-  const parsed = Number(value);
-  return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : fallback;
-}
-
-interface RateLimitResult {
-  allowed: boolean;
-  retryAfter: number;
-}
-
-function rateLimitError() {
-  return json({ error: "The rate-limit service is temporarily unavailable." }, 503);
-}
-
+/**
+ * Cloudflare counts these in memory, so a refused request costs no storage. The limits are in
+ * wrangler.jsonc. A school often shares one address, so they leave room for several classes.
+ */
 async function applyRateLimit(
   request: Request,
   env: Env,
   route: ApiRoute,
 ): Promise<Response | null> {
-  const isCreate = route.kind === "create";
   const isMutation = request.method !== "GET" && request.method !== "HEAD";
-  // A school often shares one address, so these limits leave room for several classes.
-  const rateBucket = isCreate ? "create" : isMutation ? "write" : "read";
-  const rateLimit = isCreate ? 15 : isMutation ? 120 : 600;
-  let rateResponse: Response;
+  const limit = route.kind === "create"
+    ? env.CREATE_LIMIT
+    : isMutation ? env.CHANGE_LIMIT : env.READ_LIMIT;
+  // Someone with a token has an allowance of their own. Otherwise one student could use up
+  // everything on the school network, and the teacher could no longer move on or end the room.
+  // Only for requests that change nothing unless the room knows the token. Joining (POST)
+  // doesn't check this header, so made-up tokens must not buy it a fresh allowance.
+  const checksToken = request.method === "PATCH" || request.method === "DELETE";
+  const token = checksToken ? request.headers.get("Authorization") : null;
+  const who = clientIdentity(request);
 
   try {
-    const limiter = env.RATE_LIMITER.getByName(
-      await clientKey(clientIdentity(request)),
-    );
-    rateResponse = await limiter.fetch("https://internal/rate-limit", {
-      method: "POST",
-      headers: {
-        "X-Rate-Bucket": rateBucket,
-        "X-Rate-Limit": String(rateLimit),
-        "X-Rate-Window": "60000",
-      },
+    const { success } = await limit.limit({
+      key: await clientKey(token && "code" in route ? [who, route.code, token].join(" ") : who),
     });
+    return success
+      ? null
+      : json({ error: "Too many requests. Please try again shortly." }, 429, { "Retry-After": "60" });
   } catch {
-    return rateLimitError();
-  }
-
-  if (!rateResponse.ok) return rateLimitError();
-  const rate = (await rateResponse.json().catch(() => null)) as
-    | RateLimitResult
-    | null;
-  if (!rate || typeof rate.allowed !== "boolean") return rateLimitError();
-  if (!rate.allowed) {
-    return json({ error: "Too many requests. Please try again shortly." }, 429, {
-      "Retry-After": String(Math.max(1, rate.retryAfter || 1)),
-    });
-  }
-  return null;
-}
-
-export class ApiRateLimiter extends DurableObject<Env> {
-  async fetch(request: Request): Promise<Response> {
-    if (request.method !== "POST") return methodNotAllowed("POST");
-
-    const bucket = request.headers.get("X-Rate-Bucket") ?? "default";
-    const limit = positiveInteger(request.headers.get("X-Rate-Limit"), 60);
-    const windowMs = positiveInteger(request.headers.get("X-Rate-Window"), 60_000);
-    const now = Date.now();
-    const stored = await this.ctx.storage.get<RateBucket>(bucket);
-    const current =
-      !stored || stored.resetAt <= now
-        ? { count: 0, resetAt: now + windowMs }
-        : stored;
-
-    current.count += 1;
-    await this.ctx.storage.put(bucket, current);
-    const buckets = await this.ctx.storage.list<RateBucket>();
-    const cleanupAt = Math.max(
-      current.resetAt,
-      ...Array.from(buckets.values(), (item) => item.resetAt),
-    );
-    await this.ctx.storage.setAlarm(cleanupAt);
-
-    const retryAfter = Math.max(1, Math.ceil((current.resetAt - now) / 1000));
-    return json({
-      allowed: current.count <= limit,
-      remaining: Math.max(0, limit - current.count),
-      retryAfter,
-    });
-  }
-
-  async alarm() {
-    await this.ctx.storage.deleteAll();
+    return json({ error: "The rate-limit service is temporarily unavailable." }, 503);
   }
 }
 
@@ -482,6 +432,10 @@ export class RoomCoordinator extends DurableObject<Env> {
       route.kind === "live" &&
       request.headers.get("Upgrade")?.toLowerCase() === "websocket"
     ) {
+      // Every update goes to every connection. Above this, the app asks over HTTP instead.
+      if (this.ctx.getWebSockets().length >= MAX_LIVE_CONNECTIONS) {
+        return json({ error: "This room has too many live connections." }, 503);
+      }
       const pair = new WebSocketPair();
       const [client, server] = Object.values(pair);
       this.ctx.acceptWebSocket(server, [stored.room.code]);
@@ -510,11 +464,17 @@ export class RoomCoordinator extends DurableObject<Env> {
         (item) => item.id === participant.id,
       );
       const existingToken = stored.participantTokens?.[participant.id];
-      if (existing && existingToken && existingToken !== body.participantToken) {
+      if (existing && existingToken && !secretsMatch(body.participantToken, existingToken)) {
         return json({ error: "Participant authorization required." }, 403);
       }
-      if (!existing && stored.room.participants.length >= 50) {
+      if (!existing && stored.room.participants.length >= MAX_ROOM_PARTICIPANTS) {
         return json({ error: "This room is full." }, 409);
+      }
+      if (
+        existing && existingToken &&
+        existing.name === participant.name && existing.status === participant.status
+      ) {
+        return json({ room: stored.room });
       }
       stored.room.participants = existing
         ? stored.room.participants.map((item) =>
@@ -542,7 +502,11 @@ export class RoomCoordinator extends DurableObject<Env> {
     }
 
     if (route.kind === "participant") {
-      if (!bearerMatches(request, stored.participantTokens?.[route.participantId])) {
+      // Students remove themselves. The teacher can remove anyone, for a wrong name or a guest.
+      if (
+        !bearerMatches(request, stored.participantTokens?.[route.participantId]) &&
+        !bearerMatches(request, stored.teacherToken)
+      ) {
         return json({ error: "Participant authorization required." }, 403);
       }
       const nextParticipants = stored.room.participants.filter(

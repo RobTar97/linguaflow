@@ -5,7 +5,7 @@ LinguaFlow deploys to Cloudflare Workers as one unit:
 - Vite static assets are served from Cloudflare’s asset layer;
 - `/api/rooms/*` is handled by the Worker;
 - each room code maps to a SQLite-backed Durable Object;
-- rate-limit state is sharded across a second Durable Object class;
+- three rate limiting bindings count requests per client, without storage;
 - public pages are static HTML, `/app/` hosts the interactive workspace, and
   unknown paths return a real `404.html`.
 
@@ -61,6 +61,11 @@ deployed. Connect the GitHub repository in Cloudflare. These builds use
 `PUBLIC_SITE_URL` from the build variables, or `homepage` in `package.json` when
 it is not set, so change `homepage` in a fork. Do not enable both
 automated paths for the same branch.
+
+Then open **Settings → Build → Branch control** and turn off **Enable Preview Builds**.
+Otherwise every branch is built, including Dependabot updates nobody has read yet, and
+their code runs in the build that holds the deployment token. CI on GitHub already
+tests every pull request without secrets.
 
 ## Custom domain
 

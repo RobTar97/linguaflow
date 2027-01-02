@@ -3,6 +3,7 @@
   "name": "linguaflow",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-15",
+  "preview_urls": false,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
@@ -19,13 +20,14 @@
       {
         "name": "ROOMS",
         "class_name": "RoomCoordinator"
-      },
-      {
-        "name": "RATE_LIMITER",
-        "class_name": "ApiRateLimiter"
       }
     ]
   },
+  "ratelimits": [
+    { "name": "CREATE_LIMIT", "namespace_id": "27011", "simple": { "limit": 15, "period": 60 } },
+    { "name": "CHANGE_LIMIT", "namespace_id": "27012", "simple": { "limit": 120, "period": 60 } },
+    { "name": "READ_LIMIT", "namespace_id": "27013", "simple": { "limit": 600, "period": 60 } }
+  ],
   "migrations": [
     {
       "tag": "v1",
@@ -34,6 +36,10 @@
     {
       "tag": "v2",
       "new_sqlite_classes": ["ApiRateLimiter"]
+    },
+    {
+      "tag": "v3",
+      "deleted_classes": ["ApiRateLimiter"]
     }
   ],
   "env": {
@@ -48,13 +54,14 @@
           {
             "name": "ROOMS",
             "class_name": "RoomCoordinator"
-          },
-          {
-            "name": "RATE_LIMITER",
-            "class_name": "ApiRateLimiter"
           }
         ]
       },
+      "ratelimits": [
+        { "name": "CREATE_LIMIT", "namespace_id": "27021", "simple": { "limit": 15, "period": 60 } },
+        { "name": "CHANGE_LIMIT", "namespace_id": "27022", "simple": { "limit": 120, "period": 60 } },
+        { "name": "READ_LIMIT", "namespace_id": "27023", "simple": { "limit": 600, "period": 60 } }
+      ],
       "migrations": [
         {
           "tag": "v1",
@@ -63,6 +70,10 @@
         {
           "tag": "v2",
           "new_sqlite_classes": ["ApiRateLimiter"]
+        },
+        {
+          "tag": "v3",
+          "deleted_classes": ["ApiRateLimiter"]
         }
       ]
     }

@@ -14,7 +14,7 @@ import type { Level, Locale, Topic } from "../src/domain/types";
 import { groupNames } from "../src/features/pairs/labels";
 import { levelNames } from "../src/i18n/workspaceCopy";
 import { categoryTint } from "../src/ui/categoryTint";
-import { contentCounts, homepageContent, minifyCss } from "./landing/page";
+import { escapeHtml, contentCounts, homepageContent, minifyCss } from "./landing/page";
 import { bilingualCopy, bilingualUi, PHRASES_PER_LEVEL, teacherCopy } from "./language-pages";
 import { lessonMinutes, levelGuides, levelPageCopy } from "./level-guides";
 
@@ -138,15 +138,6 @@ const localeConfig = {
     home: "ホーム",
   },
 } as const;
-
-function escapeHtml(value: string) {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
-}
 
 function jsonLd(value: unknown) {
   return JSON.stringify(value).replaceAll("<", "\\u003c");
@@ -1117,7 +1108,7 @@ export function seoStaticPages(baseUrlValue: string): Plugin {
           heading: "Privacy at LinguaFlow",
           lede: "No account, no ads, no analytics, and nobody listens in. Your practice stays in your browser.",
           sections: [
-            ["Information kept in your browser", "Your display name, role, interface language, support language, target language, CEFR level, saved topic identifiers, private topic notes, vocabulary bookmarks, installed topic packs, active-room state, and sound preference are stored in the current browser. You can export the learner-owned portion as versioned JSON and preview a merge before importing it elsewhere. Room history and access tokens are excluded. Clearing site data removes local preferences and installed packs."],
+            ["Information kept in your browser", "Your display name, role, interface language, support language, target language, CEFR level, saved topic identifiers, private topic notes, vocabulary bookmarks, installed topic packs, active-room state, and sound preference are stored in the current browser. You can export the learner-owned portion as versioned JSON and preview a merge before importing it elsewhere. Room history and access tokens are excluded. “Delete my data” in the app removes all of it, which is worth doing on a shared computer."],
             ["Temporary live-room information", "A teacher-created room stores a short access code, room name, teacher display name, topic selection, language choices, current question index, and participant display names and statuses. Production rooms expire after eight hours and can be ended earlier by the teacher. Room codes are classroom access codes, not identity authentication, so participants should use first names, initials, or classroom nicknames."],
             ["Information the application does not collect", "LinguaFlow does not collect audio, video, conversation transcripts, email addresses, passwords, precise location, payment data, advertising identifiers, or analytics cookies. The deployed infrastructure may process ordinary request metadata such as IP addresses temporarily for delivery, security, and rate limiting. Self-hosted operators are responsible for their own infrastructure logs and institutional policies."],
             ["Open implementation", "The storage boundaries, room expiration, API validation, and security headers are documented in the public repository. This page describes the default project; an independent deployment may add services with different practices and should publish its own notice."],

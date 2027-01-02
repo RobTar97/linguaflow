@@ -4,6 +4,15 @@ import { collections, pairs, type Group } from "../../src/content/pairs";
 import talk from "../../src/content/talk.json";
 import { groupNames, groupTints } from "../../src/features/pairs/labels";
 
+export function escapeHtml(value: string) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
 /** Numbers shown in public copy. They come from the content, so they can't drift. */
 export const contentCounts = {
   topics: topicCatalog.all().length,
@@ -92,12 +101,12 @@ function classroom() {
   if (!topic) throw new Error("The homepage class scene needs the topic at-the-cafe.");
   const questions = topic.followUps.EN.slice(0, 3);
   const total = topic.followUps.EN.length + 1;
-  const stack = `<ol class="swap">${questions.map((question, i) => `<li><small>${i + 2} / ${total}</small>${question}</li>`).join("")}</ol>`;
+  const stack = `<ol class="swap">${questions.map((question, i) => `<li><small>${i + 2} / ${total}</small>${escapeHtml(question)}</li>`).join("")}</ol>`;
   const students = [["mint", "Aiko"], ["coral", "Ola"], ["mango", "Ken"]]
     .map(([color, name], i) => `<li style="--late:${i + 1}%">${sprite(`class-${color}`, 8, 0)}<div class="phone">${stack}<b>${name}</b></div></li>`)
     .join("");
   return `<div class="room" aria-hidden="true">
-            <div class="board"><p><span>${topic.title.EN}</span><span>Room KTM-482</span></p>${stack}</div>
+            <div class="board"><p><span>${escapeHtml(topic.title.EN)}</span><span>Room KTM-4825</span></p>${stack}</div>
             <ul class="students">${students}</ul>
           </div>`;
 }

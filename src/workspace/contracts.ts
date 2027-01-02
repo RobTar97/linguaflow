@@ -60,7 +60,7 @@ export interface LearningWorkspaceValue {
   refreshRoom(snapshot?: LearningRoom): Promise<LearningRoom | null>;
   updateRoomQuestion(index: number): Promise<void>;
   leaveRoom(endForEveryone?: boolean): Promise<void>;
-  resetWorkspace(): void;
+  removeParticipant(participantId: string): Promise<void>;
 }
 
 export const workspaceDefaults: { goal: LearningGoal } = {

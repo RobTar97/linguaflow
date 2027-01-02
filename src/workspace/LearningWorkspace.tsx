@@ -33,7 +33,8 @@ function createRoomCode() {
     { length: 3 },
     () => alphabet[secureRandomInt(alphabet.length)],
   ).join("");
-  const digits = 100 + secureRandomInt(900);
+  // Four digits make 124 million codes, too many to find a class by guessing.
+  const digits = 1_000 + secureRandomInt(9_000);
   return `${letters}-${digits}`;
 }
 
@@ -164,8 +165,9 @@ export function LearningWorkspaceProvider({ children }: { children: ReactNode })
         );
         setLearnerLibrary(next);
         if (input.replaceProfile && input.profile) {
-          setProfile(input.profile);
-          browserStorage.set(PROFILE_KEY, input.profile);
+          const next = { ...input.profile, role: profile?.role ?? input.profile.role };
+          setProfile(next);
+          browserStorage.set(PROFILE_KEY, next);
         }
       },
       async createRoom(input) {
@@ -259,12 +261,13 @@ export function LearningWorkspaceProvider({ children }: { children: ReactNode })
         browserStorage.remove(ACTIVE_ROOM_KEY);
         go(endForEveryone ? "teacher" : "join", true);
       },
-      resetWorkspace() {
-        browserStorage.remove(PROFILE_KEY);
-        browserStorage.remove(ACTIVE_ROOM_KEY);
-        setProfile(null);
-        setActiveRoom(null);
-        go("setup");
+      async removeParticipant(participantId) {
+        if (!activeRoom) return;
+        await roomService.removeParticipant(activeRoom.code, participantId);
+        setActiveRoom((current) => current && {
+          ...current,
+          participants: current.participants.filter(({ id }) => id !== participantId),
+        });
       },
     }),
     [activeRoom, catalog, go, learnerLibrary, profile, route],

@@ -14,7 +14,7 @@ flowchart LR
   WS --> API[Room service client]
   API -->|HTTP + WebSocket| WORKER[Cloudflare Worker API]
   WORKER --> DO[Durable Object per room code]
-  WORKER --> RATE[Durable Object per client rate key]
+  WORKER --> RATE[Cloudflare rate limits per client]
   CAT --> CONTENT[Authored topic content]
   CAT --> SEO[Static localized search pages]
   WS --> DOMAIN[Domain types]
@@ -146,11 +146,11 @@ parameters identify the topic, support language, target language, and level;
 each browser owns its own question index.
 
 The Worker validates origin, content type, body size, room schema, participant
-schema, and teacher authorization before state changes. A separate
-`ApiRateLimiter` Durable Object class is sharded by a SHA-256-derived client key
-and keeps independent read, write, and room-creation counters. IPv6 clients are
-grouped by their /64 network. This keeps abuse
-control out of feature components and avoids a global singleton.
+schema, and teacher authorization before state changes. Three rate limiting bindings in
+`wrangler.jsonc` count reads, writes, and room creation. The key is derived from the
+client address with SHA-256, with IPv6 clients grouped by their /64 network. A change
+that carries a room token has its own key. The counts never touch storage, so refused
+requests can't use up the daily writes that rooms need.
 
 ## Extension seams and stability
 

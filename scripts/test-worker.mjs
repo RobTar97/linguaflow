@@ -83,7 +83,7 @@ try {
   const app = await request("/app/");
   assert.equal(app.response.status, 200);
   assert.match(app.response.headers.get("x-robots-tag") ?? "", /noindex/i);
-  const roomLink = await request("/app/?room=TST-101");
+  const roomLink = await request("/app/?room=TST-1010");
   assert.match(
     roomLink.response.headers.get("x-robots-tag") ?? "",
     /noindex/i,
@@ -97,11 +97,11 @@ try {
   assert.equal(unsupportedList.response.status, 405);
   assert.equal(unsupportedList.response.headers.get("allow"), "POST");
 
-  const unsupportedJoin = await request("/api/rooms/TST-101/join");
+  const unsupportedJoin = await request("/api/rooms/TST-1010/join");
   assert.equal(unsupportedJoin.response.status, 405);
   assert.equal(unsupportedJoin.response.headers.get("allow"), "POST");
 
-  const securityRoom = makeRoom("TST-101");
+  const securityRoom = makeRoom("TST-1010");
   const securityToken = token("teacher");
   const roomPayload = { room: securityRoom, teacherToken: securityToken };
 
@@ -179,7 +179,7 @@ try {
     assert.ok(created.response.headers.has(header), "missing " + header);
   }
   const createdBody = await parseJson(created);
-  assert.equal(createdBody.room.name, "Room TST-101");
+  assert.equal(createdBody.room.name, "Room TST-1010");
   assert.equal(createdBody.room.teacherName, "Teacher");
   assert.equal(createdBody.room.participants.length, 0);
   assert.equal(createdBody.room.sessionMode, "guided-training");
@@ -194,21 +194,21 @@ try {
   const duplicate = await jsonRequest("/api/rooms", "POST", roomPayload);
   assert.equal(duplicate.response.status, 409);
 
-  const fetched = await request("/api/rooms/TST-101");
+  const fetched = await request("/api/rooms/TST-1010");
   assert.equal(fetched.response.status, 200);
   assert.equal((await parseJson(fetched)).room.questionIndex, 0);
 
-  const fallback = await request("/api/rooms/TST-101/live");
+  const fallback = await request("/api/rooms/TST-1010/live");
   assert.equal(fallback.response.status, 200);
-  assert.equal((await parseJson(fallback)).room.code, "TST-101");
+  assert.equal((await parseJson(fallback)).room.code, "TST-1010");
 
   const rejectedSocket = await websocketHandshake(
-    "/api/rooms/TST-101/live",
+    "/api/rooms/TST-1010/live",
     "https://evil.example",
   );
   assert.match(rejectedSocket, /^HTTP\/1\.1 403\b/);
   const acceptedSocket = await websocketHandshake(
-    "/api/rooms/TST-101/live",
+    "/api/rooms/TST-1010/live",
     origin,
   );
   assert.match(acceptedSocket, /^HTTP\/1\.1 101\b/);
@@ -216,7 +216,7 @@ try {
   const participantId = "a".repeat(16);
   const participantToken = token("participant");
   const badParticipant = await jsonRequest(
-    "/api/rooms/TST-101/join",
+    "/api/rooms/TST-1010/join",
     "POST",
     {
       participant: { id: "not-a-valid-id", name: "Student", status: "ready" },
@@ -226,7 +226,7 @@ try {
   assert.equal(badParticipant.response.status, 400);
 
   const joined = await jsonRequest(
-    "/api/rooms/TST-101/join",
+    "/api/rooms/TST-1010/join",
     "POST",
     {
       participant: {
@@ -241,7 +241,7 @@ try {
   assert.equal((await parseJson(joined)).room.participants[0].name, "Student");
 
   const stolenParticipant = await jsonRequest(
-    "/api/rooms/TST-101/join",
+    "/api/rooms/TST-1010/join",
     "POST",
     {
       participant: { id: participantId, name: "Attacker", status: "ready" },
@@ -251,14 +251,14 @@ try {
   assert.equal(stolenParticipant.response.status, 403);
 
   const missingTeacherAuth = await jsonRequest(
-    "/api/rooms/TST-101",
+    "/api/rooms/TST-1010",
     "PATCH",
     { questionIndex: 2 },
   );
   assert.equal(missingTeacherAuth.response.status, 403);
 
   const crossOriginPatch = await jsonRequest(
-    "/api/rooms/TST-101",
+    "/api/rooms/TST-1010",
     "PATCH",
     { questionIndex: 2 },
     {
@@ -269,7 +269,7 @@ try {
   assert.equal(crossOriginPatch.response.status, 403);
 
   const patched = await jsonRequest(
-    "/api/rooms/TST-101",
+    "/api/rooms/TST-1010",
     "PATCH",
     { questionIndex: 3 },
     { authorization: "Bearer " + securityToken },
@@ -277,8 +277,12 @@ try {
   assert.equal(patched.response.status, 200);
   assert.equal((await parseJson(patched)).room.questionIndex, 3);
 
+  // Rooms from an app that was opened before codes got a fourth digit.
+  const shortCode = await request("/api/rooms/TST-102");
+  assert.equal(shortCode.response.status, 200);
+
   const wrongParticipantDelete = await request(
-    "/api/rooms/TST-101/participants/" + participantId,
+    "/api/rooms/TST-1010/participants/" + participantId,
     {
       method: "DELETE",
       headers: {
@@ -290,7 +294,7 @@ try {
   assert.equal(wrongParticipantDelete.response.status, 403);
 
   const left = await request(
-    "/api/rooms/TST-101/participants/" + participantId,
+    "/api/rooms/TST-1010/participants/" + participantId,
     {
       method: "DELETE",
       headers: {
@@ -300,13 +304,13 @@ try {
     },
   );
   assert.equal(left.response.status, 204);
-  const afterLeave = await request("/api/rooms/TST-101");
+  const afterLeave = await request("/api/rooms/TST-1010");
   assert.equal((await parseJson(afterLeave)).room.participants.length, 0);
 
   // A whole class joins in the same second while the teacher moves on. Nobody may be lost.
   const crowd = await Promise.all([
     ...Array.from({ length: 30 }, (_, index) =>
-      jsonRequest("/api/rooms/TST-101/join", "POST", {
+      jsonRequest("/api/rooms/TST-1010/join", "POST", {
         participant: {
           id: String(index).padStart(16, "0"),
           name: "Student " + index,
@@ -314,16 +318,16 @@ try {
         },
         participantToken: token("crowd"),
       })),
-    jsonRequest("/api/rooms/TST-101", "PATCH", { questionIndex: 5 }, {
+    jsonRequest("/api/rooms/TST-1010", "PATCH", { questionIndex: 5 }, {
       authorization: "Bearer " + securityToken,
     }),
   ]);
   assert.ok(crowd.every(({ response }) => response.status === 200));
-  const together = (await parseJson(await request("/api/rooms/TST-101"))).room;
+  const together = (await parseJson(await request("/api/rooms/TST-1010"))).room;
   assert.equal(together.participants.length, 30);
   assert.equal(together.questionIndex, 5);
 
-  const live = new WebSocket(origin.replace("http", "ws") + "/api/rooms/TST-101/live", {
+  const live = new WebSocket(origin.replace("http", "ws") + "/api/rooms/TST-1010/live", {
     headers: { Origin: origin },
   });
   const heard = [];
@@ -342,7 +346,44 @@ try {
   assert.equal(JSON.parse(heard[0]).room.participants.length, 30);
   live.close();
 
-  const ended = await request("/api/rooms/TST-101", {
+  const crossSiteRead = await request("/api/rooms/TST-1010", { headers: { "Sec-Fetch-Site": "cross-site" } });
+  assert.equal(crossSiteRead.response.status, 403);
+
+  // The teacher can take a name out of the room.
+  const removed = await request("/api/rooms/TST-1010/participants/" + "0".repeat(16), {
+    method: "DELETE",
+    headers: { Origin: origin, Authorization: "Bearer " + securityToken },
+  });
+  assert.equal(removed.response.status, 204);
+  assert.equal((await parseJson(await request("/api/rooms/TST-1010"))).room.participants.length, 29);
+
+  // Connections have a limit, and the room still answers over HTTP above it.
+  const sockets = [];
+  const connect = () => new Promise((resolve) => {
+    const socket = new WebSocket(origin.replace("http", "ws") + "/api/rooms/TST-1010/live", { headers: { Origin: origin } });
+    sockets.push(socket);
+    socket.addEventListener("message", () => resolve(true), { once: true });
+    socket.addEventListener("error", () => resolve(false), { once: true });
+  });
+  const opened = await Promise.all(Array.from({ length: 160 }, connect));
+  const accepted = opened.filter(Boolean).length;
+  assert.ok(accepted >= 149 && accepted <= 150, "150 live connections at most, got " + accepted);
+  assert.equal((await request("/api/rooms/TST-1010")).response.status, 200);
+  for (const socket of sockets) socket.close();
+
+  // One student uses up the requests of the whole school network. The teacher still teaches.
+  let refused = 0;
+  for (let index = 0; index < 150 && !refused; index += 1) {
+    const { response } = await jsonRequest("/api/rooms/TST-9990/join", "POST", {});
+    if (response.status === 429) refused = index;
+  }
+  assert.ok(refused > 0, "the limit for changes must be reached");
+  const stillTeaching = await jsonRequest("/api/rooms/TST-1010", "PATCH", { questionIndex: 2 }, {
+    authorization: "Bearer " + securityToken,
+  });
+  assert.equal(stillTeaching.response.status, 200);
+
+  const ended = await request("/api/rooms/TST-1010", {
     method: "DELETE",
     headers: {
       Origin: origin,
@@ -350,7 +391,7 @@ try {
     },
   });
   assert.equal(ended.response.status, 204);
-  assert.equal((await request("/api/rooms/TST-101")).response.status, 404);
+  assert.equal((await request("/api/rooms/TST-1010")).response.status, 404);
 
   console.log(
     "Worker integration checks passed: status routing, static assets, security, room lifecycle, HTTP WebSocket fallback, and upgrade handling.",

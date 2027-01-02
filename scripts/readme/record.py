@@ -264,7 +264,7 @@ def room(browser, tall):
     s.wait(1.5)
     s.tap("button", "Create teaching room", "teacher")
     t.wait_for_selector(".room-code-card")
-    code = re.search(r"[A-Z]{3}-\d{3}", t.locator(".room-code-card").inner_text())[0]
+    code = re.search(r"[A-Z]{3}-\d{3,4}", t.locator(".room-code-card").inner_text())[0]
     s.wait(1.5)
     s.say("Students join with the code.")
     fields = a.locator(".join-room-card input, .room-form input")

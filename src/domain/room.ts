@@ -10,7 +10,7 @@ import type {
 } from "./types";
 
 export const ROOM_LIFETIME_MS = 8 * 60 * 60 * 1000;
-export const ROOM_CODE_PATTERN = /^[A-Z]{3}-[0-9]{3}$/;
+export const ROOM_CODE_PATTERN = /^[A-Z]{3}-[0-9]{3,4}$/;
 export const PARTICIPANT_ID_PATTERN = /^[0-9a-f-]{16,80}$/;
 export const MAX_ROOM_PARTICIPANTS = 50;
 export const MAX_SHARED_QUESTION_INDEX = 20;
@@ -255,7 +255,7 @@ export function normalizeRoomForCreation(value: unknown): LearningRoom | null {
     room.targetLanguage === room.supportLanguage ||
     typeof room.level !== "string" || !VALID_LEVELS.has(room.level) ||
     !isValidRoomCursor(room, room.questionIndex) ||
-    typeof room.createdAt !== "string" || !Number.isFinite(Date.parse(room.createdAt)) ||
+    typeof room.createdAt !== "string" || room.createdAt.length > 40 || !Number.isFinite(Date.parse(room.createdAt)) ||
     !Array.isArray(room.participants) ||
     !validMode
   ) {
@@ -277,7 +277,8 @@ export function normalizeRoomForCreation(value: unknown): LearningRoom | null {
   };
   if (room.sessionMode) normalized.sessionMode = room.sessionMode;
   if (room.trainingPlan && isGuidedTrainingPlan(room.trainingPlan)) {
-    normalized.trainingPlan = { ...room.trainingPlan };
+    const { mode, version, stepCount } = room.trainingPlan;
+    normalized.trainingPlan = { mode, version, stepCount };
   }
   return normalized;
 }

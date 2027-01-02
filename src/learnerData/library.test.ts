@@ -60,4 +60,19 @@ describe("Learner library", () => {
     });
     expect(parseLearnerData(exported)).toEqual({ errors: [], data: exported });
   });
+
+  it("never drops a person's own notes to make room for a file", () => {
+    const imported = {
+      savedTopicIds: [],
+      topicNotes: Object.fromEntries(Array.from({ length: 2_000 }, (_, index) => [String(index), "theirs"])),
+      vocabularyBookmarks: [],
+    };
+    const current = { savedIds: [], topicNotes: { mine: "keep", 5: "my five" }, vocabularyBookmarks: [] };
+    for (const replace of [false, true]) {
+      const merged = mergeLearnerLibrary(current, imported, replace);
+      expect(merged.topicNotes.mine).toBe("keep");
+      expect(merged.topicNotes[5]).toBe(replace ? "theirs" : "my five");
+      expect(Object.keys(merged.topicNotes)).toHaveLength(2_000);
+    }
+  });
 });

@@ -5,6 +5,17 @@ import { topicPackRepository } from "./repository";
 import type { InstalledPackRecord } from "./types";
 import { TopicLibraryContext, type TopicLibraryValue } from "./libraryContext";
 
+/** A pack that can't be read is left out of the topics. "Your data" still lists it for removal. */
+function readableTopics(pack: InstalledPackRecord) {
+  try {
+    const topics = topicsFromInstalledPack(pack);
+    createTopicCatalog(topics);
+    return topics;
+  } catch {
+    return [];
+  }
+}
+
 export function TopicLibraryProvider({ children }: { children: ReactNode }) {
   const [packs, setPacks] = useState<InstalledPackRecord[]>([]);
   const [bundledPacks, setBundledPacks] = useState<InstalledPackRecord[]>([]);
@@ -57,8 +68,8 @@ export function TopicLibraryProvider({ children }: { children: ReactNode }) {
 
   const catalog = useMemo(() => createTopicCatalog([
     ...coreTopics,
-    ...activeBundledPacks.flatMap(topicsFromInstalledPack),
-    ...packs.flatMap(topicsFromInstalledPack),
+    ...activeBundledPacks.flatMap(readableTopics),
+    ...packs.flatMap(readableTopics),
   ]), [activeBundledPacks, coreTopics, packs]);
 
   const value = useMemo<TopicLibraryValue>(() => ({

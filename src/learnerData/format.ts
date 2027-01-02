@@ -88,13 +88,27 @@ export function parseLearnerData(value: unknown): { data?: LearnerDataExport; er
   if (input.profile !== undefined && !validProfile(input.profile)) errors.push("The profile or language goal is invalid.");
   if (errors.length || !library || !input.installedPacks) return { errors };
 
+  const profile = input.profile;
   return {
     errors: [],
     data: {
       schemaVersion: LEARNER_DATA_SCHEMA_VERSION,
       exportedAt: input.exportedAt!,
       appVersion: input.appVersion!,
-      ...(input.profile ? { profile: input.profile } : {}),
+      // Only the known fields. Anything else in the file stays there.
+      ...(profile ? {
+        profile: {
+          name: profile.name,
+          role: profile.role,
+          setupComplete: true,
+          goal: {
+            interfaceLocale: profile.goal.interfaceLocale,
+            nativeLanguage: profile.goal.nativeLanguage,
+            targetLanguage: profile.goal.targetLanguage,
+            level: profile.goal.level,
+          },
+        },
+      } : {}),
       library: {
         savedTopicIds: Array.from(new Set(library.savedTopicIds)),
         topicNotes: Object.fromEntries(Object.entries(library.topicNotes)),

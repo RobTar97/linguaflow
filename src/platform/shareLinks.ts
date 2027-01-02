@@ -1,6 +1,6 @@
 import type { LanguageCode, Level, WorkspaceRole } from "../domain/types";
 
-const ROOM_CODE_PATTERN = /^[A-Z]{3}-[0-9]{3}$/;
+export const ROOM_CODE_PATTERN = /^[A-Z]{3}-[0-9]{3,4}$/;
 const TOPIC_ID_PATTERN = /^[a-z0-9-]+(?::[a-z0-9-]+)?$/;
 const LANGUAGES = new Set<LanguageCode>(["EN", "PL", "JA"]);
 const LEVELS = new Set<Level>(["A1", "A2", "B1", "B2", "C1"]);

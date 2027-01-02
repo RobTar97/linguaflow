@@ -185,7 +185,7 @@ export function createLocalRoomAdapter(
     },
     async leave(code, participantId, participantToken) {
       const stored = required(code);
-      if (stored.participantTokens[participantId] !== participantToken) {
+      if (![stored.participantTokens[participantId], stored.teacherToken].includes(participantToken)) {
         throw new RoomServiceError("Participant authorization required.", 403);
       }
       stored.room.participants = stored.room.participants.filter((item) => item.id !== participantId);
@@ -412,6 +412,11 @@ export function createRoomClient(adapter: RoomAdapter, storage: KeyValueStorage)
       }
       storage.remove(`${PARTICIPANT_ID_PREFIX}${code}`);
       storage.remove(`${PARTICIPANT_TOKEN_PREFIX}${code}`);
+    },
+    async removeParticipant(code: string, id: string) {
+      const token = teacherToken(code);
+      if (!token) throw new RoomServiceError("Teacher authorization is missing.", 403);
+      await adapter.leave(code, id, token);
     },
     canControl(code: string) {
       return Boolean(teacherToken(code));

@@ -5,6 +5,7 @@ import type { Locale } from "../src/domain/types";
  * into the reader's own, and the page for teachers. The texts say the same thing in
  * each language, but they are written for people who search in that language.
  */
+/** {count} becomes the number of questions on the page. */
 interface BilingualCopy {
   /** Names the page wherever something links to it. */
   link: string;
@@ -19,49 +20,49 @@ export const PHRASES_PER_LEVEL = 20;
 export const bilingualCopy: Record<Locale, Partial<Record<Locale, BilingualCopy>>> = {
   EN: {
     PL: {
-      link: "100 Polish questions with English",
-      title: "100 Polish Conversation Questions with English (A1–C1)",
-      description: "100 questions for speaking Polish, each with an English translation. Sorted from A1 to C1, from “Do you like tea?” to real debate. Free, no sign-up.",
-      heading: "100 Polish conversation questions, with English",
+      link: "{count} Polish questions with English",
+      title: "{count} Polish Conversation Questions with English (A1–C1)",
+      description: "{count} questions for speaking Polish, each with an English translation. Sorted from A1 to C1, from “Do you like tea?” to real debate. Free, no sign-up.",
+      heading: "{count} Polish conversation questions, with English",
       lede: "Ask one in Polish, answer it, then ask your partner back. The English is there for when you need it, and you can start at your own level.",
     },
     JA: {
-      link: "100 Japanese questions with romaji and English",
-      title: "100 Japanese Conversation Questions: Romaji & English",
-      description: "100 questions for speaking Japanese, each with romaji and an English translation. Polite です/ます style, sorted from A1 to C1. Free, no sign-up.",
-      heading: "100 Japanese conversation questions, with romaji and English",
+      link: "{count} Japanese questions with romaji and English",
+      title: "{count} Japanese Conversation Questions: Romaji & English",
+      description: "{count} questions for speaking Japanese, each with romaji and an English translation. Polite です/ます style, sorted from A1 to C1. Free, no sign-up.",
+      heading: "{count} Japanese conversation questions, with romaji and English",
       lede: "Ask one in Japanese, answer it, then ask your partner back. They all use the polite です and ます forms, so you can say them to anyone you meet.",
     },
   },
   PL: {
     EN: {
-      link: "100 pytań po angielsku z tłumaczeniem",
-      title: "100 pytań do konwersacji po angielsku z tłumaczeniem",
-      description: "100 pytań do rozmowy po angielsku, każde z polskim tłumaczeniem. Poziomy od A1 do C1, na lekcję, korepetycje i do nauki we dwoje. Za darmo, bez konta.",
-      heading: "100 pytań do konwersacji po angielsku",
+      link: "{count} pytań po angielsku z tłumaczeniem",
+      title: "{count} pytań do konwersacji po angielsku z tłumaczeniem",
+      description: "{count} pytań do rozmowy po angielsku, każde z polskim tłumaczeniem. Poziomy od A1 do C1, na lekcję, korepetycje i do nauki we dwoje. Za darmo, bez konta.",
+      heading: "{count} pytań do konwersacji po angielsku",
       lede: "Zadaj pytanie po angielsku, odpowiedz na nie i zapytaj drugą osobę. Tłumaczenie czeka pod spodem, a zacząć możesz od swojego poziomu.",
     },
     JA: {
-      link: "100 pytań po japońsku z rōmaji i tłumaczeniem",
-      title: "100 pytań do rozmowy po japońsku: rōmaji i tłumaczenie",
-      description: "100 pytań do rozmowy po japońsku z zapisem rōmaji i polskim tłumaczeniem. Uprzejme formy です i ます, poziomy od A1 do C1. Za darmo, bez konta.",
-      heading: "100 pytań do rozmowy po japońsku",
+      link: "{count} pytań po japońsku z rōmaji i tłumaczeniem",
+      title: "{count} pytań do rozmowy po japońsku: rōmaji i tłumaczenie",
+      description: "{count} pytań do rozmowy po japońsku z zapisem rōmaji i polskim tłumaczeniem. Uprzejme formy です i ます, poziomy od A1 do C1. Za darmo, bez konta.",
+      heading: "{count} pytań do rozmowy po japońsku",
       lede: "Zadaj pytanie po japońsku, odpowiedz na nie i zapytaj drugą osobę. Wszystkie pytania są w uprzejmej formie, więc możesz je zadać każdemu.",
     },
   },
   JA: {
     EN: {
-      link: "日本語訳つきの英会話の質問100",
-      title: "英会話の質問100選｜レベル別・日本語訳つき",
-      description: "英会話ですぐ使える質問を100問、日本語訳つきで紹介。A1からC1までレベル別なので、オンライン英会話やペア練習にも使えます。無料・登録不要。",
-      heading: "英会話の質問100選（日本語訳つき）",
+      link: "日本語訳つきの英会話の質問{count}",
+      title: "英会話の質問{count}選｜レベル別・日本語訳つき",
+      description: "英会話ですぐ使える質問を{count}問、日本語訳つきで紹介。A1からC1までレベル別なので、オンライン英会話やペア練習にも使えます。無料・登録不要。",
+      heading: "英会話の質問{count}選（日本語訳つき）",
       lede: "英語で質問して、自分も答えて、相手にも聞いてみましょう。訳はすぐ下にあります。自分のレベルから始められます。",
     },
     PL: {
-      link: "日本語訳つきのポーランド語の質問100",
-      title: "ポーランド語会話の質問100選｜日本語訳つき",
-      description: "ポーランド語の会話で使える質問を100問、日本語訳つきで紹介。A1からC1までレベル別に並んでいます。友だちや先生との会話練習に。無料・登録不要。",
-      heading: "ポーランド語会話の質問100選（日本語訳つき）",
+      link: "日本語訳つきのポーランド語の質問{count}",
+      title: "ポーランド語会話の質問{count}選｜日本語訳つき",
+      description: "ポーランド語の会話で使える質問を{count}問、日本語訳つきで紹介。A1からC1までレベル別に並んでいます。友だちや先生との会話練習に。無料・登録不要。",
+      heading: "ポーランド語会話の質問{count}選（日本語訳つき）",
       lede: "ポーランド語で質問して、自分も答えて、相手にも聞いてみましょう。訳はすぐ下にあります。自分のレベルから始められます。",
     },
   },

@@ -60,7 +60,7 @@ request size, origin, and rate limits.
   identity credential.
 - Teacher actions require a separate UUID token held only by the creating
   browser. The token is sent in an `Authorization` header and is never returned
-  in room responses.
+  in room responses. The Worker compares it in constant time.
 - Participant removal requires a separate browser-held UUID token created when
   joining. Public participant IDs alone cannot remove someone from a room.
 - Tokens and room references are removed from the browser when a teacher ends a
@@ -80,7 +80,9 @@ request size, origin, and rate limits.
 - Room codes, language codes, CEFR levels, names, participant status, topic IDs,
   dates, and question indexes are validated.
 - Display names and room names are trimmed before storage.
-- Reads, writes, and room creation have separate one-minute rate buckets.
+- Reads, writes, and room creation have separate one-minute rate buckets for each
+  IPv4 address or IPv6 /64 network. A school often shares one address, so the
+  limits leave room for whole classes.
 - Client addresses are SHA-256-derived before selecting a rate-limit object; raw
   addresses are not written to application storage.
 - Unexpected backend failures return a generic `503` message rather than

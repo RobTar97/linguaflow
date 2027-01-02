@@ -704,9 +704,16 @@ function questionMix(level: Level) {
     .slice(0, PHRASES_PER_LEVEL);
 }
 
+/** Words for a list with translations, with the real number of questions in them. */
+function bilingualText(reader: Locale, target: Locale) {
+  const count = String(levels.reduce((sum, level) => sum + questionMix(level).length, 0));
+  const copy = bilingualCopy[reader][target]!;
+  return Object.fromEntries(Object.entries(copy).map(([key, text]) => [key, text.replace("{count}", count)])) as unknown as typeof copy;
+}
+
 /** Questions in one language for people who read another. */
 function bilingualPage(baseUrl: string, reader: Locale, target: Locale) {
-  const page = bilingualCopy[reader][target]!;
+  const page = bilingualText(reader, target);
   const ui = bilingualUi[reader];
   const copy = localeConfig[reader];
   const readers = locales.filter((code) => code !== target);
@@ -734,7 +741,7 @@ function bilingualPage(baseUrl: string, reader: Locale, target: Locale) {
         ${mixes.map(({ level, questions }) => `<section id="${level.toLowerCase()}"><h2>${level} ${levelNames[reader][level]}</h2><ol class="questions phrases">${questions.map(({ ask }) =>
           `<li>${spoken(ask[target])}${romaji(ask[target])}<small>${escapeHtml(ask[reader])}</small></li>`).join("")}</ol></section>`).join("\n        ")}
         <section><h2>${ui.more}</h2><p><a class="back" href="/${localeConfig[target].code}/" hreflang="${localeConfig[target].code}" lang="${localeConfig[target].code}">${localeConfig[target].hubHeading}</a></p></section>
-        <section><h2>${ui.others}</h2><p><a class="back" href="${bilingualPath(reader, other.target)}">${bilingualCopy[reader][other.target]!.link}</a></p></section>
+        <section><h2>${ui.others}</h2><p><a class="back" href="${bilingualPath(reader, other.target)}">${bilingualText(reader, other.target).link}</a></p></section>
         ${invitation(shared[reader].again, href, ui.cta)}
       </div>
       <p class="cta-bar">${cta}</p>
@@ -831,7 +838,7 @@ function hubPage(baseUrl: string, locale: Locale) {
         <h2>${levelPageCopy[locale].byLevel}</h2>
         ${levelBubbles(locale)}
         <p class="translated">${bilingualPairs.filter(({ target }) => target === locale).map(({ reader, target }) =>
-          `<a href="${bilingualPath(reader, target)}" lang="${localeConfig[reader].code}" hreflang="${localeConfig[reader].code}">${bilingualCopy[reader][target]!.link}</a>`).join("")}</p>
+          `<a href="${bilingualPath(reader, target)}" lang="${localeConfig[reader].code}" hreflang="${localeConfig[reader].code}">${bilingualText(reader, target).link}</a>`).join("")}</p>
         <h2>${shared[locale].allTopics}</h2>
         <fieldset class="levels"><legend>${shared[locale].level}</legend>${filter}</fieldset>
         <ul class="wall">${topicTiles(topics, locale)}</ul>
@@ -974,7 +981,7 @@ function homepagePage(baseUrl: string) {
     alternates: alternateLinks(baseUrl),
     schema: homepageSchema(baseUrl),
     stylesheet: "landing.css",
-    body: `${header("EN", "home-header")}${homepageContent(topicTiles(featuredTopics(), "EN"), starterBubbles("EN"), levelBubbles("EN"), REPOSITORY_URL, bilingualPairs.filter(({ reader }) => reader === "EN").map(({ reader, target }) => `<a href="${bilingualPath(reader, target)}">${bilingualCopy[reader][target]!.link}</a>`).join(""))}${footer("EN")}`,
+    body: `${header("EN", "home-header")}${homepageContent(topicTiles(featuredTopics(), "EN"), starterBubbles("EN"), levelBubbles("EN"), REPOSITORY_URL, bilingualPairs.filter(({ reader }) => reader === "EN").map(({ reader, target }) => `<a href="${bilingualPath(reader, target)}">${bilingualText(reader, target).link}</a>`).join(""))}${footer("EN")}`,
   });
 }
 
@@ -1130,7 +1137,7 @@ export function seoStaticPages(baseUrlValue: string): Plugin {
       );
       await writeOutput(
         "llms.txt",
-        `# LinguaFlow\n> Open-source, account-free conversation practice for English, Polish, and Japanese learners, teachers, and classrooms.\n\n## Main pages\n- [Public homepage](${baseUrl}/): Searchable project overview and curriculum directory.\n- [Interactive workspace](${baseUrl}/app/): Learner, teacher, and student workspace (not indexed).\n- [English conversation questions](${baseUrl}/en/): ${contentCounts.topics} CEFR-level topic resources in English.\n- [Polish conversation questions](${baseUrl}/pl/): ${contentCounts.topics} CEFR-level topic resources in Polish.\n- [Japanese conversation questions](${baseUrl}/ja/): ${contentCounts.topics} CEFR-level topic resources in Japanese.\n${starters.map((starter) => `- [${starter.name.EN}](${baseUrl}${starterPath("EN", starter)}): ${starter.questions.length} questions with example answers.\n`).join("")}${levels.map((level) => `- [${level} speaking lesson](${baseUrl}${levelPath("EN", level)}): A 30-minute plan with the questions, activities and topics for this level.\n`).join("")}${bilingualPairs.map(({ reader, target }) => `- [${bilingualCopy[reader][target]!.heading}](${baseUrl}${bilingualPath(reader, target)}): In ${languageLabels.EN[target]}, translated into ${languageLabels.EN[reader]}.\n`).join("")}- [For teachers](${baseUrl}/teachers/): Lesson plans, practice links and live rooms.\n- [About](${baseUrl}/about/): Project ownership, curriculum, review process, and license.\n- [Privacy](${baseUrl}/privacy/): Local storage and temporary-room data boundaries.\n- [Source code](${REPOSITORY_URL}): MIT-licensed implementation and authored curriculum.\n\n## Key facts\n- ${contentCounts.topics} conversation topics with ${contentCounts.topicQuestions} guided questions.\n- ${contentCounts.talkQuestions} open questions in ${starters.length} kinds (“What if…?”, “Would you rather…?”), with answer starters and example answers.\n- ${contentCounts.pairActivities} two-person activities with ${contentCounts.pairQuestions} questions and example answers.\n- English, Polish, and Japanese content and interface copy.\n- CEFR levels A1, A2, B1, B2, and C1.\n- No account, advertising SDK, analytics cookie, audio recording, or transcript collection in the default project.\n- Live rooms expire after eight hours and can be ended by the teacher.\n- Content last reviewed: ${CONTENT_LAST_MODIFIED}.\n`,
+        `# LinguaFlow\n> Open-source, account-free conversation practice for English, Polish, and Japanese learners, teachers, and classrooms.\n\n## Main pages\n- [Public homepage](${baseUrl}/): Searchable project overview and curriculum directory.\n- [Interactive workspace](${baseUrl}/app/): Learner, teacher, and student workspace (not indexed).\n- [English conversation questions](${baseUrl}/en/): ${contentCounts.topics} CEFR-level topic resources in English.\n- [Polish conversation questions](${baseUrl}/pl/): ${contentCounts.topics} CEFR-level topic resources in Polish.\n- [Japanese conversation questions](${baseUrl}/ja/): ${contentCounts.topics} CEFR-level topic resources in Japanese.\n${starters.map((starter) => `- [${starter.name.EN}](${baseUrl}${starterPath("EN", starter)}): ${starter.questions.length} questions with example answers.\n`).join("")}${levels.map((level) => `- [${level} speaking lesson](${baseUrl}${levelPath("EN", level)}): A 30-minute plan with the questions, activities and topics for this level.\n`).join("")}${bilingualPairs.map(({ reader, target }) => `- [${bilingualText(reader, target).heading}](${baseUrl}${bilingualPath(reader, target)}): In ${languageLabels.EN[target]}, translated into ${languageLabels.EN[reader]}.\n`).join("")}- [For teachers](${baseUrl}/teachers/): Lesson plans, practice links and live rooms.\n- [About](${baseUrl}/about/): Project ownership, curriculum, review process, and license.\n- [Privacy](${baseUrl}/privacy/): Local storage and temporary-room data boundaries.\n- [Source code](${REPOSITORY_URL}): MIT-licensed implementation and authored curriculum.\n\n## Key facts\n- ${contentCounts.topics} conversation topics with ${contentCounts.topicQuestions} guided questions.\n- ${contentCounts.talkQuestions} open questions in ${starters.length} kinds (“What if…?”, “Would you rather…?”), with answer starters and example answers.\n- ${contentCounts.pairActivities} two-person activities with ${contentCounts.pairQuestions} questions and example answers.\n- English, Polish, and Japanese content and interface copy.\n- CEFR levels A1, A2, B1, B2, and C1.\n- No account, advertising SDK, analytics cookie, audio recording, or transcript collection in the default project.\n- Live rooms expire after eight hours and can be ended by the teacher.\n- Content last reviewed: ${CONTENT_LAST_MODIFIED}.\n`,
       );
 
       const index = await readFile(builtIndexPath, "utf8");

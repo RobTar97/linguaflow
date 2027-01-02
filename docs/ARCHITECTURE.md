@@ -126,9 +126,13 @@ Production selects the same-origin Worker adapter. Both use the same Room
 construction, normalization, participant, and cursor rules. Each room code maps to one SQLite-backed Durable
 Object, which serializes joins and teacher updates and automatically expires
 after eight hours. Teacher mutations require a browser-held secret token. See
-ADR 0003. A hibernating WebSocket subscription broadcasts room snapshots;
-visible tabs also perform an infrequent HTTP refresh so a temporary connection
-failure cannot leave the classroom stale. See ADR 0004.
+ADR 0003. A hibernating WebSocket subscription broadcasts room snapshots. The
+browser sends a small `ping` to notice a dead connection, also when someone comes
+back to the tab, and asks over HTTP only while the connection is down. See ADR 0004.
+
+The room object reads the request body before it reads the room. Waiting for
+anything except storage between reading and writing would let another request in,
+and one of the two changes would be lost.
 
 Live rooms declare either `shared-question` or `guided-training`. Guided
 training uses a versioned eight-step plan. Its lobby, pause bit, authored prompt
@@ -144,7 +148,8 @@ each browser owns its own question index.
 The Worker validates origin, content type, body size, room schema, participant
 schema, and teacher authorization before state changes. A separate
 `ApiRateLimiter` Durable Object class is sharded by a SHA-256-derived client key
-and keeps independent read, write, and room-creation counters. This keeps abuse
+and keeps independent read, write, and room-creation counters. IPv6 clients are
+grouped by their /64 network. This keeps abuse
 control out of feature components and avoids a global singleton.
 
 ## Extension seams and stability

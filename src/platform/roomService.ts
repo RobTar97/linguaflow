@@ -241,6 +241,17 @@ export function createWorkerRoomAdapter(): RoomAdapter {
         answered = false;
         socket.send("ping");
       }, 25_000);
+      // Coming back to the tab is when a dead connection hurts, so find out at once.
+      let probeTimer = 0;
+      const probe = () => {
+        if (document.visibilityState !== "visible" || socket?.readyState !== WebSocket.OPEN) return;
+        const asked = socket;
+        answered = false;
+        asked.send("ping");
+        window.clearTimeout(probeTimer);
+        probeTimer = window.setTimeout(() => { if (!answered) lost(asked); }, 4_000);
+      };
+      document.addEventListener("visibilitychange", probe);
 
       const connect = () => {
         onStatus(connected ? "reconnecting" : "connecting");
@@ -278,6 +289,8 @@ export function createWorkerRoomAdapter(): RoomAdapter {
         socket = null;
         window.clearInterval(heartbeat);
         window.clearTimeout(reconnectTimer);
+        window.clearTimeout(probeTimer);
+        document.removeEventListener("visibilitychange", probe);
         open?.close(1000, "Session view closed");
       };
     },
@@ -354,7 +367,9 @@ export function createRoomClient(adapter: RoomAdapter, storage: KeyValueStorage)
         (status) => { live = status === "live"; onStatus(status); },
         onEnded,
       );
+      // The live connection brings every change. Asking again is only for when it is down.
       const refresh = () => {
+        if (live) return;
         if (typeof document !== "undefined" && document.visibilityState !== "visible") return;
         const asked = version;
         void adapter.get(code).then((room) => {
@@ -365,8 +380,7 @@ export function createRoomClient(adapter: RoomAdapter, storage: KeyValueStorage)
         });
       };
       if (typeof window === "undefined") return stopAdapter;
-      // The live connection brings every change. Asking again is only for when it is down.
-      const interval = window.setInterval(() => { if (!live) refresh(); }, adapter.refreshIntervalMs);
+      const interval = window.setInterval(refresh, adapter.refreshIntervalMs);
       document.addEventListener("visibilitychange", refresh);
       return () => {
         version = -1;

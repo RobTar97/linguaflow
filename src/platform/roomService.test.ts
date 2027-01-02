@@ -162,10 +162,26 @@ describe("live connection", () => {
     stop();
   });
 
-  it("drops an older answer that arrives after a live update", async () => {
-    const { page, rooms, stop } = start();
+  it("checks the connection, not the server, when someone returns to the tab", async () => {
+    const { page, requests, states, stop } = start();
     FakeSocket.all[0].open();
     page.dispatchEvent(new Event("visibilitychange"));
+    expect(FakeSocket.all[0].sent).toEqual(["ping"]);
+    FakeSocket.all[0].say("pong");
+    await vi.advanceTimersByTimeAsync(5_000);
+    expect(states.at(-1)).toBe("live");
+    page.dispatchEvent(new Event("visibilitychange"));
+    await vi.advanceTimersByTimeAsync(4_000);
+    expect(states.at(-1)).toBe("reconnecting");
+    expect(requests).not.toHaveBeenCalled();
+    stop();
+  });
+
+  it("drops an older answer that arrives after a live update", async () => {
+    const { page, requests, rooms, stop } = start();
+    page.dispatchEvent(new Event("visibilitychange"));
+    expect(requests).toHaveBeenCalledTimes(1);
+    FakeSocket.all[0].open();
     FakeSocket.all[0].say({ type: "room", room: { ...room(), questionIndex: 3 } });
     await vi.advanceTimersByTimeAsync(100);
     expect(rooms).toEqual([3]);

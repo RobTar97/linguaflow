@@ -4,6 +4,11 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+### Changed
+
+- Romaji is spelled the way people type it: “sanpo” and “shinpai” instead of “sampo” and
+  “shimpai”.
+
 ## 0.8.0 — 2027-01-02
 
 Getting to a question now takes one tap, and the app and the public pages are built for a

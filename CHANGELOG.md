@@ -4,6 +4,8 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+## 0.10.0 — 2027-01-02
+
 A full review of the code, the security, how people find the site and how it is described.
 
 ### Added

@@ -26,6 +26,8 @@ app downloads less on a phone.
   and the homepage downloads about a third less there.
 - The offline copy is 1.4 MB instead of 2.3 MB and downloads after the first screen. Topic
   pictures are kept once you have seen them.
+- Romaji is spelled the way people type it: “sanpo” and “shinpai” instead of “sampo” and
+  “shimpai”.
 
 ### Fixed
 

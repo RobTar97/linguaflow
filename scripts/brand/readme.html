@@ -12,21 +12,21 @@
 
   .logo { display: inline-flex; align-items: center; gap: 16px; padding: 4px; font-size: 60px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
   .logo img { width: 84px; }
-  .logo.on-dark { color: #fff; }
+  .logo.on-dark { color: var(--surface); }
 
   .button { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 24px; border-radius: 14px; font-size: 18px; font-weight: 600; }
-  .button.open { color: #fff; background: var(--brand); }
+  .button.open { color: var(--surface); background: var(--brand); }
   .button.film { background: var(--mint); }
   .play { width: 0; border: solid transparent; border-width: 8px 0 8px 13px; border-left-color: currentColor; }
 
   .colors { display: grid; grid-template-columns: 1.5fr 1fr 1fr; width: 1120px; height: 400px; }
   .colors > div { display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; font-size: 18px; line-height: 1.4; }
   .colors b { font-size: 30px; letter-spacing: -.02em; }
-  .colors .cobalt { grid-row: span 2; color: #fff; background: var(--brand); }
+  .colors .cobalt { grid-row: span 2; color: var(--surface); background: var(--brand); }
   .colors .cobalt b { font-size: 46px; }
   .colors .cobalt img { width: 110px; margin-bottom: auto; }
   .colors .mint { background: var(--mint); }
-  .colors .ink { color: #fff; background: var(--ink); }
+  .colors .ink { color: var(--surface); background: var(--ink); }
   .colors .canvas { background: var(--canvas); }
   .colors .tints { display: grid; grid-template-columns: repeat(6, 1fr); align-items: stretch; padding: 0; }
   .colors .tints i:nth-child(1) { background: var(--tint-1) } .colors .tints i:nth-child(2) { background: var(--tint-2) }

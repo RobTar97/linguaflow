@@ -20,7 +20,7 @@ searches.
 | Searches such as “Polish conversation questions with English” return ten-line lists, and we had the questions but no page with translations | Six pages at `/{locale}/learn/{language}/` with 100 questions each |
 | The teacher page was English only, for readers coming from Polish and Japanese pages | `/pl/teachers/` and `/ja/teachers/` |
 | At least 15 other products are called LinguaFlow, most of them for language learning, so the old name couldn't be won | The project is called Ask and Talk. TMview and J-PlatPat had no such mark on 2027-01-02. Internal names such as `linguaflow:pairs-done` stay, so nobody loses saved work |
-| The site lives on a `workers.dev` address | Open. A domain should come before any promotion, because links and reputation stay with the address |
+| The site lives on a `workers.dev` address | Open. [The plan](DEPLOYMENT.md#move-the-public-site-to-its-own-domain) is `askandtalk.com`, not bought yet. It should come before any promotion |
 
 ## Generated public architecture
 
@@ -107,6 +107,9 @@ that test because each has its own plan, description and tips.
 fragment, or credentials.
 
 ## When the domain changes
+
+The steps for buying and connecting it are in
+[Deployment](DEPLOYMENT.md#move-the-public-site-to-its-own-domain). These are the checks for search.
 
 1. Add the repository variable `PUBLIC_SITE_URL`, for example
    `https://your-final-domain.tld`.

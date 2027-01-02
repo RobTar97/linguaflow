@@ -18,6 +18,10 @@ Live: <https://linguaflow.witcherblade3.workers.dev>. Every merge to `main` depl
 - Open: Polish and Japanese need [review by native speakers](docs/CONTENT_GUIDE.md#review-status),
   levels need review by teachers, and the site needs Google Search Console and field
   performance data.
+- Domain: `askandtalk.com` is the plan, but **nobody has bought it yet**. Use the `workers.dev`
+  address until the maintainer says it is connected, then follow
+  [the domain plan](docs/DEPLOYMENT.md#move-the-public-site-to-its-own-domain). Don't buy
+  it, and don't promote the site before the move.
 
 Update this section in the same pull request that changes it.
 

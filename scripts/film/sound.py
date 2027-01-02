@@ -41,7 +41,7 @@ LINES = {
     "n4": (ALICE, "en", 100, 14.5, 0, "[warmly] Then draw the next question."),
     "ja": (HARU, "ja", 100, 17.14, 0, "[cheerful] 果物は何を持っていこうか？"),
     "pl": (HANNA, "pl", 100, 19.48, 0, "[cheerful] Jakie owoce zabierzemy?"),
-    "n6": (ALICE, "en", 100, 21.5, 0, "[warmly] Ask and Talk."),
+    "n6": (ALICE, "en", 100, 21.2, 0, "[warmly] Ask and Talk."),
     "b3": (WILL, "en", 100, 22.72, -.3, "[cheerful] Your turn!"),
     "m3": (JESSICA, "en", 100, 22.74, .3, "[cheerful] Your turn!"),
 }

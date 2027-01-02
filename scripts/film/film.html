@@ -234,7 +234,7 @@ async function draw(n) {
   // Evening: the name, and whose turn it is.
   bubble($("dusk"), three, 960, 640, 1);
   if (three > 0) jobs.push(paint($("dusk"), shot("sunset", Math.max(n, 633))));
-  const name = out(part(t, 21.46, 22.0)), yours = out(part(t, 22.68, 23.05)), swap = inOut(part(t, 24.1, 24.45));
+  const name = out(part(t, 21.36, 21.9)), yours = out(part(t, 22.68, 23.05)), swap = inOut(part(t, 24.1, 24.45));
   const settle = 1 + .006 * (t - 21.5);
   put($("name"), 690, 300 + (1 - name) * 70, { opacity: clamp(name * 1.7), scale: settle });
   put($("turn"), 690, 446 + (1 - yours) * 50 - swap * 40, { opacity: clamp(yours * 2) * (1 - swap), scale: settle });

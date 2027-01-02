@@ -8,7 +8,7 @@ Live: <https://linguaflow.witcherblade3.workers.dev>. Every merge to `main` depl
 
 ## Where the project stands
 
-- Released: **0.9.0** (2027-01-02). Newer work goes under "Unreleased" in
+- Released: **0.9.1** (2027-01-02). Newer work goes under "Unreleased" in
   [CHANGELOG.md](CHANGELOG.md).
 - Content: 185 Talk questions in 12 kinds, 67 pair activities with 335 questions, 48 topics
   with 300 questions. Every level from A1 to C1 is covered in Talk, in every group of pair

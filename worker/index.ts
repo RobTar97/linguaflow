@@ -284,7 +284,10 @@ async function applyRateLimit(
     : isMutation ? env.CHANGE_LIMIT : env.READ_LIMIT;
   // Someone with a token has an allowance of their own. Otherwise one student could use up
   // everything on the school network, and the teacher could no longer move on or end the room.
-  const token = isMutation && "code" in route ? request.headers.get("Authorization") : null;
+  // Only for requests that change nothing unless the room knows the token. Joining (POST)
+  // doesn't check this header, so made-up tokens must not buy it a fresh allowance.
+  const checksToken = request.method === "PATCH" || request.method === "DELETE";
+  const token = checksToken ? request.headers.get("Authorization") : null;
   const who = clientIdentity(request);
 
   try {

@@ -371,10 +371,13 @@ try {
   assert.equal((await request("/api/rooms/TST-1010")).response.status, 200);
   for (const socket of sockets) socket.close();
 
-  // One student uses up the requests of the whole school network. The teacher still teaches.
+  // One student uses up the requests of the whole school network, and a new made-up token
+  // each time doesn't help. The teacher still teaches.
   let refused = 0;
   for (let index = 0; index < 150 && !refused; index += 1) {
-    const { response } = await jsonRequest("/api/rooms/TST-9990/join", "POST", {});
+    const { response } = await jsonRequest("/api/rooms/TST-9990/join", "POST", {}, {
+      authorization: "Bearer " + token("made-up"),
+    });
     if (response.status === 429) refused = index;
   }
   assert.ok(refused > 0, "the limit for changes must be reached");

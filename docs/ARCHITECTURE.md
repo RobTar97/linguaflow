@@ -148,9 +148,9 @@ each browser owns its own question index.
 The Worker validates origin, content type, body size, room schema, participant
 schema, and teacher authorization before state changes. Three rate limiting bindings in
 `wrangler.jsonc` count reads, writes, and room creation. The key is derived from the
-client address with SHA-256, with IPv6 clients grouped by their /64 network. A change
-that carries a room token has its own key. The counts never touch storage, so refused
-requests can't use up the daily writes that rooms need.
+client address with SHA-256, with IPv6 clients grouped by their /64 network. Teacher
+actions and leaving have a key of their own for each room token. The counts never touch
+storage, so refused requests can't use up the daily writes that rooms need.
 
 ## Extension seams and stability
 

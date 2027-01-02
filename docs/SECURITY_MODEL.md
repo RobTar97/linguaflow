@@ -91,8 +91,9 @@ request size, origin, and rate limits.
 - A request that another website starts is refused, reads included.
 - Reads, writes, and room creation have separate one-minute limits for each
   IPv4 address or IPv6 /64 network. A school often shares one address, so the
-  limits leave room for whole classes. A change that carries a token is counted for that
-  token, so one student on the school network can’t stop the teacher.
+  limits leave room for whole classes. Teacher actions and leaving are counted for their
+  token, which the room checks before it changes anything. One student on the school
+  network can’t stop the teacher.
 - Cloudflare’s rate limiting binding keeps the counts. A refused request writes nothing
   to storage, which matters because rooms stop for the day when an account on the free
   plan reaches its daily number of writes. The limits are approximate and apply in each

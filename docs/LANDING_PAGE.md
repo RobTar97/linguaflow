@@ -27,7 +27,7 @@ teacher, privacy, about, and source links remain ordinary crawlable links.
 |---|---|---|
 | Picnic | Show a turn of conversation | Pinned for four screens |
 | Stuck? | Show the help on a practice card | Pinned for two and a half screens |
-| Nine ways | Pick the start of a question | Bubbles pop in from both sides |
+| Twelve ways | Pick the start of a question | Bubbles pop in from both sides |
 | Activities | Choose a group | Objects turn and float |
 | Film | Hear it | The player grows to full width |
 | Class | Show a live room | Pinned for two screens |
@@ -144,7 +144,7 @@ let students invent their own answers. Tap Next turn after both have spoken.
 At the end, recall a detail from the other person's answers and switch roles.
 For a projected class, each pair uses the same A/B cues. No room code is needed.
 
-The 60 original activities indexed by `src/content/pairs.ts` are separate from
+The 67 original activities indexed by `src/content/pairs.ts` are separate from
 the core catalog. Their levels are teaching suggestions, not validated
 assessments. See [pair activities](CONTENT_GUIDE.md#pair-activities) for the data
 shape, links and review rules.

@@ -1,4 +1,4 @@
-import { Shuffle } from "lucide-react";
+import { ChevronDown, Shuffle } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { levels, questionsForLevel, splitAtStem, startersForLevel, type TalkStarter } from "../../domain/talkSession";
 import type { Level, Locale } from "../../domain/types";
@@ -133,10 +133,14 @@ export default function TalkStudio() {
 
       <section className="talk-card" style={{ background: `var(--tint-${starter.tint})` }} {...swipe}>
         <div className="talk-count">
-          <span>{index + 1} / {questions.length} · {question.level}</span>
-          <select aria-label={ui.level} value={goal.level} onChange={(event) => changeLevel(event.target.value as Level)}>
-            {levels.map((level) => <option key={level} value={level}>{level} {levelNames[locale][level]}</option>)}
-          </select>
+          {/* The level only needs saying when it isn't the one they picked. */}
+          <span>{index + 1} / {questions.length}{question.level !== goal.level && ` · ${question.level}`}</span>
+          <label className="level-pick">
+            {goal.level}<ChevronDown size={16} aria-hidden="true" />
+            <select aria-label={ui.level} value={goal.level} onChange={(event) => changeLevel(event.target.value as Level)}>
+              {levels.map((level) => <option key={level} value={level}>{level} {levelNames[locale][level]}</option>)}
+            </select>
+          </label>
         </div>
         <div aria-live="polite" aria-atomic="true">
           <h2 key={question.ask.EN} className={`is-${moved}`} lang={lang.toLowerCase()}>

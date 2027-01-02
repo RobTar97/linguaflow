@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { readingEntry, type StoredReading } from "./japaneseReading";
 import starters from "../content/talk.json";
-import { questionsForLevel, splitAtStem, type TalkStarter } from "./talkSession";
+import { levels, questionsForLevel, splitAtStem, startersForLevel, type TalkStarter } from "./talkSession";
 
 const all = starters as TalkStarter[];
 const readings = Object.fromEntries(
@@ -32,6 +32,22 @@ describe("talk starters", () => {
         asked.add(ask[locale]);
       }
     }
+  });
+
+  it("have at least three questions at every level from their first one to C1, easiest first", () => {
+    for (const { id, questions } of all) {
+      const order = questions.map(({ level }) => levels.indexOf(level));
+      expect(order, id).toEqual([...order].sort());
+      for (const level of levels.slice(order[0])) {
+        expect(questions.filter((question) => question.level === level).length, `${id} ${level}`).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
+  it("give beginners enough to start with", () => {
+    const order = startersForLevel(all, "A1").map(({ id }) => id);
+    expect(order.slice(0, 6)).toEqual(["like", "can", "favourite", "often", "rather", "last"]);
+    expect(order).toHaveLength(all.length);
   });
 
   it("have a reading for every Japanese line", () => {

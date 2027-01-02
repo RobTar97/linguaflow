@@ -28,8 +28,9 @@ account, no advertising, no tracking and no AI at runtime.
 | You are | Open | What happens |
 |---|---|---|
 | Anyone who wants to talk now | [`/app/?talk=1`](https://linguaflow.witcherblade3.workers.dev/app/?talk=1) | Pick the start of a question, such as “What if…?” or “Would you rather…?”, and answer it out loud. |
-| Two people with one screen | [`/app/?pair=1`](https://linguaflow.witcherblade3.workers.dev/app/?pair=1) | Pick one of 60 activities. A asks, B answers, then tap **Ask more**. |
+| Two people with one screen | [`/app/?pair=1`](https://linguaflow.witcherblade3.workers.dev/app/?pair=1) | Pick one of 67 activities. A asks, B answers, then tap **Ask more**. |
 | Looking for a subject | [`/app/?tab=topics`](https://linguaflow.witcherblade3.workers.dev/app/?tab=topics) | Search 48 topics or filter them by level, then start a guided conversation. |
+| Preparing a lesson | [`/en/levels/b1/`](https://linguaflow.witcherblade3.workers.dev/en/levels/b1/) | Take a 30-minute plan for your level, from A1 to C1. |
 | Teaching | [`/app/?role=teacher`](https://linguaflow.witcherblade3.workers.dev/app/?role=teacher) | Pick a topic, create a room and share the code, or send a self-paced link. |
 | Joining a class | The teacher's link or [`/app/?role=student`](https://linguaflow.witcherblade3.workers.dev/app/?role=student) | Type your name and the room code. |
 
@@ -77,19 +78,19 @@ covers domains, automatic deploys and rollback.
 
 | | |
 |---|---:|
-| Open questions with answer starters and examples | **108 in 9 kinds** |
+| Open questions with answer starters and examples | **185 in 12 kinds** |
 | Conversation topics | **48 in 12 categories** |
 | Questions in those topics | **300** |
-| Pair activities | **60 in 8 groups** |
-| Questions with example answers in those activities | **300** |
+| Pair activities | **67 in 8 groups** |
+| Questions with example answers in those activities | **335** |
 | Follow-up cards for the listener | **18** |
 | Translated vocabulary entries | **723** |
-| Levels | **A1 to C1** |
+| Levels | **A1 to C1, with a 30-minute lesson for each** |
 | Interface languages | **English, Polish, Japanese** |
 
 Everything is available in all three languages, with translations in the other two. The
-app works offline after the first visit, except
-for live rooms.
+app works offline after the first visit, except for live rooms. Topic pictures are kept
+once you have seen them.
 
 Open questions and pair activities were drafted with AI assistance. Their levels are suggestions, and they
 [still need review by native speakers](docs/CONTENT_GUIDE.md#review-status). That is the
@@ -118,7 +119,8 @@ scripts/film/     the launch film, from 3D scene to final file
 docs/             guides for learners, teachers, contributors and operators
 ```
 
-Read [the architecture guide](docs/ARCHITECTURE.md) before a larger code change.
+Read [the architecture guide](docs/ARCHITECTURE.md) before a larger code change. Coding
+agents start with [AGENTS.md](AGENTS.md).
 
 ## Contribute
 

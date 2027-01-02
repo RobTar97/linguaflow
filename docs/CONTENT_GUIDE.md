@@ -49,6 +49,22 @@ make an existing file difficult to review, then register it once in
 Do not make a topic “advanced” by adding rare facts. Increase the reasoning and
 language complexity instead.
 
+The descriptions follow the spoken-interaction scales of the
+[CEFR Companion Volume](https://rm.coe.int/chapter-3-communicative-language-activities-and-strategies/1680a084b4).
+Two examples of the same idea at different levels:
+
+| Level | Question | Why it fits |
+|---|---|---|
+| A1 | Do you like dogs? | One word is a complete answer |
+| A2 | What if you lost your keys today? | A concrete situation and one simple plan |
+| B1 | Is it ever right to break a promise? | Needs an opinion and a reason |
+| B2 | Is it ever right to ignore a rule? | Needs a condition and a consequence |
+| C1 | Is it ever right to judge the past by today’s standards? | Needs a position with limits |
+
+Grammar counts too. “Have you ever…?” starts at A2, because the present perfect for
+experience is first used reliably
+[around that level](https://languageresearch.cambridge.org/english-grammar-profile/grammar-spotlight/464-spotlight-on-present-perfect-a1-a2).
+
 ## Translation review
 
 For each locale, verify:
@@ -63,7 +79,7 @@ For each locale, verify:
 
 ## Talk questions
 
-`src/content/talk.json` holds the nine kinds of question in the **Talk** tab. One looks
+`src/content/talk.json` holds the twelve kinds of question in the **Talk** tab. One looks
 like this, shortened to a single question:
 
 ```json
@@ -89,12 +105,22 @@ like this, shortened to a single question:
 - `frames` are three ways to begin an answer. They must fit every question in the group.
 - `answer` is one short example a real person might give, at the level of the question.
 
-To add a question, add it to the group it starts like, in all three languages. Keep the
-questions ordered from easy to hard. To add a new kind, add a new object; the app, its
+Learners get questions at their own level first, so no level may be empty. A kind has at
+least three questions at every level from its first one up to C1, and a test checks it:
+
+| First level | Kinds |
+|---|---|
+| A1 | `like`, `can`, `favourite`, `often`, `rather`, `last` |
+| A2 | `ever`, `could`, `what-if`, `think`, `why` |
+| B1 | `ever-right` |
+
+To add a question, add it to the group it starts like, in all three languages. It must
+contain the group's `stem` word for word. Keep the questions ordered from easy to hard. To add a new kind, add a new object; the app, its
 public pages, the sitemap and the counts on the homepage follow. Then update the page
 counts in `scripts/check-seo-output.mjs`.
 
-Link straight to a kind with `/app/?talk=what-if&lang=JA&ui=EN`.
+Link straight to a kind with `/app/?talk=what-if&lang=JA&ui=EN`. Add `&level=A2` to start at
+a level.
 
 ## Pair activities
 
@@ -132,7 +158,8 @@ file in `src/content` is one group: `everyday`, `play`, `feelings`, `travel`,
 3. Write questions that work after an unexpected answer. The example is only one
    possibility.
 4. Write each language for the ear. Translate the intention, not the word order.
-5. Keep questions unique across the whole collection.
+5. Keep questions unique across the whole collection, and every level filled in every
+   group.
 6. Run `npm run generate:japanese-readings`, then `npm run check`.
 
 Link straight to an activity with
@@ -158,11 +185,22 @@ and regenerate. Do not edit `src/content/japaneseReadings.json` by hand.
 
 ### Review status
 
-The 108 talk questions, 60 pair activities and 18 follow-up cards were drafted with AI assistance.
+The 185 talk questions, 67 pair activities, the lesson pages and 18 follow-up cards were drafted with AI assistance.
 Automated tests check their structure, not whether a phrase sounds natural. Review
 by native Polish and Japanese speakers and level checks by teachers are still
 open. [Report a wording problem](https://github.com/RobTar97/linguaflow/issues/new?template=pair_activity.yml),
 even a small one.
+
+## Lesson pages
+
+`/{en,pl,ja}/levels/{a1…c1}/` is a 30-minute lesson for one level: a plan, three tips and
+everything in the library that fits. The lists build themselves from the content. The
+descriptions, steps and tips are written by hand in `scripts/level-guides.ts`.
+
+The plan ends by answering the first questions again with a new partner. That is
+deliberate: in a [study of task repetition](https://eprints.lancs.ac.uk/id/eprint/78248/1/Taskrepetion_SSLA_Authorversion.pdf),
+learners spoke more fluently when they repeated the same task. Keep that step if you
+change the plan.
 
 ## Adding artwork
 

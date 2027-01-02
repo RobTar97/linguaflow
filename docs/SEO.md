@@ -39,13 +39,14 @@ Search visibility is never guaranteed by technical SEO alone.
 
 ## Generated public architecture
 
-The production build emits **178 canonical pages**:
+The production build emits **202 canonical pages**:
 
 - `/` — crawlable public product explanation and topic directory;
 - `/app/` — noindexed interactive learner and teacher workspace;
 - `/en/`, `/pl/`, `/ja/` — localized conversation-topic hubs;
 - 144 pages at `/{locale}/topics/{stable-topic-id}/`;
-- 27 pages at `/{locale}/questions/{kind}/`, one for each way to start a question;
+- 36 pages at `/{locale}/questions/{kind}/`, one for each way to start a question;
+- 15 pages at `/{locale}/levels/{level}/`, a 30-minute lesson for each level;
 - `/teachers/`, `/about/`, and `/privacy/`;
 - a real noindexed `404.html`.
 
@@ -56,7 +57,7 @@ changes when translations improve.
 
 The build also emits:
 
-- `/sitemap.xml` with 178 canonical URLs and reciprocal EN/PL/JA/x-default
+- `/sitemap.xml` with 202 canonical URLs and reciprocal EN/PL/JA/x-default
   hreflang annotations;
 - `/robots.txt` with the canonical sitemap and API exclusion;
 - `/llms.txt` with product facts, public sections, source, license, and privacy;
@@ -83,19 +84,22 @@ Keywords describe the actual content and are not repeated unnaturally.
 | speaking activities for language teachers | `/teachers/` |
 | remote work conversation questions | `/en/topics/remote-work/` and alternates |
 | what if / would you rather / have you ever questions | `/en/questions/what-if/` and the other kinds, with alternates |
+| A1 / B2 English speaking lesson, 日本語会話 中級 | `/en/levels/a1/` and the other levels, with alternates |
 | topic-specific questions by CEFR level | corresponding localized topic page |
 | LinguaFlow privacy, data, or account requirements | `/privacy/` |
 | LinguaFlow open source, license, or maintainer | `/about/` |
 
 The 48 topic pages target their natural long-tail subject. Category and
 level-filter pages should only be added when they include distinct educational
-guidance; they must not be created as thin keyword permutations.
+guidance; they must not be created as thin keyword permutations. The lesson pages pass
+that test because each has its own plan, description and tips.
 
 ## Automated quality gate
 
 `npm run audit:seo` validates the built artifact:
 
-- 178 indexable pages, 144 localized topic pages and 27 question pages exist;
+- 202 indexable pages, 144 localized topic pages, 36 question pages and 15 lesson pages
+  exist;
 - canonical URLs are absolute, unique, and use `PUBLIC_SITE_URL`;
 - titles, descriptions, robots directives, one H1, and parseable JSON-LD exist;
 - topic pages carry full hreflang, learning-resource, and breadcrumb markup;
@@ -144,7 +148,7 @@ and [structured-data introduction](https://developers.google.com/search/docs/app
 
 Review monthly during the first quarter:
 
-- valid indexed pages versus the expected 178;
+- valid indexed pages versus the expected 202;
 - excluded/duplicate pages and soft 404s;
 - impressions and clicks by locale, topic, and query;
 - sitemap discovery and last-read status;

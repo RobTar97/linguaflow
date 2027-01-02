@@ -102,6 +102,12 @@ export function LearningWorkspaceProvider({ children }: { children: ReactNode })
         go(nextProfile.role === "teacher" ? "teacher" : "talk", true);
       },
       updateGoal(goal) {
+        // A shared link may name a level. Keep it true, or a reload would undo the change.
+        const address = new URL(window.location.href);
+        if (goal.level && address.searchParams.has("level")) {
+          address.searchParams.set("level", goal.level);
+          window.history.replaceState(window.history.state, "", address);
+        }
         setProfile((current) => {
           if (!current) return current;
           const next = { ...current, goal: { ...current.goal, ...goal } };

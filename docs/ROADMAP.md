@@ -22,8 +22,10 @@ function proposals.
 - self-hostable Worker architecture with security and release checks;
 - content, teacher, learner, deployment, privacy, asset, and contribution docs;
 - optional accessible motion and sound cues;
-- shared-screen pair practice with 60 activities, follow-up cards and a recap;
-- open questions in nine kinds with answer starters and examples;
+- shared-screen pair practice with 67 activities, follow-up cards and a recap;
+- open questions in twelve kinds with answer starters and examples;
+- questions and activities for every level from A1 to C1, and a 30-minute lesson page for
+  each level;
 - versioned `.lfpack` archives, CLI/browser validation, public preview, and
   local IndexedDB installation;
 - transparent authorship, license, source, and factual review assertions;

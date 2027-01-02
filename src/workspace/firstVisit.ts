@@ -29,7 +29,9 @@ function read(params: URLSearchParams, key: string) {
   return supported.find((code) => code === params.get(key));
 }
 
+/** Practice links bring their own level, which is not the learner's. */
 function readLevel(params: URLSearchParams) {
+  if (!params.has("talk") && !params.has("pair")) return undefined;
   return levels.find((level) => level === params.get("level"));
 }
 

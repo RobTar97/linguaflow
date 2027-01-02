@@ -22,6 +22,11 @@ describe("shared-screen conversations", () => {
       expect(readings[text.JA].segments.map((s: { text: string }) => s.text).join("")).toBe(text.JA);
     }
   });
+  it("has something for every level in every category", () => {
+    for (const [group, decks] of Object.entries(collections)) {
+      expect([...new Set(decks.map((deck) => deck.level))].sort(), group).toEqual(["A1", "A2", "B1", "B2", "C1"]);
+    }
+  });
   it("has eight complete categories with five exchanges per activity", () => {
     expect(Object.keys(collections)).toHaveLength(8);
     for (const decks of Object.values(collections)) {
@@ -61,7 +66,7 @@ describe("shared-screen conversations", () => {
           }
         }
       }
-      expect(questions.size).toBeGreaterThanOrEqual(300);
+      expect(questions.size).toBeGreaterThanOrEqual(335);
     });
   }
 });

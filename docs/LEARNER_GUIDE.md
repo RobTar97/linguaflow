@@ -27,10 +27,26 @@ Japanese readings.
 3. Stuck? **Help me start** gives you the first words, **Example answer** shows one
    possible answer and **Translation** shows the question in your language.
 4. Tap **Ask more** to keep the conversation going.
+5. Too easy or too hard? Change the level in the corner of the card. Questions at your
+   level come first, and the nearest levels follow.
 
 For example, “What if cats could talk?” can start with “People would probably…”.
 
 If your device has a voice for the language, **Listen** reads the question aloud.
+
+### Which level am I?
+
+| Level | You can |
+|---|---|
+| A1 | Ask and answer simple questions when the other person speaks slowly |
+| A2 | Have a short chat about familiar things |
+| B1 | Join a conversation without preparing, and say what you think |
+| B2 | Explain and defend a view without much effort |
+| C1 | Talk about almost anything, and choose your tone |
+
+Not sure? Start one level lower. If three answers in a row come easily, move up. Every
+level has a [30-minute lesson](https://linguaflow.witcherblade3.workers.dev/en/levels/a1/)
+you can follow with a friend.
 
 ### Topics
 

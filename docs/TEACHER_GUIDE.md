@@ -22,6 +22,26 @@ learner’s session.
 Use this path for homework, asynchronous preparation, station work, or a
 learner who needs extra rehearsal time.
 
+## Take a ready lesson for your level
+
+Open `/en/levels/a1/` and change `a1` to your level, or `en` to `pl` or `ja`. Each page has
+a 30-minute plan:
+
+| Minutes | What happens |
+|---:|---|
+| 5 | Pairs ask each other three questions from the page |
+| 10 | One pair activity, then swap roles |
+| 10 | One topic, with follow-up questions when the talk slows down |
+| 5 | New partners answer the first three questions again |
+
+Don't skip the last step. The second answer is usually longer and smoother, and learners
+notice it themselves.
+
+**Mixed group?** Give everyone the same kind of question at their own level. With
+“What if…?”, an A2 learner gets “What if you lost your keys today?” while a C1 learner gets
+“What if forgetting were a choice?”. Send `/app/?talk=what-if&lang=EN&level=A2` and change
+the level for each learner.
+
 ## Warm up with an open question
 
 Project **Talk** and pick a kind of question, for example `/app/?talk=rather&lang=EN`. Give

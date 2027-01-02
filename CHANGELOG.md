@@ -4,10 +4,15 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+## 0.9.1 — 2027-01-02
+
+LinguaFlow has a new logo, drawn from the site's own speech bubbles.
+
 ### Changed
 
-- A new logo: an L shaped like the site's speech bubbles, with Mint inside it. It is on
-  every page, the app icon, the link preview, the film and the README clips.
+- The logo is an L shaped like a speech bubble, with Mint inside it. It is on every page,
+  the app icon, the link preview, the film and the README clips.
+- The name is written in one color.
 
 ## 0.9.0 — 2027-01-02
 

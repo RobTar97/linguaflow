@@ -4,7 +4,7 @@ All notable project changes are documented here.
 
 ## Unreleased
 
-## 0.8.0 — 2027-01-01
+## 0.8.0 — 2027-01-02
 
 Getting to a question now takes one tap, and the app and the public pages are built for a
 phone first.

@@ -4,6 +4,11 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+### Changed
+
+- A new logo: an L shaped like the site's speech bubbles, with Mint inside it. It is on
+  every page, the app icon, the link preview, the film and the README clips.
+
 ## 0.9.0 — 2027-01-02
 
 Everyone gets questions at their own level now, from a first sentence to a debate, and the

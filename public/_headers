@@ -25,7 +25,7 @@
 /audio/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
-/og-image-v3.jpg
+/og-image-v4.jpg
   Cache-Control: public, max-age=86400
 
 /icon-192.png

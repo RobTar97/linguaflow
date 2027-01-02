@@ -19,6 +19,14 @@
 /* The main question is a speech bubble that hangs out of the band. */
 .ask { position: relative; z-index: 1; width: fit-content; max-width: min(100%, 860px); margin: -44px 0 0; padding: clamp(20px, 2.6vw, 34px) clamp(22px, 3.4vw, 46px); border-radius: 30px 30px 30px 6px; background: var(--brand); color: #fff; }
 .ask p { margin: 0; font-size: clamp(1.4rem, 2.7vw, 2.3rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.18; text-wrap: balance; }
+/* Questions on the band of a question page, said by two people. */
+.samples { display: grid; gap: 14px; }
+.samples p { width: fit-content; max-width: 88%; margin: 0; padding: .7em 1em; border-radius: 1.2em 1.2em 1.2em .25em; background: var(--brand); color: #fff; font-size: clamp(1.05rem, 1.7vw, 1.4rem); font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.samples p:nth-child(even) { margin-inline-start: auto; border-radius: 1.2em 1.2em .25em; background: var(--mint); color: var(--ink); }
+
+/* On phones, the one action of the page stays in reach of the thumb. */
+.cta-bar { display: none; }
+
 .content h2 { font-size: clamp(1.6rem, 2.6vw, 2.25rem); }
 .content section, .content aside { margin-top: 80px; }
 .content .ask { margin-top: -44px; }
@@ -26,6 +34,12 @@
 .questions { margin: 24px 0 0; padding: 0; border-bottom: 1px solid var(--border-strong); list-style: none; }
 .questions li { padding: 18px 0; border-top: 1px solid var(--border-strong); font-size: clamp(1.125rem, 1.7vw, 1.375rem); font-weight: 500; line-height: 1.35; }
 .content .use { padding: 28px; border-radius: 16px; background: var(--surface-muted); }
+.questions b { float: left; min-width: 2.4em; color: var(--brand); font-size: var(--text-sm); line-height: 1.9; }
+.questions small { display: block; margin: 6px 0 0 2.25rem; color: var(--ink-2); font-size: var(--text-md); font-weight: 400; line-height: 1.45; }
+.use ul { margin: 14px 0 0; padding: 0; list-style: none; }
+.use ul li { padding: 12px 16px; border-radius: 16px; background: var(--mint-soft); color: var(--mint-ink); font-weight: 600; }
+.use p { margin: 10px 0 0; color: var(--ink-2); }
+.content .bubbles { margin-top: 28px; }
 .use h2 { font-size: var(--text-lg); line-height: 1.25; }
 .use ol { margin: 14px 0 0; padding-left: 1.2em; color: var(--ink-2); }
 .use li + li { margin-top: 10px; }
@@ -62,6 +76,9 @@
 .levels:has(#l-B1:checked) ~ .wall li:not([data-level=B1]), .levels:has(#l-B2:checked) ~ .wall li:not([data-level=B2]),
 .levels:has(#l-C1:checked) ~ .wall li:not([data-level=C1]) { display: none; }
 .hub .wall { margin-bottom: 96px; }
+.hub h2 { margin-top: 64px; font-size: clamp(1.6rem, 2.6vw, 2.25rem); }
+.hub .bubbles { margin-top: 24px; }
+.hub .levels { margin-top: 20px; }
 
 /* Reading pages: the heading stays beside its text. */
 .content .split { display: grid; grid-template-columns: 1fr 1.7fr; gap: 12px clamp(32px, 6vw, 88px); margin-top: 0; padding: 44px 0; border-bottom: 1px solid var(--border); }
@@ -86,12 +103,17 @@
   .band-grid, .topic-body { grid-template-columns: 1fr; }
   .topic-visual { width: min(72%, 300px); }
   .band .trio { margin: 0; }
+  .cta-bar { position: sticky; z-index: 5; bottom: calc(10px + env(safe-area-inset-bottom)); display: block; width: calc(100% - 32px); margin: 0 auto 32px; }
+  .cta-bar .button { width: 100%; min-height: 56px; box-shadow: 0 10px 30px rgb(14 26 61 / .3); }
+  .with-cta :is(.band .button, .again) { display: none; }
+  .samples p { font-size: 1.05rem; }
+  .vocab th:last-child, .vocab td:last-child { display: none; }
+  .hub h2 { margin-top: 44px; }
   .levels legend { float: none; width: 100%; line-height: 1.4; }
   .levels { gap: 6px; }
   .levels label { min-width: 46px; padding: 0 12px; }
   .content section, .content aside { margin-top: 56px; }
   .ask { border-radius: 24px 24px 24px 6px; }
-  .vocab th:last-child, .vocab td:last-child { padding-right: 0; }
   .content .split { grid-template-columns: 1fr; padding: 32px 0; }
   .content .again { grid-template-columns: 84px 1fr; gap: 16px 20px; margin-bottom: 64px; padding: 24px 20px; }
   .again img { width: 84px; margin: -20px 0 0; }

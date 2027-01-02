@@ -4,20 +4,20 @@ import {
   Clock3,
   Languages,
   Presentation,
-  Radio,
+  Search,
   LoaderCircle,
   Link2,
   MessageCircle,
   Users,
 } from "lucide-react";
 import { useMemo, useState } from "react";
-import { categoryCopy, localeNames } from "../../content/topics";
-import { PairLink } from "../../ui/TurnCue";
+import { categoryCopy, uiCopy } from "../../content/topics";
+import { localeNames } from "../../i18n/localeNames";
 import type { LanguageCode, Level, RoomSessionMode } from "../../domain/types";
 import { workspaceCopy } from "../../i18n/workspaceCopy";
 import { buildPracticeUrl } from "../../platform/shareLinks";
 import { soundEffects } from "../../platform/soundEffects";
-import { WorkspaceHeader } from "../../ui/WorkspaceHeader";
+import { ClassSwitch } from "../../ui/ClassSwitch";
 import { TopicArtwork } from "../../ui/TopicArtwork";
 import { useLearningWorkspace } from "../../workspace/context";
 import { useTopicLibrary } from "../../packs/libraryContext";
@@ -26,9 +26,6 @@ export default function TeacherStudio() {
   const { catalog } = useTopicLibrary();
   const {
     profile,
-    activeRoom,
-    canControlActiveRoom,
-    navigate,
     createRoom,
   } = useLearningWorkspace();
   const goal = profile!.goal;
@@ -38,7 +35,12 @@ export default function TeacherStudio() {
     PL: ["Notatki dla nauczyciela", "Cele zajęć", "Przygotowanie", "Rozgrzewka", "Łatwiejszy wariant", "Trudniejszy wariant", "Drukuj notatki", "os.", "Bez recenzji", "Recenzje"],
     JA: ["授業の進め方", "学習目標", "準備", "ウォームアップ", "やさしくするには", "難しくするには", "授業メモを印刷", "人", "未確認", "レビュー数"],
   }[goal.interfaceLocale];
+  const [query, setQuery] = useState("");
   const recommended = useMemo(() => catalog.recommend(goal), [catalog, goal]);
+  const found = useMemo(() => {
+    const matches = new Set(catalog.browse({ search: query }).map(({ id }) => id));
+    return recommended.filter(({ id }) => matches.has(id));
+  }, [catalog, query, recommended]);
   const [selectedTopicId, setSelectedTopicId] = useState(
     recommended[0]?.id ?? catalog.all()[0].id,
   );
@@ -53,6 +55,16 @@ export default function TeacherStudio() {
   const [sessionMode, setSessionMode] = useState<RoomSessionMode>(
     "guided-training",
   );
+  // Settings can change while this screen is open, and the room should follow them.
+  const [knownGoal, setKnownGoal] = useState(goal);
+  if (knownGoal !== goal) {
+    setKnownGoal(goal);
+    if (knownGoal.targetLanguage !== goal.targetLanguage || knownGoal.nativeLanguage !== goal.nativeLanguage) {
+      setTargetLanguage(goal.targetLanguage);
+      setSupportLanguage(goal.nativeLanguage);
+    }
+    if (knownGoal.level !== goal.level) setLevel(goal.level);
+  }
   const [creating, setCreating] = useState(false);
   const [roomError, setRoomError] = useState("");
   const [practiceCopied, setPracticeCopied] = useState(false);
@@ -94,24 +106,13 @@ export default function TeacherStudio() {
 
   return (
     <div className="workspace-page">
-      <WorkspaceHeader />
+      <ClassSwitch side="teacher" />
       <main className="teacher-studio">
         <header className="studio-heading">
           <div>
             <h1>{copy.teacherStudio}</h1>
             <p>{copy.teacherIntro}</p>
-            <PairLink locale={goal.interfaceLocale} target={goal.targetLanguage} />
           </div>
-          {activeRoom && canControlActiveRoom ? (
-            <button
-              className="secondary-button"
-              type="button"
-              onClick={() => navigate("teacher-room")}
-            >
-              <Radio size={17} />
-              {copy.resumeRoom}
-            </button>
-          ) : null}
         </header>
 
         <div className="teacher-layout">
@@ -121,13 +122,15 @@ export default function TeacherStudio() {
                 <h2>{copy.chooseTopic}</h2>
                 <p>{copy.recommended}</p>
               </div>
-              <span className="goal-summary">
-                {goal.nativeLanguage} → <strong>{goal.targetLanguage}</strong>
-                <span>{goal.level}</span>
-              </span>
             </div>
+            <label className="search-field">
+              <Search size={19} aria-hidden="true" />
+              <span className="sr-only">{uiCopy[goal.interfaceLocale].search}</span>
+              <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={uiCopy[goal.interfaceLocale].search} />
+            </label>
             <div className="teacher-topic-list">
-              {recommended.map((item) => (
+              {found.length === 0 && <p>{uiCopy[goal.interfaceLocale].noResults}</p>}
+              {found.map((item) => (
                 <button
                   key={item.id}
                   type="button"
@@ -201,9 +204,7 @@ export default function TeacherStudio() {
                       onChange={(event) => {
                         const next = event.target.value as LanguageCode;
                         setTargetLanguage(next);
-                        setSupportLanguage(
-                          topic.languages.find((language) => language !== next)!,
-                        );
+                        if (next === supportLanguage) setSupportLanguage(targetLanguage);
                       }}
                     >
                       {topic.languages.map((language) => (

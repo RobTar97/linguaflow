@@ -22,7 +22,8 @@ function proposals.
 - self-hostable Worker architecture with security and release checks;
 - content, teacher, learner, deployment, privacy, asset, and contribution docs;
 - optional accessible motion and sound cues;
-- shared-screen pair practice with 48 activities, follow-up cards and a recap;
+- shared-screen pair practice with 60 activities, follow-up cards and a recap;
+- open questions in nine kinds with answer starters and examples;
 - versioned `.lfpack` archives, CLI/browser validation, public preview, and
   local IndexedDB installation;
 - transparent authorship, license, source, and factual review assertions;
@@ -92,7 +93,7 @@ and [ADR 0006](adr/0006-ai-authoring-is-optional-and-draft-first.md).
 
 ### Reviewed pair activities — Planned
 
-- native-speaker review of every Polish and Japanese activity and follow-up card;
+- native-speaker review of every Polish and Japanese question, activity and follow-up card;
 - level checks by practising teachers, with the reviewer recorded;
 - pair activities inside portable topic packs.
 

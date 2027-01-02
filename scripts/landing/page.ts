@@ -1,13 +1,14 @@
 import { readFileSync } from "node:fs";
 import { topicCatalog } from "../../src/catalog/topicCatalog";
-import { collections, pairs } from "../../src/content/pairs";
-
-type Group = keyof typeof collections;
+import { collections, pairs, type Group } from "../../src/content/pairs";
+import talk from "../../src/content/talk.json";
+import { groupNames, groupTints } from "../../src/features/pairs/labels";
 
 /** Numbers shown in public copy. They come from the content, so they can't drift. */
 export const contentCounts = {
   topics: topicCatalog.all().length,
   topicQuestions: topicCatalog.all().reduce((total, topic) => total + 1 + topic.followUps.EN.length, 0),
+  talkQuestions: talk.reduce((total, starter) => total + starter.questions.length, 0),
   pairActivities: pairs.length,
   pairQuestions: pairs.reduce((total, deck) => total + deck.turns.length, 0),
 };
@@ -15,13 +16,15 @@ export const contentCounts = {
 /** Back to front. scripts/render-picnic.py renders one transparent image per layer. */
 const layers = ["clouds", "far", "mid", "near", "front"] as const;
 
-const picks: [Group, string, number, string][] = [
-  ["everyday", "Everyday plans", 1, "Pack a picnic, invent a pet or settle a deadline."],
-  ["play", "Imagine &amp; play", 2, "Draw a secret hat or run a café on the moon."],
-  ["travel", "Travel &amp; services", 4, "Catch the island ferry or report a leaking bottle."],
-  ["feelings", "Feelings &amp; friends", 3, "Say no kindly, or make an apology that helps."],
-  ["work", "Work &amp; study", 5, "Cancel a meeting or give feedback on a first draft."],
-  ["civic", "Community decisions", 6, "Share one room between two clubs, or plan a bus stop."],
+const picks: [Group, string][] = [
+  ["everyday", "Pack a picnic, invent a pet or settle a deadline."],
+  ["play", "Draw a secret hat or run a café on the moon."],
+  ["travel", "Catch the island ferry or report a leaking bottle."],
+  ["feelings", "Say no kindly, or make an apology that helps."],
+  ["food", "Cook from what’s left in the fridge, or save a small restaurant."],
+  ["culture", "Start a band, or agree on one film for tonight."],
+  ["work", "Cancel a meeting or give feedback on a first draft."],
+  ["civic", "Share one room between two clubs, or plan a bus stop."],
 ];
 
 function picture(name: string, size: [number, number]) {
@@ -66,7 +69,7 @@ function practiceCard() {
                 <strong>What fruit should we bring?</strong>
                 ${row("example", "Example answer", "<p>Let’s bring apples.</p>")}
                 ${row("translation", "Translation", `<p lang="pl">Jakie owoce zabierzemy?<br />Weźmy jabłka.</p><p lang="ja">果物は何を持っていこうか？<br />りんごにしよう。</p>`)}
-                ${row("deeper", "Draw a follow-up", "<p><small>Go deeper</small>Why?</p>")}
+                ${row("deeper", "Ask more", "<p><small>Go deeper</small>Why?</p>")}
               </div>
             </div>
             ${sprite("stuck", 24, 19)}
@@ -74,11 +77,11 @@ function practiceCard() {
 }
 
 function pickTiles() {
-  return picks.map(([group, name, tint, text]) => {
+  return picks.map(([group, text]) => {
     const decks = collections[group];
     const levels = [...new Set(decks.map((deck) => deck.level))].sort();
     const range = [...new Set([levels[0], levels.at(-1)])].join("–");
-    return `<li><a href="/app/?pair=1&amp;group=${group}" style="--tint:var(--tint-${tint})">${sprite(`turn-${group}`, 12, 7)}<strong>${name}</strong><span>${text}</span><small>${decks.length} activities, ${range}</small></a></li>`;
+    return `<li><a href="/app/?pair=1&amp;group=${group}" style="--tint:var(--tint-${groupTints[group]})">${sprite(`turn-${group}`, 12, 7)}<strong>${groupNames.EN[group].replaceAll("&", "&amp;")}</strong><span>${text}</span><small>${decks.length} activities, ${range}</small></a></li>`;
   }).join("");
 }
 
@@ -112,8 +115,8 @@ function closing() {
     </section>`;
 }
 
-export function homepageContent(topicTiles: string, repositoryUrl: string) {
-  const { topics, topicQuestions, pairActivities, pairQuestions } = contentCounts;
+export function homepageContent(topicTiles: string, starterBubbles: string, repositoryUrl: string) {
+  const { topics, topicQuestions, talkQuestions, pairActivities, pairQuestions } = contentCounts;
   return `<main id="main-content" class="page home">
     <section class="story" aria-labelledby="home-heading">
       <div class="stage">
@@ -143,11 +146,19 @@ export function homepageContent(topicTiles: string, repositoryUrl: string) {
           <ol class="rescues">
             <li><h3>Peek at an example.</h3><p>One tap shows a short answer. Borrow it, then change a word to make it yours.</p></li>
             <li><h3>Check the translation.</h3><p>Every question and answer comes in all three languages. It stays closed until you need it.</p></li>
-            <li><h3>Draw a follow-up.</h3><p>The listener gets one more question, so the talk doesn’t stop at “apples”.</p><a class="button" href="/app/?pair=1&amp;group=everyday&amp;deck=picnic-for-two">Open this card</a></li>
+            <li><h3>Ask one more.</h3><p>The listener gets one more question, so the talk doesn’t stop at “apples”.</p><a class="button" href="/app/?pair=1&amp;group=everyday&amp;deck=picnic-for-two">Open this card</a></li>
           </ol>
           ${practiceCard()}
         </div>
       </div>
+    </section>
+    <section class="ways" aria-labelledby="ways-heading">
+      <div class="lead">
+        <h2 id="ways-heading">Nine ways to get someone talking.</h2>
+        <div><p>Pick the start of a question and the app gives you the rest: ${talkQuestions} of them, easiest first if you’re new. Can’t find the words? Borrow the start of an answer, see an example or check the translation.</p>
+        <a class="button" href="/app/?talk=1">Give me a question</a></div>
+      </div>
+      ${starterBubbles}
     </section>
     <section class="picks" aria-labelledby="pick-heading">
       <div class="lead">
@@ -181,8 +192,8 @@ export function homepageContent(topicTiles: string, repositoryUrl: string) {
     <section class="library" id="topic-library" aria-labelledby="library-heading">
       <div class="lead">
         <h2 id="library-heading">Explore ${topics} topics</h2>
-        <div><p>Practising on your own? Pick something you’d talk about anyway. Every topic has a main question, at least five follow-ups, useful vocabulary and notes for whoever leads the conversation. Together with the pair activities, that’s ${topicQuestions + pairQuestions} questions from A1 to C1.</p>
-        <a class="button" href="/app/?role=learner">Practise on your own</a></div>
+        <div><p>Practising on your own? Pick something you’d talk about anyway. Every topic has a main question, at least five follow-ups, useful vocabulary and notes for whoever leads the conversation. Together with everything above, that’s ${topicQuestions + pairQuestions + talkQuestions} questions from A1 to C1.</p>
+        <a class="button" href="/app/?tab=topics">Find a topic in the app</a></div>
       </div>
       <ul class="wall">${topicTiles}</ul>
       <nav class="languages" aria-label="Browse all topics by language"><a href="/en/">See all ${topics} topics</a><a href="/pl/" lang="pl">Wszystkie tematy po polsku</a><a href="/ja/" lang="ja">日本語のトピック一覧</a></nav>

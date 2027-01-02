@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC, OUT = ROOT / ".vite/sections", ROOT / "public/images/sections"
 # name: (desktop frame width, phone frame width)
 SHEETS = {"stuck": (420, 260), "class-mint": (240, 150), "class-coral": (240, 150), "class-mango": (240, 150)}
-SHEETS |= {f"turn-{name}": (380, 230) for name in ("everyday", "play", "travel", "civic", "work", "feelings")}
+SHEETS |= {f"turn-{name}": (380, 230) for name in ("everyday", "play", "travel", "civic", "work", "feelings", "food", "culture")}
 # One frame as its own picture: (sheet, frame, width)
 STILLS = {"mint-puzzled": ("stuck", 1, 360), "mint-cheer": ("stuck", 19, 360)}
 

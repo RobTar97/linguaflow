@@ -10,14 +10,15 @@ import type {
 
 export type WorkspaceRoute =
   | "setup"
+  | "talk"
+  | "pairs"
   | "explore"
   | "saved"
   | "teacher"
   | "teacher-room"
   | "join"
-  | "student-room";
-
-export type ExtendedWorkspaceRoute = WorkspaceRoute | "data";
+  | "student-room"
+  | "data";
 
 export interface CreateRoomInput {
   name: string;
@@ -30,7 +31,7 @@ export interface CreateRoomInput {
 
 export interface LearningWorkspaceValue {
   profile: WorkspaceProfile | null;
-  route: ExtendedWorkspaceRoute;
+  route: WorkspaceRoute;
   savedIds: string[];
   topicNotes: Record<string, string>;
   vocabularyBookmarks: string[];
@@ -39,7 +40,7 @@ export interface LearningWorkspaceValue {
   completeSetup(profile: WorkspaceProfile): void;
   updateGoal(goal: Partial<LearningGoal>): void;
   switchRole(role: WorkspaceRole): void;
-  navigate(route: ExtendedWorkspaceRoute): void;
+  navigate(route: WorkspaceRoute): void;
   toggleSaved(topicId: string): void;
   setTopicNote(topicId: string, note: string): void;
   toggleVocabularyBookmark(key: string): void;

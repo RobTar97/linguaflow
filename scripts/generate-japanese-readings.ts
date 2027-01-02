@@ -4,7 +4,9 @@ import KuroshiroModule from "kuroshiro";
 import KuromojiAnalyzer from "kuroshiro-analyzer-kuromoji";
 import { topicCatalog } from "../src/catalog/topicCatalog";
 import { pairs } from "../src/content/pairs";
+import starters from "../src/content/talk.json";
 import followUps from "../src/content/followUps.json";
+import type { StoredReading } from "../src/domain/japaneseReading";
 import { corrections } from "./japanese-reading-corrections";
 
 interface Token {
@@ -14,11 +16,6 @@ interface Token {
   pos?: string;
   pos_detail_1?: string;
   basic_form?: string;
-}
-
-interface ReadingEntry {
-  segments: Array<{ text: string; reading?: string }>;
-  romaji: string;
 }
 
 const Kuroshiro = KuroshiroModule.default;
@@ -58,6 +55,10 @@ for (const deck of pairs) {
   deck.turns.flat().forEach((line) => add(line.JA));
 }
 followUps.forEach((card) => add(card.text.JA));
+for (const starter of starters) {
+  starter.frames.JA.forEach(add);
+  for (const { ask, answer } of starter.questions) { add(ask.JA); add(answer.JA); }
+}
 await analyzer.init();
 
 /** Replaces dictionary guesses with reviewed readings, merging tokens where needed. */
@@ -75,7 +76,7 @@ function correct(text: string, tokens: Token[]): Token[] {
       while (length < word.length && i + count < tokens.length) length += tokens[i + count++].surface_form.length;
       if (length !== word.length) continue;
       const kana = [...reading].map((c) => /[\u3041-\u3096]/u.test(c) ? String.fromCharCode(c.charCodeAt(0) + 0x60) : c).join("");
-      result.push({ surface_form: word, reading: kana, pronunciation: kana, pos: "名詞" });
+      result.push({ surface_form: word, reading: kana, pronunciation: kana.replace(/([オコソトノホモヨロョゴゾドボポ])ウ/gu, "$1ー"), pos: "名詞" });
       used = count;
       offset += length;
       break;
@@ -114,20 +115,19 @@ function romanize(tokens: Token[]): string {
     .trim();
 }
 
-const readings: Record<string, ReadingEntry> = {};
+const readings: Record<string, StoredReading> = {};
 for (const text of [...texts].sort((a, b) => a.localeCompare(b, "ja"))) {
   const tokens = correct(text, (await analyzer.parse(text)) as Token[]);
-  readings[text] = {
-    segments: tokens.map((token) => ({
-      text: token.surface_form,
-      ...(hasKanji.test(token.surface_form) && token.reading
-        ? { reading: Kuroshiro.Util.kanaToHiragna(token.reading) }
-        : {}),
-    })),
-    romaji: romanize(tokens),
-  };
+  const parts: Array<string | [string, string]> = [];
+  for (const token of tokens) {
+    const last = parts.length - 1;
+    if (hasKanji.test(token.surface_form) && token.reading) parts.push([token.surface_form, Kuroshiro.Util.kanaToHiragna(token.reading)]);
+    else if (typeof parts[last] === "string") parts[last] += token.surface_form;
+    else parts.push(token.surface_form);
+  }
+  readings[text] = [romanize(tokens), ...parts];
 }
 
-const output = resolve("public/data/japanese-readings.json");
+const output = resolve("src/content/japaneseReadings.json");
 await writeFile(output, `${JSON.stringify(readings)}\n`, "utf8");
 console.log(`Japanese readings: ${Object.keys(readings).length} entries → ${output}`);

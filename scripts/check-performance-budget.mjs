@@ -14,8 +14,10 @@ const limits = {
   appCssGzip: 13 * 1024,
   publicCssGzip: 7 * 1024,
   documentAssetsGzip: 200 * 1024,
-  largestHtmlGzip: 8 * 1024,
-  totalHtml: 2.5 * 1024 * 1024,
+  // The homepage. It carries its own sections and the phone menu, without a script.
+  largestHtmlGzip: 9 * 1024,
+  // All 179 pages together. Nobody downloads this; it catches markup that grows on every page.
+  totalHtml: 3.5 * 1024 * 1024,
   largestImage: 600 * 1024,
   largestAudio: 16 * 1024,
   totalAudio: 32 * 1024,
@@ -57,7 +59,7 @@ const precacheFiles = new Set(
   }),
 );
 if (!precacheFiles.has(entryScript)) throw new Error("Offline cache paths must resolve to the built JS entry.");
-for (const collection of ["everyday", "travel", "play", "civic", "work", "feelings"]) {
+for (const collection of ["everyday", "travel", "play", "civic", "work", "feelings", "food", "culture", "talk"]) {
   if (![...precacheFiles].some(path => path.startsWith(`assets/${collection}-`) && path.endsWith(".json"))) {
     throw new Error(`Missing offline activity collection: ${collection}`);
   }

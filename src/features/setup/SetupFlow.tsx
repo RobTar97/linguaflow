@@ -1,42 +1,20 @@
 import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
-import { localeNames } from "../../content/topics";
-import type { LanguageCode, Level, Locale } from "../../domain/types";
-import { levelNames, workspaceCopy } from "../../i18n/workspaceCopy";
+import { localeNames } from "../../i18n/localeNames";
+import type { LanguageCode, Locale } from "../../domain/types";
+import { workspaceCopy } from "../../i18n/workspaceCopy";
 import { readEntryRole } from "../../platform/shareLinks";
 import { soundEffects } from "../../platform/soundEffects";
 import { Brand } from "../../ui/Brand";
+import { Choice, GoalChoices } from "../../ui/Choice";
 import { useLearningWorkspace } from "../../workspace/context";
 import { startingGoal } from "../../workspace/firstVisit";
 
 const languages = Object.keys(localeNames) as LanguageCode[];
-const cefrLevels: Level[] = ["A1", "A2", "B1", "B2", "C1"];
-
-interface ChoiceProps<T extends string> {
-  label: string;
-  options: readonly (readonly [T, string])[];
-  value: T;
-  onChange: (value: T) => void;
-}
-
-function Choice<T extends string>({ label, options, value, onChange }: ChoiceProps<T>) {
-  return (
-    <fieldset className="choice">
-      <legend>{label}</legend>
-      <div>
-        {options.map(([key, name]) => (
-          <button key={key} type="button" aria-pressed={value === key} onClick={() => onChange(key)}>
-            {name}
-          </button>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
 
 /** One screen, already filled in with a sensible guess. */
 export default function SetupFlow() {
-  const { profile, completeSetup, switchRole } = useLearningWorkspace();
+  const { profile, completeSetup, navigate, switchRole } = useLearningWorkspace();
   const [goal, setGoal] = useState(() => profile?.goal ?? startingGoal(navigator.language));
   const [way, setWay] = useState<"alone" | "pair" | "teach">(
     (profile?.role ?? readEntryRole()) === "teacher" ? "teach" : "alone",
@@ -47,15 +25,6 @@ export default function SetupFlow() {
     document.documentElement.lang = goal.interfaceLocale.toLowerCase();
   }, [goal.interfaceLocale]);
 
-  function setTarget(targetLanguage: LanguageCode) {
-    setGoal({
-      ...goal,
-      targetLanguage,
-      // Swapping keeps both answers useful when someone picks the language they read.
-      nativeLanguage: goal.nativeLanguage === targetLanguage ? goal.targetLanguage : goal.nativeLanguage,
-    });
-  }
-
   function finish() {
     soundEffects.play("action-success");
     completeSetup({
@@ -64,7 +33,7 @@ export default function SetupFlow() {
       setupComplete: true,
       goal,
     });
-    if (way === "pair") location.assign(`/app/?pair=1&lang=${goal.targetLanguage}`);
+    if (way === "pair") navigate("pairs");
   }
 
   return (
@@ -86,24 +55,7 @@ export default function SetupFlow() {
           <h1>{copy.setupTitle}</h1>
           <img src="/images/sections/mint-cheer.webp" width="360" height="365" alt="" />
         </div>
-        <Choice
-          label={copy.targetLanguage}
-          options={languages.map((code) => [code, localeNames[code]])}
-          value={goal.targetLanguage}
-          onChange={setTarget}
-        />
-        <Choice
-          label={copy.nativeLanguage}
-          options={languages.filter((code) => code !== goal.targetLanguage).map((code) => [code, localeNames[code]])}
-          value={goal.nativeLanguage}
-          onChange={(nativeLanguage) => setGoal({ ...goal, nativeLanguage })}
-        />
-        <Choice
-          label={`${copy.level}: ${levelNames[goal.interfaceLocale][goal.level]}`}
-          options={cefrLevels.map((level) => [level, level])}
-          value={goal.level}
-          onChange={(level) => setGoal({ ...goal, level })}
-        />
+        <GoalChoices goal={goal} onChange={setGoal} />
         <Choice
           label={copy.chooseRole}
           options={[["alone", copy.learner], ["pair", copy.pair], ["teach", copy.teacher]]}

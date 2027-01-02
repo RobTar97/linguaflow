@@ -1,3 +1,6 @@
+import { readingEntry, type JapaneseReadingEntry, type StoredReading } from "../domain/japaneseReading";
+// The address carries a content hash, so a cached copy always matches this code.
+import readingsUrl from "../content/japaneseReadings.json?url";
 import { browserStorage } from "./storage";
 
 export interface JapaneseReadingPreferences {
@@ -5,15 +8,10 @@ export interface JapaneseReadingPreferences {
   romaji: boolean;
 }
 
-export interface JapaneseReadingEntry {
-  segments: Array<{ text: string; reading?: string }>;
-  romaji: string;
-}
-
 const STORAGE_KEY = "linguaflow-japanese-reading-preferences";
 const listeners = new Set<() => void>();
 let cachedPreferences: JapaneseReadingPreferences | undefined;
-let readingsPromise: Promise<Record<string, JapaneseReadingEntry>> | undefined;
+let readingsPromise: Promise<Record<string, StoredReading>> | undefined;
 
 function readPreferences() {
   if (!cachedPreferences) {
@@ -36,15 +34,14 @@ function updatePreferences(next: JapaneseReadingPreferences) {
   listeners.forEach((listener) => listener());
 }
 
-async function loadEntry(text: string) {
+async function loadEntry(text: string): Promise<JapaneseReadingEntry | undefined> {
   if (typeof window === "undefined") return undefined;
-  readingsPromise ??= fetch("/data/japanese-readings.json", {
-    cache: "force-cache",
-  }).then(async (response) => {
+  readingsPromise ??= fetch(readingsUrl).then(async (response) => {
     if (!response.ok) throw new Error("Japanese reading data is unavailable.");
-    return (await response.json()) as Record<string, JapaneseReadingEntry>;
+    return (await response.json()) as Record<string, StoredReading>;
   });
-  return (await readingsPromise)[text];
+  const stored = (await readingsPromise)[text];
+  return stored && readingEntry(stored);
 }
 
 export const japaneseReadings = {

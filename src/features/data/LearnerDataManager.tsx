@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import { useTopicLibrary } from "../../packs/libraryContext";
 import { LEARNER_DATA_MAX_BYTES, parseLearnerData, type LearnerDataExport } from "../../learnerData/format";
 import { createLearnerDataExport } from "../../learnerData/library";
-import { WorkspaceHeader } from "../../ui/WorkspaceHeader";
 import { useLearningWorkspace } from "../../workspace/context";
 
 export default function LearnerDataManager() {
@@ -73,9 +72,8 @@ export default function LearnerDataManager() {
   }
 
   return <div className="workspace-page">
-    <WorkspaceHeader />
     <main className="data-manager compact-workspace" ref={mainRef} tabIndex={-1}>
-      <button className="text-button" type="button" onClick={() => workspace.navigate("explore")}><ArrowLeft size={17} /> Back to practice</button>
+      <button className="text-button" type="button" onClick={() => workspace.navigate("talk")}><ArrowLeft size={17} /> Back to practice</button>
       <header><p className="eyebrow"><FileJson size={17} /> Learner-owned data</p><h1>Take your learning library with you</h1><p>Export or merge your profile, goals, saved topics, private notes, vocabulary bookmarks, and installed-pack references. Room history and access tokens are never included.</p></header>
       <div className="data-action-grid">
         <section><Download size={24} /><h2>Export this device</h2><p>Create a readable, versioned JSON file you control.</p><button className="primary-button" type="button" onClick={downloadExport}>Download my data</button></section>

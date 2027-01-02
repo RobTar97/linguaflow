@@ -1,9 +1,10 @@
-import type { LanguageCode, VocabularyItem } from "./types";
+import type { LanguageCode, Topic, VocabularyItem } from "./types";
 
 export interface ConversationContent {
   mainPrompt: Partial<Record<LanguageCode, string>>;
   followUps: Partial<Record<LanguageCode, string[]>>;
   vocabulary: Partial<Record<LanguageCode, VocabularyItem[]>>;
+  languages?: Topic["languages"];
 }
 
 export interface ConversationQuestion {
@@ -32,6 +33,21 @@ function boundedIndex(index: number, total: number) {
   return Math.min(Math.max(Number.isFinite(index) ? Math.trunc(index) : 0, 0), Math.max(0, total - 1));
 }
 
+/**
+ * Words with translations in the learner's own language. Topics in all three
+ * languages list their words in the same order, so the matching word is the
+ * translation. Two-language pack topics already carry the right one.
+ */
+export function vocabularyFor(
+  { vocabulary, languages }: Pick<ConversationContent, "vocabulary" | "languages">,
+  target: LanguageCode,
+  support: LanguageCode,
+): VocabularyItem[] {
+  const words = vocabulary[target] ?? [];
+  if (!languages || languages.length < 3) return words;
+  return words.map((item, index) => ({ ...item, translation: vocabulary[support]?.[index]?.word ?? item.translation }));
+}
+
 export function createConversationSession(
   content: ConversationContent,
   targetLanguage: LanguageCode,
@@ -56,7 +72,7 @@ export function createConversationSession(
 
   return {
     questions,
-    vocabulary: content.vocabulary[targetLanguage] ?? [],
+    vocabulary: vocabularyFor(content, targetLanguage, supportLanguage),
     view(index) {
       const safeIndex = boundedIndex(index, questions.length);
       return {

@@ -71,7 +71,8 @@ export type TopicArtwork =
 export interface Topic {
   id: string;
   level: Level;
-  languages: [Locale, Locale];
+  /** Core topics have all three languages. A pack topic may have only two. */
+  languages: Locale[];
   category: Category;
   title: LocalizedText;
   description: LocalizedText;

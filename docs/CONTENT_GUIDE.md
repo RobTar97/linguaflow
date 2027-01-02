@@ -9,7 +9,6 @@ Each topic in `src/content` contains:
 
 - a stable kebab-case `id`;
 - one CEFR level;
-- exactly two supported languages;
 - one category;
 - localized title, description, and main prompt;
 - at least five localized follow-up questions;
@@ -18,7 +17,9 @@ Each topic in `src/content` contains:
 
 The current editorial standard is five or six follow-ups and five vocabulary
 concepts in English, Polish, and Japanese. The public catalog contains 48
-topics, 16 for each language pair, across 12 visual categories.
+topics across 12 visual categories. Every topic works in every language pair, so
+the vocabulary lists of the three languages must hold the same concepts in the same
+order.
 
 Small collections live in `topics.ts`, `moreTopics.ts`, `expandedTopics.ts`,
 and `categoryTopics.ts`. Add a new collection when a focused contribution would
@@ -60,11 +61,46 @@ For each locale, verify:
 - Polish inflection and aspect are idiomatic;
 - vocabulary direction matches the displayed prompt language.
 
+## Talk questions
+
+`src/content/talk.json` holds the nine kinds of question in the **Talk** tab. One looks
+like this, shortened to a single question:
+
+```json
+{
+  "id": "what-if",
+  "tint": 4,
+  "name": { "EN": "What if…?", "PL": "…", "JA": "…" },
+  "hint": { "EN": "Say what would happen first, then what comes next.", "PL": "…", "JA": "…" },
+  "stem": { "EN": "What if", "PL": "…", "JA": "…" },
+  "frames": { "EN": ["The first thing I’d do is…", "…", "…"], "PL": ["…"], "JA": ["…"] },
+  "questions": [
+    {
+      "level": "A2",
+      "ask": { "EN": "What if cats could talk?", "PL": "…", "JA": "…" },
+      "answer": { "EN": "Mine would ask for more fish.", "PL": "…", "JA": "…" }
+    }
+  ]
+}
+```
+
+- `id` is part of a public address, `/en/questions/what-if/`. Never change a published
+  one.
+- `frames` are three ways to begin an answer. They must fit every question in the group.
+- `answer` is one short example a real person might give, at the level of the question.
+
+To add a question, add it to the group it starts like, in all three languages. Keep the
+questions ordered from easy to hard. To add a new kind, add a new object; the app, its
+public pages, the sitemap and the counts on the homepage follow. Then update the page
+counts in `scripts/check-seo-output.mjs`.
+
+Link straight to a kind with `/app/?talk=what-if&lang=JA&ui=EN`.
+
 ## Pair activities
 
 A pair activity is a small shared task for two people on one screen. Each JSON
 file in `src/content` is one group: `everyday`, `play`, `feelings`, `travel`,
-`work` and `civic`. One activity looks like this:
+`food`, `culture`, `work` and `civic`. One activity looks like this:
 
 ```json
 {
@@ -105,7 +141,7 @@ sets the interface language for a first visit.
 
 ### Follow-up cards
 
-`src/content/followUps.json` has 18 cards the listener can draw. `kind` is
+`src/content/followUps.json` has 18 cards behind the **Ask more** button. `kind` is
 `check` (make sure you understood), `deepen` (ask for more) or `connect` (bring in
 your own view). Each card belongs to a level band, so beginners get short repair
 questions and advanced speakers get probing ones. A card must fit any answer. The
@@ -118,11 +154,11 @@ Furigana and romaji are generated from a dictionary, which misreads some words i
 context. For example, 二人 is ふたり, but the dictionary reads each character
 separately. Put corrections in
 [`scripts/japanese-reading-corrections.ts`](../scripts/japanese-reading-corrections.ts)
-and regenerate. Do not edit `public/data/japanese-readings.json` by hand.
+and regenerate. Do not edit `src/content/japaneseReadings.json` by hand.
 
 ### Review status
 
-The 48 pair activities and 18 follow-up cards were drafted with AI assistance.
+The 108 talk questions, 60 pair activities and 18 follow-up cards were drafted with AI assistance.
 Automated tests check their structure, not whether a phrase sounds natural. Review
 by native Polish and Japanese speakers and level checks by teachers are still
 open. [Report a wording problem](https://github.com/RobTar97/linguaflow/issues/new?template=pair_activity.yml),

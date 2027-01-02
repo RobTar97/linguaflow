@@ -1,0 +1,1748 @@
+[
+  {
+    "id": "favourite",
+    "tint": 1,
+    "name": {
+      "EN": "What’s your favourite…?",
+      "PL": "Co lubisz najbardziej?",
+      "JA": "一番好きなのは？"
+    },
+    "hint": {
+      "EN": "Name one thing, then say why.",
+      "PL": "Wymień jedną rzecz i powiedz dlaczego.",
+      "JA": "一つ選んで、理由も言ってみましょう。"
+    },
+    "stem": {
+      "EN": "favourite",
+      "PL": "najbardziej",
+      "JA": "一番好き"
+    },
+    "frames": {
+      "EN": [
+        "My favourite … is …",
+        "I like it because …",
+        "I used to like …, but now …"
+      ],
+      "PL": [
+        "Najbardziej lubię…",
+        "Lubię to, bo…",
+        "Kiedyś podobało mi się…, a teraz…"
+      ],
+      "JA": [
+        "一番好きなのは…です。",
+        "…だから好きです。",
+        "前は…が好きでしたが、今は…です。"
+      ]
+    },
+    "questions": [
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "What’s your favourite food?",
+          "PL": "Jaką potrawę lubisz najbardziej?",
+          "JA": "一番好きな食べ物は何ですか？"
+        },
+        "answer": {
+          "EN": "Ramen. I eat it every Friday.",
+          "PL": "Ramen. Jem go w każdy piątek.",
+          "JA": "ラーメンです。毎週金曜日に食べます。"
+        }
+      },
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "What’s your favourite day of the week?",
+          "PL": "Jaki dzień tygodnia lubisz najbardziej?",
+          "JA": "何曜日が一番好きですか？"
+        },
+        "answer": {
+          "EN": "Saturday, because I can sleep late.",
+          "PL": "Sobotę, bo mogę długo spać.",
+          "JA": "土曜日です。ゆっくり寝られるからです。"
+        }
+      },
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "What’s your favourite place at home?",
+          "PL": "Które miejsce w domu lubisz najbardziej?",
+          "JA": "家の中で一番好きな場所はどこですか？"
+        },
+        "answer": {
+          "EN": "The kitchen. It always smells good.",
+          "PL": "Kuchnię. Zawsze ładnie tam pachnie.",
+          "JA": "台所です。いつもいいにおいがします。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "What’s your favourite season, and why?",
+          "PL": "Jaką porę roku lubisz najbardziej i dlaczego?",
+          "JA": "どの季節が一番好きですか？それはどうしてですか？"
+        },
+        "answer": {
+          "EN": "Autumn. The air is cool and the trees are red.",
+          "PL": "Jesień. Powietrze jest chłodne, a drzewa czerwone.",
+          "JA": "秋です。涼しくて、木の葉が赤くなるからです。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "What’s your favourite way to spend a rainy day?",
+          "PL": "Jak najbardziej lubisz spędzać deszczowy dzień?",
+          "JA": "雨の日の一番好きな過ごし方は何ですか？"
+        },
+        "answer": {
+          "EN": "Tea, a blanket and an old film.",
+          "PL": "Herbata, koc i stary film.",
+          "JA": "お茶を飲みながら、古い映画を見ることです。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "What’s your favourite smell?",
+          "PL": "Jaki zapach lubisz najbardziej?",
+          "JA": "一番好きなにおいは何ですか？"
+        },
+        "answer": {
+          "EN": "Fresh bread. It reminds me of my grandmother.",
+          "PL": "Zapach świeżego chleba. Przypomina mi babcię.",
+          "JA": "焼きたてのパンのにおいです。祖母を思い出します。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "What’s your favourite word in another language?",
+          "PL": "Jakie obce słowo lubisz najbardziej?",
+          "JA": "外国語の言葉で、一番好きなのは何ですか？"
+        },
+        "answer": {
+          "EN": "“Komorebi”. It means sunlight through leaves.",
+          "PL": "„Komorebi”. To światło słońca między liśćmi.",
+          "JA": "「cozy」です。「居心地がいい」という意味です。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "What’s your favourite thing to cook for friends?",
+          "PL": "Co najbardziej lubisz gotować dla znajomych?",
+          "JA": "友だちに作る料理で、一番好きなのは何ですか？"
+        },
+        "answer": {
+          "EN": "Pancakes, because everyone can help.",
+          "PL": "Naleśniki, bo każdy może pomóc.",
+          "JA": "お好み焼きです。みんなで作れるからです。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "What’s your favourite photo on your phone?",
+          "PL": "Które zdjęcie w telefonie lubisz najbardziej?",
+          "JA": "スマホに入っている写真で、一番好きなのはどれですか？"
+        },
+        "answer": {
+          "EN": "My dog asleep in a suitcase, just before a trip.",
+          "PL": "Mój pies śpiący w walizce tuż przed podróżą.",
+          "JA": "旅行の前に、犬がスーツケースの中で寝ている写真です。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "What’s your favourite thing about the place where you live?",
+          "PL": "Co najbardziej lubisz w miejscu, w którym mieszkasz?",
+          "JA": "今住んでいる所の一番好きなところは何ですか？"
+        },
+        "answer": {
+          "EN": "I can walk to the river in five minutes.",
+          "PL": "W pięć minut mogę dojść nad rzekę.",
+          "JA": "五分歩けば、川に着くところです。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "What’s your favourite small habit that makes the day better?",
+          "PL": "Jaki drobny nawyk najbardziej poprawia ci dzień?",
+          "JA": "一日を少しよくしてくれる習慣の中で、一番好きなのは何ですか？"
+        },
+        "answer": {
+          "EN": "I write down one good thing before I go to bed.",
+          "PL": "Przed snem zapisuję jedną dobrą rzecz.",
+          "JA": "寝る前に、よかったことを一つ書くことです。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "What’s your favourite story that your family tells again and again?",
+          "PL": "Którą rodzinną historię, opowiadaną w kółko, lubisz najbardziej?",
+          "JA": "家族が何度も話す思い出の中で、一番好きなのは何ですか？"
+        },
+        "answer": {
+          "EN": "The one where my uncle took the wrong train to his own wedding.",
+          "PL": "Tę o wujku, który na własny ślub pojechał złym pociągiem.",
+          "JA": "おじが自分の結婚式の日に、電車を間違えた話です。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "often",
+    "tint": 4,
+    "name": {
+      "EN": "How often do you…?",
+      "PL": "Jak często…?",
+      "JA": "どのくらいしますか？"
+    },
+    "hint": {
+      "EN": "Say when, then what you usually do.",
+      "PL": "Powiedz kiedy, a potem co zwykle robisz.",
+      "JA": "いつするかと、たいていどうするかを話しましょう。"
+    },
+    "stem": {
+      "EN": "How often do you",
+      "PL": "Jak często",
+      "JA": "どのくらい"
+    },
+    "frames": {
+      "EN": [
+        "Every day, usually …",
+        "Only when …",
+        "Almost never, because …"
+      ],
+      "PL": [
+        "Codziennie, zwykle…",
+        "Tylko wtedy, gdy…",
+        "Prawie nigdy, bo…"
+      ],
+      "JA": [
+        "毎日、たいてい…",
+        "…のときだけです。",
+        "ほとんどしません。…からです。"
+      ]
+    },
+    "questions": [
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "How often do you cook?",
+          "PL": "Jak często gotujesz?",
+          "JA": "どのくらい料理をしますか？"
+        },
+        "answer": {
+          "EN": "Every day, but only simple food.",
+          "PL": "Codziennie, ale tylko proste dania.",
+          "JA": "毎日します。でも、簡単な物だけです。"
+        }
+      },
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "How often do you drink coffee?",
+          "PL": "Jak często pijesz kawę?",
+          "JA": "どのくらいコーヒーを飲みますか？"
+        },
+        "answer": {
+          "EN": "Two cups every morning.",
+          "PL": "Codziennie rano dwie filiżanki.",
+          "JA": "毎朝、二杯飲みます。"
+        }
+      },
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "How often do you call your family?",
+          "PL": "Jak często dzwonisz do rodziny?",
+          "JA": "どのくらい家族に電話をしますか？"
+        },
+        "answer": {
+          "EN": "Every Sunday after lunch.",
+          "PL": "W każdą niedzielę po obiedzie.",
+          "JA": "毎週日曜日、昼ごはんのあとにします。"
+        }
+      },
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "How often do you clean your room?",
+          "PL": "Jak często sprzątasz swój pokój?",
+          "JA": "どのくらい部屋をそうじしますか？"
+        },
+        "answer": {
+          "EN": "Only when friends visit.",
+          "PL": "Tylko wtedy, gdy przychodzą goście.",
+          "JA": "友だちが来るときだけです。"
+        }
+      },
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "How often do you go to the cinema?",
+          "PL": "Jak często chodzisz do kina?",
+          "JA": "どのくらい映画館に行きますか？"
+        },
+        "answer": {
+          "EN": "Once a month, with my cousin.",
+          "PL": "Raz w miesiącu, z kuzynką.",
+          "JA": "月に一回、いとこと行きます。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "How often do you try a new recipe?",
+          "PL": "Jak często próbujesz nowych przepisów?",
+          "JA": "どのくらい新しい料理に挑戦しますか？"
+        },
+        "answer": {
+          "EN": "About twice a month. Some are terrible.",
+          "PL": "Jakieś dwa razy w miesiącu. Niektóre są okropne.",
+          "JA": "月に二回くらいです。ひどい味のときもあります。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "How often do you forget people’s names?",
+          "PL": "Jak często zapominasz imion?",
+          "JA": "人の名前をどのくらい忘れますか？"
+        },
+        "answer": {
+          "EN": "All the time. I remember faces better.",
+          "PL": "Bez przerwy. Lepiej pamiętam twarze.",
+          "JA": "いつも忘れます。顔のほうがよく覚えられます。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "How often do you go out without a plan?",
+          "PL": "Jak często wychodzisz z domu bez planu?",
+          "JA": "どのくらい、予定を決めずに出かけますか？"
+        },
+        "answer": {
+          "EN": "Every few weeks. I just take the first bus.",
+          "PL": "Co kilka tygodni. Wsiadam do pierwszego autobusu.",
+          "JA": "数週間に一回です。最初に来たバスに乗ります。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "How often do you read before bed?",
+          "PL": "Jak często czytasz przed snem?",
+          "JA": "寝る前にどのくらい本を読みますか？"
+        },
+        "answer": {
+          "EN": "Most nights, but I fall asleep after two pages.",
+          "PL": "Prawie co wieczór, ale zasypiam po dwóch stronach.",
+          "JA": "ほとんど毎晩読みますが、二ページで寝てしまいます。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "How often do you say yes when you want to say no?",
+          "PL": "Jak często mówisz „tak”, kiedy chcesz powiedzieć „nie”?",
+          "JA": "断りたいのに「はい」と言ってしまうことは、どのくらいありますか？"
+        },
+        "answer": {
+          "EN": "Too often, mostly at work.",
+          "PL": "Za często, głównie w pracy.",
+          "JA": "よくあります。特に仕事のときです。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "How often do you talk to your neighbours?",
+          "PL": "Jak często rozmawiasz z sąsiadami?",
+          "JA": "近所の人とどのくらい話しますか？"
+        },
+        "answer": {
+          "EN": "Almost every day, because we share a garden.",
+          "PL": "Prawie codziennie, bo mamy wspólny ogródek.",
+          "JA": "庭を一緒に使っているので、ほとんど毎日話します。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "How often do you stop and question your own habits?",
+          "PL": "Jak często zastanawiasz się nad własnymi nawykami?",
+          "JA": "自分の習慣を見直すことは、どのくらいありますか？"
+        },
+        "answer": {
+          "EN": "Usually in January. By March I’m back to the old ones.",
+          "PL": "Zwykle w styczniu. W marcu wracam do starych.",
+          "JA": "たいてい一月です。三月には元に戻っています。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "rather",
+    "tint": 2,
+    "name": {
+      "EN": "Would you rather…?",
+      "PL": "Co wolisz?",
+      "JA": "どちらがいいですか？"
+    },
+    "hint": {
+      "EN": "Pick one. Your partner can defend the other.",
+      "PL": "Wybierz jedno. Druga osoba może bronić tego drugiego.",
+      "JA": "一つ選びましょう。相手は反対側の意見を言ってもかまいません。"
+    },
+    "stem": {
+      "EN": "Would you rather",
+      "PL": "Wolisz",
+      "JA": "どちらが"
+    },
+    "frames": {
+      "EN": [
+        "I’d rather …, because …",
+        "Both sound good, but …",
+        "I’d never choose …, because …"
+      ],
+      "PL": [
+        "Wolę…, bo…",
+        "Jedno i drugie brzmi dobrze, ale…",
+        "Na pewno nie…, bo…"
+      ],
+      "JA": [
+        "…のほうがいいです。…からです。",
+        "どちらもいいですが、…",
+        "…は選びません。…からです。"
+      ]
+    },
+    "questions": [
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "Would you rather have a cat or a dog?",
+          "PL": "Wolisz mieć kota czy psa?",
+          "JA": "猫と犬、飼うならどちらがいいですか？"
+        },
+        "answer": {
+          "EN": "A cat. Cats are quiet.",
+          "PL": "Kota. Koty są spokojne.",
+          "JA": "猫です。静かだからです。"
+        }
+      },
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "Would you rather eat breakfast or dinner outside?",
+          "PL": "Wolisz zjeść na dworze śniadanie czy kolację?",
+          "JA": "外で食べるなら、朝ごはんと晩ごはん、どちらがいいですか？"
+        },
+        "answer": {
+          "EN": "Breakfast, in the sun.",
+          "PL": "Śniadanie, w słońcu.",
+          "JA": "朝ごはんです。明るい所で食べたいです。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "Would you rather live by the sea or in the mountains?",
+          "PL": "Wolisz mieszkać nad morzem czy w górach?",
+          "JA": "海の近くと山の中、住むならどちらがいいですか？"
+        },
+        "answer": {
+          "EN": "By the sea, because I love swimming.",
+          "PL": "Nad morzem, bo uwielbiam pływać.",
+          "JA": "海の近くです。泳ぐのが大好きだからです。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "Would you rather travel by train or by plane?",
+          "PL": "Wolisz podróżować pociągiem czy samolotem?",
+          "JA": "電車と飛行機、旅行するならどちらがいいですか？"
+        },
+        "answer": {
+          "EN": "By train. I can look out of the window.",
+          "PL": "Pociągiem. Mogę patrzeć przez okno.",
+          "JA": "電車です。窓の外が見られるからです。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "Would you rather get a letter or a phone call?",
+          "PL": "Wolisz dostać list czy telefon?",
+          "JA": "手紙と電話、もらうならどちらがうれしいですか？"
+        },
+        "answer": {
+          "EN": "A letter. I can read it many times.",
+          "PL": "List. Mogę go czytać wiele razy.",
+          "JA": "手紙です。何度も読めるからです。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "Would you rather have more time or more money?",
+          "PL": "Wolisz mieć więcej czasu czy więcej pieniędzy?",
+          "JA": "時間とお金、増えるならどちらがいいですか？"
+        },
+        "answer": {
+          "EN": "More time. I could finally learn the guitar.",
+          "PL": "Więcej czasu. Wreszcie mogę nauczyć się grać na gitarze.",
+          "JA": "時間です。やっとギターを習えます。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "Would you rather work with your hands or with your head?",
+          "PL": "Wolisz pracować rękami czy głową?",
+          "JA": "手を使う仕事と頭を使う仕事、どちらがいいですか？"
+        },
+        "answer": {
+          "EN": "With my hands. I like to see the finished thing.",
+          "PL": "Rękami. Lubię widzieć gotową rzecz.",
+          "JA": "手を使う仕事です。できあがった物を見るのが好きです。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "Would you rather be able to cook anything or fix anything?",
+          "PL": "Wolisz umieć wszystko ugotować czy wszystko naprawić?",
+          "JA": "何でも料理できるのと、何でも直せるのと、どちらがいいですか？"
+        },
+        "answer": {
+          "EN": "Fix anything. My bike breaks every month.",
+          "PL": "Naprawić. Mój rower psuje się co miesiąc.",
+          "JA": "何でも直せるほうです。自転車が毎月こわれるので。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "Would you rather be an hour early or ten minutes late?",
+          "PL": "Wolisz być godzinę za wcześnie czy spóźnić się dziesięć minut?",
+          "JA": "一時間早く着くのと、十分遅れるのと、どちらがいいですか？"
+        },
+        "answer": {
+          "EN": "An hour early. I can have a coffee and relax.",
+          "PL": "Godzinę za wcześnie. Mogę spokojnie wypić kawę.",
+          "JA": "一時間早く着くほうです。コーヒーを飲んで、ゆっくりできます。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "Would you rather hear a hard truth or a kind lie?",
+          "PL": "Wolisz usłyszeć trudną prawdę czy miłe kłamstwo?",
+          "JA": "つらい事実とやさしいうそ、聞くならどちらがいいですか？"
+        },
+        "answer": {
+          "EN": "A hard truth, as long as the person stays to talk about it.",
+          "PL": "Trudną prawdę, jeśli ktoś zostanie, żeby o niej porozmawiać.",
+          "JA": "つらい事実です。ただ、そのあと話を聞いてくれる人から聞きたいです。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "Would you rather be famous or be respected by ten people?",
+          "PL": "Wolisz sławę czy szacunek dziesięciu osób?",
+          "JA": "有名になるのと、十人に尊敬されるのと、どちらがいいですか？"
+        },
+        "answer": {
+          "EN": "Respected by ten people, if I’m one of them.",
+          "PL": "Szacunek dziesięciu osób, jeśli jestem jedną z nich.",
+          "JA": "十人に尊敬されるほうです。その中に自分も入っていたいです。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "Would you rather see the past or the future for one day?",
+          "PL": "Wolisz na jeden dzień zobaczyć przeszłość czy przyszłość?",
+          "JA": "一日だけ見られるなら、過去と未来、どちらがいいですか？"
+        },
+        "answer": {
+          "EN": "The past. Seeing the future might cost me my curiosity.",
+          "PL": "Przeszłość. Przyszłość mogłaby odebrać mi ciekawość.",
+          "JA": "過去です。未来を見たら、好奇心がなくなりそうですから。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ever",
+    "tint": 6,
+    "name": {
+      "EN": "Have you ever…?",
+      "PL": "Zdarzyło ci się kiedyś…?",
+      "JA": "〜したことがありますか？"
+    },
+    "hint": {
+      "EN": "If the answer is no, tell a story that comes close.",
+      "PL": "Jeśli nie, opowiedz o czymś podobnym.",
+      "JA": "「いいえ」なら、似た経験を話しましょう。"
+    },
+    "stem": {
+      "EN": "Have you ever",
+      "PL": "Czy zdarzyło ci się",
+      "JA": "ことがありますか"
+    },
+    "frames": {
+      "EN": [
+        "Yes, once. It was …",
+        "No, but I’d like to, because …",
+        "Not that, but I have …"
+      ],
+      "PL": [
+        "Tak, raz. To było…",
+        "Nie, ale chcę spróbować, bo…",
+        "Tego nie, ale za to…"
+      ],
+      "JA": [
+        "はい、一度あります。…でした。",
+        "いいえ、でも…てみたいです。",
+        "それはありませんが、…たことはあります。"
+      ]
+    },
+    "questions": [
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "Have you ever been to the sea in winter?",
+          "PL": "Czy zdarzyło ci się być nad morzem zimą?",
+          "JA": "冬の海に行ったことがありますか？"
+        },
+        "answer": {
+          "EN": "Yes. It was cold and very quiet.",
+          "PL": "Tak. Było zimno i bardzo cicho.",
+          "JA": "はい。寒くて、とても静かでした。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "Have you ever slept in a tent?",
+          "PL": "Czy zdarzyło ci się spać w namiocie?",
+          "JA": "テントで寝たことがありますか？"
+        },
+        "answer": {
+          "EN": "Yes, once. It rained all night.",
+          "PL": "Tak, raz. Całą noc padał deszcz.",
+          "JA": "はい、一度あります。朝まで雨が降っていました。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "Have you ever eaten something very strange?",
+          "PL": "Czy zdarzyło ci się zjeść coś bardzo dziwnego?",
+          "JA": "とても変わった物を食べたことがありますか？"
+        },
+        "answer": {
+          "EN": "Yes, fried insects. They were crunchy.",
+          "PL": "Tak, smażone owady. Były chrupiące.",
+          "JA": "はい、揚げた虫を食べました。サクサクしていました。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "Have you ever lost your phone?",
+          "PL": "Czy zdarzyło ci się zgubić telefon?",
+          "JA": "スマホをなくしたことがありますか？"
+        },
+        "answer": {
+          "EN": "Yes, on a bus. A kind driver called my mum.",
+          "PL": "Tak, w autobusie. Miły kierowca zadzwonił do mojej mamy.",
+          "JA": "はい、バスの中で。親切な運転手さんが母に電話してくれました。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "Have you ever met someone famous?",
+          "PL": "Czy zdarzyło ci się spotkać kogoś sławnego?",
+          "JA": "有名な人に会ったことがありますか？"
+        },
+        "answer": {
+          "EN": "Yes, a TV chef. We were on the same train.",
+          "PL": "Tak, kucharza z telewizji. Jechał tym samym pociągiem.",
+          "JA": "はい、テレビに出ている料理人です。同じ電車に乗っていました。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "Have you ever got lost in a city you didn’t know?",
+          "PL": "Czy zdarzyło ci się zgubić w obcym mieście?",
+          "JA": "知らない町で道に迷ったことがありますか？"
+        },
+        "answer": {
+          "EN": "Yes, in Lisbon. That’s how I found the best café.",
+          "PL": "Tak, w Lizbonie. Dzięki temu znam tam najlepszą kawiarnię.",
+          "JA": "はい、リスボンで迷いました。おかげで、最高のカフェを見つけました。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "Have you ever stayed up all night?",
+          "PL": "Czy zdarzyło ci się nie spać całą noc?",
+          "JA": "朝まで寝ないで起きていたことがありますか？"
+        },
+        "answer": {
+          "EN": "Yes, to watch the sunrise from a roof.",
+          "PL": "Tak, żeby zobaczyć z dachu wschód słońca.",
+          "JA": "はい、屋根の上から日の出を見るために起きていました。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "Have you ever changed your mind about a person?",
+          "PL": "Czy zdarzyło ci się zmienić zdanie o jakiejś osobie?",
+          "JA": "人の印象が大きく変わったことがありますか？"
+        },
+        "answer": {
+          "EN": "Yes. I thought my neighbour was rude, but she was only shy.",
+          "PL": "Tak. Sąsiadka wydawała mi się niemiła, a była po prostu nieśmiała.",
+          "JA": "はい。隣の人は冷たいと思っていましたが、ただ恥ずかしがり屋なだけでした。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "Have you ever taught somebody something?",
+          "PL": "Czy zdarzyło ci się kogoś czegoś nauczyć?",
+          "JA": "だれかに何かを教えたことがありますか？"
+        },
+        "answer": {
+          "EN": "Yes, I taught my grandfather to make video calls.",
+          "PL": "Tak, dziadka. Umie już dzwonić do mnie z kamerą.",
+          "JA": "はい、祖父にビデオ通話のやり方を教えました。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "Have you ever quit something and been glad about it?",
+          "PL": "Czy zdarzyło ci się z czegoś zrezygnować i tego nie żałować?",
+          "JA": "何かをやめて、よかったと思ったことがありますか？"
+        },
+        "answer": {
+          "EN": "Yes, piano lessons. Now I play for fun again.",
+          "PL": "Tak, z lekcji gry na pianinie. Teraz znowu gram dla przyjemności.",
+          "JA": "はい、ピアノ教室です。やめてから、また楽しく弾けるようになりました。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "Have you ever helped a stranger and wondered what happened next?",
+          "PL": "Czy zdarzyło ci się pomóc komuś obcemu i zastanawiać się, co było dalej?",
+          "JA": "知らない人を助けて、そのあとどうなったか気になったことがありますか？"
+        },
+        "answer": {
+          "EN": "Yes, I gave a student my umbrella before her exam.",
+          "PL": "Tak. Pewna studentka dostała ode mnie parasol przed egzaminem.",
+          "JA": "はい。試験に行く学生さんに、かさをあげたことがあります。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "Have you ever held an opinion that embarrasses you now?",
+          "PL": "Czy zdarzyło ci się mieć pogląd, którego dziś się wstydzisz?",
+          "JA": "今思うと恥ずかしい考えを持っていたことがありますか？"
+        },
+        "answer": {
+          "EN": "Yes. I used to think that asking for help was a weakness.",
+          "PL": "Tak. Proszenie o pomoc wydawało mi się kiedyś słabością.",
+          "JA": "はい。人に助けを求めるのは弱いことだと思っていました。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "last",
+    "tint": 3,
+    "name": {
+      "EN": "When did you last…?",
+      "PL": "Kiedy ostatnio…?",
+      "JA": "最後に〜したのはいつ？"
+    },
+    "hint": {
+      "EN": "Say when it was, who was there and how it felt.",
+      "PL": "Powiedz, kiedy to było, kto był z tobą i co pamiętasz.",
+      "JA": "いつ、だれと、どんな気持ちだったかを話しましょう。"
+    },
+    "stem": {
+      "EN": "When did you last",
+      "PL": "Kiedy ostatnio",
+      "JA": "最後に"
+    },
+    "frames": {
+      "EN": [
+        "It was …",
+        "I was with …",
+        "I remember that …"
+      ],
+      "PL": [
+        "To było…",
+        "Był ze mną… / Była ze mną…",
+        "Pamiętam, że…"
+      ],
+      "JA": [
+        "最後に…たのは、…です。",
+        "…と一緒でした。",
+        "…ことを覚えています。"
+      ]
+    },
+    "questions": [
+      {
+        "level": "A1",
+        "ask": {
+          "EN": "When did you last eat cake?",
+          "PL": "Kiedy ostatnio na twoim stole był tort?",
+          "JA": "最後にケーキを食べたのはいつですか？"
+        },
+        "answer": {
+          "EN": "On Sunday. It was my sister’s birthday.",
+          "PL": "W niedzielę. Moja siostra miała urodziny.",
+          "JA": "日曜日です。妹の誕生日でした。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "When did you last walk in a forest?",
+          "PL": "Kiedy ostatnio udało ci się pospacerować po lesie?",
+          "JA": "最後に森を歩いたのはいつですか？"
+        },
+        "answer": {
+          "EN": "Two weeks ago, with my dog.",
+          "PL": "Dwa tygodnie temu, z moim psem.",
+          "JA": "二週間前です。犬と一緒でした。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "When did you last laugh until it hurt?",
+          "PL": "Kiedy ostatnio coś rozśmieszyło cię do łez?",
+          "JA": "最後に大笑いしたのはいつですか？"
+        },
+        "answer": {
+          "EN": "Yesterday. My brother tried to dance.",
+          "PL": "Wczoraj. Mój brat próbował tańczyć.",
+          "JA": "昨日です。弟が踊ろうとしたんです。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "When did you last write something by hand?",
+          "PL": "Kiedy ostatnio zdarzyło ci się napisać coś ręcznie?",
+          "JA": "最後に手で文字を書いたのはいつですか？"
+        },
+        "answer": {
+          "EN": "This morning. It was a shopping list.",
+          "PL": "Dziś rano. To była lista zakupów.",
+          "JA": "今朝です。買い物のメモを書きました。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "When did you last give someone a present?",
+          "PL": "Kiedy ostatnio ktoś dostał od ciebie prezent?",
+          "JA": "最後にだれかにプレゼントをあげたのはいつですか？"
+        },
+        "answer": {
+          "EN": "In May. I gave my mum a plant.",
+          "PL": "W maju. Mama dostała ode mnie roślinę.",
+          "JA": "五月です。母に花をあげました。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "When did you last try something for the first time?",
+          "PL": "Kiedy ostatnio zdarzyło ci się spróbować czegoś po raz pierwszy?",
+          "JA": "最後に新しいことに挑戦したのはいつですか？"
+        },
+        "answer": {
+          "EN": "Last month. I went climbing and my arms hurt for days.",
+          "PL": "W zeszłym miesiącu, na ściance wspinaczkowej. Ręce bolały mnie przez kilka dni.",
+          "JA": "先月です。クライミングをして、何日も腕が痛かったです。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "When did you last say sorry?",
+          "PL": "Kiedy ostatnio zdarzyło ci się kogoś przeprosić?",
+          "JA": "最後にだれかに謝ったのはいつですか？"
+        },
+        "answer": {
+          "EN": "Today, on the bus. I stepped on someone’s foot.",
+          "PL": "Dzisiaj, w autobusie. Ktoś stał za blisko mojego buta.",
+          "JA": "今日です。バスで人の足を踏んでしまいました。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "When did you last spend a day without a screen?",
+          "PL": "Kiedy ostatnio udało ci się spędzić dzień bez ekranu?",
+          "JA": "最後にスマホもパソコンも見ない一日を過ごしたのはいつですか？"
+        },
+        "answer": {
+          "EN": "In summer, because my phone fell into a lake.",
+          "PL": "Latem, bo mój telefon wpadł do jeziora.",
+          "JA": "夏です。スマホが湖に落ちたからです。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "When did you last change your plans because of the weather?",
+          "PL": "Kiedy ostatnio pogoda zmieniła twoje plany?",
+          "JA": "最後に天気のせいで予定を変えたのはいつですか？"
+        },
+        "answer": {
+          "EN": "Last weekend. We had our picnic on the kitchen floor.",
+          "PL": "W ostatni weekend. Piknik odbył się na podłodze w kuchni.",
+          "JA": "先週末です。台所の床でピクニックをしました。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "When did you last do something you were proud of?",
+          "PL": "Kiedy ostatnio udało ci się coś, z czego naprawdę można być dumnym?",
+          "JA": "最後に自分をほめたいと思ったのはいつですか？"
+        },
+        "answer": {
+          "EN": "I spoke up in a meeting, even though my voice was shaking.",
+          "PL": "Na zebraniu. Głos mi drżał, ale udało mi się powiedzieć, co myślę.",
+          "JA": "会議で意見を言えたときです。声はふるえていましたが。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "When did you last learn something from someone younger?",
+          "PL": "Kiedy ostatnio ktoś młodszy nauczył cię czegoś?",
+          "JA": "最後に年下の人から何かを教わったのはいつですか？"
+        },
+        "answer": {
+          "EN": "Last week. My niece taught me to ask “why” five times in a row.",
+          "PL": "W zeszłym tygodniu. Siostrzenica nauczyła mnie pytać „dlaczego” pięć razy z rzędu.",
+          "JA": "先週です。「どうして」と五回続けて聞くことを、めいに教わりました。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "When did you last notice that you’d been wrong for years?",
+          "PL": "Kiedy ostatnio okazało się, że od lat jesteś w błędzie?",
+          "JA": "何年も思い違いをしていたと最後に気づいたのはいつですか？"
+        },
+        "answer": {
+          "EN": "Recently. I’d been singing the wrong words to my favourite song.",
+          "PL": "Niedawno. Od lat śpiewam ulubioną piosenkę ze złymi słowami.",
+          "JA": "最近です。大好きな歌の歌詞を、ずっと間違えて歌っていました。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "could",
+    "tint": 5,
+    "name": {
+      "EN": "If you could…?",
+      "PL": "Możesz wszystko. Co wybierasz?",
+      "JA": "もし何でもできるなら？"
+    },
+    "hint": {
+      "EN": "Anything is possible. Give one reason.",
+      "PL": "Wszystko jest możliwe. Podaj jeden powód.",
+      "JA": "何でもできると考えて、理由を一つ言いましょう。"
+    },
+    "stem": {
+      "EN": "If you could",
+      "PL": "możesz",
+      "JA": "なら"
+    },
+    "frames": {
+      "EN": [
+        "I’d choose …, because …",
+        "It’s hard to pick, but …",
+        "Maybe not …, because …"
+      ],
+      "PL": [
+        "Wybieram…, bo…",
+        "Trudno wybrać, ale…",
+        "Raczej nie…, bo…"
+      ],
+      "JA": [
+        "…を選びます。…からです。",
+        "迷いますが、…がいいです。",
+        "…はやめておきます。…からです。"
+      ]
+    },
+    "questions": [
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "If you could fly anywhere tomorrow, where would you go?",
+          "PL": "Jutro możesz polecieć, dokąd chcesz. Dokąd lecisz?",
+          "JA": "明日どこにでも行けるなら、どこに行きたいですか？"
+        },
+        "answer": {
+          "EN": "To Peru. I want to see the mountains.",
+          "PL": "Do Peru. Chcę zobaczyć góry.",
+          "JA": "ペルーです。山が見たいです。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "If you could have any animal for a day, what would it be?",
+          "PL": "Na jeden dzień możesz mieć dowolne zwierzę. Jakie wybierasz?",
+          "JA": "一日だけどんな動物でも飼えるなら、何がいいですか？"
+        },
+        "answer": {
+          "EN": "An elephant, but only for one day.",
+          "PL": "Słonia, ale tylko na jeden dzień.",
+          "JA": "ゾウです。でも、一日だけでいいです。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "If you could eat dinner with anyone, who would it be?",
+          "PL": "Możesz zjeść kolację z dowolną osobą. Kogo zapraszasz?",
+          "JA": "だれとでも夕食を食べられるなら、だれがいいですか？"
+        },
+        "answer": {
+          "EN": "My great-grandmother. I only know her from photos.",
+          "PL": "Prababcię. Znam ją tylko ze zdjęć.",
+          "JA": "ひいおばあさんです。写真でしか知らないからです。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "If you could learn one skill in a day, what would you learn?",
+          "PL": "W jeden dzień możesz nauczyć się jednej rzeczy. Co wybierasz?",
+          "JA": "一日で何か一つできるようになるなら、何がいいですか？"
+        },
+        "answer": {
+          "EN": "Swimming. I’m still scared of deep water.",
+          "PL": "Pływanie. Wciąż boję się głębokiej wody.",
+          "JA": "泳げるようになりたいです。深い水がまだこわいんです。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "If you could live in any film, which one would you pick?",
+          "PL": "Możesz zamieszkać w dowolnym filmie. Który wybierasz?",
+          "JA": "映画の中で暮らせるなら、どの映画がいいですか？"
+        },
+        "answer": {
+          "EN": "One with a small bakery and no bad guys.",
+          "PL": "Taki z małą piekarnią i bez złych postaci.",
+          "JA": "小さなパン屋があって、悪い人が出てこない映画がいいです。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "If you could change one rule at school or work, which would it be?",
+          "PL": "Możesz zmienić jedną zasadę w szkole albo w pracy. Którą?",
+          "JA": "学校や職場のルールを一つ変えられるなら、どれを変えますか？"
+        },
+        "answer": {
+          "EN": "No meetings on Friday afternoons.",
+          "PL": "Żadnych zebrań w piątek po południu.",
+          "JA": "金曜日の午後の会議をなくします。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "If you could give everyone in your town one thing, what would it be?",
+          "PL": "Możesz dać każdemu w swoim mieście jedną rzecz. Co dajesz?",
+          "JA": "町の人全員に何か一つあげられるなら、何をあげますか？"
+        },
+        "answer": {
+          "EN": "A good bicycle.",
+          "PL": "Porządny rower.",
+          "JA": "丈夫な自転車です。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "If you could send a message to yourself at ten, what would you say?",
+          "PL": "Możesz wysłać wiadomość do siebie w wieku dziesięciu lat. Co piszesz?",
+          "JA": "十歳の自分にメッセージを送れるなら、何と伝えますか？"
+        },
+        "answer": {
+          "EN": "Keep drawing. You’ll need it later.",
+          "PL": "Rysuj dalej. To ci się przyda.",
+          "JA": "絵を続けてね、と伝えます。いつか役に立つから。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "If you could solve one problem in your city, where would you start?",
+          "PL": "Możesz rozwiązać jeden problem swojego miasta. Od czego zaczynasz?",
+          "JA": "自分の町の問題を一つ解決できるなら、何から始めますか？"
+        },
+        "answer": {
+          "EN": "With the rents, because young families are leaving.",
+          "PL": "Od czynszów, bo młode rodziny się wyprowadzają.",
+          "JA": "家賃です。若い家族が町を出ていくからです。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "If you could know the answer to one mystery, which would you choose?",
+          "PL": "Możesz poznać rozwiązanie jednej zagadki. Którą wybierasz?",
+          "JA": "一つだけ謎の答えがわかるなら、何を知りたいですか？"
+        },
+        "answer": {
+          "EN": "Whether we’re alone in space.",
+          "PL": "Tę, czy jesteśmy sami we wszechświecie.",
+          "JA": "宇宙にほかの生き物がいるかどうかです。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "If you could swap jobs with a friend for a month, whose would you take?",
+          "PL": "Na miesiąc możesz zamienić się z kimś pracą. Czyją wybierasz?",
+          "JA": "一か月だけ友だちと仕事を交換できるなら、だれの仕事がいいですか？"
+        },
+        "answer": {
+          "EN": "My friend’s, who repairs boats. I’d learn more than on any course.",
+          "PL": "Pracę kolegi, który naprawia łodzie. To lepsze niż każdy kurs.",
+          "JA": "船を直している友だちの仕事です。どんな講座よりも勉強になりそうです。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "If you could save one tradition from disappearing, which would it be?",
+          "PL": "Możesz ocalić przed zniknięciem jedną tradycję. Którą?",
+          "JA": "消えそうな習慣を一つだけ守れるなら、何を選びますか？"
+        },
+        "answer": {
+          "EN": "Telling stories at the table, without phones.",
+          "PL": "Opowiadanie historii przy stole, bez telefonów.",
+          "JA": "スマホを置いて、食卓で昔の話をする習慣です。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "what-if",
+    "tint": 4,
+    "name": {
+      "EN": "What if…?",
+      "PL": "Co by było, gdyby…?",
+      "JA": "もし〜たら？"
+    },
+    "hint": {
+      "EN": "Say what would happen first, then what comes next.",
+      "PL": "Powiedz, co stałoby się najpierw, a co potem.",
+      "JA": "最初に何が起きて、次にどうなるかを考えましょう。"
+    },
+    "stem": {
+      "EN": "What if",
+      "PL": "Co by było, gdyby",
+      "JA": "もし"
+    },
+    "frames": {
+      "EN": [
+        "The first thing I’d do is …",
+        "It would be great at first, but …",
+        "People would probably …"
+      ],
+      "PL": [
+        "Najpierw trzeba by było…",
+        "Na początku byłoby świetnie, ale…",
+        "Ludzie pewnie by…"
+      ],
+      "JA": [
+        "まず、…します。",
+        "最初はいいですが、…",
+        "たぶん、みんな…と思います。"
+      ]
+    },
+    "questions": [
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "What if it rained every day?",
+          "PL": "Co by było, gdyby codziennie padał deszcz?",
+          "JA": "もし毎日雨だったら、どうなりますか？"
+        },
+        "answer": {
+          "EN": "Everybody would buy good boots.",
+          "PL": "Wszyscy nosiliby kalosze.",
+          "JA": "みんな、いい長ぐつを買うと思います。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "What if cats could talk?",
+          "PL": "Co by było, gdyby koty umiały mówić?",
+          "JA": "もし猫が話せたら、何と言うと思いますか？"
+        },
+        "answer": {
+          "EN": "Mine would ask for more fish.",
+          "PL": "Mój bez przerwy prosiłby o rybę.",
+          "JA": "うちの猫は「魚をもっと」と言うと思います。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "What if everyone could speak every language?",
+          "PL": "Co by było, gdyby wszyscy znali wszystkie języki?",
+          "JA": "もし全員がすべての言葉を話せたら、どうなりますか？"
+        },
+        "answer": {
+          "EN": "Travel would be easier, but I’d miss learning.",
+          "PL": "Podróże byłyby łatwiejsze, ale brakowałoby mi nauki.",
+          "JA": "旅行は楽になりますが、勉強する楽しみがなくなると思います。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "What if there was no internet for a week?",
+          "PL": "Co by było, gdyby przez tydzień nie było internetu?",
+          "JA": "もし一週間インターネットが使えなかったら、どうしますか？"
+        },
+        "answer": {
+          "EN": "I’d talk to my neighbours more.",
+          "PL": "Częściej rozmawialibyśmy z sąsiadami.",
+          "JA": "近所の人ともっと話すと思います。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "What if a day had twenty-five hours?",
+          "PL": "Co by było, gdyby doba miała dwadzieścia pięć godzin?",
+          "JA": "もし一日が二十五時間だったら、何をしますか？"
+        },
+        "answer": {
+          "EN": "I’d spend the extra hour walking.",
+          "PL": "Dodatkowa godzina byłaby na spacer.",
+          "JA": "増えた一時間で散歩をします。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "What if you found a wallet full of money?",
+          "PL": "Co by było, gdyby na ulicy leżał portfel pełen pieniędzy?",
+          "JA": "もしお金がたくさん入った財布を拾ったら、どうしますか？"
+        },
+        "answer": {
+          "EN": "I’d look for a name and call the owner.",
+          "PL": "Najpierw trzeba by było poszukać w nim nazwiska.",
+          "JA": "まず名前を探して、持ち主に連絡します。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "What if school started at eleven?",
+          "PL": "Co by było, gdyby szkoła zaczynała się o jedenastej?",
+          "JA": "もし学校が十一時に始まったら、どうなりますか？"
+        },
+        "answer": {
+          "EN": "Students would sleep more, but they’d get home late.",
+          "PL": "Uczniowie spaliby dłużej, ale wracaliby późno.",
+          "JA": "生徒はもっと寝られますが、帰りが遅くなります。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "What if nobody had to work for money?",
+          "PL": "Co by było, gdyby nikt nie musiał pracować dla pieniędzy?",
+          "JA": "もしお金のために働かなくてもよくなったら、どうなりますか？"
+        },
+        "answer": {
+          "EN": "Some people would get bored, and others would finally do what they love.",
+          "PL": "Jedni by się nudzili, a inni wreszcie robiliby to, co kochają.",
+          "JA": "退屈する人もいるでしょうが、好きなことを始める人も増えると思います。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "What if people could read each other’s thoughts?",
+          "PL": "Co by było, gdyby ludzie umieli czytać sobie w myślach?",
+          "JA": "もしお互いの考えが読めたら、どうなりますか？"
+        },
+        "answer": {
+          "EN": "There would be fewer secrets, and far fewer dinner invitations.",
+          "PL": "Byłoby mniej tajemnic i dużo mniej zaproszeń na kolację.",
+          "JA": "秘密は減りますが、夕食に招待されることも減りそうです。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "What if cars were banned in your town?",
+          "PL": "Co by było, gdyby w twoim mieście zakazano samochodów?",
+          "JA": "もしあなたの町で車が禁止されたら、どうなりますか？"
+        },
+        "answer": {
+          "EN": "The centre would be quieter, but my grandmother would need a better bus.",
+          "PL": "W centrum byłoby ciszej, ale moja babcia potrzebowałaby lepszego autobusu.",
+          "JA": "町の中心は静かになりますが、祖母にはもっと便利なバスが必要です。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "What if we all knew the date of our last day?",
+          "PL": "Co by było, gdyby każdy znał datę swojego ostatniego dnia?",
+          "JA": "もし自分の最後の日を知っていたら、生き方は変わりますか？"
+        },
+        "answer": {
+          "EN": "I might plan less and call people back sooner.",
+          "PL": "Może mniej byśmy planowali, a szybciej oddzwaniali.",
+          "JA": "予定を減らして、大切な人にもっと早く連絡すると思います。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "What if history were written by the people who lost?",
+          "PL": "Co by było, gdyby historię pisali przegrani?",
+          "JA": "もし歴史が負けた側によって書かれていたら、何が変わりますか？"
+        },
+        "answer": {
+          "EN": "We’d have fewer heroes and more questions.",
+          "PL": "Mielibyśmy mniej bohaterów, a więcej pytań.",
+          "JA": "英雄が減って、疑問が増えると思います。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "think",
+    "tint": 5,
+    "name": {
+      "EN": "What do you think about…?",
+      "PL": "Co myślisz o…?",
+      "JA": "〜をどう思いますか？"
+    },
+    "hint": {
+      "EN": "Give your opinion, then one point for the other side.",
+      "PL": "Powiedz, co myślisz, a potem podaj jeden argument drugiej strony.",
+      "JA": "自分の意見と、反対側の意見を一つ言いましょう。"
+    },
+    "stem": {
+      "EN": "What do you think about",
+      "PL": "Co myślisz o",
+      "JA": "どう思いますか"
+    },
+    "frames": {
+      "EN": [
+        "I think …, because …",
+        "On the one hand …, on the other …",
+        "It depends on …"
+      ],
+      "PL": [
+        "Myślę, że…, bo…",
+        "Z jednej strony…, a z drugiej…",
+        "To zależy od…"
+      ],
+      "JA": [
+        "…と思います。…からです。",
+        "…はいいですが、…は困ります。",
+        "…によると思います。"
+      ]
+    },
+    "questions": [
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "What do you think about Mondays?",
+          "PL": "Co myślisz o poniedziałkach?",
+          "JA": "月曜日をどう思いますか？"
+        },
+        "answer": {
+          "EN": "I don’t like them, but coffee helps.",
+          "PL": "Nie lubię ich, ale kawa pomaga.",
+          "JA": "好きではありませんが、コーヒーがあれば大丈夫です。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "What do you think about cold pizza?",
+          "PL": "Co myślisz o zimnej pizzy?",
+          "JA": "冷たいピザをどう思いますか？"
+        },
+        "answer": {
+          "EN": "It’s a perfect breakfast.",
+          "PL": "To idealne śniadanie.",
+          "JA": "朝ごはんに最高です。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "What do you think about homework?",
+          "PL": "Co myślisz o zadaniach domowych?",
+          "JA": "宿題をどう思いますか？"
+        },
+        "answer": {
+          "EN": "A little is fine. Two hours every night is too much.",
+          "PL": "Trochę może być. Dwie godziny co wieczór to za dużo.",
+          "JA": "少しならいいですが、毎晩二時間は多すぎると思います。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "What do you think about working from home?",
+          "PL": "Co myślisz o pracy z domu?",
+          "JA": "家で仕事をすることをどう思いますか？"
+        },
+        "answer": {
+          "EN": "I get more done, but I miss having lunch with people.",
+          "PL": "Robię więcej, ale brakuje mi wspólnych obiadów.",
+          "JA": "仕事は進みますが、だれかと昼ごはんを食べたくなります。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "What do you think about phones at the dinner table?",
+          "PL": "Co myślisz o telefonach przy stole?",
+          "JA": "食事中のスマホをどう思いますか？"
+        },
+        "answer": {
+          "EN": "One photo is fine. Then they go in a basket.",
+          "PL": "Jedno zdjęcie może być. Potem telefony idą do koszyka.",
+          "JA": "写真を一枚とるのはいいですが、そのあとはしまってほしいです。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "What do you think about zoos?",
+          "PL": "Co myślisz o ogrodach zoologicznych?",
+          "JA": "動物園をどう思いますか？"
+        },
+        "answer": {
+          "EN": "Some protect animals, but others are too small.",
+          "PL": "Niektóre chronią zwierzęta, ale inne są za małe.",
+          "JA": "動物を守っている所もありますが、せますぎる所もあります。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "What do you think about paying children for good marks?",
+          "PL": "Co myślisz o płaceniu dzieciom za dobre oceny?",
+          "JA": "いい成績をとった子どもにお金をあげることを、どう思いますか？"
+        },
+        "answer": {
+          "EN": "It works for a while, but then they study for the money.",
+          "PL": "Przez chwilę to działa, ale potem dzieci uczą się dla pieniędzy.",
+          "JA": "最初は効果がありますが、そのうちお金のために勉強するようになると思います。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "What do you think about tourists in small towns?",
+          "PL": "Co myślisz o turystach w małych miasteczkach?",
+          "JA": "小さな町に観光客が増えることを、どう思いますか？"
+        },
+        "answer": {
+          "EN": "Shops need them, but the people who live there need homes.",
+          "PL": "Sklepy ich potrzebują, ale mieszkańcy potrzebują mieszkań.",
+          "JA": "店には必要ですが、住んでいる人には家が必要です。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "What do you think about learning a language with an app?",
+          "PL": "Co myślisz o nauce języka z aplikacją?",
+          "JA": "アプリで言葉を学ぶことを、どう思いますか？"
+        },
+        "answer": {
+          "EN": "It’s good for words. To talk, you need another person.",
+          "PL": "Do słówek jest świetna. Do rozmowy potrzeba drugiej osoby.",
+          "JA": "単語を覚えるにはいいですが、会話には相手が必要です。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "What do you think about white lies?",
+          "PL": "Co myślisz o niewinnych kłamstwach?",
+          "JA": "人を傷つけないためのうそを、どう思いますか？"
+        },
+        "answer": {
+          "EN": "They’re kind in the moment, but they add up.",
+          "PL": "W danej chwili są miłe, ale z czasem robi się ich za dużo.",
+          "JA": "その場ではやさしさですが、積み重なると困ります。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "What do you think about replacing old buildings with new homes?",
+          "PL": "Co myślisz o burzeniu starych budynków pod nowe mieszkania?",
+          "JA": "新しい住宅のために古い建物をこわすことを、どう思いますか？"
+        },
+        "answer": {
+          "EN": "It depends on who the new homes are for.",
+          "PL": "To zależy od tego, dla kogo są te nowe mieszkania.",
+          "JA": "その住宅がだれのためのものかによると思います。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "What do you think about the idea that happiness is a choice?",
+          "PL": "Co myślisz o stwierdzeniu, że szczęście to wybór?",
+          "JA": "「幸せは自分で選ぶものだ」という考えを、どう思いますか？"
+        },
+        "answer": {
+          "EN": "It’s easier to say when your rent is paid.",
+          "PL": "Łatwiej to mówić, kiedy czynsz jest zapłacony.",
+          "JA": "家賃の心配がない人には、言いやすい言葉だと思います。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "why",
+    "tint": 6,
+    "name": {
+      "EN": "Why do people…?",
+      "PL": "Dlaczego ludzie…?",
+      "JA": "どうして人は〜？"
+    },
+    "hint": {
+      "EN": "Guess. There is no single right answer.",
+      "PL": "Zgaduj. Nie ma jednej dobrej odpowiedzi.",
+      "JA": "想像で答えましょう。正解は一つではありません。"
+    },
+    "stem": {
+      "EN": "Why do",
+      "PL": "Dlaczego",
+      "JA": "どうして"
+    },
+    "frames": {
+      "EN": [
+        "Maybe because …",
+        "Some people …, while others …",
+        "In my experience, …"
+      ],
+      "PL": [
+        "Może dlatego, że…",
+        "Jedni…, a inni…",
+        "Z mojego doświadczenia…"
+      ],
+      "JA": [
+        "たぶん、…からだと思います。",
+        "…人もいれば、…人もいます。",
+        "私の経験では、…"
+      ]
+    },
+    "questions": [
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "Why do people like cats?",
+          "PL": "Dlaczego ludzie lubią koty?",
+          "JA": "どうして人は猫が好きなのですか？"
+        },
+        "answer": {
+          "EN": "Because they’re soft and a little rude.",
+          "PL": "Bo są miękkie i trochę niegrzeczne.",
+          "JA": "やわらかくて、少しわがままだからです。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "Why do people take photos of food?",
+          "PL": "Dlaczego ludzie robią zdjęcia jedzenia?",
+          "JA": "どうして人は食べ物の写真をとるのですか？"
+        },
+        "answer": {
+          "EN": "To show their friends and remember the day.",
+          "PL": "Żeby pokazać je znajomym i zapamiętać ten dzień.",
+          "JA": "友だちに見せたり、その日を思い出したりするためです。"
+        }
+      },
+      {
+        "level": "A2",
+        "ask": {
+          "EN": "Why do some people get up early at the weekend?",
+          "PL": "Dlaczego niektórzy wstają wcześnie w weekend?",
+          "JA": "どうして休みの日に早く起きる人がいるのですか？"
+        },
+        "answer": {
+          "EN": "Because the house is quiet.",
+          "PL": "Bo w domu jest wtedy cicho.",
+          "JA": "家の中が静かだからです。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "Why do people buy things they don’t need?",
+          "PL": "Dlaczego ludzie kupują niepotrzebne rzeczy?",
+          "JA": "どうして人はいらない物を買うのですか？"
+        },
+        "answer": {
+          "EN": "Maybe because buying feels better than having.",
+          "PL": "Może dlatego, że kupowanie cieszy bardziej niż posiadanie.",
+          "JA": "たぶん、持つことよりも買うことのほうが楽しいからです。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "Why do people move to big cities?",
+          "PL": "Dlaczego ludzie przeprowadzają się do dużych miast?",
+          "JA": "どうして人は大きな町に引っ越すのですか？"
+        },
+        "answer": {
+          "EN": "For work and friends. Later, some of them want a garden.",
+          "PL": "Dla pracy i znajomych. Potem niektórzy chcą ogródka.",
+          "JA": "仕事や友だちのためです。でも、あとで庭がほしくなる人もいます。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "Why do people like sad songs?",
+          "PL": "Dlaczego ludzie lubią smutne piosenki?",
+          "JA": "どうして人は悲しい歌が好きなのですか？"
+        },
+        "answer": {
+          "EN": "They make us feel less alone.",
+          "PL": "Dzięki nim czujemy się mniej samotni.",
+          "JA": "一人ではないと感じられるからだと思います。"
+        }
+      },
+      {
+        "level": "B1",
+        "ask": {
+          "EN": "Why do people break promises to themselves?",
+          "PL": "Dlaczego ludzie łamią obietnice dane samym sobie?",
+          "JA": "どうして人は自分との約束を守れないのですか？"
+        },
+        "answer": {
+          "EN": "Because nobody else is waiting for them.",
+          "PL": "Bo nikt inny na to nie czeka.",
+          "JA": "ほかにだれも待っていないからです。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "Why do people argue with strangers online?",
+          "PL": "Dlaczego ludzie kłócą się w internecie z obcymi?",
+          "JA": "どうして人はネットで知らない人と言い争うのですか？"
+        },
+        "answer": {
+          "EN": "You can’t see the other person’s face, so it doesn’t feel real.",
+          "PL": "Nie widać twarzy drugiej osoby, więc to nie wydaje się prawdziwe.",
+          "JA": "相手の顔が見えないので、現実だと感じにくいからです。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "Why do people find it hard to ask for help?",
+          "PL": "Dlaczego ludziom trudno prosić o pomoc?",
+          "JA": "どうして人は助けを求めるのが苦手なのですか？"
+        },
+        "answer": {
+          "EN": "We like helping others, but we forget that they feel the same.",
+          "PL": "Sami chętnie pomagamy, ale zapominamy, że inni też tak mają.",
+          "JA": "人を助けるのは好きなのに、相手も同じだということを忘れてしまうからです。"
+        }
+      },
+      {
+        "level": "B2",
+        "ask": {
+          "EN": "Why do people believe things that aren’t true?",
+          "PL": "Dlaczego ludzie wierzą w nieprawdę?",
+          "JA": "どうして人は本当ではないことを信じるのですか？"
+        },
+        "answer": {
+          "EN": "A good story is easier to remember than a number.",
+          "PL": "Dobrą historię łatwiej zapamiętać niż liczbę.",
+          "JA": "数字よりも、おもしろい話のほうが覚えやすいからです。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "Why do people defend a decision they already regret?",
+          "PL": "Dlaczego ludzie bronią decyzji, których już żałują?",
+          "JA": "どうして人は、後悔している決断を正しいと言い張るのですか？"
+        },
+        "answer": {
+          "EN": "Admitting it would mean the time was wasted.",
+          "PL": "Przyznanie się oznaczałoby, że ten czas poszedł na marne.",
+          "JA": "認めてしまうと、かけた時間がむだになる気がするからです。"
+        }
+      },
+      {
+        "level": "C1",
+        "ask": {
+          "EN": "Why do people miss places they once wanted to leave?",
+          "PL": "Dlaczego ludzie tęsknią za miejscami, z których chcieli uciec?",
+          "JA": "どうして人は、出ていきたかった場所をなつかしく思うのですか？"
+        },
+        "answer": {
+          "EN": "We don’t miss the place. We miss who we were there.",
+          "PL": "Nie tęsknimy za miejscem, tylko za tym, kim tam byliśmy.",
+          "JA": "なつかしいのは場所ではなく、そこにいたころの自分だからです。"
+        }
+      }
+    ]
+  }
+]

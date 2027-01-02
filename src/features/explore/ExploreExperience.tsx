@@ -4,10 +4,7 @@ import {
   Bookmark,
   BookOpen,
   Check,
-  ChevronDown,
-  CircleUserRound,
   Clipboard,
-  Languages,
   MessageCircle,
   Search,
   SlidersHorizontal,
@@ -23,12 +20,10 @@ import {
 import { topicCategories, cefrLevels } from "../../catalog/topicCatalog";
 import {
   categoryCopy,
-  categoryDescriptions,
-  localeNames,
   uiCopy,
 } from "../../content/topics";
 import type { Category, Level, Locale, Topic } from "../../domain/types";
-import { createConversationSession } from "../../domain/conversationSession";
+import { createConversationSession, vocabularyFor } from "../../domain/conversationSession";
 import { workspaceCopy } from "../../i18n/workspaceCopy";
 import {
   contentItemVariants,
@@ -41,30 +36,17 @@ import { MotionFeatures } from "../../motion/MotionFeatures";
 import { readShareIntent } from "../../platform/shareLinks";
 import { soundEffects } from "../../platform/soundEffects";
 import { Modal } from "../../ui/Modal";
-import { SoundToggle } from "../../ui/SoundToggle";
-import { JapaneseReadingControls } from "../../ui/JapaneseReadingControls";
 import { JapaneseText } from "../../ui/JapaneseText";
-import { PairLink } from "../../ui/TurnCue";
 import { CategoryArtwork, TopicArtwork } from "../../ui/TopicArtwork";
-import { FollowUp } from "../../ui/FollowUp";
-import { Brand } from "../../ui/Brand";
+import { AnswerHelp } from "../../ui/AnswerHelp";
+import { addressOf } from "../../workspace/address";
 import { useLearningWorkspace } from "../../workspace/context";
 import { useTopicLibrary } from "../../packs/libraryContext";
 
 const categories = topicCategories;
 const levels = cefrLevels;
-const pairs = ["EN-PL", "EN-JA", "PL-JA"] as const;
 
 const spring = { type: "spring", stiffness: 420, damping: 34 } as const;
-
-function pairForLanguages(first: Locale, second: Locale) {
-  return (
-    pairs.find((pair) => {
-      const languages = pair.split("-");
-      return languages.includes(first) && languages.includes(second);
-    }) ?? "EN-PL"
-  );
-}
 
 function levelGap(a: Level, b: Level) {
   return Math.abs(levels.indexOf(a) - levels.indexOf(b));
@@ -89,8 +71,6 @@ function ExploreExperience() {
     setTopicNote,
     vocabularyBookmarks,
     toggleVocabularyBookmark,
-    updateGoal,
-    switchRole,
   } = useLearningWorkspace();
   const goal = profile!.goal;
   const locale = goal.interfaceLocale;
@@ -115,42 +95,27 @@ function ExploreExperience() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Category | "all">("all");
   const [level, setLevel] = useState<Level | "all">("all");
-  const [pair, setPair] = useState<(typeof pairs)[number] | "all">(
-    pairForLanguages(activeSupportLanguage, activeTargetLanguage),
-  );
-  const [filtersOpen, setFiltersOpen] = useState(false);
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
   const [sessionOpen, setSessionOpen] = useState(Boolean(practiceIntent));
   const copy = uiCopy[locale];
 
-  const categoryCounts = useMemo(() => {
-    const [first, second] =
-      pair === "all" ? [undefined, undefined] : pair.split("-");
-    return new Map(
-      categories.map((item) => [
-        item,
-        catalog.browse({
-          category: item,
-          nativeLanguage: first as Locale | undefined,
-          targetLanguage: second as Locale | undefined,
-        }).length,
-      ]),
-    );
-  }, [catalog, pair]);
+  const goalTopics = useMemo(() => catalog.browse({
+    nativeLanguage: activeSupportLanguage,
+    targetLanguage: activeTargetLanguage,
+  }), [activeSupportLanguage, activeTargetLanguage, catalog]);
 
   const visibleTopics = useMemo(() => {
-    const [first, second] = pair === "all" ? [undefined, undefined] : pair.split("-");
     return catalog.browse({
       search: query,
       category,
       level,
-      nativeLanguage: first as Locale | undefined,
-      targetLanguage: second as Locale | undefined,
+      nativeLanguage: activeSupportLanguage,
+      targetLanguage: activeTargetLanguage,
       savedIds: new Set(savedIds),
       savedOnly: view === "saved",
     // Topics at the learner's level come first, then the nearest levels.
     }).sort((a, b) => levelGap(a.level, goal.level) - levelGap(b.level, goal.level));
-  }, [catalog, category, goal.level, level, pair, query, savedIds, view]);
+  }, [activeSupportLanguage, activeTargetLanguage, catalog, category, goal.level, level, query, savedIds, view]);
 
   const selected =
     visibleTopics.find((topic) => topic.id === selectedId) ??
@@ -163,17 +128,21 @@ function ExploreExperience() {
     if (window.matchMedia("(max-width: 880px)").matches) setMobileDetailOpen(true);
   }
 
+  function choose(next: Category | "all") {
+    setCategory(next);
+    if (view === "saved") navigate("explore");
+  }
+
   function clearFilters() {
     setCategory("all");
     setLevel("all");
-    setPair(pairForLanguages(goal.nativeLanguage, goal.targetLanguage));
     setQuery("");
   }
 
   function closeSession() {
     setSessionOpen(false);
     if (practiceIntent && typeof window !== "undefined") {
-      window.history.replaceState({}, "", window.location.pathname);
+      window.history.replaceState(null, "", addressOf("explore"));
     }
   }
 
@@ -187,6 +156,7 @@ function ExploreExperience() {
       onCloseMobile={() => setMobileDetailOpen(false)}
       copy={copy}
       questionLocale={activeTargetLanguage}
+      supportLocale={activeSupportLanguage}
       note={topicNotes[selected.id] ?? ""}
       onNoteChange={(note) => setTopicNote(selected.id, note)}
       vocabularyBookmarks={vocabularyBookmarks}
@@ -195,94 +165,39 @@ function ExploreExperience() {
   );
 
   return (
-    <div className="app-shell">
-      <Header
-        locale={locale}
-        setLocale={(nextLocale) => updateGoal({ interfaceLocale: nextLocale })}
-        view={view}
-        setView={(nextView) => navigate(nextView === "saved" ? "saved" : "explore")}
-        onOpenSetup={() => navigate("setup")}
-        onTeach={() => switchRole("teacher")}
-        onJoin={() => switchRole("student")}
-        teachLabel={workspaceCopy[locale].teach}
-        joinLabel={workspaceCopy[locale].join}
-        showJapaneseReadings={
-          activeSupportLanguage === "JA" || activeTargetLanguage === "JA"
-        }
-        copy={copy}
-        query={query}
-        setQuery={setQuery}
-      />
-
+    <>
       <main className="workspace">
         <section className="browse-column" aria-labelledby="browse-heading">
-          <div className="browse-intro">
-            <div>
-              <h1 id="browse-heading">
-                {view === "browse" ? copy.heading : copy.saved}
-              </h1>
-              {view === "browse" && <p>{copy.subheading}</p>}
-              <div className="active-learning-goal">
-                <Languages size={15} />
-                <span>
-                  {localeNames[activeSupportLanguage]} →{" "}
-                  <strong>{localeNames[activeTargetLanguage]}</strong>
-                </span>
-                <span className="level-tag">
-                  {practiceIntent?.level ?? goal.level}
-                </span>
-                <button type="button" onClick={() => navigate("setup")}>
-                  {workspaceCopy[locale].setup}
-                </button>
-                <PairLink locale={locale} target={activeTargetLanguage} />
-              </div>
-            </div>
-            <button
-              className="filter-mobile-button"
-              type="button"
-              onClick={() => setFiltersOpen(true)}
-            >
-              <SlidersHorizontal size={18} />
-              {copy.filters}
-            </button>
+          <h1 id="browse-heading">{view === "browse" ? copy.heading : copy.saved}</h1>
+          <div className="topic-search">
+            <label className="search-field">
+              <Search size={19} aria-hidden="true" />
+              <span className="sr-only">{copy.search}</span>
+              <input type="search" enterKeyHint="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={copy.search} />
+            </label>
+            <label className="level-select">
+              <span className="sr-only">{copy.allLevels}</span>
+              <select value={level} onChange={(event) => setLevel(event.target.value as Level | "all")}>
+                <option value="all">A1–C1</option>
+                {levels.map((item) => <option key={item} value={item}>{item}</option>)}
+              </select>
+            </label>
           </div>
-
-          <label className="mobile-search">
-            <Search size={19} aria-hidden="true" />
-            <span className="sr-only">{copy.search}</span>
-            <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={copy.search} />
-          </label>
-
-          {view === "browse" ? (
-            <CategoryExplorer
-              locale={locale}
-              selected={category}
-              counts={categoryCounts}
-              onSelect={(nextCategory) => {
-                setCategory(nextCategory);
-                setLevel("all");
-              }}
-            />
-          ) : null}
-
-          <FilterBar
-            locale={locale}
-            category={category}
-            setCategory={setCategory}
-            level={level}
-            setLevel={setLevel}
-            pair={pair}
-            setPair={setPair}
-            clearFilters={clearFilters}
-            copy={copy}
-          />
+          <div className="chips is-topics" role="group" aria-label={copy.allCategories}>
+            <button type="button" aria-pressed={view === "browse" && category === "all"} onClick={() => choose("all")}>{copy.all}</button>
+            <button type="button" aria-pressed={view === "saved"} onClick={() => { setCategory("all"); navigate("saved"); }}>
+              <Bookmark size={17} aria-hidden="true" />{copy.saved}{savedIds.length > 0 && ` ${savedIds.length}`}
+            </button>
+            {categories.map((item) => goalTopics.some((topic) => topic.category === item) && (
+              <button key={item} type="button" aria-pressed={view === "browse" && category === item} onClick={() => choose(item)}>
+                <CategoryArtwork category={item} />{categoryCopy[item][locale]}
+              </button>
+            ))}
+          </div>
 
           <div className="results-meta" aria-live="polite">
             <span>
               <strong>{visibleTopics.length}</strong> {topicUnit(visibleTopics.length, locale)}{level !== "all" && ` · ${level}`}
-            </span>
-            <span className="topic-path">
-              {category === "all" ? copy.allCategories : categoryCopy[category][locale]}
             </span>
           </div>
 
@@ -343,23 +258,6 @@ function ExploreExperience() {
       </main>
 
       <AnimatePresence>
-        {filtersOpen ? (
-          <MobileFilters
-            locale={locale}
-            category={category}
-            setCategory={setCategory}
-            level={level}
-            setLevel={setLevel}
-            pair={pair}
-            setPair={setPair}
-            clearFilters={clearFilters}
-            copy={copy}
-            onClose={() => setFiltersOpen(false)}
-          />
-        ) : null}
-      </AnimatePresence>
-
-      <AnimatePresence>
         {sessionOpen ? (
           <ConversationMode
             topic={selected}
@@ -371,175 +269,7 @@ function ExploreExperience() {
           />
         ) : null}
       </AnimatePresence>
-    </div>
-  );
-}
-
-interface HeaderProps {
-  locale: Locale;
-  setLocale: (locale: Locale) => void;
-  view: "browse" | "saved";
-  setView: (view: "browse" | "saved") => void;
-  copy: (typeof uiCopy)[Locale];
-  query: string;
-  setQuery: (value: string) => void;
-  onOpenSetup: () => void;
-  onTeach: () => void;
-  onJoin: () => void;
-  teachLabel: string;
-  joinLabel: string;
-  showJapaneseReadings: boolean;
-}
-
-function Header({
-  locale,
-  setLocale,
-  view,
-  setView,
-  copy,
-  query,
-  setQuery,
-  onOpenSetup,
-  onTeach,
-  onJoin,
-  teachLabel,
-  joinLabel,
-  showJapaneseReadings,
-}: HeaderProps) {
-  return (
-    <header
-      className={`global-header ${showJapaneseReadings ? "has-japanese-readings" : ""}`}
-    >
-      <a className="logo" href="/" aria-label="LinguaFlow home">
-        <Brand />
-      </a>
-
-      <nav className="main-nav" aria-label="Main navigation">
-        <button
-          className={view === "browse" ? "active" : ""}
-          aria-current={view === "browse" ? "page" : undefined}
-          type="button"
-          onClick={() => setView("browse")}
-        >
-          {copy.browse}
-        </button>
-        <button
-          className={view === "saved" ? "active" : ""}
-          aria-current={view === "saved" ? "page" : undefined}
-          type="button"
-          onClick={() => setView("saved")}
-        >
-          {copy.saved}
-        </button>
-        <button type="button" onClick={onTeach}>
-          {teachLabel}
-        </button>
-        <button type="button" onClick={onJoin}>
-          {joinLabel}
-        </button>
-      </nav>
-
-      <div className="header-actions">
-        <label className="header-search">
-          <Search size={17} aria-hidden="true" />
-          <span className="sr-only">{copy.search}</span>
-          <input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder={copy.search}
-          />
-          {query ? (
-            <button
-              type="button"
-              onClick={() => setQuery("")}
-              aria-label={copy.clear}
-            >
-              <X size={15} />
-            </button>
-          ) : null}
-        </label>
-        <label className="locale-select">
-          <Languages size={17} aria-hidden="true" />
-          <span className="sr-only">{workspaceCopy[locale].interfaceLanguage}</span>
-          <select
-            value={locale}
-            onChange={(event) => setLocale(event.target.value as Locale)}
-          >
-            {(Object.keys(localeNames) as Locale[]).map((code) => (
-              <option key={code} value={code}>
-                {localeNames[code]}
-              </option>
-            ))}
-          </select>
-          <ChevronDown size={14} aria-hidden="true" />
-        </label>
-        {showJapaneseReadings ? (
-          <JapaneseReadingControls locale={locale} />
-        ) : null}
-        <SoundToggle locale={locale} />
-        <button
-          className="profile-button"
-          type="button"
-          aria-label={workspaceCopy[locale].setup}
-          onClick={onOpenSetup}
-        >
-          <CircleUserRound size={24} />
-        </button>
-      </div>
-    </header>
-  );
-}
-
-function CategoryExplorer({
-  locale,
-  selected,
-  counts,
-  onSelect,
-}: {
-  locale: Locale;
-  selected: Category | "all";
-  counts: Map<Category, number>;
-  onSelect: (category: Category | "all") => void;
-}) {
-  return (
-    <section className="category-explorer" aria-labelledby="category-heading">
-      <div className="category-explorer-heading">
-        <div>
-          <p className="section-label" id="category-heading">
-            <SlidersHorizontal size={16} />
-            {uiCopy[locale].allCategories}
-          </p>
-          {selected !== "all" && <p>{categoryDescriptions[selected][locale]}</p>}
-        </div>
-        {selected !== "all" ? (
-          <button type="button" onClick={() => onSelect("all")}>
-            {uiCopy[locale].clear}
-          </button>
-        ) : null}
-      </div>
-      <div className="category-grid">
-        {categories.map((item) => {
-          return (
-            <button
-              className={selected === item ? "is-selected" : ""}
-              type="button"
-              key={item}
-              onClick={() => onSelect(selected === item ? "all" : item)}
-              aria-pressed={selected === item}
-              disabled={(counts.get(item) ?? 0) === 0}
-            >
-              <CategoryArtwork category={item} />
-              <span>
-                <strong>{categoryCopy[item][locale]}</strong>
-                <small>
-                  {counts.get(item) ?? 0} {topicUnit(counts.get(item) ?? 0, locale)}
-                </small>
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    </section>
+    </>
   );
 }
 
@@ -561,86 +291,6 @@ function findMatchingQuestion(topic: Topic, query: string, locale: Locale) {
     if (match) return match;
   }
   return undefined;
-}
-
-interface FilterProps {
-  locale: Locale;
-  category: Category | "all";
-  setCategory: (value: Category | "all") => void;
-  level: Level | "all";
-  setLevel: (value: Level | "all") => void;
-  pair: (typeof pairs)[number] | "all";
-  setPair: (value: (typeof pairs)[number] | "all") => void;
-  clearFilters: () => void;
-  copy: (typeof uiCopy)[Locale];
-}
-
-function FilterBar(props: FilterProps) {
-  return (
-    <div className="filter-bar">
-      <SelectFilter
-        value={props.category}
-        onChange={(value) => props.setCategory(value as Category | "all")}
-        label={props.copy.allCategories}
-        options={categories.map((item) => ({
-          value: item,
-          label: categoryCopy[item][props.locale],
-        }))}
-      />
-      <SelectFilter
-        value={props.pair}
-        onChange={(value) =>
-          props.setPair(value as (typeof pairs)[number] | "all")
-        }
-        label={props.copy.allPairs}
-        options={pairs.map((item) => ({
-          value: item,
-          label: item.replace("-", " ↔ "),
-        }))}
-      />
-      <SelectFilter
-        value={props.level}
-        onChange={(value) => props.setLevel(value as Level | "all")}
-        label={props.copy.allLevels}
-        options={levels.map((item) => ({ value: item, label: item }))}
-      />
-      {props.category !== "all" ||
-      props.pair !== "all" ||
-      props.level !== "all" ? (
-        <button className="reset-button" type="button" onClick={props.clearFilters}>
-          <X size={15} />
-          {props.copy.clear}
-        </button>
-      ) : null}
-    </div>
-  );
-}
-
-function SelectFilter({
-  value,
-  onChange,
-  label,
-  options,
-}: {
-  value: string;
-  onChange: (value: string) => void;
-  label: string;
-  options: Array<{ value: string; label: string }>;
-}) {
-  return (
-    <label className={`select-filter ${value !== "all" ? "is-active" : ""}`}>
-      <span className="sr-only">{label}</span>
-      <select value={value} onChange={(event) => onChange(event.target.value)}>
-        <option value="all">{label}</option>
-        {options.map((option) => (
-          <option value={option.value} key={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
-      <ChevronDown size={15} aria-hidden="true" />
-    </label>
-  );
 }
 
 function TopicCard({
@@ -696,10 +346,6 @@ function TopicCard({
               {topic.level}
             </span>
           </span>
-          <span className="topic-card-footer">
-            <span>{topic.languages.join(" ↔ ")}</span>
-            <span>{topic.followUps[locale].length} Q</span>
-          </span>
         </span>
       </button>
       <button
@@ -724,6 +370,7 @@ function TopicDetail({
   onCloseMobile,
   copy,
   questionLocale,
+  supportLocale,
   note,
   onNoteChange,
   vocabularyBookmarks,
@@ -737,6 +384,7 @@ function TopicDetail({
   onCloseMobile: () => void;
   copy: (typeof uiCopy)[Locale];
   questionLocale: Locale;
+  supportLocale: Locale;
   note: string;
   onNoteChange: (note: string) => void;
   vocabularyBookmarks: string[];
@@ -808,10 +456,6 @@ function TopicDetail({
             <h2><JapaneseText text={topic.title[locale]} language={locale} /></h2>
             <p><JapaneseText text={topic.description[locale]} language={locale} /></p>
           </div>
-          <span className="language-pair">
-            <Languages size={16} />
-            {topic.languages.join(" ↔ ")}
-          </span>
         </div>
 
         <section className="prompt-block">
@@ -854,7 +498,7 @@ function TopicDetail({
             {copy.vocabulary}
           </p>
           <div className="vocabulary-grid">
-            {topic.vocabulary[questionLocale].map((item) => (
+            {vocabularyFor(topic, questionLocale, supportLocale).map((item) => (
               <div className="vocabulary-item" key={`${item.word}-${item.translation}`}>
                 <span>
                   <strong><JapaneseText text={item.word} language={questionLocale} /></strong>
@@ -934,37 +578,6 @@ function EmptyState({
   );
 }
 
-function MobileFilters({
-  onClose,
-  ...props
-}: FilterProps & { onClose: () => void }) {
-  const reduceMotion = useReducedMotion();
-  return (
-    <Modal className="sheet-backdrop" label={props.copy.filters} onClose={onClose}>
-      <m.div
-        className="filter-sheet"
-        initial={{ transform: reduceMotion ? "none" : "translateY(100%)" }}
-        animate={{ transform: "none" }}
-        exit={{ transform: reduceMotion ? "none" : "translateY(100%)" }}
-        transition={reduceMotion ? { duration: 0.12 } : spring}
-        onMouseDown={(event) => event.stopPropagation()}
-      >
-        <div className="sheet-heading">
-          <h2>{props.copy.filters}</h2>
-          <button type="button" onClick={onClose} aria-label={props.copy.close}>
-            <X size={20} />
-          </button>
-        </div>
-        <FilterBar {...props} />
-        <button className="primary-button" type="button" onClick={onClose}>
-          <Check size={18} />
-          {props.copy.filters}
-        </button>
-      </m.div>
-    </Modal>
-  );
-}
-
 function ConversationMode({
   topic,
   locale,
@@ -1017,7 +630,7 @@ function ConversationMode({
           <div>
             <span>{categoryCopy[topic.category][locale]}</span>
             <h2 id="session-title"><JapaneseText text={topic.title[locale]} language={locale} /></h2>
-            <p>{topic.languages.join(" ↔ ")} · {topic.level}</p>
+            <p>{topic.level}</p>
           </div>
         </div>
 
@@ -1060,15 +673,15 @@ function ConversationMode({
             >
               <JapaneseText text={sessionView.question.target} language={questionLocale} />
             </m.p>
-          {sessionView.question.support ? (
-            <details className="session-support" key={`support-${questionIndex}`}>
-              <summary>{workspaceCopy[locale].supportTranslation}</summary>
-              <p><JapaneseText text={sessionView.question.support} language={supportLocale} /></p>
-            </details>
-          ) : null}
           <small>{copy.sessionHint}</small>
         </div>
-        <FollowUp key={questionIndex} level={topic.level} language={questionLocale} support={supportLocale} locale={locale} />
+        <AnswerHelp
+          key={questionIndex}
+          language={questionLocale}
+          locale={locale}
+          level={topic.level}
+          translations={sessionView.question.support ? [[supportLocale, sessionView.question.support]] : []}
+        />
 
         <div className="session-vocab">
           {session.vocabulary.slice(0, 4).map((item) => (

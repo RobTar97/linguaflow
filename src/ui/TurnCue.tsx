@@ -1,11 +1,5 @@
 import type { Locale } from "../domain/types";
 
-export function PairLink({ locale, target }: { locale: Locale; target: Locale }) {
-  return <a className="pair-link" href={`/app/?pair=1&lang=${target}`}>
-    {{ EN: "Practise in pairs", PL: "Ćwicz w parach", JA: "ペアで練習" }[locale]} →
-  </a>;
-}
-
 export function TurnCue({ turn, locale }: { turn: number; locale: Locale }) {
   const reverse = turn % 2 === 1;
   const [ask, answer] = {

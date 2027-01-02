@@ -51,6 +51,14 @@ describe("share links", () => {
     });
   });
 
+  it("picks a translation language when the link has none", () => {
+    for (const target of ["EN", "PL", "JA"]) {
+      const intent = readShareIntent(`?practice=morning-routines&target=${target}&level=A2`);
+      expect(intent).toMatchObject({ kind: "practice", targetLanguage: target });
+      expect(intent).not.toMatchObject({ supportLanguage: target });
+    }
+  });
+
   it("rejects malformed or same-language links", () => {
     expect(readShareIntent("?room=bad")).toBeNull();
     expect(

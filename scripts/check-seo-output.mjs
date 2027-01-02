@@ -45,14 +45,20 @@ const indexablePages = indexPages.filter(
 const topicPages = indexPages.filter((file) =>
   /[\\/](en|pl|ja)[\\/]topics[\\/][a-z0-9-]+[\\/]index\.html$/.test(file),
 );
+const questionPages = indexPages.filter((file) =>
+  /[\\/](en|pl|ja)[\\/]questions[\\/][a-z-]+[\\/]index\.html$/.test(file),
+);
 const canonicals = new Set();
 const topicImagePaths = new Set();
 
-if (indexPages.length !== 152) {
-  failures.push(`Expected 152 HTML entry pages, found ${indexPages.length}.`);
+if (indexPages.length !== 179) {
+  failures.push(`Expected 179 HTML entry pages, found ${indexPages.length}.`);
 }
-if (indexablePages.length !== 151) {
-  failures.push(`Expected 151 indexable HTML pages, found ${indexablePages.length}.`);
+if (indexablePages.length !== 178) {
+  failures.push(`Expected 178 indexable HTML pages, found ${indexablePages.length}.`);
+}
+if (questionPages.length !== 27) {
+  failures.push(`Expected 27 localized question pages, found ${questionPages.length}.`);
 }
 if (topicPages.length !== 144) {
   failures.push(`Expected 144 localized topic pages, found ${topicPages.length}.`);
@@ -147,7 +153,7 @@ if (!/<script[^>]+src="\/assets\/[^"]+\.js"/.test(workspace)) {
   failures.push("Interactive workspace is missing its application entry script.");
 }
 
-for (const file of topicPages) {
+for (const file of [...topicPages, ...questionPages]) {
   const html = await readFile(file, "utf8");
   const name = relative(DIST_DIR, file);
   for (const code of ["en", "pl", "ja", "x-default"]) {
@@ -161,6 +167,7 @@ for (const file of topicPages) {
   if (!html.includes('"@type":"BreadcrumbList"')) {
     failures.push(`${name}: missing BreadcrumbList schema.`);
   }
+  if (questionPages.includes(file)) continue;
   if (!html.includes('"@type":"ImageObject"')) {
     failures.push(`${name}: missing ImageObject schema.`);
   }
@@ -186,8 +193,8 @@ if (topicImagePaths.size !== 48) {
 
 const sitemap = await readFile(join(DIST_DIR, "sitemap.xml"), "utf8");
 const sitemapUrls = sitemap.match(/<url>/g)?.length ?? 0;
-if (sitemapUrls !== 151) {
-  failures.push(`Sitemap contains ${sitemapUrls} URLs; expected 151.`);
+if (sitemapUrls !== 178) {
+  failures.push(`Sitemap contains ${sitemapUrls} URLs; expected 178.`);
 }
 if (
   sitemap.includes("<priority>") ||
@@ -227,6 +234,7 @@ console.log(
     `Indexable SEO pages: ${indexablePages.length}`,
     `Noindexed app entries: ${indexPages.length - indexablePages.length}`,
     `Localized topic pages: ${topicPages.length}`,
+    `Localized question pages: ${questionPages.length}`,
     `Topic illustration assets: ${topicImagePaths.size}`,
     `Sitemap URLs: ${sitemapUrls}`,
     `Unique canonicals: ${canonicals.size}`,

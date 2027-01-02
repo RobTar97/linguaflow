@@ -32,7 +32,6 @@ import { MotionFeatures } from "../../motion/MotionFeatures";
 import { buildJoinUrl } from "../../platform/shareLinks";
 import { roomService, type RoomConnectionStatus } from "../../platform/roomService";
 import { soundEffects } from "../../platform/soundEffects";
-import { WorkspaceHeader } from "../../ui/WorkspaceHeader";
 import { JapaneseText } from "../../ui/JapaneseText";
 import { useLearningWorkspace } from "../../workspace/context";
 import { useTopicLibrary } from "../../packs/libraryContext";
@@ -114,7 +113,6 @@ function RoomSession({ mode }: { mode: "teacher" | "student" }) {
   if (!topic && !snapshot) {
     return (
       <div className="workspace-page">
-        <WorkspaceHeader focused={mode === "student"} />
         <main className="empty-state" role="alert">
           <h1>Topic pack required</h1>
           <p>This room uses a topic pack that is not installed on this device.</p>
@@ -131,7 +129,7 @@ function RoomSession({ mode }: { mode: "teacher" | "student" }) {
   const title = topic?.title ?? snapshot!.title;
   const category = topic?.category ?? snapshot!.category;
   const conversation = createConversationSession(
-    { mainPrompt, followUps, vocabulary },
+    { mainPrompt, followUps, vocabulary, languages: topic?.languages },
     activeRoom.targetLanguage,
     activeRoom.supportLanguage,
   );
@@ -220,7 +218,6 @@ function RoomSession({ mode }: { mode: "teacher" | "student" }) {
 
   return (
     <div className="workspace-page">
-      <WorkspaceHeader focused={mode === "student"} />
       <main className="room-session-page">
         <header className="room-session-header">
           <div>

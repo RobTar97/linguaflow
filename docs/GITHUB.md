@@ -7,8 +7,8 @@ to accept contributions.
 
 Use the following repository description:
 
-> Open-source EN/PL/JA conversation practice with 48 CEFR-aligned topics and
-> live teacher-led rooms on Cloudflare.
+> Open-source EN/PL/JA conversation practice: open questions, pair activities,
+> 48 CEFR-aligned topics and live teacher-led rooms on Cloudflare.
 
 Recommended topics:
 

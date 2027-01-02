@@ -53,7 +53,7 @@ export function createTopicCatalog(topics: readonly Topic[]): TopicCatalog {
       for (const topic of topics) {
         if (ids.has(topic.id)) issues.push(`Duplicate topic id: ${topic.id}`);
         ids.add(topic.id);
-        if (topic.languages[0] === topic.languages[1]) issues.push(`${topic.id}: language pair must contain two languages`);
+        if (new Set(topic.languages).size < 2) issues.push(`${topic.id}: needs at least two different languages`);
         if (!Number.isInteger(topic.artIndex) || topic.artIndex < 0 || topic.artIndex > 11) issues.push(`${topic.id}: artwork index must be between 0 and 11`);
         for (const locale of ["EN", "PL", "JA"] as Locale[]) {
           if (!topic.title[locale]?.trim()) issues.push(`${topic.id}: missing ${locale} title`);

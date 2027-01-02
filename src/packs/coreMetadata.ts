@@ -52,6 +52,7 @@ export function baselineFacilitation(topic: Topic): FacilitationGuide {
 export function enrichCoreTopic(topic: Topic): Topic {
   return {
     ...topic,
+    languages: ["EN", "PL", "JA"],
     artwork: { kind: "atlas", index: topic.artIndex, atlas: topic.atlas },
     facilitation: baselineFacilitation(topic),
     provenance: coreProvenance,

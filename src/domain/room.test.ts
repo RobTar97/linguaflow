@@ -62,7 +62,7 @@ describe("Room contract", () => {
     expect(() => buildLearningRoom({
       code: "ABC-123",
       name: "Practice",
-      topic: topicCatalog.all()[0],
+      topic: { ...topicCatalog.all()[0], languages: ["EN", "PL"] },
       teacherName: "Ada",
       targetLanguage: "JA",
       supportLanguage: "PL",

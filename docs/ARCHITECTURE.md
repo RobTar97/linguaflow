@@ -62,7 +62,9 @@ validation use the same interface as workspace commands and tests.
 ### `workspace`
 
 The application state boundary. It owns profile setup, role routing, saved
-topics, active-room state, and commands that change those values. The provider
+topics, active-room state, and commands that change those values. `address.ts` maps each
+screen to an address such as `/app/?tab=topics`, so links and the browser's Back button
+work. Add a screen there first. The provider
 is deliberately separate from context and contracts to preserve fast refresh
 and keep imports directional.
 
@@ -79,6 +81,7 @@ the persisted mute preference so features only name an event.
 User-facing flows:
 
 - `setup`: role and learning-goal onboarding;
+- `talk`: open questions by the way they start;
 - `explore`: learner browsing, details, saves, and independent sessions;
 - `pairs`: two people sharing one screen, independent of profiles and rooms;
 - `teacher`: topic selection and room creation;

@@ -4,6 +4,47 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+## 0.8.0 — 2027-01-02
+
+Getting to a question now takes one tap, and the app and the public pages are built for a
+phone first.
+
+### Added
+
+- **Talk.** Nine ways to start a question, from “What’s your favourite…?” to “What if…?”,
+  with 108 questions in English, Polish and Japanese. Each has a level, three ways to
+  begin an answer and an example.
+- Two more groups of pair activities, Food & home and Music, film & books, for a total of
+  60 activities with 300 questions.
+- A page for each kind of question in all three languages, such as
+  `/en/questions/what-if/`.
+- Listen: hear a question read aloud by a voice installed on the device. The button only
+  appears when the device has one.
+- Swipe left and right to move between questions.
+- A menu on phones for the public pages. It works without JavaScript.
+- A homepage section with the nine kinds of question.
+
+### Changed
+
+- The app has four tabs: Talk, Pairs, Topics and Class. On phones they sit at the bottom
+  of the screen. The browser's Back button returns to the previous screen, and every
+  screen has its own address.
+- Language, level, interface language, sound and Japanese readings are in one place and
+  change at once.
+- The same four kinds of help sit under every question: Help me start, Example answer,
+  Translation and Ask more.
+- Every topic is available in every language pair. Before, each topic belonged to one.
+- Topic search, level and category are on the page instead of in a filter panel.
+- Topic pages show their vocabulary in all three languages and keep the practice button
+  in reach on phones.
+- The homepage takes less scrolling.
+- Japanese readings are stored in a more compact format.
+
+### Fixed
+
+- On the homepage, the town hall no longer covers part of “Community decisions” on wide
+  screens.
+
 ## 0.7.0 — 2027-01-01
 
 The homepage keeps telling its story below the picnic, and every public page now looks

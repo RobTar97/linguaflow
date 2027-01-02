@@ -1,9 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { Locale } from "../domain/types";
-import {
-  japaneseReadings,
-  type JapaneseReadingEntry,
-} from "../platform/japaneseReadings";
+import type { JapaneseReadingEntry } from "../domain/japaneseReading";
+import { japaneseReadings } from "../platform/japaneseReadings";
 
 export function JapaneseText({
   text,

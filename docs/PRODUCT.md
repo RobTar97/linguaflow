@@ -67,7 +67,7 @@ LinguaFlow has four connected product surfaces:
 | Surface | Primary user | Current responsibility |
 |---|---|---|
 | Public curriculum | Learners, teachers, search visitors | Explain the project and expose stable localized topic resources |
-| Practice workspace | Independent learners | Discover topics, save useful material, and follow self-paced prompts |
+| Practice workspace | Independent learners | Answer open questions, practise in pairs, discover topics, save useful material, and follow self-paced prompts |
 | Teaching workspace | Teachers and students | Prepare, share, synchronize, pause, reflect, complete, and end a room |
 | Open platform | Contributors and self-hosters | Review curriculum, extend documented seams, validate releases, and operate a fork |
 

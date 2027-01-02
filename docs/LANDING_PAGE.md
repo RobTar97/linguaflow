@@ -25,8 +25,9 @@ teacher, privacy, about, and source links remain ordinary crawlable links.
 
 | Section | Job | Movement |
 |---|---|---|
-| Picnic | Show a turn of conversation | Pinned for five screens |
-| Stuck? | Show the three kinds of help on a practice card | Pinned for three screens |
+| Picnic | Show a turn of conversation | Pinned for four screens |
+| Stuck? | Show the help on a practice card | Pinned for two and a half screens |
+| Nine ways | Pick the start of a question | Bubbles pop in from both sides |
 | Activities | Choose a group | Objects turn and float |
 | Film | Hear it | The player grows to full width |
 | Class | Show a live room | Pinned for two screens |
@@ -52,7 +53,7 @@ answers, A follows up, and the sky turns from day to sunset.
 | Shipped images | `public/images/picnic/` |
 
 There is no homepage JavaScript. `.story` owns a CSS view timeline and stays
-pinned for about five screens. Progress runs from 0% to 100% of the first four. The
+pinned for about four screens. Progress runs from 0% to 100% of the first three. The
 last one is the pause in which the next scene opens (`--pace`):
 
 | Progress | Scene | Text |
@@ -78,7 +79,7 @@ it. The section arrives clipped to nothing (`--seed`), opens as a speech bubble 
 Mint (`--bubble`) and grows to the whole screen. Upright screens have their own values.
 
 The card copies the one in the app. If its labels, colors or translations change in
-`src/features/pairs/`, change `practiceCard()` in `page.ts` too. On phones one step is
+`src/ui/AnswerHelp.tsx`, change `practiceCard()` in `page.ts` too. On phones one step is
 open at a time, so the card fits.
 
 ### Sprite sheets
@@ -143,7 +144,7 @@ let students invent their own answers. Tap Next turn after both have spoken.
 At the end, recall a detail from the other person's answers and switch roles.
 For a projected class, each pair uses the same A/B cues. No room code is needed.
 
-The 48 original activities indexed by `src/content/pairs.ts` are separate from
+The 60 original activities indexed by `src/content/pairs.ts` are separate from
 the core catalog. Their levels are teaching suggestions, not validated
 assessments. See [pair activities](CONTENT_GUIDE.md#pair-activities) for the data
 shape, links and review rules.
@@ -159,10 +160,12 @@ dialogues are original, not excerpts or translations of those resources.
 
 ## Content and performance rules
 
-- Keep pair practice one click away.
+- Keep a question one click away.
+- On phones, links live in the menu and the footer. The menu is an HTML `popover`, so it
+  needs no script.
 - State account, recording, transcript, grading, advertising, and room-expiry
   boundaries accurately; do not imply speech recognition or AI tutoring.
-- Derive the question total from both collections, counting each prompt once,
+- Derive the question total from all three collections, counting each prompt once,
   not once per translation. Counts come from
   `contentCounts` in `page.ts`; do not type them by hand.
 - Use local artwork; avoid external fonts, trackers, and homepage JavaScript.

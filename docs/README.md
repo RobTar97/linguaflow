@@ -34,6 +34,7 @@ Pick what you want to do. Each row opens one guide.
 | Start, or point a coding agent here | [AGENTS.md](../AGENTS.md) |
 | Open a pull request | [Contributing](../CONTRIBUTING.md) |
 | Understand how the parts connect | [Architecture](ARCHITECTURE.md) and the [decision records](adr/) |
+| Look up a word such as “support language” | [Glossary](GLOSSARY.md) |
 | Change colors, fonts or styles | [Design system](DESIGN_SYSTEM.md) |
 | Change movement or sound | [Motion](MOTION.md) and [sound design](SOUND_DESIGN.md) |
 | Replace a picture or record the README clips | [Visual assets](ASSETS.md) |
@@ -58,7 +59,7 @@ Pick what you want to do. Each row opens one guide.
 | See what is planned | [Roadmap](ROADMAP.md) |
 | Know who it is for and what it won't do | [Product guide](PRODUCT.md) |
 | Read the long-term idea | [Community vision](VISION.md) |
-| Know who decides | [Governance](../GOVERNANCE.md) |
+| Know who decides | [Governance](../.github/GOVERNANCE.md) |
 
 These documents use three labels. **Implemented** is on `main` today. **Planned** is an
 accepted direction without a date. **Exploring** still needs evidence or a design. An idea
@@ -68,4 +69,5 @@ in a vision or roadmap document is not a promise.
 
 If a change affects a screen, command, data format, privacy boundary or deployment step,
 update its guide in the same pull request. Lead with the result, keep headings in order,
-and link to code instead of repeating it.
+and link to code instead of repeating it. `scripts/docs.test.ts` checks that every link
+between the documents works and that the counts in them match the content.

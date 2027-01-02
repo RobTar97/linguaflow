@@ -58,8 +58,8 @@
 - [ ] License, contribution, conduct, security, and privacy files are present.
 - [ ] GitHub issue forms and pull-request template render correctly.
 - [ ] Branch protection requires the CI check.
-- [ ] Cloudflare GitHub secrets are configured.
-- [ ] `CLOUDFLARE_DEPLOY_ENABLED=true` is set only after both secrets exist.
+- [ ] One automated deployment is on, not two:
+      [Workers Builds or GitHub Actions](DEPLOYMENT.md#github-actions-deployment).
 - [ ] Production domain, repository description, and social preview are set.
 - [ ] Google Search Console property is verified and `/sitemap.xml` is submitted.
 - [ ] Mobile PageSpeed and field LCP, INP, and CLS are recorded after launch.

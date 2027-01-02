@@ -68,5 +68,5 @@ in `docs/VISION.md` so discussions compare the same concerns.
 
 Start with the pull-request or issue thread and summarize the disputed facts and
 trade-offs. If discussion becomes personal or unsafe, pause and use the contact
-path in `CODE_OF_CONDUCT.md`. The maintainer documents the final decision and
+path in the [Code of Conduct](CODE_OF_CONDUCT.md). The maintainer documents the final decision and
 may revisit it when new evidence appears.

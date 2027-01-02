@@ -1,5 +1,17 @@
 <div align="center">
 
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="artifacts/readme/logo-dark.webp">
+    <img src="artifacts/readme/logo.webp" width="384" alt="Ask and Talk">
+  </picture>
+</h1>
+
+**Questions that get two people talking in English, Polish or Japanese.**
+
+<a href="https://linguaflow.witcherblade3.workers.dev/app/?talk=1"><img src="artifacts/readme/button-open.webp" height="40" alt="Open the app"></a>
+<a href="https://linguaflow.witcherblade3.workers.dev/#film"><img src="artifacts/readme/button-film.webp" height="40" alt="Watch the film"></a>
+
 <a href="https://linguaflow.witcherblade3.workers.dev">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="artifacts/readme/home-still.webp">
@@ -7,14 +19,7 @@
   </picture>
 </a>
 
-# Ask and Talk
-
-**Questions that get two people talking in English, Polish or Japanese.**
-
-[Open the app](https://linguaflow.witcherblade3.workers.dev/app/?talk=1) ·
-[Website](https://linguaflow.witcherblade3.workers.dev) ·
-[Film](https://linguaflow.witcherblade3.workers.dev/#film) ·
-[Documentation](docs/README.md)
+[English](https://linguaflow.witcherblade3.workers.dev/en/) · [Polski](https://linguaflow.witcherblade3.workers.dev/pl/) · [日本語](https://linguaflow.witcherblade3.workers.dev/ja/) · [Documentation](docs/README.md)
 
 [![CI](https://img.shields.io/github/actions/workflow/status/RobTar97/linguaflow/ci.yml?branch=main&style=flat-square&label=checks&color=294cdc)](https://github.com/RobTar97/linguaflow/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/RobTar97/linguaflow?style=flat-square&label=release&color=294cdc)](https://github.com/RobTar97/linguaflow/releases/latest)
@@ -26,8 +31,27 @@ Speaking practice often stalls before the first sentence. Ask and Talk gives you
 question, and help for when you get stuck. It is free, works offline after the first
 visit, and has no accounts, advertising, tracking or AI at runtime.
 
-**See it:** [Talk](#talk) · [Pairs](#pairs) · [Topics](#topics) · [Lessons](#lessons) · [Class](#class)<br>
-**Use the code:** [Run it](#run-it) · [Host your own](#host-your-own) · [How it works](#how-it-fits-together) · [Contribute](#contribute)
+Every Talk question comes in three languages, with first words to borrow and an example
+answer:
+
+| | One question, one answer |
+|---|---|
+| **English** | **What if cats could talk?**<br>Mine would ask for more fish. |
+| **Polski** | **Co by było, gdyby koty umiały mówić?**<br>Mój bez przerwy prosiłby o rybę. |
+| **日本語** | **もし猫が話せたら、何と言うと思いますか？**<br>うちの猫は「魚をもっと」と言うと思います。 |
+
+## Where to start
+
+| You have | Open | You get |
+|---|---|---|
+| Only yourself | [Talk](#talk) | 185 open questions, from A1 to C1 |
+| A friend and one phone | [Pairs](#pairs) | 67 activities where you take turns |
+| A subject in mind | [Topics](#topics) | 48 topics with vocabulary |
+| A lesson to teach | [Lessons](#lessons) | A 30-minute plan for each level |
+| A class with phones | [Class](#class) | A room where every screen moves together |
+
+Here for the code? [Run it](#run-it), [host your own](#host-your-own), see
+[how it fits together](#how-it-fits-together) or [contribute](#contribute).
 
 ## Talk
 
@@ -135,8 +159,8 @@ npm run dev
 
 ## Host your own
 
-Ask and Talk is one Cloudflare Worker with static files and two Durable Object classes. It
-needs no database and no application secrets. Set `PUBLIC_SITE_URL` to your address, then:
+Ask and Talk is one Cloudflare Worker with static files and one Durable Object class, which
+holds the live rooms. It needs no database and no application secrets. Set `PUBLIC_SITE_URL` to your address, then:
 
 ```bash
 npx wrangler login
@@ -149,12 +173,18 @@ The [deployment guide](docs/DEPLOYMENT.md) covers domains, automatic deploys and
 
 ```mermaid
 flowchart LR
-  C["Questions in EN / PL / JA"] --> B["React app"]
+  C["Questions<br/>EN / PL / JA"] --> B["React app"]
+  C --> A["Public pages<br/>for search"]
   B -->|"HTTP + WebSocket"| W["Cloudflare Worker"]
-  W --> R["Room<br/>one object each, gone after 8 hours"]
-  W --> L["Rate limiter"]
-  W --> A["Static pages and files"]
-  B --> S["Your settings<br/>stay in the browser"]
+  W --> R["One object per room<br/>gone after 8 hours"]
+  B --> S["Your notes and settings<br/>stay in the browser"]
+
+  classDef cobalt fill:#294cdc,stroke:#294cdc,color:#ffffff
+  classDef mint fill:#95e9c7,stroke:#95e9c7,color:#0e1a3d
+  classDef sky fill:#d0edfe,stroke:#d0edfe,color:#0e1a3d
+  class B,W cobalt
+  class C,S mint
+  class A,R sky
 ```
 
 <details>
@@ -165,8 +195,9 @@ src/content/      the questions, in three languages
 src/domain/       types and rules without any interface code
 src/features/     setup, talk, pairs, topics, teacher and room screens
 src/platform/     browser storage, sound and the room connection
-worker/           API, rooms and rate limiter
+worker/           API, rooms and request limits
 scripts/landing/  the homepage
+scripts/brand/    the logo, app icons and graphics on this page
 scripts/readme/   the clips on this page, recorded from the real app
 scripts/film/     the launch film, from 3D scene to final file
 docs/             guides for learners, teachers, contributors and operators
@@ -181,7 +212,8 @@ agents start with [AGENTS.md](AGENTS.md).
 
 You don't have to write code. The questions were drafted with AI assistance, and the
 Polish and Japanese [need review by native speakers](docs/CONTENT_GUIDE.md#review-status).
-Levels are suggestions until teachers check them. Correcting one sentence is the most useful thing you can do right now.
+Levels are suggestions until teachers check them. Correcting one sentence is the most
+useful thing you can do right now.
 
 | You have | You could |
 |---|---|
@@ -190,8 +222,8 @@ Levels are suggestions until teachers check them. Correcting one sentence is the
 | An idea | Draft a [pair activity](https://github.com/RobTar97/linguaflow/issues/new?template=pair_activity.yml) or a [topic](https://github.com/RobTar97/linguaflow/issues/new?template=topic_card.yml) |
 | A free evening | Pick something from the [roadmap](docs/ROADMAP.md) and read [CONTRIBUTING.md](CONTRIBUTING.md) |
 
-[GOVERNANCE.md](GOVERNANCE.md) explains how decisions are made, and everyone follows the
-[Code of Conduct](CODE_OF_CONDUCT.md).
+The [governance guide](.github/GOVERNANCE.md) explains how decisions are made, and everyone follows the
+[Code of Conduct](.github/CODE_OF_CONDUCT.md).
 
 ## Privacy and security
 

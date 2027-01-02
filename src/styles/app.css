@@ -2362,6 +2362,8 @@ body:has(dialog[open]) { overflow: hidden; }
 .connectivity-banner button { border: 0; border-radius: 7px; padding: 5px 9px; color: white; background: var(--warn-ink); cursor: pointer; }
 .contributor-workspace,
 .data-manager { color: var(--ink); }
+/* It takes the focus so that screen readers start here. It is not a control. */
+.data-manager:focus { outline: 0; }
 .contributor-header { min-height: 72px; padding: 14px clamp(20px, 5vw, 64px); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); background: rgba(255,255,255,.94); }
 .contributor-header a { color: inherit; text-decoration: none; }
 .contributor-main,

@@ -303,6 +303,45 @@ try {
   const afterLeave = await request("/api/rooms/TST-101");
   assert.equal((await parseJson(afterLeave)).room.participants.length, 0);
 
+  // A whole class joins in the same second while the teacher moves on. Nobody may be lost.
+  const crowd = await Promise.all([
+    ...Array.from({ length: 30 }, (_, index) =>
+      jsonRequest("/api/rooms/TST-101/join", "POST", {
+        participant: {
+          id: String(index).padStart(16, "0"),
+          name: "Student " + index,
+          status: "ready",
+        },
+        participantToken: token("crowd"),
+      })),
+    jsonRequest("/api/rooms/TST-101", "PATCH", { questionIndex: 5 }, {
+      authorization: "Bearer " + securityToken,
+    }),
+  ]);
+  assert.ok(crowd.every(({ response }) => response.status === 200));
+  const together = (await parseJson(await request("/api/rooms/TST-101"))).room;
+  assert.equal(together.participants.length, 30);
+  assert.equal(together.questionIndex, 5);
+
+  const live = new WebSocket(origin.replace("http", "ws") + "/api/rooms/TST-101/live", {
+    headers: { Origin: origin },
+  });
+  const heard = [];
+  await new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => reject(new Error("No answer to ping")), 10_000);
+    live.addEventListener("error", reject);
+    live.addEventListener("open", () => live.send("ping"));
+    live.addEventListener("message", ({ data }) => {
+      heard.push(String(data));
+      if (heard.includes("pong")) {
+        clearTimeout(timeout);
+        resolve();
+      }
+    });
+  });
+  assert.equal(JSON.parse(heard[0]).room.participants.length, 30);
+  live.close();
+
   const ended = await request("/api/rooms/TST-101", {
     method: "DELETE",
     headers: {

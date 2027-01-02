@@ -1,12 +1,100 @@
-import { ArrowLeft, CheckCircle2, Download, FileJson, Upload } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Download, Upload } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTopicLibrary } from "../../packs/libraryContext";
 import { LEARNER_DATA_MAX_BYTES, parseLearnerData, type LearnerDataExport } from "../../learnerData/format";
 import { createLearnerDataExport } from "../../learnerData/library";
 import { useLearningWorkspace } from "../../workspace/context";
 
+const allCopy = {
+  EN: {
+    back: "Back to practice",
+    title: "Take your learning with you",
+    intro: "Save your settings, saved topics, notes and words to a file, or add them from another device. Rooms and their keys are never included.",
+    exportTitle: "Export from this device",
+    exportHint: "You get one readable JSON file.",
+    exportAction: "Download my data",
+    importTitle: "Import from a file",
+    importHint: "You see what is inside before anything changes.",
+    importAction: "Choose a file",
+    unusable: "This file can’t be used.",
+    preview: "What is in the file",
+    topics: "Saved topics",
+    notes: "Notes",
+    words: "Words",
+    packs: "Topic packs",
+    missing: "Topic packs this device doesn’t have:",
+    useNotes: "When both have a note for the same topic, use the one from the file",
+    useProfile: "Use the name and languages from the file",
+    merge: "Add to this device",
+    merged: "Added to this device.",
+    packTitle: "Your topic packs",
+    packHint: "Removing a pack keeps your saved topics and notes.",
+    builtIn: "Built in",
+    installed: "Added by you",
+    remove: "Remove",
+    removeFailed: "The pack could not be removed.",
+  },
+  PL: {
+    back: "Wróć do ćwiczeń",
+    title: "Zabierz swoją naukę ze sobą",
+    intro: "Zapisz w pliku ustawienia, zapisane tematy, notatki i słowa albo dodaj je z innego urządzenia. Plik nigdy nie zawiera pokojów ani ich kluczy.",
+    exportTitle: "Eksport z tego urządzenia",
+    exportHint: "Jeden czytelny plik JSON.",
+    exportAction: "Pobierz moje dane",
+    importTitle: "Import z pliku",
+    importHint: "Zanim coś się zmieni, zobaczysz zawartość pliku.",
+    importAction: "Wybierz plik",
+    unusable: "Nie można użyć tego pliku.",
+    preview: "Zawartość pliku",
+    topics: "Zapisane tematy",
+    notes: "Notatki",
+    words: "Słowa",
+    packs: "Zestawy tematów",
+    missing: "Zestawy, których nie ma na tym urządzeniu:",
+    useNotes: "Jeśli do tematu są dwie notatki, użyj tej z pliku",
+    useProfile: "Użyj imienia i języków z pliku",
+    merge: "Dodaj do tego urządzenia",
+    merged: "Dodano do tego urządzenia.",
+    packTitle: "Twoje zestawy tematów",
+    packHint: "Usunięcie zestawu nie usuwa zapisanych tematów ani notatek.",
+    builtIn: "Wbudowany",
+    installed: "Dodany przez Ciebie",
+    remove: "Usuń",
+    removeFailed: "Nie udało się usunąć zestawu.",
+  },
+  JA: {
+    back: "練習に戻る",
+    title: "学習データを持ち運ぶ",
+    intro: "設定、保存したトピック、メモ、単語をファイルに保存したり、別の端末から追加したりできます。ルームの情報は含まれません。",
+    exportTitle: "この端末から書き出す",
+    exportHint: "JSONファイルが1つ保存されます。",
+    exportAction: "データをダウンロード",
+    importTitle: "ファイルから読み込む",
+    importHint: "変更する前に、ファイルの中身を確認できます。",
+    importAction: "ファイルを選ぶ",
+    unusable: "このファイルは使えません。",
+    preview: "ファイルの中身",
+    topics: "保存したトピック",
+    notes: "メモ",
+    words: "単語",
+    packs: "トピックパック",
+    missing: "この端末にないトピックパック：",
+    useNotes: "同じトピックのメモが両方にある場合は、ファイルのメモを使う",
+    useProfile: "ファイルの名前と言語の設定を使う",
+    merge: "この端末に追加",
+    merged: "この端末に追加しました。",
+    packTitle: "トピックパック",
+    packHint: "パックを削除しても、保存したトピックとメモは残ります。",
+    builtIn: "標準",
+    installed: "自分で追加",
+    remove: "削除",
+    removeFailed: "パックを削除できませんでした。",
+  },
+};
+
 export default function LearnerDataManager() {
   const workspace = useLearningWorkspace();
+  const copy = allCopy[workspace.profile?.goal.interfaceLocale ?? "EN"];
   const { packs, bundledPackKeys, remove } = useTopicLibrary();
   const [pending, setPending] = useState<LearnerDataExport | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
@@ -40,7 +128,7 @@ export default function LearnerDataManager() {
   async function inspect(file: File) {
     setComplete(false);
     if (file.size > LEARNER_DATA_MAX_BYTES) {
-      setErrors(["The selected file exceeds the 1 MiB learner-data limit."]);
+      setErrors(["> 1 MiB"]);
       setPending(null);
       return;
     }
@@ -49,7 +137,7 @@ export default function LearnerDataManager() {
       setErrors(parsed.errors);
       setPending(parsed.data ?? null);
     } catch {
-      setErrors(["The selected file is not valid JSON."]);
+      setErrors(["JSON"]);
       setPending(null);
     }
   }
@@ -73,16 +161,16 @@ export default function LearnerDataManager() {
 
   return <div className="workspace-page">
     <main className="data-manager compact-workspace" ref={mainRef} tabIndex={-1}>
-      <button className="text-button" type="button" onClick={() => workspace.navigate("talk")}><ArrowLeft size={17} /> Back to practice</button>
-      <header><p className="eyebrow"><FileJson size={17} /> Learner-owned data</p><h1>Take your learning library with you</h1><p>Export or merge your profile, goals, saved topics, private notes, vocabulary bookmarks, and installed-pack references. Room history and access tokens are never included.</p></header>
+      <button className="text-button" type="button" onClick={() => workspace.navigate("talk")}><ArrowLeft size={17} /> {copy.back}</button>
+      <header><h1>{copy.title}</h1><p>{copy.intro}</p></header>
       <div className="data-action-grid">
-        <section><Download size={24} /><h2>Export this device</h2><p>Create a readable, versioned JSON file you control.</p><button className="primary-button" type="button" onClick={downloadExport}>Download my data</button></section>
-        <section><Upload size={24} /><h2>Import from a file</h2><p>LinguaFlow previews the contents before changing this device.</p><label className="secondary-button file-button">Choose data file<input type="file" accept="application/json,.json" onChange={(event) => event.target.files?.[0] && void inspect(event.target.files[0])} /></label></section>
+        <section><Download size={24} /><h2>{copy.exportTitle}</h2><p>{copy.exportHint}</p><button className="primary-button" type="button" onClick={downloadExport}>{copy.exportAction}</button></section>
+        <section><Upload size={24} /><h2>{copy.importTitle}</h2><p>{copy.importHint}</p><label className="secondary-button file-button">{copy.importAction}<input type="file" accept="application/json,.json" onChange={(event) => event.target.files?.[0] && void inspect(event.target.files[0])} /></label></section>
       </div>
-      {errors.length ? <div className="validation-errors" role="alert">{errors.map((error) => <p key={error}>{error}</p>)}</div> : null}
-      {pending ? <section className="import-preview"><h2>Import preview</h2><dl><div><dt>Saved topics</dt><dd>{pending.library.savedTopicIds.length}</dd></div><div><dt>Private notes</dt><dd>{Object.keys(pending.library.topicNotes).length}</dd></div><div><dt>Vocabulary</dt><dd>{pending.library.vocabularyBookmarks.length}</dd></div><div><dt>Pack references</dt><dd>{pending.installedPacks.length}</dd></div></dl>{missingPackRefs.length ? <p className="import-warning" role="status">{missingPackRefs.length} referenced pack{missingPackRefs.length === 1 ? " is" : "s are"} not installed. Their saved identifiers will be preserved.</p> : null}<label><input type="checkbox" checked={replaceConflicts} onChange={(event) => setReplaceConflicts(event.target.checked)} /> Use imported notes when both files contain the same topic</label>{pending.profile ? <label><input type="checkbox" checked={replaceProfile} onChange={(event) => setReplaceProfile(event.target.checked)} /> Replace this device’s profile and language goal</label> : null}<button className="primary-button" type="button" onClick={merge}>Merge imported data</button></section> : null}
-      {packs.length ? <section className="installed-pack-manager"><h2>Available topic packs</h2><p>Remove a local pack without deleting saved topic references or private notes. Bundled packs are maintained with this LinguaFlow build.</p><ul>{packs.map((pack) => <li key={pack.key}><span><strong>{pack.manifest.title[pack.manifest.defaultLocale]}</strong><small>{pack.manifest.id}@{pack.manifest.version}{bundledPackKeys.has(pack.key) ? " · Bundled" : " · Installed locally"}</small></span>{bundledPackKeys.has(pack.key) ? null : <button className="secondary-button" type="button" onClick={async () => { try { setPackError(""); await remove(pack.key); } catch { setPackError("The pack could not be removed from this browser."); } }}>Remove</button>}</li>)}</ul>{packError ? <p className="validation-errors" role="alert">{packError}</p> : null}</section> : null}
-      {complete ? <p className="success-message" role="status"><CheckCircle2 size={18} /> Import complete.</p> : null}
+      {errors.length ? <div className="validation-errors" role="alert"><p>{copy.unusable}</p>{errors.map((error) => <p key={error}>{error}</p>)}</div> : null}
+      {pending ? <section className="import-preview"><h2>{copy.preview}</h2><dl><div><dt>{copy.topics}</dt><dd>{pending.library.savedTopicIds.length}</dd></div><div><dt>{copy.notes}</dt><dd>{Object.keys(pending.library.topicNotes).length}</dd></div><div><dt>{copy.words}</dt><dd>{pending.library.vocabularyBookmarks.length}</dd></div><div><dt>{copy.packs}</dt><dd>{pending.installedPacks.length}</dd></div></dl>{missingPackRefs.length ? <p className="import-warning" role="status">{copy.missing} {missingPackRefs.map(({ id }) => id).join(", ")}</p> : null}<label><input type="checkbox" checked={replaceConflicts} onChange={(event) => setReplaceConflicts(event.target.checked)} /> {copy.useNotes}</label>{pending.profile ? <label><input type="checkbox" checked={replaceProfile} onChange={(event) => setReplaceProfile(event.target.checked)} /> {copy.useProfile}</label> : null}<button className="primary-button" type="button" onClick={merge}>{copy.merge}</button></section> : null}
+      {packs.length ? <section className="installed-pack-manager"><h2>{copy.packTitle}</h2><p>{copy.packHint}</p><ul>{packs.map((pack) => <li key={pack.key}><span><strong>{pack.manifest.title[workspace.profile?.goal.interfaceLocale ?? pack.manifest.defaultLocale] ?? pack.manifest.title[pack.manifest.defaultLocale]}</strong><small>{pack.manifest.id}@{pack.manifest.version} · {bundledPackKeys.has(pack.key) ? copy.builtIn : copy.installed}</small></span>{bundledPackKeys.has(pack.key) ? null : <button className="secondary-button" type="button" onClick={async () => { try { setPackError(""); await remove(pack.key); } catch { setPackError(copy.removeFailed); } }}>{copy.remove}</button>}</li>)}</ul>{packError ? <p className="validation-errors" role="alert">{packError}</p> : null}</section> : null}
+      {complete ? <p className="success-message" role="status"><CheckCircle2 size={18} /> {copy.merged}</p> : null}
     </main>
   </div>;
 }

@@ -8,6 +8,7 @@ import { groupNames, groupTints } from "../../src/features/pairs/labels";
 export const contentCounts = {
   topics: topicCatalog.all().length,
   topicQuestions: topicCatalog.all().reduce((total, topic) => total + 1 + topic.followUps.EN.length, 0),
+  words: topicCatalog.all().reduce((total, topic) => total + topic.vocabulary.EN.length, 0),
   talkQuestions: talk.reduce((total, starter) => total + starter.questions.length, 0),
   pairActivities: pairs.length,
   pairQuestions: pairs.reduce((total, deck) => total + deck.turns.length, 0),
@@ -115,7 +116,7 @@ function closing() {
     </section>`;
 }
 
-export function homepageContent(topicTiles: string, starterBubbles: string, levelBubbles: string, repositoryUrl: string) {
+export function homepageContent(topicTiles: string, starterBubbles: string, levelBubbles: string, repositoryUrl: string, translatedLinks: string) {
   const { topics, topicQuestions, talkQuestions, pairActivities, pairQuestions } = contentCounts;
   return `<main id="main-content" class="page home">
     <section class="story" aria-labelledby="home-heading">
@@ -123,7 +124,7 @@ export function homepageContent(topicTiles: string, starterBubbles: string, leve
         ${scene()}
         <div class="hero-copy">
           <h1 id="home-heading">Take turns. Talk together.</h1>
-          <p>LinguaFlow gives two people a question worth asking. Share one screen and practise speaking English, Polish or Japanese.</p>
+          <p>LinguaFlow gives two people a question worth asking. Share one screen and practise speaking English, Polish or Japanese. It’s free, and there is no account.</p>
           <div class="home-actions">
             <a class="button" href="/app/?pair=1">Try pair practice</a>
             <a class="button-quiet" href="#film">Watch the film</a>
@@ -161,6 +162,7 @@ export function homepageContent(topicTiles: string, starterBubbles: string, leve
       ${starterBubbles}
       <h3>Or take a 30-minute lesson for your level.</h3>
       ${levelBubbles}
+      <p class="translated">${translatedLinks}</p>
     </section>
     <section class="picks" aria-labelledby="pick-heading">
       <div class="lead">

@@ -126,7 +126,7 @@ completion. The step counter and progress bar are shared with everyone.
   history.
 
 If the live connection is temporarily unavailable, the status changes to
-periodic synchronization and the visible tab continues refreshing. An ended or
+periodic synchronization until the live connection is back. An ended or
 expired room cannot be rejoined; ask the teacher for a new code.
 
 On a Cloudflare deployment, rooms synchronize across devices. A room expires

@@ -35,6 +35,11 @@ function textContent(html) {
     .trim();
 }
 
+/** Japanese characters take twice the room in a search result. */
+function resultWidth(text) {
+  return [...text.replace(/&[a-z0-9#]+;/gi, "x")].reduce((width, letter) => width + (letter > "\u2e80" ? 2 : 1), 0);
+}
+
 const files = await walk(DIST_DIR);
 const outputFiles = new Set(files);
 const htmlFiles = files.filter((file) => extname(file) === ".html");
@@ -52,13 +57,15 @@ const levelPages = indexPages.filter((file) =>
   /[\\/](en|pl|ja)[\\/]levels[\\/][abc][12][\\/]index\.html$/.test(file),
 );
 const canonicals = new Set();
+const titles = new Set();
+const alternates = new Map();
 const topicImagePaths = new Set();
 
-if (indexPages.length !== 203) {
-  failures.push(`Expected 203 HTML entry pages, found ${indexPages.length}.`);
+if (indexPages.length !== 211) {
+  failures.push(`Expected 211 HTML entry pages, found ${indexPages.length}.`);
 }
-if (indexablePages.length !== 202) {
-  failures.push(`Expected 202 indexable HTML pages, found ${indexablePages.length}.`);
+if (indexablePages.length !== 210) {
+  failures.push(`Expected 210 indexable HTML pages, found ${indexablePages.length}.`);
 }
 if (questionPages.length !== 36) {
   failures.push(`Expected 36 localized question pages, found ${questionPages.length}.`);
@@ -88,11 +95,11 @@ for (const file of indexablePages) {
     /<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i,
   );
 
-  if (!title || title.length > 70) {
-    failures.push(`${name}: title must contain 1–70 characters.`);
+  if (!title || resultWidth(title) > 66) {
+    failures.push(`${name}: a search result would cut the title “${title}”.`);
   }
-  if (!description || description.length > 160) {
-    failures.push(`${name}: meta description must contain 1–160 characters.`);
+  if (!description || resultWidth(description) > 170) {
+    failures.push(`${name}: a search result would cut the description.`);
   }
   if (!canonical.startsWith(`${expectedBaseUrl}/`)) {
     failures.push(`${name}: canonical must use ${expectedBaseUrl}.`);
@@ -101,6 +108,9 @@ for (const file of indexablePages) {
     failures.push(`${name}: duplicate canonical ${canonical}.`);
   }
   canonicals.add(canonical);
+  if (titles.has(title)) failures.push(`${name}: another page has the title “${title}”.`);
+  titles.add(title);
+  alternates.set(canonical, [...html.matchAll(/<link rel="alternate" hreflang="[a-z-]+" href="([^"]+)"/g)].map(([, href]) => href));
   if (headings !== 1) failures.push(`${name}: expected exactly one h1.`);
   if (!/<meta\s+name="robots"\s+content="index, follow/i.test(html)) {
     failures.push(`${name}: missing index/follow robots directive.`);
@@ -119,6 +129,12 @@ for (const file of indexablePages) {
   }
   if (html.includes("__PUBLIC_SITE_URL__") || html.includes("__HOMEPAGE_SCHEMA__")) {
     failures.push(`${name}: unresolved SEO placeholder.`);
+  }
+}
+
+for (const [page, others] of alternates) {
+  for (const other of others) {
+    if (!canonicals.has(other)) failures.push(`${page}: its translation ${other} does not exist.`);
   }
 }
 
@@ -199,8 +215,8 @@ if (topicImagePaths.size !== 48) {
 
 const sitemap = await readFile(join(DIST_DIR, "sitemap.xml"), "utf8");
 const sitemapUrls = sitemap.match(/<url>/g)?.length ?? 0;
-if (sitemapUrls !== 202) {
-  failures.push(`Sitemap contains ${sitemapUrls} URLs; expected 202.`);
+if (sitemapUrls !== 210) {
+  failures.push(`Sitemap contains ${sitemapUrls} URLs; expected 210.`);
 }
 if (
   sitemap.includes("<priority>") ||

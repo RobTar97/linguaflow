@@ -16,6 +16,7 @@ import { localeNames } from "../../i18n/localeNames";
 import type { LanguageCode, Level, RoomSessionMode } from "../../domain/types";
 import { workspaceCopy } from "../../i18n/workspaceCopy";
 import { buildPracticeUrl } from "../../platform/shareLinks";
+import { copyText } from "../../platform/clipboard";
 import { soundEffects } from "../../platform/soundEffects";
 import { ClassSwitch } from "../../ui/ClassSwitch";
 import { TopicArtwork } from "../../ui/TopicArtwork";
@@ -91,7 +92,7 @@ export default function TeacherStudio() {
   }
 
   async function copyPracticeLink() {
-    await navigator.clipboard?.writeText(
+    const copied = await copyText(
       buildPracticeUrl({
         topicId: selectedTopicId,
         targetLanguage,
@@ -99,6 +100,7 @@ export default function TeacherStudio() {
         level,
       }),
     );
+    if (!copied) return;
     soundEffects.play("action-success");
     setPracticeCopied(true);
     window.setTimeout(() => setPracticeCopied(false), 1_500);

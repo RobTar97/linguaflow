@@ -31,10 +31,13 @@ export default function JoinRoom() {
     const result = await joinRoom(code, name);
     setError(
       result.error
-        ? result.error.toLowerCase().includes("not found") ||
-          result.error.toLowerCase().includes("expired")
+        ? result.status === 404
           ? copy.roomNotFound
-          : copy.roomServiceError
+          : result.status === 409
+            ? copy.roomFull
+            : result.status === 429
+              ? copy.tooManyTries
+              : copy.roomServiceError
         : "",
     );
     if (!result.error) soundEffects.play("action-success");

@@ -4,8 +4,12 @@ export interface KeyValueStorage {
   remove(key: string): void;
 }
 
+// Private windows and full disks refuse to store. The visit then works from memory.
+const memory = new Map<string, unknown>();
+
 export const browserStorage: KeyValueStorage = {
   get<T>(key: string, fallback: T): T {
+    if (memory.has(key)) return memory.get(key) as T;
     try {
       const value = window.localStorage.getItem(key);
       return value ? (JSON.parse(value) as T) : fallback;
@@ -14,9 +18,19 @@ export const browserStorage: KeyValueStorage = {
     }
   },
   set<T>(key: string, value: T) {
-    window.localStorage.setItem(key, JSON.stringify(value));
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
+      memory.delete(key);
+    } catch {
+      memory.set(key, value);
+    }
   },
   remove(key: string) {
-    window.localStorage.removeItem(key);
+    memory.delete(key);
+    try {
+      window.localStorage.removeItem(key);
+    } catch {
+      // Nothing was stored.
+    }
   },
 };

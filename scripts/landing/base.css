@@ -62,6 +62,8 @@ b, strong { font-weight: 600; }
 .bubbles a { display: block; padding: .5em .85em .55em; border-radius: 1.1em 1.1em 1.1em .25em; background: var(--brand); color: #fff; font-size: clamp(1.25rem, 2.1vw, 1.9rem); font-weight: 600; letter-spacing: -.01em; line-height: 1.2; text-decoration: none; transition: scale .2s ease-out; }
 .bubbles li:nth-child(even) a { border-radius: 1.1em 1.1em .25em; background: var(--mint); color: var(--ink); }
 .bubbles a:active { scale: .97; }
+.translated { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 24px 0 0; }
+.translated a { display: inline-flex; min-height: 44px; align-items: center; color: var(--brand); font-weight: 600; }
 
 .site-footer { padding: 64px 0 calc(40px + env(safe-area-inset-bottom)); background: var(--ink); color: #c8d3ec; }
 .site-footer .page { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 36px 32px; }

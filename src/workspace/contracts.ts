@@ -56,7 +56,7 @@ export interface LearningWorkspaceValue {
   joinRoom(
     code: string,
     studentName: string,
-  ): Promise<{ room?: LearningRoom; error?: string }>;
+  ): Promise<{ room?: LearningRoom; error?: string; status?: number }>;
   refreshRoom(snapshot?: LearningRoom): Promise<LearningRoom | null>;
   updateRoomQuestion(index: number): Promise<void>;
   leaveRoom(endForEveryone?: boolean): Promise<void>;

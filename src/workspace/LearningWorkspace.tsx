@@ -220,6 +220,7 @@ export function LearningWorkspaceProvider({ children }: { children: ReactNode })
               error instanceof Error
                 ? error.message
                 : "We could not find that room.",
+            status: error instanceof RoomServiceError ? error.status : 0,
           };
         }
       },

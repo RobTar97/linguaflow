@@ -8,6 +8,8 @@ export interface TopicLibraryValue {
   packs: InstalledPackRecord[];
   bundledPackKeys: ReadonlySet<string>;
   ready: boolean;
+  /** Downloads the topics. Call it from screens that show them. */
+  load(): void;
   install(pack: AcceptedTopicPack): Promise<void>;
   remove(key: string): Promise<void>;
 }

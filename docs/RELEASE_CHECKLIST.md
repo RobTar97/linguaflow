@@ -5,10 +5,11 @@
 - [ ] `npm ci` succeeds from a clean checkout.
 - [ ] `npm run check` passes.
 - [ ] `npx wrangler deploy --dry-run` succeeds.
+- [ ] `AGENTS.md` names the released version and the current counts.
 - [ ] Topic validation covers every supported pair and CEFR level.
 - [ ] `npm run audit:secrets` reports no credential patterns.
-- [ ] `npm run audit:seo` reports 178 unique canonical pages, 144 localized
-      topic resources and 27 question pages.
+- [ ] `npm run audit:seo` reports 202 unique canonical pages, 144 localized
+      topic resources, 36 question pages and 15 lesson pages.
 - [ ] `npm run check:deploy` accepts the final `PUBLIC_SITE_URL`.
 - [ ] `npm audit --audit-level=high` reports no known high-severity dependency
       vulnerabilities.

@@ -52,6 +52,13 @@ describe("first visit", () => {
     expect(startingProfile(chosen, "?pair=1&lang=EN", "ja")).toBe(chosen);
   });
 
+  it("starts at the level of a shared link", () => {
+    expect(profileFromLink("?talk=1&level=A1", "en")?.goal.level).toBe("A1");
+    expect(profileFromLink("?talk=1&level=Z9", "en")?.goal.level).toBe(startingGoal("en").level);
+    const chosen = { name: "Kasia", role: "learner" as const, setupComplete: true, goal: startingGoal("ja") };
+    expect(startingProfile(chosen, "?talk=1&level=C1", "ja")?.goal).toEqual({ ...chosen.goal, level: "C1" });
+  });
+
   it("asks everyone else", () => {
     expect(profileFromLink("", "en")).toBeNull();
     expect(profileFromLink("?role=teacher", "en")).toBeNull();

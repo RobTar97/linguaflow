@@ -455,5 +455,81 @@
         }
       ]
     ]
+  },
+  {
+    "id": "whose-recipe-is-the-real-one",
+    "level": "C1",
+    "title": {
+      "EN": "Whose recipe is the real one?",
+      "PL": "Czyj przepis jest prawdziwy?",
+      "JA": "本物のレシピはどれ？"
+    },
+    "goal": {
+      "EN": "Two cooks, one famous dish, one menu. Agree on what to call it.",
+      "PL": "Dwoje kucharzy, jedno słynne danie, jedno menu. Ustalcie, jak je nazwać.",
+      "JA": "有名な料理を自分たちの店で出すことに。どんな名前でメニューに載せるか、話し合って決めよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "Can we call this carbonara if there’s cream in it?",
+          "PL": "Czy możemy to nazwać carbonarą, jeśli jest w tym śmietana?",
+          "JA": "クリームが入っていても、カルボナーラと呼んでいいのかな？"
+        },
+        {
+          "EN": "You can call it what you like, but someone from Rome will write us a letter.",
+          "PL": "Możemy to nazwać, jak chcemy, ale ktoś z Rzymu napisze do nas list.",
+          "JA": "好きに呼べばいいけれど、ローマの人から手紙が来ると思うよ。"
+        }
+      ],
+      [
+        {
+          "EN": "Who gets to decide when a recipe stops being authentic?",
+          "PL": "Kto decyduje, kiedy przepis przestaje być autentyczny?",
+          "JA": "レシピが「本場の味」でなくなる境目は、だれが決めるんだろう？"
+        },
+        {
+          "EN": "Usually whoever learned it last. My grandmother’s “ancient” version uses a tin.",
+          "PL": "Zwykle osoba, która nauczyła się go ostatnia. „Odwieczna” wersja mojej babci wymaga puszki.",
+          "JA": "たいてい、最後に覚えた人だよ。祖母の「昔ながらの」作り方なんて、缶詰を使うんだから。"
+        }
+      ],
+      [
+        {
+          "EN": "Isn’t there a difference between adapting a dish and profiting from someone else’s?",
+          "PL": "Czy nie ma różnicy między zmienianiem dania a zarabianiem na cudzym?",
+          "JA": "料理をアレンジすることと、人の文化で稼ぐことは違うんじゃない？"
+        },
+        {
+          "EN": "There is, and credit is where I’d start. Naming the people who taught us costs nothing.",
+          "PL": "Jest. Zacznijmy od podania źródła. Wymienienie tych, którzy nas nauczyli, nic nie kosztuje.",
+          "JA": "違うね。まずは、だれに教わったかを書くことだと思う。それにはお金もかからないし。"
+        }
+      ],
+      [
+        {
+          "EN": "What do we say to a guest who calls our version an insult?",
+          "PL": "Co odpowiemy gościowi, który uzna naszą wersję za zniewagę?",
+          "JA": "「この料理への侮辱だ」と言うお客さんには、どう答える？"
+        },
+        {
+          "EN": "That we can tell how much they love the original, and that we’d like to see how they make it.",
+          "PL": "Że widzimy, jak bardzo ceni oryginał, i że chętnie zobaczymy jego wersję.",
+          "JA": "元の料理を大切に思っているんですね、と伝えて、作り方を教えてもらおうよ。"
+        }
+      ],
+      [
+        {
+          "EN": "So what goes on the menu?",
+          "PL": "To co wpisujemy do menu?",
+          "JA": "それで、メニューには何と書く？"
+        },
+        {
+          "EN": "“Pasta with egg, bacon and a little cream, after a Roman idea.” It’s honest, and it still sounds delicious.",
+          "PL": "„Makaron z jajkiem, boczkiem i odrobiną śmietany, według rzymskiego pomysłu”. Uczciwie, a brzmi smacznie.",
+          "JA": "「ローマの料理をヒントにした、卵とベーコンのクリームパスタ」。正直だし、おいしそうでしょう。"
+        }
+      ]
+    ]
   }
 ]

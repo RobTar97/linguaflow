@@ -12,7 +12,7 @@ import { Modal } from "../../ui/Modal";
 import { TurnCue } from "../../ui/TurnCue";
 import { useSwipe } from "../../ui/useSwipe";
 import { useLearningWorkspace } from "../../workspace/context";
-import { groupList, groupUrls, loadDecks, useDecks } from "./decks";
+import { groupList, loadDecks, startingGroup, useDecks } from "./decks";
 import { groupNames, groupTints, labels, type PairLabels } from "./labels";
 
 const DONE_KEY = "linguaflow:pairs-done";
@@ -35,10 +35,7 @@ export default function PairStudio() {
   const [query] = useState(() => new URLSearchParams(location.search));
   const { interfaceLocale: locale, targetLanguage: lang, nativeLanguage, level } = profile!.goal;
   const ui = labels[locale];
-  const [group, setGroup] = useState<Group>(() => {
-    const value = query.get("group");
-    return value && Object.hasOwn(groupUrls, value) ? (value as Group) : "everyday";
-  });
+  const [group, setGroup] = useState(startingGroup);
   const [deckId, setDeckId] = useState(() => query.get("deck") ?? "");
   const [choosing, setChoosing] = useState(false);
   const [done, setDone] = useState(readDone);

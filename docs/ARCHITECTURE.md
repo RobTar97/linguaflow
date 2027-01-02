@@ -96,6 +96,22 @@ card is pure logic in `domain/pairSession.ts`. It takes its random source as an
 argument, so it can be tested. The IDs of finished activities are the only thing it
 stores.
 
+## What loads when
+
+A phone on a slow connection should only download what is on the screen.
+
+| When | What |
+|---|---|
+| First screen | The app shell, one screen and its questions, requested together |
+| Topics, Class or a practice link opens | The topic catalog, through `load()` in `packs/context.tsx` |
+| Three seconds after the start | The service worker, which then keeps an offline copy of the app and all questions |
+| A topic picture is seen | That picture is kept for offline use |
+
+Pictures are left out of the offline copy on purpose. They were 1 MB of 2.3 MB, and most
+visitors never open all 48 topics. Offline, a picture that was never seen leaves its flat
+color. This follows the [web.dev advice on precaching](https://web.dev/learn/performance/prefetching-prerendering-precaching):
+keep too little rather than too much.
+
 ## State model
 
 The workspace coordinates these durable browser values:

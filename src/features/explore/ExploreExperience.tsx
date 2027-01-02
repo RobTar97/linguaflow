@@ -166,7 +166,8 @@ function ExploreExperience() {
 
   return (
     <>
-      <main className="workspace">
+      {/* A practice link opens its conversation first. The pictures wait behind it. */}
+      {!(practiceIntent && sessionOpen) && <main className="workspace">
         <section className="browse-column" aria-labelledby="browse-heading">
           <h1 id="browse-heading">{view === "browse" ? copy.heading : copy.saved}</h1>
           <div className="topic-search">
@@ -255,9 +256,10 @@ function ExploreExperience() {
             {topicDetail}
           </Modal>
         ) : null}
-      </main>
+      </main>}
 
-      <AnimatePresence>
+      {/* From a link the question is there at once. It doesn't wait for the animation code. */}
+      <AnimatePresence initial={false}>
         {sessionOpen ? (
           <ConversationMode
             topic={selected}

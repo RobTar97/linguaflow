@@ -691,5 +691,82 @@
         }
       ]
     ]
+  },
+  {
+    "id": "the-promise-on-the-phone",
+    "level": "C1",
+    "title": {
+      "EN": "The promise on the phone",
+      "PL": "Obietnica przez telefon",
+      "JA": "電話での約束"
+    },
+    "goal": {
+      "EN": "A is the traveller, B runs the hotel. Settle a dispute about a promise that isn’t in writing.",
+      "PL": "A jest gościem, B kieruje hotelem. Rozwiążcie spór o obietnicę, której nie ma na piśmie.",
+      "JA": "Aは旅行者、Bはホテルの責任者。書面に残っていない約束をめぐる問題を解決しよう。"
+    },
+    "fixedRoles": true,
+    "turns": [
+      [
+        {
+          "EN": "Your colleague assured me on the phone that late checkout was free. Why is there a charge?",
+          "PL": "Przez telefon zapewniono mnie, że późne wymeldowanie jest bezpłatne. Skąd ta opłata?",
+          "JA": "電話では、チェックアウトの延長は無料だと言われました。なぜ料金がかかっているのでしょうか？"
+        },
+        {
+          "EN": "I don’t doubt what you heard. Unfortunately, there’s no note of it on your booking.",
+          "PL": "Nie podważam tego. Niestety w rezerwacji nie ma o tym żadnej notatki.",
+          "JA": "お話を疑うつもりはございません。ただ、ご予約の記録には残っていないのです。"
+        }
+      ],
+      [
+        {
+          "EN": "Isn’t it a little unfair to make me responsible for your missing note?",
+          "PL": "Czy to w porządku, że mam odpowiadać za brak notatki po państwa stronie?",
+          "JA": "そちらの記録漏れを、私が負担するのは少しおかしくありませんか？"
+        },
+        {
+          "EN": "Put like that, it is. Could you tell me roughly when you called, so I can check the log?",
+          "PL": "Rzeczywiście, nie. Kiedy mniej więcej była ta rozmowa? Sprawdzę rejestr połączeń.",
+          "JA": "おっしゃるとおりです。通話記録を確認しますので、いつごろお電話いただいたか教えていただけますか。"
+        }
+      ],
+      [
+        {
+          "EN": "Supposing the log shows nothing, where would that leave us?",
+          "PL": "Załóżmy, że rejestr nic nie wykaże. Co wtedy?",
+          "JA": "もし記録が見つからなかったら、どうなりますか？"
+        },
+        {
+          "EN": "I’d still rather lose a small fee than a guest. I could halve it now and waive the rest once it’s confirmed.",
+          "PL": "I tak wolę stracić niewielką opłatę niż gościa. Mogę teraz obniżyć ją o połowę, a resztę anulować po potwierdzeniu.",
+          "JA": "それでも、お客様の信頼を失うほうが困ります。まず半額にし、確認ができれば残りも取り消します。"
+        }
+      ],
+      [
+        {
+          "EN": "Could you put that in writing before I leave for the airport?",
+          "PL": "Czy mogę dostać to na piśmie, zanim pojadę na lotnisko?",
+          "JA": "空港へ出発する前に、その内容を書面でいただけますか？"
+        },
+        {
+          "EN": "Of course. I’ll email it while you wait, with my name and a direct number.",
+          "PL": "Oczywiście. Wyślę to od razu mailem, razem z moim nazwiskiem i bezpośrednim numerem.",
+          "JA": "もちろんです。私の名前と直通の番号を添えて、今すぐメールでお送りします。"
+        }
+      ],
+      [
+        {
+          "EN": "What will you change so that this doesn’t happen to the next guest?",
+          "PL": "Co państwo zmienią, żeby nie spotkało to następnego gościa?",
+          "JA": "次のお客さんに同じことが起きないように、何を変えますか？"
+        },
+        {
+          "EN": "From today, any promise made by phone goes into a confirmation message. It should have worked that way already.",
+          "PL": "Od dziś każdą obietnicę złożoną przez telefon potwierdzimy wiadomością. Tak powinno być od początku.",
+          "JA": "今後は、電話でのお約束を必ず確認メールに書きます。本来、最初からそうするべきでした。"
+        }
+      ]
+    ]
   }
 ]

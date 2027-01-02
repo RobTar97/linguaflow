@@ -4,10 +4,34 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+Everyone gets questions at their own level now, from a first sentence to a debate, and the
+app downloads less on a phone.
+
+### Added
+
+- 77 more Talk questions, 185 in total, and three new kinds: “Do you like…?”, “Can you…?”
+  and “Is it ever right to…?”. Every kind now has questions at each level it covers.
+- Seven more pair activities, so every group has something for every level from A1 to C1.
+  There are 67 activities with 335 questions.
+- A 30-minute lesson for each level in all three languages, such as `/en/levels/a1/`, with
+  a plan, tips for whoever leads it, and matching questions, activities and topics.
+- Change your level on the Talk card itself. Links can carry a level too, such as
+  `/app/?talk=what-if&level=A2`.
+- `AGENTS.md`, a one-page start for coding agents and new contributors.
+
 ### Changed
 
+- Kinds of question that fit your level come first in Talk.
+- Talk, Pairs and shared practice links show their first question sooner on slow phones,
+  and the homepage downloads about a third less there.
+- The offline copy is 1.4 MB instead of 2.3 MB and downloads after the first screen. Topic
+  pictures are kept once you have seen them.
 - Romaji is spelled the way people type it: “sanpo” and “shinpai” instead of “sampo” and
   “shimpai”.
+
+### Fixed
+
+- “Have you ever swum in the sea in winter?” is an A2 question, not A1.
 
 ## 0.8.0 — 2027-01-02
 

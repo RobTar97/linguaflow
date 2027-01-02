@@ -12,6 +12,12 @@ import culture from "../../content/culture.json?url";
 export const groupUrls = { everyday, play, feelings, travel, food, culture, work, civic } satisfies Record<Group, string>;
 export const groupList = Object.keys(groupUrls) as Group[];
 
+/** The group in the address, for shared links. */
+export function startingGroup(): Group {
+  const value = new URLSearchParams(location.search).get("group");
+  return value && Object.hasOwn(groupUrls, value) ? (value as Group) : "everyday";
+}
+
 const cache = new Map<Group, Promise<PairDeck[]>>();
 
 export function loadDecks(group: Group): Promise<PairDeck[]> {

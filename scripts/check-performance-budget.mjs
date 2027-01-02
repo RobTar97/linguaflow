@@ -14,16 +14,19 @@ const limits = {
   appCssGzip: 13 * 1024,
   publicCssGzip: 7 * 1024,
   documentAssetsGzip: 200 * 1024,
-  // The homepage. It carries its own sections and the phone menu, without a script.
-  largestHtmlGzip: 9 * 1024,
-  // All 179 pages together. Nobody downloads this; it catches markup that grows on every page.
-  totalHtml: 3.5 * 1024 * 1024,
+  // The homepage. It carries its own sections, the phone menu and an AVIF and a WebP
+  // address for every phone picture, without a script.
+  largestHtmlGzip: 9.5 * 1024,
+  // All 203 pages together, about 19 KiB each. Nobody downloads this; it catches
+  // markup that grows on every page. Raise it only when pages are added.
+  totalHtml: 4 * 1024 * 1024,
   largestImage: 600 * 1024,
   largestAudio: 16 * 1024,
   totalAudio: 32 * 1024,
   // One variable family, split so that only pages with Polish load the second file.
   totalFonts: 64 * 1024,
-  offlinePrecache: 2.5 * 1024 * 1024,
+  // Downloaded after the first visit to the app, on whatever connection that is.
+  offlinePrecache: 1.5 * 1024 * 1024,
 };
 
 async function walk(directory) {

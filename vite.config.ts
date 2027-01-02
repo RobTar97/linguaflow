@@ -28,11 +28,11 @@ export default defineConfig(({ mode }) => {
           // Only the learning workspace needs an offline install. Public topic
           // pages and their social artwork otherwise add hundreds of requests
           // to the first app visit without being reachable in this SW's scope.
+          // Topic pictures were 1 MB of this. They are kept as people see them.
           globPatterns: [
             "app/index.html",
             "assets/**/*.{js,css,woff2,lfpack,json}",
             "fonts/*.woff2",
-            "images/topics/*.webp",
             "images/picnic/prop-*.webp",
             "images/sections/mint-cheer.webp",
             "audio/*.{mp3,ogg,opus,wav,m4a}",

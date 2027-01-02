@@ -997,7 +997,10 @@ button:active, .tabs a:active, summary:active { opacity: 0.72; }
 .talk { display: flex; flex-direction: column; gap: 14px; width: min(860px, 100%); min-height: calc(100dvh - var(--bar) - var(--tabs) - env(safe-area-inset-bottom)); margin: auto; padding: 22px 16px 0; }
 .talk-card { position: relative; display: grid; flex: 1 1 auto; align-content: center; justify-items: center; gap: 14px; max-height: 480px; min-height: 260px; padding: 52px 20px 20px; border-radius: 26px; text-align: center; touch-action: pan-y; transition: translate var(--duration-normal) var(--ease-out), background-color var(--duration-moderate); }
 .talk-count { position: absolute; top: 16px; right: 20px; left: 20px; display: flex; align-items: center; justify-content: space-between; margin: 0; color: var(--ink-2); font-size: var(--text-sm); font-weight: 600; font-variant-numeric: tabular-nums; }
-.talk-count b { padding: 5px 10px; border-radius: 99px; color: var(--ink); background: rgb(255 255 255 / 0.72); }
+/* The select lies over a small label, so a phone opens its own list with full names. */
+.level-pick { position: relative; display: inline-flex; align-items: center; gap: 4px; margin: -4px -6px -4px 0; padding: 5px 8px 5px 12px; border-radius: 99px; color: var(--ink); background: rgb(255 255 255 / 0.72); }
+.level-pick select { position: absolute; inset: -7px -6px; width: calc(100% + 12px); opacity: 0; font-size: 16px; cursor: pointer; }
+.level-pick:has(:focus-visible) { outline: 3px solid var(--brand); outline-offset: 2px; }
 .talk h2 { max-width: 20ch; margin: 0; font-size: clamp(28px, 7.4vw, 54px); font-weight: 600; line-height: 1.16; letter-spacing: -0.02em; text-wrap: balance; }
 .talk mark { color: var(--brand); background: none; }
 .talk-hint { max-width: 44ch; margin: 0; color: var(--ink-2); font-size: var(--text-md); line-height: 1.45; text-wrap: balance; }

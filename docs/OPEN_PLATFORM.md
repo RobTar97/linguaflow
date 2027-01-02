@@ -24,7 +24,7 @@ making contributors adopt a proprietary service.
 | Capability | Status | Public behavior |
 |---|---|---|
 | Multilingual topic library | Implemented | 48 authored topics across English, Polish, and Japanese |
-| Open questions | Implemented | 108 questions in nine kinds, with answer starters and examples |
+| Open questions | Implemented | 185 questions in twelve kinds, with answer starters and examples |
 | Level-aware discovery | Implemented | Search, filters, recommendations, saves, and CEFR A1–C1 |
 | Independent practice | Implemented | Shareable practice links and learner-controlled question progress |
 | Teacher Studio | Implemented | Topic, language direction, level, room name, and session-format setup |

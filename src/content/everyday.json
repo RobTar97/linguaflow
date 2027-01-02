@@ -684,5 +684,81 @@
         }
       ]
     ]
+  },
+  {
+    "id": "the-work-nobody-sees",
+    "level": "C1",
+    "title": {
+      "EN": "The work nobody sees",
+      "PL": "Praca, której nikt nie widzi",
+      "JA": "見えない家事"
+    },
+    "goal": {
+      "EN": "Share out the household jobs nobody notices, without keeping score.",
+      "PL": "Podzielcie się domowymi zadaniami, których nikt nie zauważa, bez wystawiania rachunków.",
+      "JA": "気づかれにくい家事を、損得ではなく納得できる形で分けよう。"
+    },
+    "turns": [
+      [
+        {
+          "EN": "What gets done here that nobody ever mentions?",
+          "PL": "Co się w tym domu robi, choć nikt o tym nie wspomina?",
+          "JA": "だれも話題にしないのに、いつの間にか終わっている家事って何だろう？"
+        },
+        {
+          "EN": "Noticing that we’re almost out of something. By the time I write the list, half the work is done.",
+          "PL": "Ktoś zauważa, że coś się kończy. Zanim powstanie lista zakupów, połowa pracy jest już zrobiona.",
+          "JA": "何かがなくなりそうだと気づくことかな。買い物のメモを書くころには、もう半分終わっているんだよ。"
+        }
+      ],
+      [
+        {
+          "EN": "If I offered to help, why might that annoy you?",
+          "PL": "Dlaczego moja propozycja pomocy może cię zdenerwować?",
+          "JA": "「手伝おうか」と言われると、どうして引っかかることがあるの？"
+        },
+        {
+          "EN": "Because “help” implies it’s my job and you’re doing me a favour.",
+          "PL": "Bo „pomoc” sugeruje, że to moje zadanie, a ty robisz mi przysługę.",
+          "JA": "「手伝う」だと、本当は私の仕事だという前提に聞こえるから。"
+        }
+      ],
+      [
+        {
+          "EN": "Would dividing everything fifty-fifty actually be fair?",
+          "PL": "Czy podział dokładnie po połowie rzeczywiście byłby sprawiedliwy?",
+          "JA": "全部をきっちり半分に分ければ、本当に公平なのかな？"
+        },
+        {
+          "EN": "On paper, maybe. But you find ironing restful, whereas I’d pay to avoid it.",
+          "PL": "Na papierze może tak. Tyle że ciebie prasowanie uspokaja, a ja wolę zapłacić, byle go uniknąć.",
+          "JA": "数字の上ではね。でも、アイロンがけで落ち着く人もいれば、お金を払ってでも避けたい人もいるよ。"
+        }
+      ],
+      [
+        {
+          "EN": "How do we raise it when one of us lets things slide?",
+          "PL": "Jak mamy to poruszyć, kiedy ktoś z nas zacznie odpuszczać?",
+          "JA": "どちらかが手を抜き始めたら、どう切り出せばいい？"
+        },
+        {
+          "EN": "Early, and about the task rather than the person. Silence is what turns a sock into an argument.",
+          "PL": "Szybko, i mówić o zadaniu, a nie o osobie. To milczenie robi ze skarpetki awanturę.",
+          "JA": "早めに、人ではなく家事そのものの話として言おう。黙っているから、靴下一つがけんかになるんだよ。"
+        }
+      ],
+      [
+        {
+          "EN": "What would tell us in a month that this is working?",
+          "PL": "Po czym za miesiąc poznamy, że to działa?",
+          "JA": "一か月後、うまくいっているかどうかは何で分かる？"
+        },
+        {
+          "EN": "If neither of us can say who did more without having to think about it.",
+          "PL": "Po tym, że nikt z nas nie powie bez zastanowienia, kto zrobił więcej.",
+          "JA": "どちらが多くやったか、すぐには答えられなくなっていたら成功だね。"
+        }
+      ]
+    ]
   }
 ]

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
 import { createTopicCatalog } from "../catalog/createTopicCatalog";
 import { topicsFromInstalledPack } from "./normalize";
 import { topicPackRepository } from "./repository";
@@ -16,8 +16,11 @@ export function TopicLibraryProvider({ children }: { children: ReactNode }) {
     setReady(true);
   }, []);
 
-  useEffect(() => {
-    let active = true;
+  // Talk, pairs and joining a room work without topics, so nothing downloads until asked.
+  const started = useRef(false);
+  const load = useCallback(() => {
+    if (started.current) return;
+    started.current = true;
     void Promise.all([
       topicPackRepository.all(),
       import("../catalog/topicCatalog"),
@@ -31,14 +34,11 @@ export function TopicLibraryProvider({ children }: { children: ReactNode }) {
           : null;
         return result?.accepted?.record ?? null;
       }));
-      if (active) {
-        setPacks(records);
-        setBundledPacks(approved.filter((pack): pack is InstalledPackRecord => Boolean(pack)));
-        setCoreTopics(core.topicCatalog.all());
-        setReady(true);
-      }
-    });
-    return () => { active = false; };
+      setPacks(records);
+      setBundledPacks(approved.filter((pack): pack is InstalledPackRecord => Boolean(pack)));
+      setCoreTopics(core.topicCatalog.all());
+      setReady(true);
+    }).catch(() => { started.current = false; });
   }, []);
 
   const activeBundledPacks = useMemo(
@@ -61,9 +61,10 @@ export function TopicLibraryProvider({ children }: { children: ReactNode }) {
     packs: [...activeBundledPacks, ...packs],
     bundledPackKeys: new Set(activeBundledPacks.map((pack) => pack.key)),
     ready,
+    load,
     async install(pack) { await topicPackRepository.replace(pack.record); await refresh(); },
     async remove(key) { await topicPackRepository.remove(key); await refresh(); },
-  }), [activeBundledPacks, catalog, packs, ready, refresh]);
+  }), [activeBundledPacks, catalog, load, packs, ready, refresh]);
 
   return <TopicLibraryContext.Provider value={value}>{children}</TopicLibraryContext.Provider>;
 }
